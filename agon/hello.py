@@ -1,8 +1,5 @@
 """ Hello module """
 
-# def Hello() -> None:
-#     """Hello function"""
-#     print("Hello world!")
 import sys
 
 import gi
@@ -20,6 +17,9 @@ class MyApplication(Gtk.Application):
         window = Gtk.ApplicationWindow(application=self, title="Hello World")
         window.present()
 
+def Hello() -> None:
+    """Hello function"""
+    print("Hello world!")
 
 app = MyApplication()
 exit_status = app.run(sys.argv)
