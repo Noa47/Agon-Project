@@ -1,7 +1,8 @@
 """A test case to check the myproject.hello module"""
 
 import pytest
-from agon.hello import hello
+
+from agon_project.hello import hello
 
 def test_hello(capfd):
     """Test the hello function"""

@@ -1,0 +1,15 @@
+[project]
+name = "Agon"
+version = "0.1.0"
+description = "Agon project in python"
+authors = [
+  {name = "Duc Huy LY", email = "duc-huy.ly@etu.u-bordeaux.fr"},
+]
+license = {text = "BSD-2-clauses"}
+readme = "README.md"
+dependencies = [
+  "requests", # HTTP library
+  'importlib-metadata; python_version<"3.10"', # Metadata access
+  "pytest", # Testing framework
+  "coverage",
+]

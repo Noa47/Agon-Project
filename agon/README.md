@@ -11,8 +11,5 @@ Ce dépôt contient trois répertoires importants:
 
 Have Python3 and pip3 installed
 
-# Dependancies
-
-Before starting, install the dependances of the project by running the following script:
-
-`./script.sh`
+# First step 
+...  
