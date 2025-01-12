@@ -16,7 +16,8 @@ Create virtual environment
 - `python3 -m venv .venv`
 - `source .venv/bin/activate`
 
-Install dependancies
+Go to directory `/agon` and install dependancies by running the following command inside:
+
 `pip install -e ./`
 
 https://www.labri.fr/perso/fleury/posts/programming/packaging-a-python-project-with-setuptools.html
