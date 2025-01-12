@@ -12,6 +12,8 @@ dependencies = [
   'importlib-metadata; python_version<"3.10"', # Metadata access
   "pytest", # Testing framework
   "pytest-cov", # code coverage plugin
+  "sphinx", # Doc generator
+  "sphinx_rtd_theme", # ReadTHeDocs theme for sphinx
 ]
 
 [tool.setuptools.dynamic]
