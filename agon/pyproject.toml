@@ -11,8 +11,15 @@ dependencies = [
   "requests", # HTTP library
   'importlib-metadata; python_version<"3.10"', # Metadata access
   "pytest", # Testing framework
-  "coverage",
+  "pytest-cov", # code coverage plugin
 ]
 
 [tool.setuptools.dynamic]
-version = {attr = "myproject.__version__"} # Get version from package dynamically
+version = {attr = "agon_project.__version__"} # Get version from package dynamically
+[tool.pytest.ini_options]
+addopts = [ # Add options for pytest
+  "--cov=agon_project",
+  "--cov-report=html",
+  "--cov-report=term",
+  "--cov-branch",
+]
