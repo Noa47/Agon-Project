@@ -4,7 +4,6 @@
 
 echo "Hello ! Installing some libraries for PyGObject, the graphical library"
 
-
 # Installing build dependancies and GTK
 
 sudo apt install libgirepository-1.0-dev gcc libcairo2-dev pkg-config python3-dev gir1.2-gtk-4.0
