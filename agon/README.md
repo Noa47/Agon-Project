@@ -12,4 +12,11 @@ Ce dépôt contient trois répertoires importants:
 Have Python3 and pip3 installed
 
 # First step 
-...  
+Create virtual environment
+- `python3 -m venv .venv`
+- `source .venv/bin/activate`
+
+Install dependancies
+`pip install -e ./`
+
+https://www.labri.fr/perso/fleury/posts/programming/packaging-a-python-project-with-setuptools.html

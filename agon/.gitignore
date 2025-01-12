@@ -1,5 +1,3 @@
 __pycache__
-.venv
-Agon.egg-info
-.pytest_*
+.*
 build
