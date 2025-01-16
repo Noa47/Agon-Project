@@ -6,3 +6,18 @@ Ce dépôt contient trois répertoires importants:
 
 - `reports/preliminary`: Code LaTeX du rapport préliminaire.
 - `reports/final`: Code LaTeX du rapport final.
+
+# Prerequisites
+
+Have Python3 and pip3 installed
+
+# First step 
+Create virtual environment
+- `python3 -m venv .venv`
+- `source .venv/bin/activate`
+
+Go to directory `/agon` and install dependancies by running the following command inside:
+
+`pip install -e ./`
+
+https://www.labri.fr/perso/fleury/posts/programming/packaging-a-python-project-with-setuptools.html
