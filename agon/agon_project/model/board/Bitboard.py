@@ -71,6 +71,3 @@ class Bitboard:
     def __repr__(self) -> str:
         """Return a string representation of the bitboard as a binary string."""
         return bin(self.bits)
-
-x = Bitboard()
-print(type())
