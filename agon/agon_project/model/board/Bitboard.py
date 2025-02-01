@@ -2,37 +2,75 @@ MAX = 127
 MIN = 0
 
 class Bitboard:
-  
-    def __init__(self):
+    """
+    Abstracts the manipulation of bitboards
+    """
+    def __init__(self, value = 0):
         """
-        Instanciate an empty bitboard object"""
-        self.bits = 0
-    
-    def setBit(self, index: int) -> None:
+        Instanciate an empty bitboard object
         """
-        Mutable method, changes the object's value, be careful"""
+        self.bits = value
+
+    def set_bit(self, index: int) -> None:
+        """
+        Sets the bit at index to 1. Index must be positive and < 127
+        """
         if index > MAX or index < MIN:
             raise ValueError("Must be between 0 and 127 included")
         self.bits |= (1 << index)
 
-    def getBit(self, index: int) -> int:
-        """
-        Returns the value of the bit at given index. 
-        
+    def get_bit(self, index: int) -> int:
+        """Returns the value of the bit at given index. 
         Assumes given value is in bounds of the board ( 0 - 127)"""
         if index > MAX or index < MIN:
             raise ValueError("Must be between 0 and 127 included")
         return (self.bits >> index) & 1
-    
-    def clearBit(self, index: int) -> None:
+
+    def clear_bit(self, index: int) -> None:
+        """
+        Sets the bit at given index to 0
+        """
         if index > MAX or index < MIN:
             raise ValueError("Must be between 0 and 127 included")
         self.bits &= ~(1 << index)
-        
+
+    def and_op(self, other: "Bitboard") -> "Bitboard":
+        """
+        Perform the AND operation between two bitboards.
+        """
+        return Bitboard(self.bits & other.bits)
+
+    def or_op(self, other: "Bitboard") -> "Bitboard":
+        """
+        Perform the OR operation between two bitboards.
+        """
+        return Bitboard(self.bits | other.bits)
+
+    def xor_op(self, other: "Bitboard") -> "Bitboard":
+        """
+        Perform the XOR operation between two bitboards.
+        """
+        return Bitboard(self.bits ^ other.bits)
+
+    def not_op(self) -> "Bitboard":
+        """
+        Perform the NOT operation on the current bitboard.
+        """
+        return Bitboard(~self.bits)
+
+    def lshift_op(self, index : int) -> "Bitboard":
+        """
+        Perform the LEFTSHIFT operation on the current bitboard
+        """
+        return Bitboard( self.bits << index)
+    
+    def rshift_op(self, index : int) -> "Bitboard":
+        "Rright shift bin op"
+        return Bitboard( self.bits >> index)
+    
     def __repr__(self) -> str:
         """Return a string representation of the bitboard as a binary string."""
-        return f"{bin(self.bits)[2:].zfill(127)}"
-    
-    
+        return bin(self.bits)
 
-        
+x = Bitboard()
+print(type())
