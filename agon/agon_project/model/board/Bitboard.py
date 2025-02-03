@@ -5,11 +5,11 @@ class Bitboard:
     """
     Abstracts the manipulation of bitboards
     """
-    def __init__(self, value = 0):
+    def __init__(self):
         """
         Instanciate an empty bitboard object
         """
-        self.bits = value
+        self.bits = 0
 
     def set_bit(self, index: int) -> None:
         """
@@ -18,6 +18,16 @@ class Bitboard:
         if index > MAX or index < MIN:
             raise ValueError("Must be between 0 and 127 included")
         self.bits |= (1 << index)
+
+    def set_bits_from_list(self, indexes: list) -> None:
+        """
+        Sets the bits of the current bitboard object from a list of integers
+        Assumes all elements of the index list is between 0 and 127 included
+        """
+        if  any (index < MIN or index > MAX for index in indexes):
+            raise ValueError("Invalid bit index range given in argument. Range : 0 - 127")
+        for index in indexes:
+            self.bits |= (1 << index)
 
     def get_bit(self, index: int) -> int:
         """Returns the value of the bit at given index. 
