@@ -1,6 +1,6 @@
 MAX = 127
 MIN = 0
-
+COLS = 11 # The size of our square bitboard. Also the size of the largest column
 class Bitboard:
     """
     Abstracts the manipulation of bitboards
@@ -77,6 +77,49 @@ class Bitboard:
     def rshift_op(self, index : int) -> "Bitboard":
         "Rright shift bin op"
         return Bitboard( self.bits >> index)
+
+    def dilation_e(self) -> "Bitboard":
+        """
+        Returns the result of expansion of on-bits to the east direction
+        """
+        return Bitboard(self.bits | (self.bits >> 1))
+    
+    def dilation_w(self) -> "Bitboard":
+        """
+        Returns the result of bit expansion to west direction
+        """
+        return Bitboard(self.bits | (self.bits) << 1)
+
+    def dilation_n(self) -> "Bitboard":
+        """
+        Dilation to north
+        """
+        return Bitboard(self.bits | (self.bits >> COLS))
+    
+    def dilation_s(self) -> "Bitboard":
+        """
+        Dilation to south
+        """
+        return Bitboard(self.bits | (self.bits << COLS))
+    
+    def dilation_ne(self) -> "Bitboard":
+        """
+        Returns the result of bit expansion to north-east direction
+        """
+        return Bitboard(self.bits | (self.bits >> COLS + 1) ) # rightsfhit bc the coordinates are from top to bottom
+    
+    def dilation_sw(self) -> "Bitboard":
+        """
+        Returns the result of bit expansion to south-west direction
+        """
+        return Bitboard(self.bits | (self.bits << COLS - 1))
+    
+    def dilation_all_directions(self) -> "Bitboard":
+        """
+        Returns the result of bit expansion to all 6 directions of a hexagonal square
+        """
+        # It is the logical OR of the current bitboard + 6 directions.
+        return Bitboard(self.bits | (self.bits >> 1) | (self.bits << 1) | (self.bits >> COLS) | (self.bits << COLS) | (self.bits >> (COLS + 1)) | (self.bits << (COLS - 1)))
     
     def __repr__(self) -> str:
         """Return a string representation of the bitboard as a binary string."""
