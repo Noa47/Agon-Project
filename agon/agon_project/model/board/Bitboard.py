@@ -5,11 +5,11 @@ class Bitboard:
     """
     Abstracts the manipulation of bitboards
     """
-    def __init__(self):
+    def __init__(self, value = 0):
         """
         Instanciate an empty bitboard object
         """
-        self.bits = 0
+        self.bits = value
 
     def set_bit(self, index: int) -> None:
         """
