@@ -4,10 +4,32 @@ import pytest
 
 from agon_project.model.board.Bitboard import *
 
-def test_constructor():
-    """Test the hello function"""
-    x = Bitboard()
-    assert x.bits == 0
+class TestBitboardConstructor:
+    # Tests positifs
+    def test_constructor(self):
+        x = Bitboard(78302)
+        assert x.bits == 78302
+
+    def test_constructor_empty(self):
+        x = Bitboard()
+        assert x.bits == 0
+
+    def test_constructor_max_number(self):
+        x = Bitboard(pow(2, MAX))
+        assert x.bits == pow(2, MAX)
+
+    # Tests négatifs
+    def test_constructor_invalid_negative(self):
+        with pytest.raises(Exception):
+            x = Bitboard(-1)
+
+    def test_constructor_invalid_positive(self):
+        with pytest.raises(Exception):
+            x = Bitboard(pow(2, MAX) + 1)
+
+    def test_constructor_invalid_number(self):
+        with pytest.raises(Exception):
+            x = Bitboard(85.6)
 
 
 class TestBitboardSetBit:
@@ -63,6 +85,10 @@ class TestBitboardSetBit:
         with pytest.raises(TypeError):
             x = Bitboard()
             x.set_bit(15.2)
+
+
+class TestBitboardSetBitFromList:
+    pass
 
 
 class TestBitboardGetBit:
@@ -154,41 +180,110 @@ class TestBitboardClearBit:
 class TestBitboardAndOp:
     """Test class for the and_op method of the Bitboard class.
     This method is defined for two valid bitboards."""
-    
+    # Tests positifs
     def test_bitboard_and_op(self):
         b1 = Bitboard(pow(2, 127) - 1)
         b2 = Bitboard(158762)
         assert b1.and_op(b2).bits == b2.bits
 
-    #Todo: more tests on valid and invalid cases
+    def test_bitboard_and_op_multiple_bitboards(self):
+        b1 = Bitboard(pow(2, 105)
+            + pow(2, 85)
+            + pow(2, 40)
+            - 1)
+        b2 = Bitboard(pow(2, 108) - 1)
+        b3 = Bitboard(pow(2, 96)
+            + pow(2, 25) - 1)
+        assert b1.and_op(b2).and_op(b3).bits == (pow(2, 25) - 1)
+
+    def test_bitboard_and_op_empty_intersection(self):
+        b1 = Bitboard(485631)
+        b2 = Bitboard(pow(2, 124))
+        assert b1.and_op(b2).bits == 0
+
+    # Tests négatifs
+    def test_bitboard_and_op_invalid(self):
+        with pytest.raises(Exception):
+            b1 = Bitboard()
+            b1.and_op(56)
 
 
 class TestBitboardOrOp:
     """Test class for the or_op method of the Bitboard class.
     This method is defined for two valid bitboards."""
-    
+    # Tests positifs
     def test_bitboard_or_op(self):
         b1 = Bitboard(8756912)
         b2 = Bitboard(158762)
         assert b1.or_op(b2).bits == (8756912 | 158762)
 
-    #Todo: more tests on valid and invalid cases
+    def test_bitboard_or_op_empty_union(self):
+        b1 = Bitboard()
+        b2 = Bitboard()
+        assert b1.or_op(b2).bits == 0
+
+    def test_bitboard_or_op_empty_bitboard_on_bitboard(self):
+        b1 = Bitboard()
+        b2 = Bitboard(698453)
+        assert b1.or_op(b2).bits == 698453
+
+    def test_bitboard_or_op_bitboard_on_empty_bitboard(self):
+        b1 = Bitboard(478962)
+        b2 = Bitboard()
+        assert b1.or_op(b2).bits == 478962
+
+    # Tests négatifs
+    def test_bitboard_or_op_invalid(self):
+        with pytest.raises(Exception):
+            b1 = Bitboard()
+            b1.or_op(89964)
 
 
 class TestBitboardXorOp:
     """Test class for the xor_op method of the Bitboard class.
     This method is defined for two valid bitboards."""
-    
+    # Tests positifs
     def test_bitboard_xor_op(self):
         b1 = Bitboard(78999153)
         b2 = Bitboard(158762)
         assert b1.xor_op(b2).bits == (78999153 ^ 158762)
 
-    #Todo: more tests on valid and invalid cases
+    def test_bitboard_xor_op_empty_exclusive_union(self):
+        b1 = Bitboard(485631)
+        assert b1.xor_op(b1).bits == 0
+
+    def test_bitboard_xor_op_empty_bitboard_on_bitboard(self):
+        b1 = Bitboard()
+        b2 = Bitboard(58996431)
+        assert b1.xor_op(b2).bits == 58996431
+
+    def test_bitboard_xor_op_bitboard_on_empty_bitboard(self):
+        b1 = Bitboard(4879)
+        b2 = Bitboard()
+        assert b1.xor_op(b2).bits == 4879
+
+    # Tests négatifs
+    def test_bitboard_and_op_invalid(self):
+        with pytest.raises(Exception):
+            b1 = Bitboard()
+            b1.xor_op(56)
 
 
 class TestBitboardNotOp:
-    pass
+    # Tests positifs
+    def test_bitboard_not_op(self):
+        b1 = Bitboard(4789911351)
+        assert b1.not_op().bits == pow(2, MAX) - 1 - 4789911351
+
+    def test_bitboard_not_op_twice(self):
+        b1 = Bitboard(699431)
+        assert b1.not_op().not_op().bits == 699431
+
+    def test_bitboard_not_op_empty_bitboard(self):
+        b1 = Bitboard()
+        assert b1.not_op().bits == pow(2, MAX) - 1
+
+    # Pas de tests négatifs (aucun domaine de validité)
 
 
 class TestBitboardLshiftOp:
