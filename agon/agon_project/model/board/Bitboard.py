@@ -66,7 +66,8 @@ class Bitboard:
         """
         Perform the NOT operation on the current bitboard.
         """
-        return Bitboard(~self.bits)
+        # The ~ operator doesn't work in this case due to the lack of signed integers in python
+        return Bitboard((1 << MAX) - 1 - self.bits)
 
     def lshift_op(self, index : int) -> "Bitboard":
         """
