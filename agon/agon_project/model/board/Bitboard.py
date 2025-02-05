@@ -5,10 +5,12 @@ class Bitboard:
     """
     Abstracts the manipulation of bitboards
     """
-    def __init__(self, value = 0):
+    def __init__(self, value: int = 0):
         """
         Instanciate an empty bitboard object
         """
+        if value > 1 << MAX or value < MIN:
+            raise ValueError("Must be between 0 and 127 included")
         self.bits = value
 
     def set_bit(self, index: int) -> None:
@@ -27,10 +29,8 @@ class Bitboard:
         for instance : default game will have indexes = [1, 10, 40, 50]
         The bits in the given lits will be set and can be used to represent our pieces.
         """
-        if any (index < MIN or index > MAX for index in indexes):
-            raise ValueError("Invalid bit index range given in argument. Range : 0 - 127")
         for index in indexes:
-            self.bits |= (1 << index)
+            self.set_bit(index)
 
     def get_bit(self, index: int) -> int:
         """Returns the value of the bit at given index. 
@@ -76,7 +76,7 @@ class Bitboard:
         """
         Perform the LEFTSHIFT operation on the current bitboard
         """
-        return Bitboard( self.bits << index)
+        return Bitboard( (self.bits << index) & ((2 << MAX) - 1))
     
     def rshift_op(self, index : int) -> "Bitboard":
         "Rright shift bin op"

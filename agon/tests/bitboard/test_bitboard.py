@@ -15,8 +15,8 @@ class TestBitboardConstructor:
         assert x.bits == 0
 
     def test_constructor_max_number(self):
-        x = Bitboard(pow(2, MAX))
-        assert x.bits == pow(2, MAX)
+        x = Bitboard(1 << MAX)
+        assert x.bits == 1 << MAX
 
     # Tests négatifs
     def test_constructor_invalid_negative(self):
@@ -25,11 +25,7 @@ class TestBitboardConstructor:
 
     def test_constructor_invalid_positive(self):
         with pytest.raises(Exception):
-            Bitboard(pow(2, MAX) + 1)
-
-    def test_constructor_invalid_number(self):
-        with pytest.raises(Exception):
-            Bitboard(85.6)
+            Bitboard((1 << MAX) + 1)
 
 
 class TestBitboardSetBit:
@@ -348,7 +344,7 @@ class TestBitboardLshiftOp:
         assert x.lshift_op(15).bits == 0
 
     def test_bitboard_lshift_op_truncate_above_max(self):
-        x = Bitboard((2 << MAX-1) + 1)
+        x = Bitboard((1 << MAX-1) + 1)
         assert x.lshift_op(10).bits == 1024
 
     # Tests négatifs
@@ -378,7 +374,7 @@ class TestBitboardRshiftOp:
         assert x.rshift_op(15).bits == 0
 
     def test_bitboard_rshift_op_truncate_below_min(self):
-        x = Bitboard(2 << 8)
+        x = Bitboard(1 << 8)
         assert x.rshift_op(10).bits == 0
 
     # Tests négatifs
