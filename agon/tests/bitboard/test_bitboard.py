@@ -87,8 +87,55 @@ class TestBitboardSetBit:
             x.set_bit(15.2)
 
 
-class TestBitboardSetBitFromList:
-    pass
+class TestBitboardSetBitsFromList:
+    # Tests positifs
+    def test_set_bits_from_list(self):
+        """Tests if setting a bit yields the expected result"""
+        x = Bitboard()
+        x.set_bits_from_list([8])
+        assert x.bits == 256
+
+    def test_set_bits_from_list_already_set(self):
+        """Tests if setting a bit already on yields the expected result"""
+        x = Bitboard(8)
+        x.set_bits_from_list([3])
+        assert x.bits == 8
+
+    def test_set_bits_from_list_max_valid(self):
+        """Tests if setting the maximum bit allowed by the function yields the expected result"""
+        x = Bitboard()
+        x.set_bits_from_list([126])
+        assert x.bits == 1 << 126
+
+    def test_set_bits_from_list_multiple_sets(self):
+        """Tests if setting multiple bits on the same bitboard yields the expected result"""
+        x = Bitboard()
+        x.set_bits_from_list([107, 57, 3, 26])
+        x.set_bit(57)
+        x.set_bit(3)
+        x.set_bit(26)
+        expected_result = (1 << 107) + (1 << 57) + (1 << 3) + (1 << 26)
+        assert x.bits == expected_result
+
+
+    # Tests négatifs
+    def test_set_bits_from_list_invalid_negative(self):
+        """Tests if trying to set a negative bit raises an exception"""
+        with pytest.raises(ValueError):
+            x = Bitboard()
+            x.set_bits_from_list([1, 58, 96, -5, 3])
+
+    def test_set_bits_from_list_invalid_positive(self):
+        """Tests if trying to set a bit beyond the upper bound raises an exception"""
+        with pytest.raises(ValueError):
+            x = Bitboard()
+            x.set_bits_from_list([8, 64, 21, MAX+5, 87])
+
+    def test_set_bits_from_list_invalid_number(self):
+        """Tests if trying to set a bit using a float instead of an integer raises an exception"""
+        with pytest.raises(TypeError):
+            x = Bitboard()
+            x.set_bits_from_list([54, 2.6, 8, 75.1])
 
 
 class TestBitboardGetBit:
@@ -347,8 +394,23 @@ class TestBitboardRshiftOp:
 
 
 class TestBitboardDilationAllDirections:
-    pass
+    # Tests positifs
+    def test_bitboard_dilation_all(self):
+        x = Bitboard(1)
+        assert x.dilation_all_directions().bits == 1 + 2 + 1024 + 2048
+
+    def test_bitboard_dilation_all_center(self):
+        x = Bitboard(0 << 60)
+        assert x.dilation_all_directions(). bits == (
+            0 << 49  +  0 << 50  +  0 << 59  +  0 << 60  +  0 << 61  +  0 << 70  +  0 << 71)
+
+    def test_bitboard_dilation_all_empty_bitboard(self):
+        x = Bitboard()
+        assert x.dilation_all_directions().bits == 0
 
 
 class TestBitboardToIntList:
-    pass
+    # Tests positifs
+    def test_bitboard_to_int_list(self):
+        x = Bitboard(8 + 256 + 2048 + 65536 + (1 << 57))
+        assert x.to_int_list() == [3, 8, 11, 16, 57]
