@@ -21,15 +21,15 @@ class TestBitboardConstructor:
     # Tests négatifs
     def test_constructor_invalid_negative(self):
         with pytest.raises(Exception):
-            x = Bitboard(-1)
+            Bitboard(-1)
 
     def test_constructor_invalid_positive(self):
         with pytest.raises(Exception):
-            x = Bitboard(pow(2, MAX) + 1)
+            Bitboard(pow(2, MAX) + 1)
 
     def test_constructor_invalid_number(self):
         with pytest.raises(Exception):
-            x = Bitboard(85.6)
+            Bitboard(85.6)
 
 
 class TestBitboardSetBit:
@@ -287,8 +287,68 @@ class TestBitboardNotOp:
 
 
 class TestBitboardLshiftOp:
-    pass
+    # Tests positifs
+    def test_bitboard_lshift_op_one(self):
+        x = Bitboard(256)
+        assert x.lshift_op(1).bits == 512
+
+    def test_bitboard_lshift_op_twenty(self):
+        x = Bitboard(1)
+        assert x.lshift_op(20).bits == 1048576
+
+    def test_bitboard_lshift_op_empty_bitboard(self):
+        x = Bitboard()
+        assert x.lshift_op(15).bits == 0
+
+    def test_bitboard_lshift_op_truncate_above_max(self):
+        x = Bitboard((2 << MAX-1) + 1)
+        assert x.lshift_op(10).bits == 1024
+
+    # Tests négatifs
+    def test_bitboard_lshift_op_negative(self):
+        with pytest.raises(ValueError):
+            x = Bitboard(521)
+            x.lshift_op(-5)
+
+    def test_bitboard_lshift_op_number(self):
+        with pytest.raises(TypeError):
+            x = Bitboard(521)
+            x.lshift_op(2.5)
 
 
 class TestBitboardRshiftOp:
+    # Tests positifs
+    def test_bitboard_rshift_op_one(self):
+        x = Bitboard(256)
+        assert x.rshift_op(1).bits == 128
+
+    def test_bitboard_rshift_op_twenty(self):
+        x = Bitboard(1048576)
+        assert x.rshift_op(20).bits == 1
+
+    def test_bitboard_rshift_op_empty_bitboard(self):
+        x = Bitboard()
+        assert x.rshift_op(15).bits == 0
+
+    def test_bitboard_rshift_op_truncate_below_min(self):
+        x = Bitboard(2 << 8)
+        assert x.rshift_op(10).bits == 0
+
+    # Tests négatifs
+    def test_bitboard_rshift_op_negative(self):
+        with pytest.raises(ValueError):
+            x = Bitboard(521)
+            x.rshift_op(-5)
+
+    def test_bitboard_rshift_op_number(self):
+        with pytest.raises(TypeError):
+            x = Bitboard(521)
+            x.rshift_op(2.5)
+
+
+class TestBitboardDilationAllDirections:
+    pass
+
+
+class TestBitboardToIntList:
     pass
