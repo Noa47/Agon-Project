@@ -27,7 +27,7 @@ class Bitboard:
         for instance : default game will have indexes = [1, 10, 40, 50]
         The bits in the given lits will be set and can be used to represent our pieces.
         """
-        if  any (index < MIN or index > MAX for index in indexes):
+        if any (index < MIN or index > MAX for index in indexes):
             raise ValueError("Invalid bit index range given in argument. Range : 0 - 127")
         for index in indexes:
             self.bits |= (1 << index)
@@ -82,43 +82,6 @@ class Bitboard:
         "Rright shift bin op"
         return Bitboard( self.bits >> index)
 
-
-    def dilation_e(self) -> "Bitboard":
-        """
-        Returns the result of expansion of on-bits to the east direction
-        """
-        return Bitboard(self.bits | (self.bits >> 1))
-    
-    def dilation_w(self) -> "Bitboard":
-        """
-        Returns the result of bit expansion to west direction
-        """
-        return Bitboard(self.bits | (self.bits) << 1)
-
-    def dilation_n(self) -> "Bitboard":
-        """
-        Dilation to north
-        """
-        return Bitboard(self.bits | (self.bits >> COLS))
-    
-    def dilation_s(self) -> "Bitboard":
-        """
-        Dilation to south
-        """
-        return Bitboard(self.bits | (self.bits << COLS))
-    
-    def dilation_ne(self) -> "Bitboard":
-        """
-        Returns the result of bit expansion to north-east direction
-        """
-        return Bitboard(self.bits | (self.bits >> COLS + 1) ) # rightsfhit bc the coordinates are from top to bottom
-    
-    def dilation_sw(self) -> "Bitboard":
-        """
-        Returns the result of bit expansion to south-west direction
-        """
-        return Bitboard(self.bits | (self.bits << COLS - 1))
-    
     def dilation_all_directions(self) -> "Bitboard":
         """
         Returns the result of bit expansion to all 6 directions of a hexagonal square
