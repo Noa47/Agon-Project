@@ -19,10 +19,13 @@ class Bitboard:
             raise ValueError("Must be between 0 and 127 included")
         self.bits |= (1 << index)
 
-    def set_bits_from_list(self, indexes: list) -> None:
+    def set_bits_from_list(self, indexes: list[int]) -> None:
         """
         Sets the bits of the current bitboard object from a list of integers
         Assumes all elements of the index list is between 0 and 127 included
+        Will be used to set up our board game based on a configuration file
+        for instance : default game will have indexes = [1, 10, 40, 50]
+        The bits in the given lits will be set and can be used to represent our pieces.
         """
         if  any (index < MIN or index > MAX for index in indexes):
             raise ValueError("Invalid bit index range given in argument. Range : 0 - 127")
@@ -79,6 +82,7 @@ class Bitboard:
         "Rright shift bin op"
         return Bitboard( self.bits >> index)
 
+
     def dilation_e(self) -> "Bitboard":
         """
         Returns the result of expansion of on-bits to the east direction
@@ -122,6 +126,16 @@ class Bitboard:
         # It is the logical OR of the current bitboard + 6 directions.
         return Bitboard(self.bits | (self.bits >> 1) | (self.bits << 1) | (self.bits >> COLS) | (self.bits << COLS) | (self.bits >> (COLS + 1)) | (self.bits << (COLS - 1)))
     
+    def to_int_list(self) -> list[int]:
+        """
+        Returns a list of indices of set bits of the current binary number
+        """
+        indices = []
+        for index in range(MAX):
+            if self.get_bit(index):
+                indices.append(index)
+        return indices
+
     def __repr__(self) -> str:
         """Return a string representation of the bitboard as a binary string."""
         return bin(self.bits)
