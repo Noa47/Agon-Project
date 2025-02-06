@@ -2,6 +2,7 @@ Metadata-Version: 2.2
 Name: Agon
 Version: 0.1.0
 Summary: Agon project in python
+Author: Sacha KADIONIK, Jeremy MOLZA, Noa PARIS, Maxime CAPEL
 Author-email: Duc Huy LY <duc-huy.ly@etu.u-bordeaux.fr>
 License: BSD-2-clauses
 Description-Content-Type: text/markdown
@@ -12,19 +13,4 @@ Requires-Dist: pytest
 Requires-Dist: pytest-cov
 Requires-Dist: sphinx
 Requires-Dist: sphinx_rtd_theme
-
-# Projet de Programmation
-
-Ce dépôt contient trois répertoires importants:
-
-- `<project_name>/`: Code source du projet.
-
-- `reports/preliminary`: Code LaTeX du rapport préliminaire.
-- `reports/final`: Code LaTeX du rapport final.
-
-# Prerequisites
-
-Have Python3 and pip3 installed
-
-# First step 
-...  
+Requires-Dist: PyGObject
