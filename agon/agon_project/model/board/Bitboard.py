@@ -5,14 +5,19 @@ class Bitboard:
     """
     Abstracts the manipulation of bitboards
     """
-    def __init__(self, value: int = 0):
+    def __init__(self, list_of_indices : list[int] = [0]):
         """
-        Instanciate an empty bitboard object
+        Instanciate an empty bitboard object by default.
+        Creates a bitboard with the bits at the given indices set to 1.
+        Takes a list of integers as input
+        Ensures that the indices are within the bounds of the board (0 - 127)
         """
-        if value > 1 << MAX or value < MIN:
-            raise ValueError("Must be between 0 and 127 included")
-        self.bits = value
-
+        self.bits = 0
+        for index in list_of_indices:
+            if index > MAX or index < MIN:
+                raise ValueError("Must be between 0 and 127 included")
+            self.bits |= (1 << index) 
+        
     def set_bit(self, index: int) -> None:
         """
         Sets the bit at index to 1. Index must be positive and < 127
@@ -20,17 +25,6 @@ class Bitboard:
         if index > MAX or index < MIN:
             raise ValueError("Must be between 0 and 127 included")
         self.bits |= (1 << index)
-
-    def set_bits_from_list(self, indexes: list[int]) -> None:
-        """
-        Sets the bits of the current bitboard object from a list of integers
-        Assumes all elements of the index list is between 0 and 127 included
-        Will be used to set up our board game based on a configuration file
-        for instance : default game will have indexes = [1, 10, 40, 50]
-        The bits in the given lits will be set and can be used to represent our pieces.
-        """
-        for index in indexes:
-            self.set_bit(index)
 
     def get_bit(self, index: int) -> int:
         """Returns the value of the bit at given index. 
