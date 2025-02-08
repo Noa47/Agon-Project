@@ -5,7 +5,7 @@ class Bitboard:
     """
     Abstracts the manipulation of bitboards
     """
-    def __init__(self, list_of_indices : list[int] = [0]):
+    def __init__(self, list_of_indices : list[int] = []):
         """
         Instanciate an empty bitboard object by default.
         Creates a bitboard with the bits at the given indices set to 1.
