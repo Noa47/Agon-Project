@@ -1,23 +1,34 @@
 MAX = 127
 MIN = 0
 COLS = 11 # The size of our square bitboard. Also the size of the largest column
+
 class Bitboard:
     """
     Abstracts the manipulation of bitboards
     """
-    def __init__(self, list_of_indices : list[int] = []):
+    def __init__(self, data : list[int] = []):
         """
         Instanciate an empty bitboard object by default.
         Creates a bitboard with the bits at the given indices set to 1.
         Takes a list of integers as input
         Ensures that the indices are within the bounds of the board (0 - 127)
+        @Deprecated : The base10 parameter is used to create a bitboard from a base 10 number
         """
         self.bits = 0
-        for index in list_of_indices:
-            if index > MAX or index < MIN:
-                raise ValueError("Must be between 0 and 127 included")
-            self.bits |= (1 << index) 
-        
+        if isinstance(data, list):
+            for index in data:
+                if index > MAX or index < MIN:
+                    raise ValueError("Must be between 0 and 127 included")
+                self.bits |= (1 << index) 
+        elif isinstance(data, int):
+            if data < MIN or data > pow(2, MAX):
+                raise ValueError("Must be between 0 and 2^127 - 1")
+            self.bits = data
+        elif data is None:
+            self.bits = 0
+        else:
+            raise TypeError("Invalid type for data")
+
     def set_bit(self, index: int) -> None:
         """
         Sets the bit at index to 1. Index must be positive and < 127
