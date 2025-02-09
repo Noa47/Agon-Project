@@ -18,6 +18,11 @@ class TestBitboardConstructor:
         x = Bitboard([127])
         assert x.bits == pow(2,127)
         
+    def test_constructor_new_vs_old(self):
+        x = Bitboard([1, 3, 5, 7, 9, 11, 13, 15, 17, 19])
+        y = Bitboard(pow(2,1) + pow(2,3) + pow(2,5) + pow(2,7) + pow(2,9) + pow(2,11) + pow(2,13) + pow(2,15) + pow(2,17) + pow(2,19))
+        assert x.bits == y.bits
+    
     # Tests négatifs
     def test_constructor_invalid_negative(self):
         with pytest.raises(Exception):
@@ -30,7 +35,9 @@ class TestBitboardConstructor:
     def test_constructor_invalid_argument(self):
         with pytest.raises(Exception):
             Bitboard(12,10)
-
+        with pytest.raises(Exception):
+            Bitboard("hello")
+            
 class TestBitboardSetBit:
     """Test class for the set_bit method of the Bitboard class.
     This method valid function domain is [[0, 126]]
@@ -127,25 +134,25 @@ class TestBitboardClearBit:
     # Tests positifs
     def test_clear_bit(self):
         """Tests if clearing a bit yields the expected result"""
-        x = Bitboard(256)
-        x.clear_bit(8)
+        x = Bitboard([3])
+        x.clear_bit(3)
         assert x.bits == 0
 
     def test_clear_bit_already_clear(self):
         """Tests if clearing a bit already on yields the expected result"""
-        x = Bitboard(2)
+        x = Bitboard([2])
         x.clear_bit(3)
-        assert x.bits == 2
+        assert x.bits == 4
 
     def test_clear_bit_max_valid(self):
         """Tests if clearing the maximum bit allowed by the function yields the expected result"""
-        x = Bitboard(pow(2, 126))
+        x = Bitboard([126])
         x.clear_bit(126)
         assert x.bits == 0
 
     def test_clear_bit_multiple_clears(self):
         """Tests if clearing multiple bits on the same bitboard yields the expected result"""
-        x = Bitboard(pow(2, 115) + pow(2, 96) + pow(2, 27) + pow(2, 6))
+        x = Bitboard([115,96,27, 6])
         x.clear_bit(115)
         x.clear_bit(96)
         x.clear_bit(27)

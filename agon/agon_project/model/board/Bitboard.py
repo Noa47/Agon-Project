@@ -14,8 +14,8 @@ class Bitboard:
         Ensures that the indices are within the bounds of the board (0 - 127)
         @Deprecated : The base10 parameter is used to create a bitboard from a base 10 number
         """
-        self.bits = 0
         if isinstance(data, list):
+            self.bits = 0
             for index in data:
                 if index > MAX or index < MIN:
                     raise ValueError("Must be between 0 and 127 included")
@@ -24,8 +24,7 @@ class Bitboard:
             if data < MIN or data > pow(2, MAX):
                 raise ValueError("Must be between 0 and 2^127 - 1")
             self.bits = data
-        elif data is None:
-            self.bits = 0
+ 
         else:
             raise TypeError("Invalid type for data")
 
