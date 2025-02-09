@@ -2,7 +2,7 @@
 
 import pytest
 
-from agon_project.model.board.Bitboard import *
+from agon_project.model.Bitboard import *
 
 class TestBitboardConstructor:
     # Tests positifs
