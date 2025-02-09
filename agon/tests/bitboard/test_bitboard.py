@@ -15,8 +15,8 @@ class TestBitboardConstructor:
         assert x.bits == 0
 
     def test_constructor_max_number(self):
-        x = Bitboard([127])
-        assert x.bits == pow(2,127)
+        x = Bitboard([MAX])
+        assert x.bits == pow(2,MAX)
         
     def test_constructor_new_vs_old(self):
         x = Bitboard([1, 3, 5, 7, 9, 11, 13, 15, 17, 19])
@@ -59,8 +59,8 @@ class TestBitboardSetBit:
     def test_set_bit_max_valid(self):
         """Tests if setting the maximum bit allowed by the function yields the expected result"""
         x = Bitboard()
-        x.set_bit(126)
-        assert x.bits == pow(2, 126)
+        x.set_bit(MAX)
+        assert x.bits == pow(2,MAX )
 
     def test_set_bit_multiple_sets(self):
         """Tests if setting multiple bits on the same bitboard yields the expected result"""
@@ -101,7 +101,7 @@ class TestBitboardGetBit:
         assert x.get_bit(8) == 1
 
     def test_get_bit_on_values(self):
-        x = Bitboard(pow(2, 127)-1)
+        x = Bitboard(pow(2, MAX)-1)
         for i in range(MIN, MAX):
             assert x.get_bit(i) == 1
 
@@ -146,8 +146,8 @@ class TestBitboardClearBit:
 
     def test_clear_bit_max_valid(self):
         """Tests if clearing the maximum bit allowed by the function yields the expected result"""
-        x = Bitboard([126])
-        x.clear_bit(126)
+        x = Bitboard([MAX])
+        x.clear_bit(MAX)
         assert x.bits == 0
 
     def test_clear_bit_multiple_clears(self):
@@ -184,8 +184,8 @@ class TestBitboardAndOp:
     This method is defined for two valid bitboards."""
     # Tests positifs
     def test_bitboard_and_op(self):
-        b1 = Bitboard(pow(2, 127) - 1)
-        b2 = Bitboard(158762)
+        b1 = Bitboard([5])
+        b2 = Bitboard(32)
         assert b1.and_op(b2).bits == b2.bits
 
     def test_bitboard_and_op_multiple_bitboards(self):
@@ -199,8 +199,8 @@ class TestBitboardAndOp:
         assert b1.and_op(b2).and_op(b3).bits == (pow(2, 25) - 1)
 
     def test_bitboard_and_op_empty_intersection(self):
-        b1 = Bitboard(485631)
-        b2 = Bitboard(pow(2, 124))
+        b1 = Bitboard([7])
+        b2 = Bitboard(pow(2, 8))
         assert b1.and_op(b2).bits == 0
 
     # Tests négatifs

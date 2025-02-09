@@ -1,4 +1,4 @@
-MAX = 127
+MAX = 121
 MIN = 0
 COLS = 11 # The size of our square bitboard. Also the size of the largest column
 
@@ -11,18 +11,18 @@ class Bitboard:
         Instanciate an empty bitboard object by default.
         Creates a bitboard with the bits at the given indices set to 1.
         Takes a list of integers as input
-        Ensures that the indices are within the bounds of the board (0 - 127)
+        Ensures that the indices are within the bounds of the board (0 - 121)
         @Deprecated : The base10 parameter is used to create a bitboard from a base 10 number
         """
         if isinstance(data, list):
             self.bits = 0
             for index in data:
                 if index > MAX or index < MIN:
-                    raise ValueError("Must be between 0 and 127 included")
+                    raise ValueError("Must be between 0 and 121 included")
                 self.bits |= (1 << index) 
         elif isinstance(data, int):
             if data < MIN or data > pow(2, MAX):
-                raise ValueError("Must be between 0 and 2^127 - 1")
+                raise ValueError("Must be between 0 and 2^121 - 1")
             self.bits = data
  
         else:
@@ -30,17 +30,17 @@ class Bitboard:
 
     def set_bit(self, index: int) -> None:
         """
-        Sets the bit at index to 1. Index must be positive and < 127
+        Sets the bit at index to 1. Index must be positive and < 121
         """
         if index > MAX or index < MIN:
-            raise ValueError("Must be between 0 and 127 included")
+            raise ValueError("Must be between 0 and 121 included")
         self.bits |= (1 << index)
 
     def get_bit(self, index: int) -> int:
         """Returns the value of the bit at given index. 
-        Assumes given value is in bounds of the board ( 0 - 127)"""
+        Assumes given value is in bounds of the board ( 0 - 121)"""
         if index > MAX or index < MIN:
-            raise ValueError("Must be between 0 and 127 included")
+            raise ValueError("Must be between 0 and 121 included")
         return (self.bits >> index) & 1
 
     def clear_bit(self, index: int) -> None:
@@ -48,7 +48,7 @@ class Bitboard:
         Sets the bit at given index to 0
         """
         if index > MAX or index < MIN:
-            raise ValueError("Must be between 0 and 127 included")
+            raise ValueError("Must be between 0 and 121 included")
         self.bits &= ~(1 << index)
 
     def and_op(self, other: "Bitboard") -> "Bitboard":
@@ -105,4 +105,4 @@ class Bitboard:
 
     def __repr__(self) -> str:
         """Return a string representation of the bitboard as a binary string."""
-        return f"{bin(self.bits)[2:].zfill(127)}"
+        return f"{bin(self.bits)[2:].zfill(MAX)}"
