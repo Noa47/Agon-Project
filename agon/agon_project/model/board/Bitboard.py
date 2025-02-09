@@ -105,4 +105,4 @@ class Bitboard:
 
     def __repr__(self) -> str:
         """Return a string representation of the bitboard as a binary string."""
-        return bin(self.bits)
+        return f"{bin(self.bits)[2:].zfill(127)}"
