@@ -1,5 +1,6 @@
 # Description: This file contains the masks for the game board.
 from agon_project.model.Bitboard import Bitboard
+from agon_project.model.Bitboard import MAX
 
 # This list comprehension generates a list of playable cell indices for a bitboard.
 # It iterates over 11 rows (from 0 to 10), and for each row, it calculates the indices
@@ -18,13 +19,12 @@ PLAYABLE_CELLS = [
     99, 100, 101, 102, 103, 104, 105,
     110, 111, 112, 113, 114, 115]
 
-UNPLAYABLE_CELLS = [i for i in range(128) if i not in PLAYABLE_CELLS]
-print(Bitboard(UNPLAYABLE_CELLS))
-print(Bitboard(PLAYABLE_CELLS))
+UNPLAYABLE_CELLS = [i for i in range(MAX) if i not in PLAYABLE_CELLS]
 
 PLAYABLE_CELLS_BITBOARD = Bitboard(PLAYABLE_CELLS)
 UNPLAYABLE_CELLS_BITBOARD = Bitboard(UNPLAYABLE_CELLS)
 
 DEFAULT_GUARDS_PLACEMENT_1 = [6,45,54,88,102,109] 
-DEFAULT_GUARDS_PLACEMENT_2 = [8,15,32,66,75,]
-print(DEFAULT_GUARDS_PLACEMENT_1)
+DEFAULT_GUARDS_PLACEMENT_2 = [8,15,32,66,75,114]
+DEFAULT_QUEEN_PLACEMENT_1 = [10]
+DEFAULT_QUEEN_PLACEMENT_2 = [110]

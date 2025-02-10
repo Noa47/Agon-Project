@@ -1,0 +1,23 @@
+from agon_project.model.Moves.Position import Position
+from Player import Player
+
+class Piece:
+    def __init__(self, pos : Position, player : Player, captured : bool = False):
+        self.pos = pos
+        self.player = player
+        self.captured = captured
+    
+    def get_position(self) -> Position:
+        return self.pos
+    
+    def get_player(self) -> Player:
+        return self.player
+    
+    def get_captured(self) -> bool:
+        return self.captured
+    
+    def set_captured(self, captured : bool):
+        self.captured = captured
+    
+    def legal_moves(self) -> list[Position]:
+        pass
