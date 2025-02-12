@@ -10,18 +10,11 @@ class Controller:
         Starts the game with according the the given options. By default, run a pvp game
         """
         raise NotImplementedError
-    
-    def is_game_over(self) -> bool:
-        """
-        Returns True if the game is over, False otherwise
-        """
-        raise NotImplementedError
-    
+   
     def check_move(self, _move : Move) -> bool:
         """
         Checks if the move is legal
         Ensures : while move doesn't satisfy the game rules, return false
-
         """
         raise NotImplementedError
     
