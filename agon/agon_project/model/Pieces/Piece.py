@@ -19,5 +19,9 @@ class Piece:
     def set_captured(self, captured : bool):
         self.captured = captured
     
-    def legal_moves(self) -> list[Position]:
-        pass
+    def legal_destinations(self) -> list[Position]:
+        """
+        From it's source position & the captured flag & the piece type, calculates the legal positions that the piece can go to.
+        The subclasses piece and queen have to override this 
+        """
+        raise NotImplementedError
