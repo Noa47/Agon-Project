@@ -1,21 +1,17 @@
-.. agon_project documentation master file, created by
-   sphinx-quickstart on Sun Jan 12 16:16:23 2025.
+.. agon-1 documentation master file, created by
+   sphinx-quickstart on Wed Feb 12 19:34:38 2025.
    You can adapt this file completely to your liking, but it should at least
    contain the root `toctree` directive.
 
-agon_project documentation
-==========================
-
-Add your content using ``reStructuredText`` syntax. See the
-`reStructuredText <https://www.sphinx-doc.org/en/master/usage/restructuredtext/index.html>`_
-documentation for details.
-
+Welcome to agon-1's documentation!
+==================================
 
 .. toctree::
    :maxdepth: 2
    :caption: Contents:
 
-   modules
+   ./bitboard.rst
+
 
 Indices and tables
 ==================
