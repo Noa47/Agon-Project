@@ -1,5 +1,5 @@
 from agon_project.model.Moves.Position import Position
-from Player import Player
+from agon_project.model.Players.Player import Player
 
 class Piece:
     def __init__(self, pos : Position, player : Player, captured : bool = False):

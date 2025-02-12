@@ -1,9 +1,9 @@
-from Pieces import Piece 
-from Players import Player
-from Moves import Move
+from Pieces.Piece import Piece 
+from Players.Player import Player
+from Moves.Move import Move
 
 class Board:
-    def __init__(self, _player1 : Player.Player, _player2 : Player.Player):
+    def __init__(self, _player1 : Player, _player2 : Player):
         """
         Instantiates a new board with two players
         The players will be by default humans. It can be a CPU in the future
@@ -14,7 +14,7 @@ class Board:
         self.current_player = self.player1
         self.isgameover = False
 
-    def get_pieces(self) -> list[Piece.Piece]:
+    def get_pieces(self) -> list[Piece]:
         """
         Returns the list of pieces on the board. WIll be used by the view to display the pieces
         It should be called after making a move to be sent back to the controller, then to the view

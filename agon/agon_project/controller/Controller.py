@@ -1,4 +1,5 @@
-from model import Move
+from model.Moves.Move import Move
+from model.Moves.Position import Position
 
 class Controller:
     def __init__(self, _board, _gameview):
@@ -19,8 +20,24 @@ class Controller:
         """
         raise NotImplementedError
     
+    def __check_dst_position(self, pos : Position) -> bool:
+        """
+        Check if the destination position is valid
+        Assumes the Position is in bounds of the board AND in the playable
+        Requires the dst position to be an empty cell
+        Requires the dst position to be in the legal moves of the piece
+        """
+        pass
 
-    def apply_move(self, _move : Move.Move) -> None:
+    def __check_src_position(self, pos : Position) -> bool:
+        """
+        Check if the source position is valid
+        """
+        # Is the position 
+        pass
+    
+
+    def apply_move(self, _move : Move) -> None:
         """
         Requires : valid move
         Ensures : the move is applied to the boards of the current player
