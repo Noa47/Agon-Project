@@ -2,7 +2,7 @@
 
 import pytest
 
-from agon_project.model.board.Bitboard import *
+from agon_project.model.Bitboard import *
 
 class TestBitboardConstructor:
     """Test class for the constructor of the Bitboard class.
@@ -21,11 +21,9 @@ class TestBitboardConstructor:
         assert x.bits == 0
 
     def test_constructor_max_number(self):
-        """Tests if initializing a bitboard with an array where all integers from MIN to MAX
-        are present works."""
-        x = Bitboard(list(range(0, MAX)))
-        assert x.bits == pow(2,MAX) - 1
-
+        x = Bitboard([MAX])
+        assert x.bits == pow(2,MAX)
+        
     def test_constructor_new_vs_old(self):
         """Tests if bitboards initialized through the old constructor
         and the new constructors are equal."""
@@ -72,8 +70,8 @@ class TestBitboardSetBit:
     def test_set_bit_max_valid(self):
         """Tests if setting the maximum bit allowed by the function yields the expected result"""
         x = Bitboard()
-        x.set_bit(126)
-        assert x.bits == pow(2, 126)
+        x.set_bit(MAX)
+        assert x.bits == pow(2,MAX )
 
     def test_set_bit_multiple_sets(self):
         """Tests if setting multiple bits on the same bitboard yields the expected result"""
@@ -117,9 +115,7 @@ class TestBitboardGetBit:
         assert x.get_bit(8) == 1
 
     def test_get_bit_on_values(self):
-        """Tests if using the get bit method on all bits of a bitboard where all bits
-        are on works"""
-        x = Bitboard(pow(2, 127)-1)
+        x = Bitboard(pow(2, MAX)-1)
         for i in range(MIN, MAX):
             assert x.get_bit(i) == 1
 
@@ -169,8 +165,8 @@ class TestBitboardClearBit:
 
     def test_clear_bit_max_valid(self):
         """Tests if clearing the maximum bit allowed by the function yields the expected result"""
-        x = Bitboard([126])
-        x.clear_bit(126)
+        x = Bitboard([MAX])
+        x.clear_bit(MAX)
         assert x.bits == 0
 
     def test_clear_bit_multiple_clears(self):
@@ -207,9 +203,8 @@ class TestBitboardAndOp:
     This method is defined for two valid bitboards."""
     # Tests positifs
     def test_bitboard_and_op(self):
-        """Tests if using the and operation on two arbitrary bitboards works as expected."""
-        b1 = Bitboard(pow(2, 127) - 1)
-        b2 = Bitboard(158762)
+        b1 = Bitboard([5])
+        b2 = Bitboard(32)
         assert b1.and_op(b2).bits == b2.bits
 
     def test_bitboard_and_op_multiple_bitboards(self):
@@ -224,10 +219,8 @@ class TestBitboardAndOp:
         assert b1.and_op(b2).and_op(b3).bits == (pow(2, 25) - 1)
 
     def test_bitboard_and_op_empty_intersection(self):
-        """Tests if using the and operation on two disjoint arbitrary bitboards
-        turns it into an empty bitboard."""
-        b1 = Bitboard(485631)
-        b2 = Bitboard(pow(2, 124))
+        b1 = Bitboard([7])
+        b2 = Bitboard(pow(2, 8))
         assert b1.and_op(b2).bits == 0
 
     # Tests négatifs

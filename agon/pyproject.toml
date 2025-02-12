@@ -4,6 +4,10 @@ dynamic = ["version"]
 description = "Agon project in python"
 authors = [
   {name = "Duc Huy LY", email = "duc-huy.ly@etu.u-bordeaux.fr"},
+  {name = "Sacha KADIONIK"},
+  {name = "Jeremy MOLZA"},
+  {name = "Noa PARIS"},
+  {name =  "Maxime CAPEL"},
 ]
 license = {text = "BSD-2-clauses"}
 readme = "README.md"
@@ -14,6 +18,7 @@ dependencies = [
   "pytest-cov", # code coverage plugin
   "sphinx", # Doc generator
   "sphinx_rtd_theme", # ReadTHeDocs theme for sphinx
+  "PyGObject", # GObject Introspection for Python
 ]
 
 [tool.setuptools.dynamic]
