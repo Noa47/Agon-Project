@@ -1,5 +1,6 @@
 from Pieces import Piece 
 from Players import Player
+from Moves import Move
 
 class Board:
     def __init__(self, _player1 : Player.Player, _player2 : Player.Player):
@@ -16,6 +17,7 @@ class Board:
     def get_pieces(self) -> list[Piece.Piece]:
         """
         Returns the list of pieces on the board. WIll be used by the view to display the pieces
+        It should be called after making a move to be sent back to the controller, then to the view
         """
         raise NotImplementedError
     
@@ -30,11 +32,34 @@ class Board:
         Returns the current player object
         """
         return self.current_player
-    
-    def is_game_over(self) -> None:
+        
+
+    def is_game_over(self) -> bool:
         """
-        Checks for game winning """
+        Checks for game winning conditions : 
+            - queen in center with all the guards ?
+            - also checks for possible draws
+            - in the future, check for time constraint
+        If any of these are met, True is returned
+        Look into having an class that stores the end of game information for display
+        """
         raise NotImplementedError
         return False
 
-    #to be implemented
+    def get_move_history(self) :
+        """
+        Returns all of the moves made during the game up until this point.
+        """
+        raise NotImplementedError
+    
+    def updateBoard(move : Move) -> None:
+        """
+        Given a valid move, applies the changes to the boards:
+            - current player's bitboard corresponding to the piece
+                - captured
+                - controlled
+                - current Positions
+            - oppossing player's captured pieces
+            - the current player's captured pieces bitboard
+            """
+        raise NotImplementedError

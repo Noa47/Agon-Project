@@ -10,18 +10,24 @@ class Controller:
         Starts the game with according the the given options. By default, run a pvp game
         """
         raise NotImplementedError
-   
+    
     def check_move(self, _move : Move) -> bool:
         """
         Checks if the move is legal
         Ensures : while move doesn't satisfy the game rules, return false
+
         """
         raise NotImplementedError
     
-    def apply_move(self, _move : Move) -> None:
+
+    def apply_move(self, _move : Move.Move) -> None:
         """
         Requires : valid move
-        Ensures : the move is applied to the board, changes the turn
+        Ensures : the move is applied to the boards of the current player
+        Changes the state of the boards
+        switch current player
+        after applying the move, add it to the movehistory
+        
         """
         raise NotImplementedError
     
