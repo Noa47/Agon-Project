@@ -1,3 +1,4 @@
+from Move import Move
 class MoveHistory:
     def __init(self):
         self.moves = []
@@ -11,5 +12,5 @@ class MoveHistory:
     def peek_move(self) -> Move:
         return self.moves[-1]
 
-    def get_moves(self) -> List[Move]:
+    def get_moves(self) -> list[Move]:
         return self.moves
