@@ -18,6 +18,11 @@ Create virtual environment
 
 Go to directory `/agon` and install dependancies by running the following command inside:
 
-`pip install -e ./`
+`pip install -e .`
+
+NB : PyGObject has external dependancies, not handled by pip.
+For the CLI it's not yet needed, so we are removing it from ./agon/pyproject.toml file
+
+Eventually we will need it for the gui, will solve the dependency issues in a seperate branch 
 
 https://www.labri.fr/perso/fleury/posts/programming/packaging-a-python-project-with-setuptools.html
