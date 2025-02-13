@@ -1,9 +1,0 @@
-requests
-pytest
-pytest-cov
-sphinx
-sphinx_rtd_theme
-PyGObject
-
-[:python_version < "3.10"]
-importlib-metadata
