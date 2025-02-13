@@ -10,7 +10,7 @@ Welcome to agon-1's documentation!
    :maxdepth: 2
    :caption: Contents:
 
-   ./bitboard.rst
+   ./rst_files/model/model.rst
 
 
 Indices and tables
