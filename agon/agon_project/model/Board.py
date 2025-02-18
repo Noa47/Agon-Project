@@ -1,65 +1,51 @@
-from Pieces.Piece import Piece 
-from Players.Player import Player
-from Moves.Move import Move
+from Pieces.Piece import Piece
+from Moves.Move import Move, Position
+from Bitboard import Bitboard
 
 class Board:
-    def __init__(self, _player1 : Player, _player2 : Player):
+    def __init__(self, _queens_bb : Bitboard [2], _guards_bb : Bitboard [2]):
         """
-        Instantiates a new board with two players
-        The players will be by default humans. It can be a CPU in the future
-        Will make a builder pattern to allow for more flexibility.
+        Instantiates a new board with two list of two bitboards each.
+        The first list contains the bitboards for each player's queen. The second list contains
+        the bitboards for each player's guards.
         """
-        self.player1 = _player1
-        self.player2 = _player2
-        self.current_player = self.player1
-        self.isgameover = False
+        self.queens_bitboards = _queens_bb
+        self.guards_bitboards = _guards_bb
 
-    def get_pieces(self) -> list[Piece]:
+    def get_queen_position(self, color) -> Piece:
         """
-        Returns the list of pieces on the board. WIll be used by the view to display the pieces
-        It should be called after making a move to be sent back to the controller, then to the view
+        Returns the Piece representing the player passed as argument's queen.
         """
         raise NotImplementedError
     
-    def change_player(self) -> None:
+    def get_guards_positions(self, color) -> list[Piece]:
         """
-        Changes the current player
+        Returns a list of Piece representing each guard on the board belonging to the player passed as argument.
         """
-        self.current_player = self.player2 if self.current_player == self.player1 else self.player1
+        raise NotImplementedError
     
-    def get_current_player(self) -> Player.Player:
+    def get_captured_pieces_positions(self, color) -> list[Piece]:
         """
-        Returns the current player object
+        Returns a list of all captured pieces for the player passed as argument.
         """
-        return self.current_player
+        raise NotImplementedError
         
 
-    def is_game_over(self) -> bool:
+    def get_controlled_cells_positions(self, color) -> list[Position]:
         """
-        Checks for game winning conditions : 
-            - queen in center with all the guards ?
-            - also checks for possible draws
-            - in the future, check for time constraint
-        If any of these are met, True is returned
-        Look into having an class that stores the end of game information for display
+        Returns a list of all cells controlled by the player passed as argument.
+        A controlled cell is a cell surrounded on two opposite sides by the player's pieces.
         """
         raise NotImplementedError
-        return False
 
-    def get_move_history(self) :
+    def distance_from_center(self, pos) -> int:
         """
-        Returns all of the moves made during the game up until this point.
+        Returns the distance between the current cell and the center of the board.
         """
         raise NotImplementedError
     
-    def updateBoard(move : Move) -> None:
+    def move_piece(self, move : Move) -> None:
         """
-        Given a valid move, applies the changes to the boards:
-            - current player's bitboard corresponding to the piece
-                - captured
-                - controlled
-                - current Positions
-            - oppossing player's captured pieces
-            - the current player's captured pieces bitboard
-            """
+        Apply a move to the bitboards.
+        """
         raise NotImplementedError
