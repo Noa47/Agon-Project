@@ -1,5 +1,5 @@
 from .Moves.Position import Position
-from agon_project.model import Bitboard
+from agon_project.model.Bitboard import Bitboard
 
 class Board:
     def __init__(self, _queens_positions, _guards_positions):
@@ -8,7 +8,22 @@ class Board:
         The first list contains the bitboards for each player's queen. The second list contains
         the bitboards for each player's guards.
         """
-        raise NotImplementedError
+        white_queen = []
+        white_queen.append(_queens_positions[0].to_int())
+        black_queen = []
+        black_queen.append(_queens_positions[1].to_int())
+
+        self.queens = [Bitboard(white_queen), Bitboard(black_queen)]
+
+        white_guards = []
+        for white_guard_pos in _guards_positions[0]:
+            white_guards.append(white_guard_pos.to_int())
+
+        black_guards = []
+        for black_guard_pos in _guards_positions[1]:
+            black_guards.append(black_guard_pos.to_int())
+
+        self.guards = [Bitboard(white_guards), Bitboard(black_guards)]
 
     def get_queen_position(self, color) -> Position:
         """

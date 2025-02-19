@@ -28,8 +28,8 @@ class TestBoardConstructor:
 
         b = Board([white_queen, black_queen], [white_guards, black_guards])
 
-        assert b.queens[0].to_int_list() == white_queen.to_int()
-        assert b.queens[1].to_int_list() == black_queen.to_int()
+        assert b.queens[0].to_int_list() == [white_queen.to_int()]
+        assert b.queens[1].to_int_list() == [black_queen.to_int()]
 
     def test_constructor_guards(self):
         """Tests if initializing a board using the standart agon board setup
@@ -52,5 +52,8 @@ class TestBoardConstructor:
 
         b = Board([white_queen, black_queen], [white_guards, black_guards])
 
-        assert b.guards[0].to_int_list() == white_guards.to_int()
-        assert b.guards[1].to_int_list() == black_guards.to_int()
+        
+        
+
+        assert b.guards[0].to_int_list() == list(map(Position.to_int, white_guards))
+        assert b.guards[1].to_int_list() == list(map(Position.to_int, black_guards))
