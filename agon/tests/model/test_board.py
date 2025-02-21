@@ -1,4 +1,4 @@
-""""""
+"""Test module for the agon_project.model.board module"""
 
 import pytest
 
@@ -10,8 +10,8 @@ class TestBoardConstructor:
     def test_constructor_queens(self):
         """Tests if initializing a board using the standart agon board setup
         places the queens in the correct spots."""
-        white_queen = Position(5, 0)
-        black_queen = Position(5, 10)
+        white_queen = [Position(5, 0)]
+        black_queen = [Position(5, 10)]
 
         white_guards = [Position(0, 4),
                         Position(1, 0),
@@ -28,14 +28,14 @@ class TestBoardConstructor:
 
         b = Board([white_queen, black_queen], [white_guards, black_guards])
 
-        assert b.queens[0].to_int_list() == [white_queen.to_int()]
-        assert b.queens[1].to_int_list() == [black_queen.to_int()]
+        assert b.queens[0].to_int_list() == [white_queen[0].to_int()]
+        assert b.queens[1].to_int_list() == [black_queen[0].to_int()]
 
     def test_constructor_guards(self):
         """Tests if initializing a board using the standart agon board setup
         places the guards in the correct spots."""
-        white_queen = Position(5, 0)
-        black_queen = Position(5, 10)
+        white_queen = [Position(5, 0)]
+        black_queen = [Position(5, 10)]
 
         white_guards = [Position(0, 4),
                         Position(1, 0),
@@ -52,8 +52,39 @@ class TestBoardConstructor:
 
         b = Board([white_queen, black_queen], [white_guards, black_guards])
 
-        
-        
-
         assert b.guards[0].to_int_list() == list(map(Position.to_int, white_guards))
         assert b.guards[1].to_int_list() == list(map(Position.to_int, black_guards))
+
+    def test_constructor_empty(self):
+        """Tests if creating a board without passing parameters creates an empty board."""
+        b = Board()
+
+        assert not b.queens[0].to_int_list() and not b.queens[1].to_int_list()
+        assert not b.guards[0].to_int_list() and not b.guards[1].to_int_list()
+
+    # Tests négatifs
+    def test_constructor_invalid_positions(self):
+        """Tests if trying to create a board while passing an out-of-bound position fails."""
+        with pytest.raises(ValueError):
+            white_queen = [Position(5, 0)]
+            black_queen = [Position(20, 4)]
+
+            white_guards = [Position(0, 4),
+                        Position(1, 0),]
+            black_guards = [Position(0, 1),
+                        Position(1, 6),]
+
+            Board([white_queen, black_queen], [white_guards, black_guards])
+
+    def test_constructor_invalid_duplicate_position(self):
+        """Tests if trying to create a board where the same position appears twice fails."""
+        with pytest.raises(Exception):
+            white_queen = [Position(5, 0)]
+            black_queen = [Position(5, 0)]
+
+            white_guards = [Position(0, 4),
+                        Position(1, 0),]
+            black_guards = [Position(0, 1),
+                        Position(1, 6),]
+            
+            Board([white_queen, black_queen], [white_guards, black_guards])

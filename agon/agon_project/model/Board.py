@@ -1,19 +1,28 @@
-from .Moves.Position import Position
 from agon_project.model.Bitboard import Bitboard
+from .Moves.Position import Position
+
 
 class Board:
-    def __init__(self, _queens_positions, _guards_positions):
+    def __init__(self, _queens_positions = None, _guards_positions = None):
         """
         Instantiates a new board with two list of two bitboards each.
         The first list contains the bitboards for each player's queen. The second list contains
         the bitboards for each player's guards.
         """
-        white_queen = []
-        white_queen.append(_queens_positions[0].to_int())
-        black_queen = []
-        black_queen.append(_queens_positions[1].to_int())
+        if _queens_positions is None:
+            _queens_positions = [[], []]
+        if _guards_positions is None:
+            _guards_positions = [[], []]
 
-        self.queens = [Bitboard(white_queen), Bitboard(black_queen)]
+        white_queens = []
+        for white_queens_pos in _queens_positions[0]:
+            white_queens.append(white_queens_pos.to_int())
+
+        black_queens = []
+        for black_queens_pos in _queens_positions[1]:
+            black_queens.append(black_queens_pos.to_int())
+
+        self.queens = [Bitboard(white_queens), Bitboard(black_queens)]
 
         white_guards = []
         for white_guard_pos in _guards_positions[0]:

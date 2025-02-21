@@ -1,8 +1,8 @@
-"""A test case to check the agon_project.model.board module"""
+"""A test case to check the agon_project.model.bitboard module"""
 
 import pytest
 
-from agon_project.model.Bitboard import *
+from agon_project.model.Bitboard import Bitboard, MAX, MIN
 
 class TestBitboardConstructor:
     """Test class for the constructor of the Bitboard class.
@@ -23,7 +23,7 @@ class TestBitboardConstructor:
     def test_constructor_max_number(self):
         x = Bitboard([MAX])
         assert x.bits == pow(2,MAX)
-        
+
     def test_constructor_new_vs_old(self):
         """Tests if bitboards initialized through the old constructor
         and the new constructors are equal."""
