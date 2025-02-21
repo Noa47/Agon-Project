@@ -31,6 +31,6 @@ class Position:
         return self.col
     
     def to_string(self) -> str:
-        f"{chr(self.row + 65)}{self.col}"
+        return f"{chr(self.row + 65)}{self.col}"
     
         
