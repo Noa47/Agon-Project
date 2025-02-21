@@ -3,33 +3,37 @@ from .Moves.Position import Position
 
 
 class Board:
-    def __init__(self, _queens_positions = None, _guards_positions = None):
+    def __init__(self, white_queen_pos : Position = None, black_queen_pos : Position = None,
+                white_guards_pos : list[Position] = None, black_guards_pos : list[Position] = None):
         """
         Instantiates a new board with two list of two bitboards each.
         The first list contains the bitboards for each player's queen. The second list contains
         the bitboards for each player's guards.
         """
-        if _queens_positions is None:
-            _queens_positions = [[], []]
-        if _guards_positions is None:
-            _guards_positions = [[], []]
 
-        white_queens = []
-        for white_queens_pos in _queens_positions[0]:
-            white_queens.append(white_queens_pos.to_int())
+        if white_queen_pos is None:
+            white_queen = []
+        else:
+            white_queen = [white_queen_pos.to_int()]
 
-        black_queens = []
-        for black_queens_pos in _queens_positions[1]:
-            black_queens.append(black_queens_pos.to_int())
+        if black_queen_pos is None:
+            black_queen = []
+        else:
+            black_queen = [black_queen_pos.to_int()]
 
-        self.queens = [Bitboard(white_queens), Bitboard(black_queens)]
+        if white_guards_pos is None:
+            white_guards_pos = []
+        if black_guards_pos is None:
+            black_guards_pos = []
+
+        self.queens = [Bitboard(white_queen), Bitboard(black_queen)]
 
         white_guards = []
-        for white_guard_pos in _guards_positions[0]:
+        for white_guard_pos in white_guards_pos:
             white_guards.append(white_guard_pos.to_int())
 
         black_guards = []
-        for black_guard_pos in _guards_positions[1]:
+        for black_guard_pos in black_guards_pos:
             black_guards.append(black_guard_pos.to_int())
 
         self.guards = [Bitboard(white_guards), Bitboard(black_guards)]
