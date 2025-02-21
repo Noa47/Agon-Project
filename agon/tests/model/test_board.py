@@ -100,11 +100,12 @@ class TestBoardGetQueenPosition:
 
     def test_get_queen_position_white(self):
         """"""
-        white_queen = Position(5, 0)
+        white_queen = Position(5, 1)
         black_queen = Position(10, 0)
         b = Board(white_queen, black_queen, [], [])
 
-        assert b.get_queen_position(Color.WHITE) == white_queen
+        assert (b.get_queen_position(Color.WHITE).col == white_queen.col
+            and b.get_queen_position(Color.WHITE).row == white_queen.row)
 
     def test_get_queen_position_black(self):
         """"""
@@ -112,5 +113,6 @@ class TestBoardGetQueenPosition:
         black_queen = Position(2, 4)
         b = Board(white_queen, black_queen, [], [])
 
-        assert b.get_queen_position(Color.BLACK) == black_queen
+        assert (b.get_queen_position(Color.BLACK).col == black_queen.col
+            and b.get_queen_position(Color.BLACK).row == black_queen.row)
 

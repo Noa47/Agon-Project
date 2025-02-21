@@ -1,4 +1,4 @@
-from agon_project.model.Bitboard import Bitboard
+from agon_project.model.Bitboard import Bitboard, COLS
 from .Moves.Position import Position
 
 
@@ -42,14 +42,20 @@ class Board:
         """
         Returns the Piece representing the player passed as argument's queen.
         """
-        raise NotImplementedError
+        queen_int_pos = self.queens[color.value].to_int_list()[0]
+
+        return Position(queen_int_pos // COLS, queen_int_pos % COLS)
 
     def get_guards_positions(self, color) -> list[Position]:
         """
         Returns a list of Piece representing each guard on the board belonging
         to the player passed as argument.
         """
-        raise NotImplementedError
+        guards = []
+        for guard_int_pos in self.guards[color.value].to_int_list():
+            guards.append(Position(guard_int_pos // COLS, guard_int_pos % COLS))
+
+        return guards
 
     def get_captured_pieces_positions(self, color):
         """
