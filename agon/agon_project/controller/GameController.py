@@ -1,0 +1,19 @@
+from model.GameModel import GameModel
+from vue.GameView import GameView
+
+class GameController:
+    def __init__(self, model: GameModel, view: GameView):
+        self.game_model = model
+        self.game_view = view
+    
+    def start_game(self):
+        while not self.game_model.is_game_over():
+            self.game_view.display_board(self.game_model.get_board())
+            move = self.game_view.get_user_move()
+            if self.game_model.validate_move(move):
+                self.game_model.make_move(move)
+            else:
+                self.game_view.display_error("Invalid move. Please try again.")
+        self.game_view.display_board(self.game_model.get_board())
+        self.game_view.display_message("Game over!")
+
