@@ -19,28 +19,32 @@ class GameView:
             - followed by a number between 1-11 inclusive
             - else return an error with the "syntax error" message
         The legality of the move will be checked in the model
+    
         """ 
         while True:
             print("Enter your next move:")
             move = input()
-            if self.__validate_move(move):
+            if self.validate_move(move.toLower()):
                 return move
             else:
                 print("Syntax error. Please enter a valid move.")
 
-    def __validate_move(self, move: str) -> bool:
+    def validate_move(self, move: str) -> bool:
         """
         Validates the move string format
         """
-        parts = move.split()
+
+        parts = move.lower().split()
         if len(parts) != 2:
             return False
         start, end = parts
-        if len(start) <= 3 or len(end) <= 3:
+        if len(start) < 2 or len(end) < 2:
             return False
         if start[0] not in 'abcdefghijk' or end[0] not in 'abcdefghijk':
             return False
         if not start[1:].isdigit() or not end[1:].isdigit():
+            return False
+        if start == end:
             return False
         if not (1 <= int(start[1:]) <= 11) or not (1 <= int(end[1:]) <= 11):
             return False
