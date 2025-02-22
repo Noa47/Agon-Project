@@ -49,3 +49,6 @@ class GameView:
         if not (1 <= int(start[1:]) <= 11) or not (1 <= int(end[1:]) <= 11):
             return False
         return True
+    
+    def display_message(self, msg : str) -> None:
+        raise NotImplementedError

@@ -1,6 +1,6 @@
 from Moves.Move import Move
 
-class Board:
+class GameModel:
     def __init__(self):
         """
         Instantiates a new board with two players
@@ -33,22 +33,12 @@ class Board:
         Look into having an class that stores the end of game information for display
         """
         raise NotImplementedError
-        return False
-
-    def get_move_history(self) :
-        """
-        Returns all of the moves made during the game up until this point.
-        """
+    
+    def apply_move(self, move):
         raise NotImplementedError
     
-    def updateBoard(move : Move) -> None:
-        """
-        Given a valid move, applies the changes to the boards:
-            - current player's bitboard corresponding to the piece
-                - captured
-                - controlled
-                - current Positions
-            - oppossing player's captured pieces
-            - the current player's captured pieces bitboard
-            """
+    def validate_move(self, move):
+        raise NotImplementedError
+    
+    def get_board(self) -> str:
         raise NotImplementedError
