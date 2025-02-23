@@ -1,12 +1,25 @@
+from enum import Enum
+
 MAX = 121
 MIN = 0
 COLS = 11 # The size of our square bitboard. Also the size of the largest column
+
+class Direction(Enum):
+    """
+    Represents all 6 possible different movement directions for our hexagonal board
+    """
+    SOUTHWEST = -(COLS + 1)
+    SOUTHEAST = -COLS
+    WEST = -1
+    EAST = 1
+    NORTHWEST = COLS
+    NORTHEAST = COLS + 1
 
 class Bitboard:
     """
     Abstracts the manipulation of bitboards
     """
-    def __init__(self, data : list[int] = []):
+    def __init__(self, data : list[int] = 0):
         """
         Instanciate an empty bitboard object by default.
         Creates a bitboard with the bits at the given indices set to 1.
@@ -19,12 +32,12 @@ class Bitboard:
             for index in data:
                 if index > MAX or index < MIN:
                     raise ValueError("Must be between 0 and 121 included")
-                self.bits |= (1 << index) 
+                self.bits |= (1 << index)
         elif isinstance(data, int):
             if data < MIN or data > pow(2, MAX):
                 raise ValueError("Must be between 0 and 2^121 - 1")
             self.bits = data
- 
+
         else:
             raise TypeError("Invalid type for data")
 
@@ -81,18 +94,32 @@ class Bitboard:
         Perform the LEFTSHIFT operation on the current bitboard
         """
         return Bitboard( (self.bits << index) & ((2 << MAX) - 1))
-    
+
     def rshift_op(self, index : int) -> "Bitboard":
         "Rright shift bin op"
         return Bitboard( self.bits >> index)
+
+    def dilation(self, direction : Direction) -> "Bitboard":
+        """
+        Returns the result of bit expansion to one direction
+        """
+        if direction.value < 0:
+            return self.rshift_op(-direction.value)
+        return self.lshift_op(direction.value)
 
     def dilation_all_directions(self) -> "Bitboard":
         """
         Returns the result of bit expansion to all 6 directions of a hexagonal square
         """
         # It is the logical OR of the current bitboard + 6 directions.
-        return Bitboard(self.bits | (self.bits >> 1) | (self.bits << 1) | (self.bits >> COLS) | (self.bits << COLS) | (self.bits >> (COLS + 1)) | (self.bits << (COLS - 1)))
-    
+        return Bitboard(self.bits
+                        | (self.bits >> 1)
+                        | (self.bits << 1)
+                        | (self.bits >> COLS)
+                        | (self.bits << COLS)
+                        | (self.bits >> (COLS + 1))
+                        | (self.bits << (COLS - 1)))
+
     def to_int_list(self) -> list[int]:
         """
         Returns a list of indices of set bits of the current binary number
