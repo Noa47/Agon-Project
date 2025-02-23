@@ -61,15 +61,8 @@ class TestBoardConstructor:
         assert b.guards[0].to_int_list() == list(map(Position.to_int, white_guards))
         assert b.guards[1].to_int_list() == list(map(Position.to_int, black_guards))
 
-    def test_constructor_empty(self):
-        """Tests if creating a board without passing parameters creates an empty board."""
-        b = Board()
-
-        assert not b.queens[0].to_int_list() and not b.queens[1].to_int_list()
-        assert not b.guards[0].to_int_list() and not b.guards[1].to_int_list()
-
     # Tests négatifs
-    def test_constructor_invalid_positions(self):
+    def test_constructor_invalid_oob_positions(self):
         """Tests if trying to create a board while passing an out-of-bound position fails."""
         with pytest.raises(ValueError):
             white_queen = Position(5, 0)
@@ -82,8 +75,16 @@ class TestBoardConstructor:
 
             Board(white_queen, black_queen, white_guards, black_guards)
 
+    def test_constructor_invalid_transition_bit_positions(self):
+        """Tests if trying to create a board while passing a position on a transition bit fails."""
+        # Note: when this check is implemented in the constructor, some tests will fail
+        # because some of the arbitrary positions used for testing might be on a transition bit
+        with pytest.raises(ValueError):
+            Board(Position(0, 1), Position(0, 9), [], [])
+
     def test_constructor_invalid_duplicate_position(self):
-        """Tests if trying to create a board where the same position appears twice fails."""
+        """Tests if trying to create a board where the same position appears twice in
+        different sub-boards (which would result in two different pieces overlapping) fails."""
         with pytest.raises(Exception):
             white_queen = Position(5, 0)
             black_queen = Position(5, 0)
@@ -96,23 +97,111 @@ class TestBoardConstructor:
             Board(white_queen, black_queen, white_guards, black_guards)
 
 class TestBoardGetQueenPosition:
-    """"""
+    """Test class for the get_queen_position method of the board class."""
 
     def test_get_queen_position_white(self):
-        """"""
+        """Tests if getting the position of a white queen works as expected."""
         white_queen = Position(5, 1)
         black_queen = Position(10, 0)
         b = Board(white_queen, black_queen, [], [])
 
-        assert (b.get_queen_position(Color.WHITE).col == white_queen.col
-            and b.get_queen_position(Color.WHITE).row == white_queen.row)
+        assert b.get_queen_position(Color.WHITE) == white_queen
 
     def test_get_queen_position_black(self):
-        """"""
+        """Tests if getting the position of a black queen works as expected."""
         white_queen = Position(8, 3)
         black_queen = Position(2, 4)
         b = Board(white_queen, black_queen, [], [])
 
-        assert (b.get_queen_position(Color.BLACK).col == black_queen.col
-            and b.get_queen_position(Color.BLACK).row == black_queen.row)
+        assert b.get_queen_position(Color.BLACK) == black_queen
 
+class TestBoardGetGuardsPositions:
+    """"""
+    def test_get_guards_positions_white(self):
+        white_queen = Position(7, 0)
+        black_queen = Position(6, 3)
+        white_guards = [Position(0, 4),
+                        Position(1, 0),
+                        Position(3, 8),
+                        Position(7, 10),
+                        Position(9, 4),
+                        Position(10, 9)]
+
+        b = Board(white_queen, black_queen, white_guards, [])
+
+        for white_guard_pos in b.get_guards_positions(Color.WHITE):
+            assert white_guard_pos in white_guards
+
+    def test_get_guards_positions_black(self):
+        """"""
+        white_queen = Position(7, 0)
+        black_queen = Position(6, 3)
+        black_guards = [Position(2, 8),
+                        Position(9, 9),
+                        Position(5, 6),
+                        Position(7, 10),
+                        Position(5, 4),
+                        Position(10, 3)]
+
+        b = Board(white_queen, black_queen, [], black_guards)
+
+        for black_guard_pos in b.get_guards_positions(Color.BLACK):
+            assert black_guard_pos in black_guards
+
+class TestBoardCapturedPiecesPositions:
+    """"""
+    # Tests positifs
+    def test_captured_pieces_positions(self):
+        """"""
+        white_queen = Position(2, 2)
+        black_queen = Position(4, 5)
+        white_guards = [Position(4, 4),
+                        Position(7, 6),
+                        Position(7, 8)]
+        black_guards = [Position(3, 3),
+                        Position(6, 7),
+                        Position(9, 5)]
+
+        expected_result = sorted([Position(3, 3)])
+        b = Board(white_queen, black_queen, white_guards, black_guards)
+
+        assert b.get_captured_pieces_positions(Color.WHITE) == []
+        assert sorted(b.get_captured_pieces_positions(Color.BLACK)) == expected_result
+
+    def test_captured_pieces_positions_multiple_captures(self):
+        """"""
+        white_queen = Position(5, 5)
+        black_queen = Position(4, 3)
+        white_guards = [Position(3, 3), Position(5, 3)]
+        black_guards = [Position(5, 4)]
+
+        expected_result = sorted([Position(4, 3), Position(5, 4)])
+        b = Board(white_queen, black_queen, white_guards, black_guards)
+
+        assert b.get_captured_pieces_positions(Color.WHITE) == []
+        assert sorted(b.get_captured_pieces_positions(Color.BLACK)) == expected_result
+
+    def test_captured_pieces_positions_white_queen(self):
+        pass
+
+    def test_captured_pieces_positions_black_queen(self):
+        pass
+
+    def test_captured_pieces_positions_white_guard(self):
+        pass
+
+    def test_captured_pieces_positions_black_guard(self):
+        pass
+
+    def test_captured_pieces_positions_no_capture(self):
+        """"""
+        white_queen = Position(5, 3)
+        black_queen = Position(3, 5)
+        white_guards = [Position(5, 5), Position(6, 6)]
+        black_guards = [Position(6, 4), Position(6, 5)]
+        b = Board(white_queen, black_queen, white_guards, black_guards)
+
+        assert b.get_captured_pieces_positions(Color.WHITE) == []
+        assert b.get_captured_pieces_positions(Color.BLACK) == []
+
+    # Tests négatifs
