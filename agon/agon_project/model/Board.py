@@ -1,4 +1,4 @@
-from agon_project.model.Bitboard import Bitboard, COLS
+from agon_project.model.Bitboard import Bitboard, COLS, Direction
 from agon_project.model.Moves.Position import Position
 
 
@@ -51,7 +51,26 @@ class Board:
         """
         Returns a list of the positions of all captured pieces for the player passed as argument.
         """
-        raise NotImplementedError
+        bits_player = self.queens[color.value].or_op(self.guards[color.value])
+        bits_opponent = (self.queens[color.opposite().value]
+                         .or_op(self.guards[color.opposite().value]))
+        captured_pieces = []
+
+        for direction, direction_opposite in [(Direction.EAST, Direction.WEST),
+                                  (Direction.NORTHWEST, Direction.SOUTHEAST),
+                                  (Direction.NORTHEAST, Direction.SOUTHWEST)]:
+            captured_pieces.extend(
+                # Squares capturable by opponent
+                bits_opponent.dilation(direction).and_op(bits_opponent.dilation(direction_opposite))
+                # Player pieces on squares capturable by opponent
+                .and_op(bits_player).to_int_list()
+            )
+
+        captured_pieces_position = []
+        for piece_pos in captured_pieces:
+            captured_pieces_position.append(Position(piece_pos // COLS, piece_pos % COLS))
+
+        return captured_pieces_position
 
 
     def get_controlled_cells_positions(self, color) -> list[Position]:

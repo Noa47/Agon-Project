@@ -11,6 +11,11 @@ class Color(Enum):
     WHITE = 0
     BLACK = 1
 
+    def opposite(self):
+        if self == Color.WHITE:
+            return Color.BLACK
+        return Color.WHITE
+
 class TestBoardConstructor:
     """Test class for the constructor of the Board class."""
     def test_constructor_queens(self):
