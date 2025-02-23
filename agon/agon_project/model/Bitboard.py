@@ -1,5 +1,5 @@
 from enum import Enum
-from Constants import COLS
+from Constants import COLS, MAX, MIN
 
 class Direction(Enum):
     """
