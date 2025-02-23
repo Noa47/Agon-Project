@@ -1,6 +1,5 @@
 from agon_project.model.Bitboard import Bitboard, COLS, Direction
 from agon_project.model.Moves.Position import Position
-from Moves.Move import Move
 
 
 class Board:
@@ -87,13 +86,13 @@ class Board:
         """
         raise NotImplementedError
 
-    def move_piece(self, move: Move, player) -> None:
+    def move_piece(self, start : Position, end : Position, player) -> None:
         """
         Apply a move to the bitboards.
         Assumes the move is already valid checked by the game model : the position given is on a piece and the destinatin is a legal move
         """
-        start_index = move.get_src().to_int()
-        end_index = move.get_dst().to_int()
+        start_index = start.to_int()
+        end_index = end.to_int()
         
         # Determine if the move is on the queen or a guard
         if start_index in self.queens[player.value].to_int_list():
