@@ -22,7 +22,7 @@ class Agon:
     def start_game(self, args):
         print("Starting the game...")
         if args.version:
-            print("Verbose mode enabled")
+            print("Agon version:", __version__)
         if args.debug:
             print("Debug mode enabled")
         if args.blitz:
