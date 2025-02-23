@@ -1,6 +1,10 @@
 # Description: This file contains the masks for the game board.
 from agon_project.model.Bitboard import Bitboard
-from agon_project.model.Bitboard import MAX
+
+MAX = 121
+MIN = 0
+COLS = 11 
+# The size of our square bitboard. Also the size of the largest column
 
 # This list comprehension generates a list of playable cell indices for a bitboard.
 # It iterates over 11 rows (from 0 to 10), and for each row, it calculates the indices

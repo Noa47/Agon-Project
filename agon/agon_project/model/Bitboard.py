@@ -1,8 +1,5 @@
 from enum import Enum
-
-MAX = 121
-MIN = 0
-COLS = 11 # The size of our square bitboard. Also the size of the largest column
+from Constants import COLS
 
 class Direction(Enum):
     """
