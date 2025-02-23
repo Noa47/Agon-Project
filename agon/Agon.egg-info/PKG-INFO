@@ -13,4 +13,3 @@ Requires-Dist: pytest
 Requires-Dist: pytest-cov
 Requires-Dist: sphinx
 Requires-Dist: sphinx_rtd_theme
-Requires-Dist: PyGObject

@@ -45,7 +45,7 @@ class AgonCLI:
         print(f"Game over! The winner is {winner}")
 
 
-if __name__ == "__main__":
+def CliTest():
     hexagon_mask = [
     [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1],
     [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1],
