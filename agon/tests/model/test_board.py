@@ -205,3 +205,12 @@ class TestBoardCapturedPiecesPositions:
         assert b.get_captured_pieces_positions(Color.BLACK) == []
 
     # Tests négatifs
+
+class TestBoardGetControlledCellsPositions:
+    pass
+
+class TestBoardDistanceFromCenter:
+    pass
+
+class TestBoardMovePiece:
+    pass
