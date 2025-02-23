@@ -34,11 +34,38 @@ class GameModel:
         """
         raise NotImplementedError
     
-    def apply_move(self, move):
+    def convert_move(self, move_str):
+        """
+        Converts the move string to a Move object
+        """
+        raise NotImplementedError
+
+    def apply_move(self, move : Move) -> None:
+        """
+        Calls the move_piece method from the board object
+        """
         raise NotImplementedError
     
-    def validate_move(self, move):
+    def validate_move(self, move : Move) -> bool:
+        """
+        Validates the move.
+        First version will only check if 
+        - the source cell has a piece
+        - the source cell is not the same as the destination cell
+        - the source cell's piece corresponds to the current player
+        - the destination cell is empty
+        """
         raise NotImplementedError
     
     def get_board(self) -> str:
+        """
+        Returns the string representation of the board
+        A string of length 121 with the following characters:
+            - 'Q' for the white queen
+            - 'q' for the black queen
+            - 'X' for the white guards
+            - 'O' for the black guards
+            - '_' for the empty cells
+            - '#' for the walls
+        """
         raise NotImplementedError
