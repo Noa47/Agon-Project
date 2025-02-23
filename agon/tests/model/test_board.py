@@ -1,7 +1,7 @@
 """Test module for the agon_project.model.board module"""
 
-import pytest
 from enum import Enum
+import pytest
 
 from agon_project.model.Board import Board
 from agon_project.model.Moves.Position import Position
@@ -170,7 +170,7 @@ class TestBoardCapturedPiecesPositions:
         expected_result = sorted([Position(3, 3)])
         b = Board(white_queen, black_queen, white_guards, black_guards)
 
-        assert b.get_captured_pieces_positions(Color.WHITE) == []
+        assert not b.get_captured_pieces_positions(Color.WHITE)
         assert sorted(b.get_captured_pieces_positions(Color.BLACK)) == expected_result
 
     def test_captured_pieces_positions_multiple_captures(self):
@@ -183,19 +183,13 @@ class TestBoardCapturedPiecesPositions:
         expected_result = sorted([Position(4, 3), Position(5, 4)])
         b = Board(white_queen, black_queen, white_guards, black_guards)
 
-        assert b.get_captured_pieces_positions(Color.WHITE) == []
+        assert not b.get_captured_pieces_positions(Color.WHITE)
         assert sorted(b.get_captured_pieces_positions(Color.BLACK)) == expected_result
 
-    def test_captured_pieces_positions_white_queen(self):
+    def test_captured_pieces_positions_white(self):
         pass
 
-    def test_captured_pieces_positions_black_queen(self):
-        pass
-
-    def test_captured_pieces_positions_white_guard(self):
-        pass
-
-    def test_captured_pieces_positions_black_guard(self):
+    def test_captured_pieces_positions_black(self):
         pass
 
     def test_captured_pieces_positions_no_capture(self):
@@ -206,13 +200,53 @@ class TestBoardCapturedPiecesPositions:
         black_guards = [Position(6, 4), Position(6, 5)]
         b = Board(white_queen, black_queen, white_guards, black_guards)
 
-        assert b.get_captured_pieces_positions(Color.WHITE) == []
-        assert b.get_captured_pieces_positions(Color.BLACK) == []
+        assert not b.get_captured_pieces_positions(Color.WHITE)
+        assert not b.get_captured_pieces_positions(Color.BLACK)
 
     # Tests négatifs
 
 class TestBoardGetControlledCellsPositions:
-    pass
+    """"""
+    def test_controlled_cells_positions(self):
+        """"""
+        white_queen = Position(2, 4)
+        black_queen = Position(5, 3)
+        white_guards = [Position(4, 4)]
+        black_guards = [Position(7, 5)]
+        b = Board(white_queen, black_queen, white_guards, black_guards)
+
+        assert b.get_controlled_cells_positions(Color.WHITE) == Position(3, 4)
+        assert b.get_controlled_cells_positions(Color.BLACK) == Position(6, 4)
+
+    def test_controlled_cells_positions_captured_piece_do_not_control(self):
+        """Tests if a square surrounded in both direction by two same color pieces,
+        but with one of them being captured is NOT considered as controlled.
+        """
+        white_queen = Position(2, 4)
+        black_queen = Position(4, 3)
+        white_guards = [Position(4, 4)]
+        black_guards = [Position(4, 5)]
+        b = Board(white_queen, black_queen, white_guards, black_guards)
+
+        assert not b.get_controlled_cells_positions(Color.WHITE)
+        assert b.get_controlled_cells_positions(Color.BLACK) == [Position(4, 4)]
+
+    def test_controlled_cells_positions_no_cell(self):
+        """"""
+        white_queen = Position(2, 2)
+        black_queen = Position(1, 5)
+        white_guards = [Position(3, 5),
+                        Position(5, 10),
+                        Position(6, 9),
+                        Position(5, 10)]
+        black_guards = [Position(3, 3),
+                        Position(4, 8),
+                        Position(7, 8),
+                        Position(8, 3)]
+        b = Board(white_queen, black_queen, white_guards, black_guards)
+
+        assert not b.get_controlled_cells_positions(Color.WHITE)
+        assert not b.get_controlled_cells_positions(Color.BLACK)
 
 class TestBoardDistanceFromCenter:
     pass
