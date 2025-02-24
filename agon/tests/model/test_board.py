@@ -258,5 +258,16 @@ class TestBoardMovePiece:
         assert b.get_queen_position(Color.WHITE) == Position(5, 1)
         assert b.get_queen_position(Color.BLACK) == Position(5, 10)
 
+class TestBoardCheckPieceColor:
+    def test_piece_of_correct_color(self):
+        b = Board(Position(5, 0), Position(5, 10), [], [])
+        assert b.is_piece_of_correct_color(Position(5, 0), Color.WHITE)
+        assert not b.is_piece_of_correct_color(Position(5, 0), Color.BLACK)
+
+class TestBoardIsEmpty:
+    def test_empty(self):
+        b = Board(Position(5, 0), Position(5, 10), [], [])
+        assert b.is_empty(Position(5, 1))
+        assert not b.is_empty(Position(5, 0))
         
    

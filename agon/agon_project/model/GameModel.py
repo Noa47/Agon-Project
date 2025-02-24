@@ -38,8 +38,9 @@ class GameModel:
             - in the future, check for time constraint
         If any of these are met, True is returned
         Look into having an class that stores the end of game information for display
+        For now, the game runs forever
         """
-        raise NotImplementedError
+        return False
 
     def convert_move(self, move_str) -> Move:
         """
@@ -65,7 +66,11 @@ class GameModel:
         - the source cell's piece corresponds to the current player
         - the destination cell is empty
         """
-        raise NotImplementedError
+        is_on_valid_start = self.board.is_piece_of_correct_color(move.get_src(), self.current_player)
+        distinct_src_dst = move.get_src() != move.get_dst()
+        is_empty_dst = self.board.is_empty(move.get_dst())
+
+        raise is_on_valid_start and distinct_src_dst and is_empty_dst
 
     def get_board(self) -> str:
         """
