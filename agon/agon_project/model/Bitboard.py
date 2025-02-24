@@ -1,5 +1,5 @@
 from enum import Enum
-from Constants import COLS, MAX, MIN
+from agon_project.model.Constants import COLS, MAX, MIN
 
 class Direction(Enum):
     """
@@ -130,4 +130,3 @@ class Bitboard:
     def __repr__(self) -> str:
         """Return a string representation of the bitboard as a binary string."""
         return f"{bin(self.bits)[2:].zfill(MAX)}"
-

@@ -7,21 +7,21 @@ class GameModel:
         The players will be by default humans. It can be a CPU in the future
         Will make a builder pattern to allow for more flexibility.
         """
-        pass
 
-    
+
+
     def change_player(self) -> None:
         """
         Changes the current player
         """
         raise NotImplementedError
-        
+
     def get_current_player(self) :
         """
         Returns the current player object
         """
         raise NotImplementedError
-        
+
 
     def is_game_over(self) -> bool:
         """
@@ -33,7 +33,7 @@ class GameModel:
         Look into having an class that stores the end of game information for display
         """
         raise NotImplementedError
-    
+
     def convert_move(self, move_str):
         """
         Converts the move string to a Move object
@@ -45,7 +45,7 @@ class GameModel:
         Calls the move_piece method from the board object
         """
         raise NotImplementedError
-    
+
     def validate_move(self, move : Move) -> bool:
         """
         Validates the move.
@@ -56,7 +56,7 @@ class GameModel:
         - the destination cell is empty
         """
         raise NotImplementedError
-    
+
     def get_board(self) -> str:
         """
         Returns the string representation of the board
