@@ -1,4 +1,4 @@
-import Position
+from Position import Position
 class Move:
     def __init__(self, source : Position, destination : Position):
         self.src = source
@@ -9,3 +9,4 @@ class Move:
         
     def get_dst(self) -> Position:
         return self.dst
+    
