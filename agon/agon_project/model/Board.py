@@ -61,7 +61,8 @@ class Board:
                                   (Direction.NORTHEAST, Direction.SOUTHWEST)]:
             captured_pieces.extend(
                 # Squares capturable by opponent
-                bits_opponent.dilation(direction).and_op(bits_opponent.dilation(direction_opposite))
+                bits_opponent.shift_direction(direction)
+                .and_op(bits_opponent.shift_direction(direction_opposite))
                 # Player pieces on squares capturable by opponent
                 .and_op(bits_player).to_int_list()
             )
@@ -78,9 +79,43 @@ class Board:
         Returns a list of all cells controlled by the player passed as argument.
         A controlled cell is a cell surrounded on two opposite sides by the player's pieces.
         """
-        raise NotImplementedError
+        bits_player = self.queens[color.value].or_op(self.guards[color.value])
+        bits_opponent = (self.queens[color.opposite().value]
+                         .or_op(self.guards[color.opposite().value]))
+        player_captured_pieces = list(map(Position.to_int,
+                                          self.get_captured_pieces_positions(color)))
+        opponent_captured_pieces = list(map(Position.to_int,
+                                            self.get_captured_pieces_positions(color.opposite())))
+        bits_player_uncaptured = bits_player.xor_op(Bitboard(player_captured_pieces))
+        bits_opponent_uncaptured = bits_opponent.xor_op(Bitboard(opponent_captured_pieces))
+        controlled_squares = []
 
-    def distance_from_center(self, pos) -> int:
+        for direction, direction_opposite in [(Direction.EAST, Direction.WEST),
+                                  (Direction.NORTHWEST, Direction.SOUTHEAST),
+                                  (Direction.NORTHEAST, Direction.SOUTHWEST)]:
+            # Player pieces without enemy piece that threaten capture in direction
+            bits_player_can_control_direction = bits_player_uncaptured.xor_op(
+                bits_player_uncaptured.and_op(bits_opponent_uncaptured.shift_direction(direction))
+            )
+            # Player pieces without enemy piece that threaten capture in opposite_direction
+            bits_player_can_control_direction_opposite = bits_player_uncaptured.xor_op(
+                bits_player_uncaptured.and_op(bits_opponent_uncaptured
+                                              .shift_direction(direction_opposite))
+            )
+            # Squares with player not-threatened player pieces on each side
+            controlled_squares.extend(bits_player_can_control_direction.shift_direction(direction)
+                                      .and_op(bits_player_can_control_direction_opposite
+                                              .shift_direction(direction_opposite))
+                                      .to_int_list())
+
+        controlled_squares_position = []
+        for square_pos in controlled_squares:
+            controlled_squares_position.append(Position(square_pos // COLS, square_pos % COLS))
+
+        return controlled_squares_position
+
+    @staticmethod
+    def distance_from_center(pos) -> int:
         """
         Returns the distance between the current cell and the center of the board.
         """

@@ -215,8 +215,21 @@ class TestBoardGetControlledCellsPositions:
         black_guards = [Position(7, 5)]
         b = Board(white_queen, black_queen, white_guards, black_guards)
 
-        assert b.get_controlled_cells_positions(Color.WHITE) == Position(3, 4)
-        assert b.get_controlled_cells_positions(Color.BLACK) == Position(6, 4)
+        assert b.get_controlled_cells_positions(Color.WHITE) == [Position(3, 4)]
+        assert b.get_controlled_cells_positions(Color.BLACK) == [Position(6, 4)]
+
+    def test_controlled_cells_positions_capturable_piece_do_not_control(self):
+        """Tests if a square surrounded in both direction by two same color pieces,
+        but with an enemy move on that square resulting in one of those two pieces being captured
+        is NOT considered as controlled.
+        """
+        white_queen = Position(2, 4)
+        black_queen = Position(1, 4)
+        white_guards = [Position(4, 4)]
+        black_guards = [Position(0, 1)]
+        b = Board(white_queen, black_queen, white_guards, black_guards)
+
+        assert not b.get_controlled_cells_positions(Color.WHITE)
 
     def test_controlled_cells_positions_captured_piece_do_not_control(self):
         """Tests if a square surrounded in both direction by two same color pieces,
@@ -257,6 +270,3 @@ class TestBoardMovePiece:
         b.move_piece(Position(5, 0), Position(5, 1), Color.WHITE)
         assert b.get_queen_position(Color.WHITE) == Position(5, 1)
         assert b.get_queen_position(Color.BLACK) == Position(5, 10)
-
-        
-   

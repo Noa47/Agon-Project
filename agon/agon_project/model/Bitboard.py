@@ -96,9 +96,9 @@ class Bitboard:
         "Rright shift bin op"
         return Bitboard( self.bits >> index)
 
-    def dilation(self, direction : Direction) -> "Bitboard":
+    def shift_direction(self, direction : Direction) -> "Bitboard":
         """
-        Returns the result of bit expansion to one direction
+        Returns the result of shifting in one direction
         """
         if direction.value < 0:
             return self.rshift_op(-direction.value)
