@@ -25,8 +25,6 @@ class Board:
         elif any(pos.to_int() not in PLAYABLE_CELLS for pos in black_guards_pos):
             raise ValueError("Black guard out of board")
 
-        self.queens = [Bitboard(white_queen), Bitboard(black_queen)]
-
         white_guards = []
         for white_guard_pos in white_guards_pos:
             white_guards.append(white_guard_pos.to_int())
@@ -35,6 +33,20 @@ class Board:
         for black_guard_pos in black_guards_pos:
             black_guards.append(black_guard_pos.to_int())
 
+        # Duplicate position checks
+        if (white_queen[0] in black_queen
+            or white_queen[0] in white_guards
+            or white_queen[0] in black_guards):
+            raise ValueError("Duplicate position: White Queen is superposed with another piece")
+        if (black_queen[0] in white_guards
+            or black_queen[0] in black_guards):
+            raise ValueError("Duplicate position: Black Queen is superposed with another piece")
+        # No need to check for white_guard -> white_guard or black_guard -> black_guard duplicates
+        # as the Bitboard constructor handles it correctly
+        if any(white_guard in black_guards for white_guard in white_guards):
+            raise ValueError("Duplicate position: A white Guard is superposed with another piece")
+
+        self.queens = [Bitboard(white_queen), Bitboard(black_queen)]
         self.guards = [Bitboard(white_guards), Bitboard(black_guards)]
 
     def get_queen_position(self, color) -> Position:
@@ -128,9 +140,8 @@ class Board:
         """
         if not 0 <= pos.get_col() < COLS or not 0 <= pos.get_row() < COLS:
             raise ValueError("Position out of bound")
-        source = pos.to_int()
-        source_row = source // COLS
-        source_col = source % COLS
+        source_row = pos.get_row()
+        source_col = pos.get_col()
         center_row = 5
         center_col = 5
 

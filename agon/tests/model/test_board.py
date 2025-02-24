@@ -67,16 +67,44 @@ class TestBoardConstructor:
         assert b.guards[1].to_int_list() == list(map(Position.to_int, black_guards))
 
     # Tests négatifs
-    def test_constructor_invalid_oob_positions(self):
-        """Tests if trying to create a board while passing an out-of-bound position fails."""
+    def test_constructor_invalid_oob_positions_queen(self):
+        """Tests if trying to create a board while passing an out-of-bound queen position fails."""
         with pytest.raises(ValueError):
             white_queen = Position(5, 0)
             black_queen = Position(20, 4)
 
             white_guards = [Position(0, 4),
-                        Position(1, 0),]
+                            Position(1, 0),]
             black_guards = [Position(0, 1),
-                        Position(1, 6),]
+                            Position(1, 6),]
+
+            Board(white_queen, black_queen, white_guards, black_guards)
+
+    def test_constructor_invalid_oob_positions_white_guards(self):
+        """Tests if trying to create a board while passing an out-of-bound
+        white guard position fails."""
+        with pytest.raises(ValueError):
+            white_queen = Position(5, 0)
+            black_queen = Position(5, 10)
+
+            white_guards = [Position(0, 7),
+                            Position(-1, 0),]
+            black_guards = [Position(0, 1),
+                            Position(3, 6),]
+
+            Board(white_queen, black_queen, white_guards, black_guards)
+
+    def test_constructor_invalid_oob_positions_black_guards(self):
+        """Tests if trying to create a board while passing an out-of-bound
+        white guard position fails."""
+        with pytest.raises(ValueError):
+            white_queen = Position(5, 0)
+            black_queen = Position(5, 10)
+
+            white_guards = [Position(0, 5),
+                            Position(1, 0),]
+            black_guards = [Position(18, 1),
+                            Position(3, 6),]
 
             Board(white_queen, black_queen, white_guards, black_guards)
 
@@ -85,7 +113,7 @@ class TestBoardConstructor:
         with pytest.raises(ValueError):
             Board(Position(0, 1), Position(0, 9), [], [])
 
-    def test_constructor_invalid_duplicate_position(self):
+    def test_constructor_invalid_duplicate_position_queens(self):
         """Tests if trying to create a board where the same position appears twice in
         different sub-boards (which would result in two different pieces overlapping) fails."""
         with pytest.raises(Exception):
@@ -93,9 +121,37 @@ class TestBoardConstructor:
             black_queen = Position(5, 0)
 
             white_guards = [Position(0, 4),
-                        Position(1, 0),]
+                            Position(1, 0),]
             black_guards = [Position(0, 1),
-                        Position(1, 6),]
+                            Position(3, 6),]
+
+            Board(white_queen, black_queen, white_guards, black_guards)
+
+    def test_constructor_invalid_duplicate_position_black_queen_on_guard(self):
+        """"""
+        with pytest.raises(Exception):
+            white_queen = Position(5, 0)
+            black_queen = Position(5, 10)
+
+            white_guards = [Position(0, 4),
+                            Position(1, 0),]
+            black_guards = [Position(5, 10),
+                            Position(1, 6),]
+
+            Board(white_queen, black_queen, white_guards, black_guards)
+
+    def test_constructor_invalid_duplicate_position_white_guard_on_black_guard(self):
+        """"""
+        with pytest.raises(Exception):
+            white_queen = Position(5, 0)
+            black_queen = Position(5, 10)
+
+            white_guards = [Position(0, 4),
+                            Position(1, 0),
+                            Position(3, 5)]
+            black_guards = [Position(10, 10),
+                            Position(3, 5),
+                            Position(8, 7)]
 
             Board(white_queen, black_queen, white_guards, black_guards)
 
@@ -298,3 +354,11 @@ class TestBoardMovePiece:
         b.move_piece(Position(5, 0), Position(5, 1), Color.WHITE)
         assert b.get_queen_position(Color.WHITE) == Position(5, 1)
         assert b.get_queen_position(Color.BLACK) == Position(5, 10)
+
+    def test_move_piece_guard(self):
+        b = Board(Position(5, 0), Position(5, 10), [Position(8, 7)], [Position(3, 4)])
+        b.move_piece(Position(8, 7), Position(8, 8), Color.WHITE)
+        assert b.get_queen_position(Color.WHITE) == Position(5, 0)
+        assert b.get_queen_position(Color.BLACK) == Position(5, 10)
+        assert b.get_guards_positions(Color.WHITE) == [Position(8, 8)]
+        assert b.get_guards_positions(Color.BLACK) == [Position(3, 4)]
