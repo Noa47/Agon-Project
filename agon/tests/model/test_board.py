@@ -252,4 +252,11 @@ class TestBoardDistanceFromCenter:
     pass
 
 class TestBoardMovePiece:
-    pass
+    def test_move_piece(self):
+        b = Board(Position(5, 0), Position(5, 10), [], [])
+        b.move_piece(Position(5, 0), Position(5, 1), Color.WHITE)
+        assert b.get_queen_position(Color.WHITE) == Position(5, 1)
+        assert b.get_queen_position(Color.BLACK) == Position(5, 10)
+
+        
+   

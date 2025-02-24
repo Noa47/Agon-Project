@@ -1,4 +1,4 @@
-from agon_project.model.Bitboard import COLS
+from agon_project.model.Constants import COLS
 
 class Position:
     def __init__(self, _row : int, _col : int):
