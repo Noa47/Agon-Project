@@ -22,7 +22,7 @@ class AgonCLI:
         return matrix    
 
     # Print the board from the matrix
-    def printBoard(self,board,size):
+    def printAgonBoard(self,board,size):
         for i in range(0, 2 * size - 1):
             spaces = abs(size - 1 - i)
             print(" " * spaces, end="")
@@ -30,7 +30,7 @@ class AgonCLI:
                 if(board[i][j] != "#"):
                     if(board[i][j] == "_"):
                         if(i==5 and j==5):
-                            print("¤ ", end="")
+                            print("+ ", end="")
                         else:
                             print(". ", end="")
                     else:
@@ -42,7 +42,7 @@ class AgonCLI:
         size = self.getBoardSize()
         board_len = (2*size - 1)
         board = self.string_to_matrix(board, board_len)
-        self.printBoard(board,size)
+        self.printAgonBoard(board,size)
 
     # Display the end of the game
     def endGame(self, winner):

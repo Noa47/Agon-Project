@@ -10,9 +10,10 @@ class Agon:
         Starting point of the program.
         """
         self.parser = argparse.ArgumentParser(description="Agon     Game CLI")
+        self.parser.add_argument('-g', '--gui', action='store_true', help="Display the GUI version of the game")
         self.parser.add_argument('--save-file', type=str, help="Save file to load the game from")
-        self.parser.add_argument('-v', '--version', action='store_true', help="Display the version of the game")
-        self.parser.add_argument('-V', '--verbose', action='store_true', help="Enable verbose mode")
+        self.parser.add_argument('-V', '--version', action='store_true', help="Display the version of the game")
+        self.parser.add_argument('-v', '--verbose', action='store_true', help="Enable verbose mode")
         self.parser.add_argument('-d', '--debug', action='store_true', help="Enable debug mode")
         self.parser.add_argument('-b', '--blitz', action='store_true', help="Enable blitz mode")
         self.parser.add_argument('-t', '--time', type=int, help="Duration for blitz mode in minutes")
@@ -21,6 +22,8 @@ class Agon:
 
     def start_game(self, args):
         print("Starting the game...")
+        if args.gui:
+            print("GUI mode starting...")
         if args.version:
             print("Agon version:", __version__)
         if args.debug:
