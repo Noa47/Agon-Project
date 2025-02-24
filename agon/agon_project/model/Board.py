@@ -101,3 +101,4 @@ class Board:
         else:
             self.guards[player.value].clear_bit(start_index)
             self.guards[player.value].set_bit(end_index)
+
