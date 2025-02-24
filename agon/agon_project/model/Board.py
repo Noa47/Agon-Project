@@ -1,6 +1,7 @@
 from agon_project.model.Bitboard import Bitboard, Direction
 from agon_project.model.Moves.Position import Position
 from agon_project.model.Constants import COLS
+from agon_project.model.Color import Color
 
 class Board:
     def __init__(self, white_queen_pos : Position, black_queen_pos : Position,
@@ -29,6 +30,22 @@ class Board:
             black_guards.append(black_guard_pos.to_int())
 
         self.guards = [Bitboard(white_guards), Bitboard(black_guards)]
+
+    def is_empty(self, pos : Position) -> bool:
+        """
+        Returns True if the cell at the given position is empty.
+        """
+        index = pos.to_int()
+        return not (self.queens[Color.WHITE.value].get_bit(index) or self.queens[Color.BLACK.value].get_bit(index)
+                    or self.guards[Color.WHITE.value].get_bit(index) or self.guards[Color.BLACK.value].get_bit(index))
+
+    def is_piece_of_correct_color(self, pos : Position, color : Color) -> bool:
+        """
+        Tests 2 things :
+        Returns True if the cell at the given position is occupied  && by a piece of the given color.
+        """
+        index = pos.to_int()
+        return (self.queens[color.value].get_bit(index) or self.guards[color.value].get_bit(index))
 
     def get_queen_position(self, color) -> Position:
         """
