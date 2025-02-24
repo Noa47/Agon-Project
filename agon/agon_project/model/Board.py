@@ -1,6 +1,6 @@
 from agon_project.model.Bitboard import Bitboard, Direction
 from agon_project.model.Moves.Position import Position
-from agon_project.model.Constants import COLS
+from agon_project.model.Constants import COLS, PLAYABLE_CELLS
 
 class Board:
     def __init__(self, white_queen_pos : Position, black_queen_pos : Position,
@@ -12,11 +12,18 @@ class Board:
         """
         white_queen = [white_queen_pos.to_int()]
         black_queen = [black_queen_pos.to_int()]
+        if white_queen[0] not in PLAYABLE_CELLS or black_queen[0] not in PLAYABLE_CELLS:
+            raise ValueError("Queen out of board")
 
         if white_guards_pos is None:
             white_guards_pos = []
+        elif any(pos.to_int() not in PLAYABLE_CELLS for pos in white_guards_pos):
+            raise ValueError("White guard out of board")
+
         if black_guards_pos is None:
             black_guards_pos = []
+        elif any(pos.to_int() not in PLAYABLE_CELLS for pos in black_guards_pos):
+            raise ValueError("Black guard out of board")
 
         self.queens = [Bitboard(white_queen), Bitboard(black_queen)]
 
@@ -115,11 +122,29 @@ class Board:
         return controlled_squares_position
 
     @staticmethod
-    def distance_from_center(pos) -> int:
+    def distance_from_center(pos : Position) -> int:
         """
         Returns the distance between the current cell and the center of the board.
         """
-        raise NotImplementedError
+        if not 0 <= pos.get_col() < COLS or not 0 <= pos.get_row() < COLS:
+            raise ValueError("Position out of bound")
+        source = pos.to_int()
+        source_row = source // COLS
+        source_col = source % COLS
+        center_row = 5
+        center_col = 5
+
+        # Source is on the upper-left or bottom-right quadrant of the board
+        if ((source_row < center_row and source_col < center_col)
+            or (source_row > center_row and source_col > center_col)):
+            # The distance is Chebychev distance
+            distance = max(abs(source_row - center_row),
+                           abs(source_col - center_col))
+        else:
+            # The distance is Manhattan distance
+            distance = abs(source_row - center_row) + abs(source_col - center_col)
+
+        return distance
 
     def move_piece(self, start : Position, end : Position, player) -> None:
         """

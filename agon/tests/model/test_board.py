@@ -6,7 +6,7 @@ import pytest
 from agon_project.model.Board import Board
 from agon_project.model.Moves.Position import Position
 
-# Remove then import
+# Todo: Remove then import
 class Color(Enum):
     WHITE = 0
     BLACK = 1
@@ -82,8 +82,6 @@ class TestBoardConstructor:
 
     def test_constructor_invalid_transition_bit_positions(self):
         """Tests if trying to create a board while passing a position on a transition bit fails."""
-        # Note: when this check is implemented in the constructor, some tests will fail
-        # because some of the arbitrary positions used for testing might be on a transition bit
         with pytest.raises(ValueError):
             Board(Position(0, 1), Position(0, 9), [], [])
 
@@ -107,7 +105,7 @@ class TestBoardGetQueenPosition:
     def test_get_queen_position_white(self):
         """Tests if getting the position of a white queen works as expected."""
         white_queen = Position(5, 1)
-        black_queen = Position(10, 0)
+        black_queen = Position(10, 10)
         b = Board(white_queen, black_queen, [], [])
 
         assert b.get_queen_position(Color.WHITE) == white_queen
@@ -123,7 +121,7 @@ class TestBoardGetQueenPosition:
 class TestBoardGetGuardsPositions:
     """"""
     def test_get_guards_positions_white(self):
-        white_queen = Position(7, 0)
+        white_queen = Position(7, 8)
         black_queen = Position(6, 3)
         white_guards = [Position(0, 4),
                         Position(1, 0),
@@ -139,14 +137,14 @@ class TestBoardGetGuardsPositions:
 
     def test_get_guards_positions_black(self):
         """"""
-        white_queen = Position(7, 0)
+        white_queen = Position(7, 8)
         black_queen = Position(6, 3)
-        black_guards = [Position(2, 8),
+        black_guards = [Position(2, 7),
                         Position(9, 9),
                         Position(5, 6),
                         Position(7, 10),
                         Position(5, 4),
-                        Position(10, 3)]
+                        Position(10, 5)]
 
         b = Board(white_queen, black_queen, [], black_guards)
 
@@ -262,7 +260,37 @@ class TestBoardGetControlledCellsPositions:
         assert not b.get_controlled_cells_positions(Color.BLACK)
 
 class TestBoardDistanceFromCenter:
-    pass
+    """"""
+    # Tests positifs
+    def test_distance_from_center_one(self):
+        """"""
+        assert Board.distance_from_center(Position(4, 4)) == 1
+
+    def test_distance_from_center_two(self):
+        """"""
+        assert Board.distance_from_center(Position(7, 6)) == 2
+
+    def test_distance_from_center_three(self):
+        """"""
+        assert Board.distance_from_center(Position(6, 3)) == 3
+
+    def test_distance_from_center_four(self):
+        """"""
+        assert Board.distance_from_center(Position(9, 8)) == 4
+
+    def test_distance_from_center_five(self):
+        """"""
+        assert Board.distance_from_center(Position(2, 7)) == 5
+
+    def test_distance_from_center_zero(self):
+        """"""
+        assert Board.distance_from_center(Position(5, 5)) == 0
+
+    # Tests négatifs
+    def test_distance_from_center_oob(self):
+        """"""
+        with pytest.raises(ValueError):
+            Board.distance_from_center(Position(8, 11))
 
 class TestBoardMovePiece:
     def test_move_piece(self):
