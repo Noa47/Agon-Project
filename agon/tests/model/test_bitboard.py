@@ -2,8 +2,7 @@
 
 import pytest
 
-from agon_project.model.Bitboard import Bitboard
-from agon_project.model.Constants import MAX, MIN, COLS
+from agon_project.model.Bitboard import Bitboard, MAX, MIN
 
 class TestBitboardConstructor:
     """Test class for the constructor of the Bitboard class.

@@ -1,16 +1,16 @@
 from enum import Enum
-from Constants import COLS, MAX, MIN
+from agon_project.model.Constants import COLS, MAX, MIN
 
 class Direction(Enum):
     """
-    Represents all 6 possible different movement directions for our hexagonal board
+    Represents all 5 possible different movement directions for our hexagonal board
     """
-    SOUTHWEST = -(COLS + 1)
+    SOUTHWEST = -(COLS + 0)
     SOUTHEAST = -COLS
-    WEST = -1
-    EAST = 1
+    WEST = -2
+    EAST = 0
     NORTHWEST = COLS
-    NORTHEAST = COLS + 1
+    NORTHEAST = COLS + 0
 
 class Bitboard:
     """

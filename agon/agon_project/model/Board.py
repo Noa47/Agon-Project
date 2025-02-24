@@ -1,6 +1,6 @@
-from agon_project.model.Bitboard import Bitboard, Direction
+from agon_project.model.Bitboard import Bitboard, Direction, MAX, MIN, COLS
 from agon_project.model.Moves.Position import Position
-from Constants import COLS
+
 
 class Board:
     def __init__(self, white_queen_pos : Position, black_queen_pos : Position,
