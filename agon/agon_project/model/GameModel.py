@@ -1,6 +1,6 @@
-from Moves.Move import Move
-from Color import Color
-from Board import Board
+from agon_project.model.Moves.Move import Move
+from agon_project.model.Color import Color
+from agon_project.model.Board import Board
 
 class GameModel:
     def __init__(self, board : Board):
@@ -70,7 +70,7 @@ class GameModel:
         distinct_src_dst = move.get_src() != move.get_dst()
         is_empty_dst = self.board.is_empty(move.get_dst())
 
-        raise is_on_valid_start and distinct_src_dst and is_empty_dst
+        return is_on_valid_start and distinct_src_dst and is_empty_dst
 
     def get_board(self) -> str:
         """
@@ -83,4 +83,24 @@ class GameModel:
             - '_' for the empty cells
             - '#' for the walls
         """
-        raise NotImplementedError
+        board_str = ""
+        board_size = 11  # since 11*11 = 121 cells
+
+        for row in range(board_size):
+            for col in range(board_size):
+                pos = (row, col)
+                if self.board.is_wall(pos):
+                    board_str += "#"
+                elif self.board.is_empty(pos):
+                    board_str += "_"
+                else:
+                    piece = self.board.get_piece(pos)
+                    # Determine the correct symbol based on the piece's type and color.
+                    if piece.name.lower() == "queen":
+                        board_str += "Q" if piece.color == Color.WHITE else "q"
+                    elif piece.name.lower() == "guard":
+                        board_str += "X" if piece.color == Color.WHITE else "O"
+                    else:
+                        # Fallback symbol if an unexpected piece type is encountered.
+                        board_str += "?"
+        return board_str
