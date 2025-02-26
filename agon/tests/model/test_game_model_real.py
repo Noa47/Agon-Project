@@ -2,7 +2,7 @@ from agon_project.model.Moves.Move import Move
 from agon_project.model.Color import Color
 from agon_project.model.Board import Board
 from agon_project.model.Moves.Position import Position
-from agon_project.model.Constants import COLS
+from agon_project.model.Constants import *
 from agon_project.model.GameModel import GameModel
 
 def test_get_current_player():
@@ -48,4 +48,34 @@ def test_apply_move():
     # The target should be occupied
     assert model.board.is_cell_empty(pos1) is True
     assert model.board.is_cell_empty(target) is False
+
+def test_get_board():
+    # simple test
+    model = GameModel(Board(Position(0,0), Position(10,10)))
+    str = model.get_board()
+    assert str[0] == "Q" # white queen
+    assert str[-1] == "q" # black queen
+
+    # displaying the default board
+    w_queen = Position.from_int(WHITE_QUEEN)
+    b_queen = Position.from_int(BLACK_QUEEN)
+
+    w_guards, b_guards = [], []
+    for cell_id in WHITE_GUARDS:
+        w_guards.append(Position.from_int(cell_id)) 
+    for cell_id in BLACK_GUARDS:
+        b_guards.append(Position.from_int(cell_id))
+    
+    default_board = Board(w_queen, b_queen, w_guards, b_guards)
+    model = GameModel(default_board)
+
+    board_as_string = model.get_board()
+    for i in WHITE_GUARDS:
+        assert board_as_string[i] == "X" # white guards
+    for i in BLACK_GUARDS:
+        assert board_as_string[i] == "O" # guards
+    for i in UNPLAYABLE_CELLS:
+        assert board_as_string[i] == "#"
+    assert board_as_string[WHITE_QUEEN] == "Q"
+    assert board_as_string[BLACK_QUEEN] == "q"
 

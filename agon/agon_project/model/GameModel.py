@@ -2,7 +2,7 @@ from agon_project.model.Moves.Move import Move
 from agon_project.model.Color import Color
 from agon_project.model.Board import Board
 from agon_project.model.Moves.Position import Position
-from agon_project.model.Constants import COLS
+from agon_project.model.Constants import *
 
 class GameModel:
     def __init__(self, board : Board):
@@ -95,5 +95,4 @@ class GameModel:
                 else:
                     board_str += self.board.get_piece(pos)
         return board_str
-    
     
