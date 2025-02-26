@@ -268,13 +268,17 @@ class TestBoardCheckPieceColor:
 class TestBoardIsEmpty:
     
     def test_empty_cell_on_playable_area(self):
-        # Detects empty cells on the playable area
-        b = Board(Position(5, 0), Position(5, 10))
-        for i in range(MAX):
-            if i in PLAYABLE_CELLS and i != Position(5, 0).to_int() and i != Position(5, 10).to_int():
-                assert b.is_cell_empty(Position.from_int(i))
+        # DReturns false if there is a piece
+        pos1 = Position(0,5)
+        pos2 = Position(0, 7)
+        
+        b = Board(pos1, pos2)
+        
+        assert not b.is_cell_empty(pos1) 
+        assert not b.is_cell_empty(pos2)
 
-    
+        # Returns true on empty cell
+        assert b.is_cell_empty(Position(0,6))
 
     def test_empty_cell_on_wall(self):
         # Detects exceptions when the given position is on the wall
