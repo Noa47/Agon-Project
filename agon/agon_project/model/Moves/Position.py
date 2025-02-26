@@ -1,4 +1,4 @@
-from agon_project.model.Constants import NUM_COLUMNS
+from agon_project.model.Constants import COLS
 
 class Position:
     def __init__(self, _row : int, _col : int):
@@ -10,10 +10,10 @@ class Position:
         """
         Returns a Position object from an integer value
         """
-        return Position(value // NUM_COLUMNS, value % NUM_COLUMNS)
+        return Position(value // COLS, value % COLS)
 
     def to_int(self) -> int:
-        return self.row * NUM_COLUMNS + self.col
+        return self.row * COLS + self.col
 
     def get_row(self) -> int:
         return self.row

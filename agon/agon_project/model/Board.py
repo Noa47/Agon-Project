@@ -31,17 +31,21 @@ class Board:
 
         self.guards = [Bitboard(white_guards), Bitboard(black_guards)]
 
-    def is_empty(self, pos : Position) -> bool:
+    def is_cell_empty(self, pos : Position) -> bool:
         """
-        Returns True if the cell at the given position is empty.
+        Assumes the given cell is on the playable board.
+        Returns True if the cell at the given position is has no piece on it.
         """
+        if pos.to_int() in UNPLAYABLE_CELLS:
+            return False
         index = pos.to_int()
         return not (self.queens[Color.WHITE.value].get_bit(index) or self.queens[Color.BLACK.value].get_bit(index)
                     or self.guards[Color.WHITE.value].get_bit(index) or self.guards[Color.BLACK.value].get_bit(index))
 
     def is_piece_of_correct_color(self, pos : Position, color : Color) -> bool:
         """
-        Tests 2 things :
+        Should be called only on a cell with a piece on it.
+
         Returns True if the cell at the given position is occupied  && by a piece of the given color.
         """
         index = pos.to_int()

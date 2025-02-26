@@ -5,7 +5,8 @@ import pytest
 
 from agon_project.model.Board import Board
 from agon_project.model.Moves.Position import Position
-
+from agon_project.model.Constants import UNPLAYABLE_CELLS, PLAYABLE_CELLS
+from agon_project.model.Constants import MAX
 # Remove then import
 class Color(Enum):
     WHITE = 0
@@ -265,9 +266,17 @@ class TestBoardCheckPieceColor:
         assert not b.is_piece_of_correct_color(Position(5, 0), Color.BLACK)
 
 class TestBoardIsEmpty:
-    def test_empty(self):
-        b = Board(Position(5, 0), Position(5, 10), [], [])
-        assert b.is_empty(Position(5, 1))
-        assert not b.is_empty(Position(5, 0))
+    def test_empty_cell_on_playable_area(self):
+        b = Board(Position(5, 0), Position(5, 10))
+        for i in range(MAX):
+            if i in PLAYABLE_CELLS and i != Position(5, 0).to_int() and i != Position(5, 10).to_int():
+                assert b.is_cell_empty(Position.from_int(i))
+
+    
+    def test_empty_cell_on_wall(self):
+        b = Board(Position(5, 0), Position(5, 10))
+        for i in UNPLAYABLE_CELLS:
+            assert not b.is_cell_empty(Position.from_int(i))
+
         
    

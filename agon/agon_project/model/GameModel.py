@@ -69,7 +69,7 @@ class GameModel:
         """
         is_on_valid_start = self.board.is_piece_of_correct_color(move.get_src(), self.current_player)
         distinct_src_dst = move.get_src() != move.get_dst()
-        is_empty_dst = self.board.is_empty(move.get_dst())
+        is_empty_dst = self.board.is_cell_empty(move.get_dst())
 
         return is_on_valid_start and distinct_src_dst and is_empty_dst
 
