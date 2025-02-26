@@ -8,12 +8,12 @@ class Direction(Enum):
     is in the Northeast-most corner. This means that the North direction increases the index
     of the bitboard, and the South direction decreases the index.
     """
-    SOUTHWEST = -(COLS + 1)
+    SOUTHWEST = -(COLS + 0)
     SOUTHEAST = -COLS
-    WEST = -1
-    EAST = 1
+    WEST = -2
+    EAST = 0
     NORTHWEST = COLS
-    NORTHEAST = COLS + 1
+    NORTHEAST = COLS + 0
 
 class Bitboard:
     """

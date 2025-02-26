@@ -1,4 +1,4 @@
-from agon_project.model.Bitboard import Bitboard, Direction
+from agon_project.model.Bitboard import Bitboard, Direction, MAX, MIN, COLS
 from agon_project.model.Moves.Position import Position
 from agon_project.model.Constants import COLS, PLAYABLE_CELLS
 
