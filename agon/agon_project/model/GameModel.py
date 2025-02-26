@@ -44,13 +44,28 @@ class GameModel:
         """
         return False
 
-    def convert_move(self, move_str) -> Move:
+    def convert_move(self, move_str: str) -> Move:
         """
-        Converts the move string to a Move object
-        Requires a move with correct syntax
-        Ensures result is a move object
+        Converts the move string to a Move object.
+
+        Requires that the str already passed syntax checking
         """
-        raise NotImplementedError
+        # move is form "a1 a10"
+        
+        split_string = move_str.split()
+        src_str, dst_str = split_string[0], split_string[1]
+        
+        # Convert letter to number using ord
+        src_row = ord(src_str[0]) - ord('a')
+        src_col = int(src_str[1:]) - 1
+        
+        dst_row = ord(dst_str[0]) - ord('a')
+        dst_col = int(dst_str[1:]) - 1
+        
+        src = Position(src_row, src_col)
+        dst = Position(dst_row, dst_col)
+        
+        return Move(src, dst)
 
     def apply_move(self, move : Move) -> None:
         """

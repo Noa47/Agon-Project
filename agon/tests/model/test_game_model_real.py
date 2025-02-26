@@ -28,8 +28,12 @@ def test_is_game_over():
     pass
 
 def test_convert_move():
-    #TODO
-    pass
+    model = GameModel(Board(Position(0,0), Position(0,1)))
+    move_str = "a1 a10"
+    converted_move = model.convert_move(move_str)
+    assert isinstance(converted_move, Move)
+    assert converted_move.src == Position(0,0)
+    assert converted_move.dst == Position(0,9)
 
 def test_apply_move():
     pos1 = Position(0,3)
