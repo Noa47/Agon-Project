@@ -1,6 +1,7 @@
 from agon_project.model.Moves.Move import Move
 from agon_project.model.Color import Color
 from agon_project.model.Board import Board
+from agon_project.model.Moves.Position import Position
 
 class GameModel:
     def __init__(self, board : Board):
@@ -88,19 +89,9 @@ class GameModel:
 
         for row in range(board_size):
             for col in range(board_size):
-                pos = (row, col)
+                pos = Position(row, col)
                 if self.board.is_wall(pos):
                     board_str += "#"
-                elif self.board.is_empty(pos):
-                    board_str += "_"
                 else:
-                    piece = self.board.get_piece(pos)
-                    # Determine the correct symbol based on the piece's type and color.
-                    if piece.name.lower() == "queen":
-                        board_str += "Q" if piece.color == Color.WHITE else "q"
-                    elif piece.name.lower() == "guard":
-                        board_str += "X" if piece.color == Color.WHITE else "O"
-                    else:
-                        # Fallback symbol if an unexpected piece type is encountered.
-                        board_str += "?"
+                    board_str += self.board.get_piece(pos)
         return board_str

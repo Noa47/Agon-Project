@@ -1,6 +1,6 @@
 from agon_project.model.Bitboard import Bitboard, Direction
 from agon_project.model.Moves.Position import Position
-from agon_project.model.Constants import COLS
+from agon_project.model.Constants import COLS, UNPLAYABLE_CELLS
 from agon_project.model.Color import Color
 
 class Board:
@@ -119,3 +119,25 @@ class Board:
         else:
             self.guards[player.value].clear_bit(start_index)
             self.guards[player.value].set_bit(end_index)
+
+    def is_wall(self, pos : Position) -> bool:
+        """
+        Returns True if the coordinate at the given position is not on a playable cell.
+        """
+        return pos.to_int() in UNPLAYABLE_CELLS
+    
+    def get_piece(self, pos : Position) -> str:
+        """
+        Assumes the given position is in bounds of the playable cells.
+        Returns the piece at the given position.
+        """
+        index = pos.to_int()
+        if self.queens[Color.WHITE.value].get_bit(index):
+            return "Q"
+        if self.queens[Color.BLACK.value].get_bit(index):
+            return "q"
+        if self.guards[Color.WHITE.value].get_bit(index):
+            return "X"
+        if self.guards[Color.BLACK.value].get_bit(index):
+            return "O"
+        return "_"
