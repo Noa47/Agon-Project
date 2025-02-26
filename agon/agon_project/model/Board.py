@@ -3,13 +3,25 @@ from agon_project.model.Moves.Position import Position
 from agon_project.model.Constants import COLS, PLAYABLE_CELLS
 
 class Board:
+    """
+    An hexagonal board for the game Agon.
+
+    :param white_queen_pos: The starting position of the white queen.
+    :type white_queen_pos: class:`agon_project.model.Moves.Position.Position`
+    :param black_queen_pos: The starting position of the black queen.
+    :type black_queen_pos: class:`agon_project.model.Moves.Position.Position`
+    :param white_guards_pos: A list of the starting position of every white guard, defaults to None.
+    :type white_guards_pos: class:`agon_project.model.Moves.Position.Position`
+    :param black_guards_pos: A list of the starting position of every black guard, defaults to None.
+    :type black_guards_pos: class:`agon_project.model.Moves.Position.Position`
+
+    :raises ValueError: Any of the position passed as argument is outside of the board.
+    :raises ValueError: Any two positions passed in different arguments are duplicated.
+        Position duplicates between guards of the same color are ignored instead.
+    """
     def __init__(self, white_queen_pos : Position, black_queen_pos : Position,
                 white_guards_pos : list[Position] = None, black_guards_pos : list[Position] = None):
-        """
-        Instantiates a new board with two list of two bitboards each.
-        The first list contains the bitboards for each player's queen. The second list contains
-        the bitboards for each player's guards.
-        """
+        """Constructor method of Board."""
         white_queen = [white_queen_pos.to_int()]
         black_queen = [black_queen_pos.to_int()]
         if white_queen[0] not in PLAYABLE_CELLS or black_queen[0] not in PLAYABLE_CELLS:
@@ -51,15 +63,26 @@ class Board:
 
     def get_queen_position(self, color) -> Position:
         """
-        Returns the Piece representing the player passed as argument's queen.
+        Returns the position of the queen of the color passed as argument.
+
+        :param color: The color of the queen.
+        :type color: Color (to be implemented in the project)
+
+        :return: The position of the queen of the passed color.
+        :rtype: class:`agon_project.model.Moves.Position.Position`
         """
         queen_int_pos = self.queens[color.value].to_int_list()[0]
         return Position(queen_int_pos // COLS, queen_int_pos % COLS)
 
     def get_guards_positions(self, color) -> list[Position]:
         """
-        Returns a list of Piece representing each guard on the board belonging
-        to the player passed as argument.
+        Returns a list of the positions of every guard of the color passed as argument.
+
+        :param color: The color of the guards.
+        :type color: Color (to be implemented in the project)
+
+        :return: The list of all positions of the guards of the passed color.
+        :rtype: list[ class:`agon_project.model.Moves.Position.Position` ]
         """
         guards = []
         for guard_int_pos in self.guards[color.value].to_int_list():
@@ -68,7 +91,15 @@ class Board:
 
     def get_captured_pieces_positions(self, color) -> list[Position]:
         """
-        Returns a list of the positions of all captured pieces for the player passed as argument.
+        Returns a list of the positions of all captured pieces of the color passed as argument.
+        A captured piece is a piece surrounded in two opposite directions by pieces of the
+        opposite player.
+
+        :param color: The wanted color of the queen.
+        :type color: Color (to be implemented in the project)
+
+        :return: The list of all positions of the guards of the passed color.
+        :rtype: list[ class:`agon_project.model.Moves.Position.Position` ]
         """
         bits_player = self.queens[color.value].or_op(self.guards[color.value])
         bits_opponent = (self.queens[color.opposite().value]
@@ -97,6 +128,15 @@ class Board:
         """
         Returns a list of all cells controlled by the player passed as argument.
         A controlled cell is a cell surrounded on two opposite sides by the player's pieces.
+        A piece can not control a square if it is captured or has an enemy piece on the opposite
+        side of that square. In the latter case, the ally piece may still control another
+        neighbouring square.
+
+        :param color: The wanted color of the queen.
+        :type color: Color (to be implemented in the project)
+
+        :return: The list of all positions of the guards of the passed color.
+        :rtype: list[ class:`agon_project.model.Moves.Position.Position` ]
         """
         bits_player = self.queens[color.value].or_op(self.guards[color.value])
         bits_opponent = (self.queens[color.opposite().value]
@@ -137,6 +177,16 @@ class Board:
     def distance_from_center(pos : Position) -> int:
         """
         Returns the distance between the current cell and the center of the board.
+        The distance is defined as the minimum number of moves that have to be played
+        to reach the center of the board from the current cell.
+
+        :param pos: The position of the source cell.
+        :type pos: class:`agon_project.model.Moves.Position.Position`
+
+        :raises ValueError: The position passed as argument is outside of the board.
+
+        :return: The distance between the cell passed as argument and the center of the board.
+        :rtype: int
         """
         if not 0 <= pos.get_col() < COLS or not 0 <= pos.get_row() < COLS:
             raise ValueError("Position out of bound")
@@ -160,8 +210,15 @@ class Board:
     def move_piece(self, start : Position, end : Position, player) -> None:
         """
         Apply a move to the bitboards.
-        Assumes the move is already valid checked by the game model :
-        the position given is on a piece and the destinatin is a legal move
+        This method assumes the move has already been validated by the game model :
+        the position given is on a piece and the destination is legal.
+
+        :param start: The start position of the move.
+        :type start: class:`agon_project.model.Moves.Position.Position`
+        :param end: The end position of the move.
+        :type end: class:`agon_project.model.Moves.Position.Position`
+        :param color: The color of the player making the move.
+        :type color: Color (to be implemented in the project)
         """
         start_index = start.to_int()
         end_index = end.to_int()

@@ -8,3 +8,4 @@ Model of the MVC architecture of our project.
    :caption: Contents:
 
    ./bitboard.rst
+   ./board.rst

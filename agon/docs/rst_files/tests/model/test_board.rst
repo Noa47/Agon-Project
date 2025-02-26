@@ -1,5 +1,5 @@
 Tests for Bitboard
 ==================
 
-.. automodule:: tests.bitboard.test_bitboard
+.. automodule:: tests.model.test_board
     :members:
