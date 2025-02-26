@@ -2,6 +2,7 @@ from agon_project.model.Moves.Move import Move
 from agon_project.model.Color import Color
 from agon_project.model.Board import Board
 from agon_project.model.Moves.Position import Position
+from agon_project.model.Constants import COLS
 
 class GameModel:
     def __init__(self, board : Board):
@@ -85,13 +86,14 @@ class GameModel:
             - '#' for the walls
         """
         board_str = ""
-        board_size = 11  # since 11*11 = 121 cells
 
-        for row in range(board_size):
-            for col in range(board_size):
+        for row in range(COLS):
+            for col in range(COLS):
                 pos = Position(row, col)
                 if self.board.is_wall(pos):
                     board_str += "#"
                 else:
                     board_str += self.board.get_piece(pos)
         return board_str
+    
+    
