@@ -1,4 +1,4 @@
-from agon_project.model.Constants import COLS, MIN
+from agon_project.model.Constants import COLS, MIN, MAX
 
 class Position:
     def __init__(self, _row : int, _col : int):
@@ -12,6 +12,8 @@ class Position:
         """
         Returns a Position object from an integer value
         """
+        if value >= MAX or value < MIN:
+            raise ValueError("Given argument must be in range 0-120 included")
         return Position(value // COLS, value % COLS)
 
     def to_int(self) -> int:
