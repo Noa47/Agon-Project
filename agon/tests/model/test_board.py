@@ -373,8 +373,8 @@ class TestBoardIsEmpty:
     
     def test_empty_cell_on_playable_area(self):
         # DReturns false if there is a piece
-        pos1 = Position(0,5)
-        pos2 = Position(0, 7)
+        pos1 = Position(0, 4)
+        pos2 = Position(0, 2)
         
         b = Board(pos1, pos2)
         
@@ -382,7 +382,7 @@ class TestBoardIsEmpty:
         assert not b.is_cell_empty(pos2)
 
         # Returns true on empty cell
-        assert b.is_cell_empty(Position(0,6))
+        assert b.is_cell_empty(Position(0,3))
 
     def test_empty_cell_on_wall(self):
         # Detects exceptions when the given position is on the wall

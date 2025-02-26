@@ -17,7 +17,7 @@ class Position:
         return Position(value // COLS, value % COLS)
 
     def to_int(self) -> int:
-        return self.col * COLS + self.row
+        return self.row * COLS + self.col
 
     def get_row(self) -> int:
         return self.row
