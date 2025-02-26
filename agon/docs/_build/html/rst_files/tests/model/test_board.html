@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+
+    <title>Tests for Bitboard &#8212; agon-1  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/classic.css" />
+    
+    <script data-url_root="../../../" id="documentation_options" src="../../../_static/documentation_options.js"></script>
+    <script src="../../../_static/jquery.js"></script>
+    <script src="../../../_static/underscore.js"></script>
+    <script src="../../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+    <script src="../../../_static/doctools.js"></script>
+    <script src="../../../_static/sphinx_highlight.js"></script>
+    
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="prev" title="Board" href="../../model/board.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../../../py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="../../model/board.html" title="Board"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../../index.html">agon-1  documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../../model/model.html" >Model</a> &#187;</li>
+          <li class="nav-item nav-item-2"><a href="../../model/board.html" accesskey="U">Board</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Tests for Bitboard</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="module-tests.model.test_board">
+<span id="tests-for-bitboard"></span><h1>Tests for Bitboard<a class="headerlink" href="#module-tests.model.test_board" title="Permalink to this heading"></a></h1>
+<p>Test module for the agon_project.model.board module</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="tests.model.test_board.Color">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_board.</span></span><span class="sig-name descname"><span class="pre">Color</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">names</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">module</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">qualname</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">boundary</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.Color" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardConstructor">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_board.</span></span><span class="sig-name descname"><span class="pre">TestBoardConstructor</span></span><a class="headerlink" href="#tests.model.test_board.TestBoardConstructor" title="Permalink to this definition"></a></dt>
+<dd><p>Test class for the constructor of the Board class.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardConstructor.test_constructor_guards">
+<span class="sig-name descname"><span class="pre">test_constructor_guards</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardConstructor.test_constructor_guards" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if initializing a board using the standart agon board setup
+places the guards in the correct spots.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardConstructor.test_constructor_invalid_duplicate_position_queens">
+<span class="sig-name descname"><span class="pre">test_constructor_invalid_duplicate_position_queens</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardConstructor.test_constructor_invalid_duplicate_position_queens" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if trying to create a board where the same position appears twice in
+different sub-boards (which would result in two different pieces overlapping) fails.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardConstructor.test_constructor_invalid_oob_positions_black_guards">
+<span class="sig-name descname"><span class="pre">test_constructor_invalid_oob_positions_black_guards</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardConstructor.test_constructor_invalid_oob_positions_black_guards" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if trying to create a board while passing an out-of-bound
+white guard position fails.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardConstructor.test_constructor_invalid_oob_positions_queen">
+<span class="sig-name descname"><span class="pre">test_constructor_invalid_oob_positions_queen</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardConstructor.test_constructor_invalid_oob_positions_queen" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if trying to create a board while passing an out-of-bound queen position fails.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardConstructor.test_constructor_invalid_oob_positions_white_guards">
+<span class="sig-name descname"><span class="pre">test_constructor_invalid_oob_positions_white_guards</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardConstructor.test_constructor_invalid_oob_positions_white_guards" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if trying to create a board while passing an out-of-bound
+white guard position fails.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardConstructor.test_constructor_invalid_transition_bit_positions">
+<span class="sig-name descname"><span class="pre">test_constructor_invalid_transition_bit_positions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardConstructor.test_constructor_invalid_transition_bit_positions" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if trying to create a board while passing a position on a transition bit fails.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardConstructor.test_constructor_queens">
+<span class="sig-name descname"><span class="pre">test_constructor_queens</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardConstructor.test_constructor_queens" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if initializing a board using the standart agon board setup
+places the queens in the correct spots.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardGetQueenPosition">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_board.</span></span><span class="sig-name descname"><span class="pre">TestBoardGetQueenPosition</span></span><a class="headerlink" href="#tests.model.test_board.TestBoardGetQueenPosition" title="Permalink to this definition"></a></dt>
+<dd><p>Test class for the get_queen_position method of the board class.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardGetQueenPosition.test_get_queen_position_black">
+<span class="sig-name descname"><span class="pre">test_get_queen_position_black</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardGetQueenPosition.test_get_queen_position_black" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if getting the position of a black queen works as expected.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardGetQueenPosition.test_get_queen_position_white">
+<span class="sig-name descname"><span class="pre">test_get_queen_position_white</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardGetQueenPosition.test_get_queen_position_white" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if getting the position of a white queen works as expected.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+  <div>
+    <h3><a href="../../../index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">Tests for Bitboard</a><ul>
+<li><a class="reference internal" href="#tests.model.test_board.Color"><code class="docutils literal notranslate"><span class="pre">Color</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardConstructor"><code class="docutils literal notranslate"><span class="pre">TestBoardConstructor</span></code></a><ul>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardConstructor.test_constructor_guards"><code class="docutils literal notranslate"><span class="pre">TestBoardConstructor.test_constructor_guards()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardConstructor.test_constructor_invalid_duplicate_position_queens"><code class="docutils literal notranslate"><span class="pre">TestBoardConstructor.test_constructor_invalid_duplicate_position_queens()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardConstructor.test_constructor_invalid_oob_positions_black_guards"><code class="docutils literal notranslate"><span class="pre">TestBoardConstructor.test_constructor_invalid_oob_positions_black_guards()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardConstructor.test_constructor_invalid_oob_positions_queen"><code class="docutils literal notranslate"><span class="pre">TestBoardConstructor.test_constructor_invalid_oob_positions_queen()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardConstructor.test_constructor_invalid_oob_positions_white_guards"><code class="docutils literal notranslate"><span class="pre">TestBoardConstructor.test_constructor_invalid_oob_positions_white_guards()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardConstructor.test_constructor_invalid_transition_bit_positions"><code class="docutils literal notranslate"><span class="pre">TestBoardConstructor.test_constructor_invalid_transition_bit_positions()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardConstructor.test_constructor_queens"><code class="docutils literal notranslate"><span class="pre">TestBoardConstructor.test_constructor_queens()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardGetQueenPosition"><code class="docutils literal notranslate"><span class="pre">TestBoardGetQueenPosition</span></code></a><ul>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardGetQueenPosition.test_get_queen_position_black"><code class="docutils literal notranslate"><span class="pre">TestBoardGetQueenPosition.test_get_queen_position_black()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardGetQueenPosition.test_get_queen_position_white"><code class="docutils literal notranslate"><span class="pre">TestBoardGetQueenPosition.test_get_queen_position_white()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="../../model/board.html"
+                          title="previous chapter">Board</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../../../_sources/rst_files/tests/model/test_board.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../../../py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="../../model/board.html" title="Board"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../../index.html">agon-1  documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../../model/model.html" >Model</a> &#187;</li>
+          <li class="nav-item nav-item-2"><a href="../../model/board.html" >Board</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Tests for Bitboard</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, PARIS Noa, MOLZA Jeremy, LY Duc Huy, CAPEL Maxime, KADIONIK Sacha.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 5.3.0.
+    </div>
+  </body>
+</html>

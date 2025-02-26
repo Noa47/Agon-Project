@@ -3,7 +3,10 @@ from agon_project.model.Constants import COLS, MAX, MIN
 
 class Direction(Enum):
     """
-    Represents all 5 possible different movement directions for our hexagonal board
+    An enum representing all 6 direction axis of the hexagonal board.
+    The board smallest value is in the Southwest-most corner, and the highest value
+    is in the Northeast-most corner. This means that the North direction increases the index
+    of the bitboard, and the South direction decreases the index.
     """
     SOUTHWEST = -(COLS + 0)
     SOUTHEAST = -COLS
@@ -14,15 +17,18 @@ class Direction(Enum):
 
 class Bitboard:
     """
-    Abstracts the manipulation of bitboards
+    A bitboard representing a game board.
+
+    :param deprecated_data: The integer representation of the bitboard.
+    :type deprecated_data: int
+    :param data: A list of all indices set to 1, defaults to [].
+    :type data: list[int], optional
+    
+    :raises ValueError: One of the index is out of the bounds of the board.
+    :raises TypeError: The argument is neither a list of integers, or an integer.
     """
     def __init__(self, data : list[int] = 0):
-        """
-        Instanciate an empty bitboard object by default.
-        Creates a bitboard with the bits at the given indices set to 1.
-        Takes a list of integers as input
-        Ensures that the indices are within the bounds of the board (0 - 121)
-        @Deprecated : The base10 parameter is used to create a bitboard from a base 10 number
+        """Constructor method for the Bitboard class.
         """
         if isinstance(data, list):
             self.bits = 0
@@ -96,9 +102,9 @@ class Bitboard:
         "Rright shift bin op"
         return Bitboard( self.bits >> index)
 
-    def dilation(self, direction : Direction) -> "Bitboard":
+    def shift_direction(self, direction : Direction) -> "Bitboard":
         """
-        Returns the result of bit expansion to one direction
+        Returns the result of shifting in one direction
         """
         if direction.value < 0:
             return self.rshift_op(-direction.value)
@@ -130,4 +136,3 @@ class Bitboard:
     def __repr__(self) -> str:
         """Return a string representation of the bitboard as a binary string."""
         return f"{bin(self.bits)[2:].zfill(MAX)}"
-

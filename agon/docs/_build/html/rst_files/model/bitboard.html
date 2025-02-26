@@ -19,7 +19,7 @@
     
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Tests for Bitboard" href="../tests/model/bitboard_tests.html" />
+    <link rel="next" title="Tests for Bitboard" href="../tests/model/test_bitboard.html" />
     <link rel="prev" title="Model" href="model.html" /> 
   </head><body>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -32,7 +32,7 @@
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="../tests/model/bitboard_tests.html" title="Tests for Bitboard"
+          <a href="../tests/model/test_bitboard.html" title="Tests for Bitboard"
              accesskey="N">next</a> |</li>
         <li class="right" >
           <a href="model.html" title="Model"
@@ -52,8 +52,22 @@
 <span id="bitboard"></span><h1>Bitboard<a class="headerlink" href="#module-agon_project.model.Bitboard" title="Permalink to this heading"></a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="agon_project.model.Bitboard.Bitboard">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">agon_project.model.Bitboard.</span></span><span class="sig-name descname"><span class="pre">Bitboard</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">[]</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.model.Bitboard.Bitboard" title="Permalink to this definition"></a></dt>
-<dd><p>Abstracts the manipulation of bitboards</p>
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">agon_project.model.Bitboard.</span></span><span class="sig-name descname"><span class="pre">Bitboard</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.model.Bitboard.Bitboard" title="Permalink to this definition"></a></dt>
+<dd><p>A bitboard representing a game board.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>deprecated_data</strong> (<em>int</em>) – The integer representation of the bitboard.</p></li>
+<li><p><strong>data</strong> (<em>list</em><em>[</em><em>int</em><em>]</em><em>, </em><em>optional</em>) – A list of all indices set to 1, defaults to [].</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>ValueError</strong> – One of the index is out of the bounds of the board.</p></li>
+<li><p><strong>TypeError</strong> – The argument is neither a list of integers, or an integer.</p></li>
+</ul>
+</dd>
+</dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="agon_project.model.Bitboard.Bitboard.and_op">
 <span class="sig-name descname"><span class="pre">and_op</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#agon_project.model.Bitboard.Bitboard" title="agon_project.model.Bitboard.Bitboard"><span class="pre">Bitboard</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#agon_project.model.Bitboard.Bitboard" title="agon_project.model.Bitboard.Bitboard"><span class="pre">Bitboard</span></a></span></span><a class="headerlink" href="#agon_project.model.Bitboard.Bitboard.and_op" title="Permalink to this definition"></a></dt>
@@ -110,6 +124,12 @@ Assumes given value is in bounds of the board ( 0 - 121)</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="agon_project.model.Bitboard.Bitboard.shift_direction">
+<span class="sig-name descname"><span class="pre">shift_direction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">direction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#agon_project.model.Bitboard.Direction" title="agon_project.model.Bitboard.Direction"><span class="pre">Direction</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#agon_project.model.Bitboard.Bitboard" title="agon_project.model.Bitboard.Bitboard"><span class="pre">Bitboard</span></a></span></span><a class="headerlink" href="#agon_project.model.Bitboard.Bitboard.shift_direction" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the result of shifting in one direction</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="agon_project.model.Bitboard.Bitboard.to_int_list">
 <span class="sig-name descname"><span class="pre">to_int_list</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#agon_project.model.Bitboard.Bitboard.to_int_list" title="Permalink to this definition"></a></dt>
 <dd><p>Returns a list of indices of set bits of the current binary number</p>
@@ -123,25 +143,34 @@ Assumes given value is in bounds of the board ( 0 - 121)</p>
 
 </dd></dl>
 
+<dl class="py class">
+<dt class="sig sig-object py" id="agon_project.model.Bitboard.Direction">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">agon_project.model.Bitboard.</span></span><span class="sig-name descname"><span class="pre">Direction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">names</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">module</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">qualname</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">boundary</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.model.Bitboard.Direction" title="Permalink to this definition"></a></dt>
+<dd><p>An enum representing all 6 direction axis of the hexagonal board.
+The board smallest value is in the Southwest-most corner, and the highest value
+is in the Northeast-most corner. This means that the North direction increases the index
+of the bitboard, and the South direction decreases the index.</p>
+</dd></dl>
+
 </section>
 <section id="tests-for-bitboard">
 <h1>Tests for Bitboard<a class="headerlink" href="#tests-for-bitboard" title="Permalink to this heading"></a></h1>
 <div class="toctree-wrapper compound">
 <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../tests/model/bitboard_tests.html">Tests for Bitboard</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../tests/model/bitboard_tests.html#tests.bitboard.test_bitboard.TestBitboardAndOp"><code class="docutils literal notranslate"><span class="pre">TestBitboardAndOp</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tests/model/bitboard_tests.html#tests.bitboard.test_bitboard.TestBitboardClearBit"><code class="docutils literal notranslate"><span class="pre">TestBitboardClearBit</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tests/model/bitboard_tests.html#tests.bitboard.test_bitboard.TestBitboardConstructor"><code class="docutils literal notranslate"><span class="pre">TestBitboardConstructor</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tests/model/bitboard_tests.html#tests.bitboard.test_bitboard.TestBitboardDilationAllDirections"><code class="docutils literal notranslate"><span class="pre">TestBitboardDilationAllDirections</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tests/model/bitboard_tests.html#tests.bitboard.test_bitboard.TestBitboardGetBit"><code class="docutils literal notranslate"><span class="pre">TestBitboardGetBit</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tests/model/bitboard_tests.html#tests.bitboard.test_bitboard.TestBitboardLshiftOp"><code class="docutils literal notranslate"><span class="pre">TestBitboardLshiftOp</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tests/model/bitboard_tests.html#tests.bitboard.test_bitboard.TestBitboardNotOp"><code class="docutils literal notranslate"><span class="pre">TestBitboardNotOp</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tests/model/bitboard_tests.html#tests.bitboard.test_bitboard.TestBitboardOrOp"><code class="docutils literal notranslate"><span class="pre">TestBitboardOrOp</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tests/model/bitboard_tests.html#tests.bitboard.test_bitboard.TestBitboardRshiftOp"><code class="docutils literal notranslate"><span class="pre">TestBitboardRshiftOp</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tests/model/bitboard_tests.html#tests.bitboard.test_bitboard.TestBitboardSetBit"><code class="docutils literal notranslate"><span class="pre">TestBitboardSetBit</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tests/model/bitboard_tests.html#tests.bitboard.test_bitboard.TestBitboardToIntList"><code class="docutils literal notranslate"><span class="pre">TestBitboardToIntList</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tests/model/bitboard_tests.html#tests.bitboard.test_bitboard.TestBitboardXorOp"><code class="docutils literal notranslate"><span class="pre">TestBitboardXorOp</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tests/model/test_bitboard.html">Tests for Bitboard</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tests/model/test_bitboard.html#tests.model.test_bitboard.TestBitboardAndOp"><code class="docutils literal notranslate"><span class="pre">TestBitboardAndOp</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tests/model/test_bitboard.html#tests.model.test_bitboard.TestBitboardClearBit"><code class="docutils literal notranslate"><span class="pre">TestBitboardClearBit</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tests/model/test_bitboard.html#tests.model.test_bitboard.TestBitboardConstructor"><code class="docutils literal notranslate"><span class="pre">TestBitboardConstructor</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tests/model/test_bitboard.html#tests.model.test_bitboard.TestBitboardDilationAllDirections"><code class="docutils literal notranslate"><span class="pre">TestBitboardDilationAllDirections</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tests/model/test_bitboard.html#tests.model.test_bitboard.TestBitboardGetBit"><code class="docutils literal notranslate"><span class="pre">TestBitboardGetBit</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tests/model/test_bitboard.html#tests.model.test_bitboard.TestBitboardLshiftOp"><code class="docutils literal notranslate"><span class="pre">TestBitboardLshiftOp</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tests/model/test_bitboard.html#tests.model.test_bitboard.TestBitboardNotOp"><code class="docutils literal notranslate"><span class="pre">TestBitboardNotOp</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tests/model/test_bitboard.html#tests.model.test_bitboard.TestBitboardOrOp"><code class="docutils literal notranslate"><span class="pre">TestBitboardOrOp</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tests/model/test_bitboard.html#tests.model.test_bitboard.TestBitboardRshiftOp"><code class="docutils literal notranslate"><span class="pre">TestBitboardRshiftOp</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tests/model/test_bitboard.html#tests.model.test_bitboard.TestBitboardSetBit"><code class="docutils literal notranslate"><span class="pre">TestBitboardSetBit</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tests/model/test_bitboard.html#tests.model.test_bitboard.TestBitboardToIntList"><code class="docutils literal notranslate"><span class="pre">TestBitboardToIntList</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tests/model/test_bitboard.html#tests.model.test_bitboard.TestBitboardXorOp"><code class="docutils literal notranslate"><span class="pre">TestBitboardXorOp</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -169,10 +198,12 @@ Assumes given value is in bounds of the board ( 0 - 121)</p>
 <li><a class="reference internal" href="#agon_project.model.Bitboard.Bitboard.or_op"><code class="docutils literal notranslate"><span class="pre">Bitboard.or_op()</span></code></a></li>
 <li><a class="reference internal" href="#agon_project.model.Bitboard.Bitboard.rshift_op"><code class="docutils literal notranslate"><span class="pre">Bitboard.rshift_op()</span></code></a></li>
 <li><a class="reference internal" href="#agon_project.model.Bitboard.Bitboard.set_bit"><code class="docutils literal notranslate"><span class="pre">Bitboard.set_bit()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.model.Bitboard.Bitboard.shift_direction"><code class="docutils literal notranslate"><span class="pre">Bitboard.shift_direction()</span></code></a></li>
 <li><a class="reference internal" href="#agon_project.model.Bitboard.Bitboard.to_int_list"><code class="docutils literal notranslate"><span class="pre">Bitboard.to_int_list()</span></code></a></li>
 <li><a class="reference internal" href="#agon_project.model.Bitboard.Bitboard.xor_op"><code class="docutils literal notranslate"><span class="pre">Bitboard.xor_op()</span></code></a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#agon_project.model.Bitboard.Direction"><code class="docutils literal notranslate"><span class="pre">Direction</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#tests-for-bitboard">Tests for Bitboard</a></li>
@@ -186,7 +217,7 @@ Assumes given value is in bounds of the board ( 0 - 121)</p>
   </div>
   <div>
     <h4>Next topic</h4>
-    <p class="topless"><a href="../tests/model/bitboard_tests.html"
+    <p class="topless"><a href="../tests/model/test_bitboard.html"
                           title="next chapter">Tests for Bitboard</a></p>
   </div>
   <div role="note" aria-label="source link">
@@ -220,7 +251,7 @@ Assumes given value is in bounds of the board ( 0 - 121)</p>
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="../tests/model/bitboard_tests.html" title="Tests for Bitboard"
+          <a href="../tests/model/test_bitboard.html" title="Tests for Bitboard"
              >next</a> |</li>
         <li class="right" >
           <a href="model.html" title="Model"

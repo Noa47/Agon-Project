@@ -12,4 +12,4 @@ Tests for Bitboard
    :maxdepth: 2
    :caption: Contents:
 
-    ../../../tests/model/bitboard_tests.rst
+    ../../../tests/model/test_bitboard.rst
