@@ -5,8 +5,9 @@ import pytest
 
 from agon_project.model.Board import Board
 from agon_project.model.Moves.Position import Position
-
-# Todo: Remove then import
+from agon_project.model.Constants import UNPLAYABLE_CELLS, PLAYABLE_CELLS
+from agon_project.model.Constants import MAX
+# Remove then import
 class Color(Enum):
     WHITE = 0
     BLACK = 1
@@ -362,3 +363,33 @@ class TestBoardMovePiece:
         assert b.get_queen_position(Color.BLACK) == Position(5, 10)
         assert b.get_guards_positions(Color.WHITE) == [Position(8, 8)]
         assert b.get_guards_positions(Color.BLACK) == [Position(3, 4)]
+class TestBoardCheckPieceColor:
+    def test_piece_of_correct_color(self):
+        b = Board(Position(5, 0), Position(5, 10), [], [])
+        assert b.is_piece_of_correct_color(Position(5, 0), Color.WHITE)
+        assert not b.is_piece_of_correct_color(Position(5, 0), Color.BLACK)
+
+class TestBoardIsEmpty:
+    
+    def test_empty_cell_on_playable_area(self):
+        # DReturns false if there is a piece
+        pos1 = Position(0,5)
+        pos2 = Position(0, 7)
+        
+        b = Board(pos1, pos2)
+        
+        assert not b.is_cell_empty(pos1) 
+        assert not b.is_cell_empty(pos2)
+
+        # Returns true on empty cell
+        assert b.is_cell_empty(Position(0,6))
+
+    def test_empty_cell_on_wall(self):
+        # Detects exceptions when the given position is on the wall
+        b = Board(Position(5, 0), Position(5, 10))
+        for i in UNPLAYABLE_CELLS:
+            with pytest.raises(ValueError):
+                b.is_cell_empty(Position.from_int(i))
+
+        
+   

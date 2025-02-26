@@ -1,6 +1,7 @@
 from agon_project.model.Bitboard import Bitboard, Direction, MAX, MIN, COLS
 from agon_project.model.Moves.Position import Position
-from agon_project.model.Constants import COLS, PLAYABLE_CELLS
+from agon_project.model.Constants import COLS, UNPLAYABLE_CELLS, PLAYABLE_CELLS
+from agon_project.model.Color import Color
 
 class Board:
     """
@@ -60,6 +61,26 @@ class Board:
 
         self.queens = [Bitboard(white_queen), Bitboard(black_queen)]
         self.guards = [Bitboard(white_guards), Bitboard(black_guards)]
+
+    def is_cell_empty(self, pos : Position) -> bool:
+        """
+        Assumes the given cell is on the playable board.
+        Returns True if the cell at the given position is has no piece on it.
+        """
+        if pos.to_int() in UNPLAYABLE_CELLS:
+            raise ValueError("The given position is not on the playable board.")
+        index = pos.to_int()
+        return not (self.queens[Color.WHITE.value].get_bit(index) or self.queens[Color.BLACK.value].get_bit(index)
+                    or self.guards[Color.WHITE.value].get_bit(index) or self.guards[Color.BLACK.value].get_bit(index))
+
+    def is_piece_of_correct_color(self, pos : Position, color : Color) -> bool:
+        """
+        Should be called only on a cell with a piece on it.
+
+        Returns True if the cell at the given position is occupied  && by a piece of the given color.
+        """
+        index = pos.to_int()
+        return (self.queens[color.value].get_bit(index) or self.guards[color.value].get_bit(index))
 
     def get_queen_position(self, color) -> Position:
         """
@@ -230,3 +251,25 @@ class Board:
         else:
             self.guards[player.value].clear_bit(start_index)
             self.guards[player.value].set_bit(end_index)
+
+    def is_wall(self, pos : Position) -> bool:
+        """
+        Returns True if the coordinate at the given position is not on a playable cell.
+        """
+        return pos.to_int() in UNPLAYABLE_CELLS
+    
+    def get_piece(self, pos : Position) -> str:
+        """
+        Assumes the given position is in bounds of the playable cells.
+        Returns the piece at the given position.
+        """
+        index = pos.to_int()
+        if self.queens[Color.WHITE.value].get_bit(index):
+            return "Q"
+        if self.queens[Color.BLACK.value].get_bit(index):
+            return "q"
+        if self.guards[Color.WHITE.value].get_bit(index):
+            return "X"
+        if self.guards[Color.BLACK.value].get_bit(index):
+            return "O"
+        return "_"

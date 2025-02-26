@@ -1,26 +1,34 @@
-from Moves.Move import Move
+from agon_project.model.Moves.Move import Move
+from agon_project.model.Color import Color
+from agon_project.model.Board import Board
+from agon_project.model.Moves.Position import Position
 
 class GameModel:
-    def __init__(self):
+    def __init__(self, board : Board):
         """
-        Instantiates a new board with two players
-        The players will be by default humans. It can be a CPU in the future
-        Will make a builder pattern to allow for more flexibility.
+        Our game engine class.
+        This class will be responsible for the game logic.
+        Contains the current player enum and the board object.
+        The game will always start with white player
         """
-
+        self.current_player = Color.WHITE
+        self.board = board
 
 
     def change_player(self) -> None:
         """
         Changes the current player
         """
-        raise NotImplementedError
+        if self.current_player == Color.WHITE:
+            self.current_player = Color.BLACK
+        else:
+            self.current_player = Color.WHITE
 
-    def get_current_player(self) :
+    def get_current_player(self) -> Color:
         """
         Returns the current player object
         """
-        raise NotImplementedError
+        return self.current_player
 
 
     def is_game_over(self) -> bool:
@@ -31,12 +39,15 @@ class GameModel:
             - in the future, check for time constraint
         If any of these are met, True is returned
         Look into having an class that stores the end of game information for display
+        For now, the game runs forever
         """
-        raise NotImplementedError
+        return False
 
-    def convert_move(self, move_str):
+    def convert_move(self, move_str) -> Move:
         """
         Converts the move string to a Move object
+        Requires a move with correct syntax
+        Ensures result is a move object
         """
         raise NotImplementedError
 
@@ -44,7 +55,8 @@ class GameModel:
         """
         Calls the move_piece method from the board object
         """
-        raise NotImplementedError
+        self.board.move_piece(move.get_src(), move.get_dst(), self.current_player)
+        
 
     def validate_move(self, move : Move) -> bool:
         """
@@ -55,7 +67,11 @@ class GameModel:
         - the source cell's piece corresponds to the current player
         - the destination cell is empty
         """
-        raise NotImplementedError
+        is_on_valid_start = self.board.is_piece_of_correct_color(move.get_src(), self.current_player)
+        distinct_src_dst = move.get_src() != move.get_dst()
+        is_empty_dst = self.board.is_cell_empty(move.get_dst())
+
+        return is_on_valid_start and distinct_src_dst and is_empty_dst
 
     def get_board(self) -> str:
         """
@@ -68,4 +84,14 @@ class GameModel:
             - '_' for the empty cells
             - '#' for the walls
         """
-        raise NotImplementedError
+        board_str = ""
+        board_size = 11  # since 11*11 = 121 cells
+
+        for row in range(board_size):
+            for col in range(board_size):
+                pos = Position(row, col)
+                if self.board.is_wall(pos):
+                    board_str += "#"
+                else:
+                    board_str += self.board.get_piece(pos)
+        return board_str
