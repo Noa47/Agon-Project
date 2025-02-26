@@ -37,7 +37,7 @@ class Board:
         Returns True if the cell at the given position is has no piece on it.
         """
         if pos.to_int() in UNPLAYABLE_CELLS:
-            return False
+            raise ValueError("The given position is not on the playable board.")
         index = pos.to_int()
         return not (self.queens[Color.WHITE.value].get_bit(index) or self.queens[Color.BLACK.value].get_bit(index)
                     or self.guards[Color.WHITE.value].get_bit(index) or self.guards[Color.BLACK.value].get_bit(index))
