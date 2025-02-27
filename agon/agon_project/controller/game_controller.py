@@ -14,7 +14,7 @@ class GameController:
             if self.game_model.validate_move(move):
                 self.game_model.apply_move(move)
             else:
-                self.game_view.display_error("Invalid move. Please try again.")
+                self.game_view.display_message("Invalid move. Please try again.")
         self.game_view.display_board(self.game_model.get_board())
         self.game_view.display_message("Game over!")
 
