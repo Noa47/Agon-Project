@@ -43,7 +43,7 @@ class AgonCLI:
 
     # Print the board from the matrix
     def printAgonBoard(self,board,size):
-        letters = "ABCDEFGHIJK"
+        letters = "KJIHGFEDCBA"
         lenght = 2*size-1
         for i in range(0, lenght):
             spaces = abs(size - 1 - i)
