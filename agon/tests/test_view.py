@@ -1,4 +1,4 @@
-from agon_project.vue.GameView import GameView
+from agon_project.vue.game_view import GameView
 
 def test_validate_move():
     view = GameView()

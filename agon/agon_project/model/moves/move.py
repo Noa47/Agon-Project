@@ -1,4 +1,4 @@
-from agon_project.model.Moves.Position import Position
+from agon_project.model.moves.position import Position
 class Move:
     def __init__(self, source : Position, destination : Position):
         self.src = source

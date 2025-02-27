@@ -1,8 +1,8 @@
-from agon_project.model.Moves.Move import Move
-from agon_project.model.Color import Color
-from agon_project.model.Board import Board
-from agon_project.model.Moves.Position import Position
-from agon_project.model.Constants import *
+from agon_project.model.moves.move import Move
+from agon_project.model.color import Color
+from agon_project.model.board import Board
+from agon_project.model.moves.position import Position
+from agon_project.model.constants import *
 
 class GameModel:
     def __init__(self, board : Board):

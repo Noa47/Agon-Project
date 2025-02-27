@@ -1,4 +1,4 @@
-from Move import Move
+from move import Move
 class MoveHistory:
     def __init(self):
         self.moves = []

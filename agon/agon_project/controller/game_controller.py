@@ -1,5 +1,5 @@
-from agon_project.model.GameModel import GameModel
-from agon_project.vue.GameView import GameView
+from agon_project.model.game_model import GameModel
+from agon_project.vue.game_view import GameView
 
 class GameController:
     def __init__(self, model: GameModel, view: GameView):
