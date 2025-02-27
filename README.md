@@ -7,22 +7,102 @@ Ce dépôt contient trois répertoires importants:
 - `reports/preliminary`: Code LaTeX du rapport préliminaire.
 - `reports/final`: Code LaTeX du rapport final.
 
-# Prerequisites
+# Agon-1 🚀
 
-Have Python3 and pip3 installed
+[![Python Version](https://img.shields.io/badge/Python-3.12%2B-yellow)](https://python.org)
+[![Pytest Version](https://img.shields.io/badge/Pytest-8.3%2B-green)](https://docs.pytest.org/en/stable/)
+[![Sphinx Version](https://img.shields.io/badge/Sphinx-4.0%2B-blue)](https://www.sphinx-doc.org/en/master/)
+[![PyGobject Version](https://img.shields.io/badge/PyGobject-3.38%2B-white)](https://pygobject.readthedocs.io/en/latest/)
+[![License](https://img.shields.io/badge/License-BSD--2--Clause-lightgrey)](https://opensource.org/licenses/BSD-2-Clause)
 
-# First step 
-Create virtual environment
-- `python3 -m venv .venv`
-- `source .venv/bin/activate`
+Agon est un jeu de stratégie au tour par tour pour deux joueurs, où chaque joueur doit amener sa reine au centre d'un plateau de 11x11 cases, entourée de ses six gardes.
 
-Go to directory `/agon` and install dependancies by running the following command inside:
+## Fonctionnalités ✨
 
-`pip install -e .`
+- Liste des fonctionnalités principales
+    - Mode solo contre l'IA
+    - Mode multijoueur local
+    - Sauvegarde et chargement de parties
 
-NB : PyGObject has external dependancies, not handled by pip.
-For the CLI it's not yet needed, so we are removing it from ./agon/pyproject.toml file
+## Table des matières 📚
 
-Eventually we will need it for the gui, will solve the dependency issues in a seperate branch 
+- [Installation](#installation-)
+- [Documentation](#documentation-)
+- [Utilisation](#utilisation-)
+- [Tests](#tests-)
+- [Auteurs](#auteurs-)
 
-https://www.labri.fr/perso/fleury/posts/programming/packaging-a-python-project-with-setuptools.html
+## Installation ⚙️
+
+### Prérequis
+
+- Python 3.8+
+- pip
+
+### Instructions
+
+1. Cloner le dépôt :
+```bash
+git clone https://github.com/votre-utilisateur/nom-du-projet.git
+cd nom-du-projet
+```
+
+2. Créer un environnement virtuel (recommandé) :
+```bash
+python -m venv venv
+source venv/bin/activate  # Sur Linux/MacOS
+venv\Scripts\activate  # Sur Windows
+```
+
+3. Installer les dépendances :
+```bash
+cd agon/
+pip install -e .
+```
+
+## Documentation 📖
+
+Pour générer la documentation, exécutez la commande suivante :
+```bash
+cd docs/
+make html
+```
+
+La documentation sera générée dans le répertoire `_build/html/`.
+
+## Utilisation 🖥️
+
+Lancer le projet
+```bash
+Agon
+```
+
+Options de ligne de commande
+```bash
+# A compléter
+```
+
+## Tests 🧪
+
+Exécuter les tests unitaires
+```bash
+pytest tests/
+```
+
+## Licence 📜
+
+Ce projet est sous licence BSD-2-Clause. Voir le fichier [LICENSE](agon/LICENCE.md) pour plus d'informations.
+
+## Auteurs 👥
+
+- [Duc Huy LY]()
+- [Maxime CAPEL]()
+- [Jeremy MOLZA]()
+- [Sacha KADIONIK]()
+- [Noa PARIS]()
+
+## Sources 📦
+
+```bash
+# A compléter
+```
