@@ -100,14 +100,13 @@ class GameModel:
             - '_' for the empty cells
             - '#' for the walls
         """
-        board_str = ""
+        board_str_stack = []
 
-        for row in range(COLS):
+        for row in range(COLS-1, MIN-1, -1):
             for col in range(COLS):
                 pos = Position(row, col)
                 if self.board.is_wall(pos):
-                    board_str += "#"
+                    board_str_stack.append('#')
                 else:
-                    board_str += self.board.get_piece(pos)
-        return board_str
-    
+                    board_str_stack.append(self.board.get_piece(pos))
+        return ''.join(board_str_stack)
