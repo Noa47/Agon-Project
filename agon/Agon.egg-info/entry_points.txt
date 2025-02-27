@@ -1,0 +1,2 @@
+[console_scripts]
+Agon = agon_project.__main__:main

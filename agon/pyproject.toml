@@ -29,3 +29,6 @@ addopts = [ # Add options for pytest
   "--cov-report=term",
   "--cov-branch",
 ]
+
+[project.scripts]
+Agon = "agon_project.__main__:main"
