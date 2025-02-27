@@ -1,0 +1,115 @@
+from agon_project.model.moves.move import Move
+from agon_project.model.color import Color
+from agon_project.model.board import Board
+from agon_project.model.moves.position import Position
+from agon_project.model.constants import *
+
+class GameModel:
+    def __init__(self, board : Board):
+        """
+        Our game engine class.
+        This class will be responsible for the game logic.
+        Contains the current player enum and the board object.
+        The game will always start with white player
+        """
+        self.current_player = Color.WHITE
+        self.board = board
+
+
+    def change_player(self) -> None:
+        """
+        Changes the current player
+        """
+        if self.current_player == Color.WHITE:
+            self.current_player = Color.BLACK
+        else:
+            self.current_player = Color.WHITE
+
+    def get_current_player(self) -> Color:
+        """
+        Returns the current player object
+        """
+        return self.current_player
+
+
+    def is_game_over(self) -> bool:
+        """
+        Checks for game winning conditions : 
+            - queen in center with all the guards ?
+            - also checks for possible draws
+            - in the future, check for time constraint
+        If any of these are met, True is returned
+        Look into having an class that stores the end of game information for display
+        For now, the game runs forever
+        """
+        return False
+
+    def convert_move(self, move_str: str) -> Move:
+        """
+        Converts the move string to a Move object.
+
+        Requires that the str already passed syntax checking
+        """
+        # move is form "a1 a10"
+        
+        split_string = move_str.split()
+        src_str, dst_str = split_string[0], split_string[1]
+        
+        # Convert letter to number using ord
+        src_row = ord(src_str[0]) - ord('a')
+        src_col = int(src_str[1:]) - 1
+        
+        dst_row = ord(dst_str[0]) - ord('a')
+        dst_col = int(dst_str[1:]) - 1
+        
+        src = Position(src_row, src_col)
+        dst = Position(dst_row, dst_col)
+        
+        return Move(src, dst)
+
+    def apply_move(self, move : Move) -> None:
+        """
+        Calls the move_piece method from the board object
+        """
+        self.board.move_piece(move.get_src(), move.get_dst(), self.current_player)
+        
+
+    def validate_move(self, move : Move) -> bool:
+        """
+        Validates the move.
+        First version will only check if 
+        - the source cell has a piece
+        - the source cell is not the same as the destination cell
+        - the source cell's piece corresponds to the current player
+        - the destination cell is empty
+        """
+        is_on_valid_start = self.board.is_piece_of_correct_color(move.get_src(), self.current_player)
+        distinct_src_dst = move.get_src() != move.get_dst()
+        is_empty_dst = self.board.is_cell_empty(move.get_dst())
+
+        return is_on_valid_start and distinct_src_dst and is_empty_dst
+
+    def get_board(self) -> str:
+        """
+        Returns the string representation of the board
+        A string of length 121 with the following characters:
+        
+            - 'Q' for the white queen
+            - 'q' for the black queen
+            - 'X' for the white guards
+            - 'O' for the black guards
+            - '_' for the empty cells
+            - '#' for the walls
+        """
+        board_string = ""
+
+        # We iterate over the board from the last row to the first
+        for row in range(COLS-1, MIN-1, -1):
+            # Iterate the columns from left to right
+            for col in range(COLS):
+                pos = Position(row, col)
+                if self.board.is_wall(pos):
+                    board_string += "#"
+                else:
+                    board_string += self.board.get_piece_at(pos)
+        return board_string

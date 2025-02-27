@@ -1,0 +1,34 @@
+[project]
+name = "Agon_project_python"
+dynamic = ["version"] 
+description = "Agon project in python"
+authors = [
+  {name = "Duc Huy LY", email = "duc-huy.ly@etu.u-bordeaux.fr"},
+  {name = "Sacha KADIONIK", email = "sacha.kadionik@etu.u-bordeaux.fr"},
+  {name = "Jeremy MOLZA", email = "jeremy.molza@etu.u-bordeaux.fr"},
+  {name = "Noa PARIS", email = "noa.paris@etu.u-bordeaux.fr"},
+  {name =  "Maxime CAPEL", email = "maxime.capel@etu.u-bordeaux.fr"},
+]
+license = {text = "BSD-2-clauses"}
+readme = "README.md"
+dependencies = [
+  "requests", # HTTP library
+  'importlib-metadata; python_version<"3.10"', # Metadata access
+  "pytest", # Testing framework
+  "pytest-cov", # code coverage plugin
+  "sphinx", # Doc generator
+  "sphinx_rtd_theme", # ReadTHeDocs theme for sphinx
+]
+
+[tool.setuptools.dynamic]
+version = {attr = "agon_project.__version__"} # Get version from package dynamically
+[tool.pytest.ini_options]
+addopts = [ # Add options for pytest
+  "--cov=agon_project",
+  "--cov-report=html",
+  "--cov-report=term",
+  "--cov-branch",
+]
+
+[project.scripts]
+Agon = "agon_project.__main__:main"

@@ -1,0 +1,11 @@
+Bitboard
+===========
+
+.. automodule:: agon_project.model.Bitboard
+    :members:
+
+
+Tests for Bitboard
+
+.. automodule:: tests.bitboard.test_bitboard
+    :members:

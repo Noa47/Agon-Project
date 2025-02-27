@@ -1,0 +1,275 @@
+from agon_project.model.bitboard import Bitboard, Direction, MAX, MIN, COLS
+from agon_project.model.moves.position import Position
+from agon_project.model.constants import COLS, UNPLAYABLE_CELLS, PLAYABLE_CELLS
+from agon_project.model.color import Color
+
+class Board:
+    """
+    An hexagonal board for the game Agon.
+
+    :param white_queen_pos: The starting position of the white queen.
+    :type white_queen_pos: class:`agon_project.model.Moves.Position.Position`
+    :param black_queen_pos: The starting position of the black queen.
+    :type black_queen_pos: class:`agon_project.model.Moves.Position.Position`
+    :param white_guards_pos: A list of the starting position of every white guard, defaults to None.
+    :type white_guards_pos: class:`agon_project.model.Moves.Position.Position`
+    :param black_guards_pos: A list of the starting position of every black guard, defaults to None.
+    :type black_guards_pos: class:`agon_project.model.Moves.Position.Position`
+
+    :raises ValueError: Any of the position passed as argument is outside of the board.
+    :raises ValueError: Any two positions passed in different arguments are duplicated.
+        Position duplicates between guards of the same color are ignored instead.
+    """
+    def __init__(self, white_queen_pos : Position, black_queen_pos : Position,
+                white_guards_pos : list[Position] = None, black_guards_pos : list[Position] = None):
+        """Constructor method of Board."""
+        white_queen = [white_queen_pos.to_int()]
+        black_queen = [black_queen_pos.to_int()]
+        if white_queen[0] not in PLAYABLE_CELLS or black_queen[0] not in PLAYABLE_CELLS:
+            raise ValueError("Queen out of board")
+
+        if white_guards_pos is None:
+            white_guards_pos = []
+        elif any(pos.to_int() not in PLAYABLE_CELLS for pos in white_guards_pos):
+            raise ValueError("White guard out of board")
+
+        if black_guards_pos is None:
+            black_guards_pos = []
+        elif any(pos.to_int() not in PLAYABLE_CELLS for pos in black_guards_pos):
+            raise ValueError("Black guard out of board")
+
+        white_guards = []
+        for white_guard_pos in white_guards_pos:
+            white_guards.append(white_guard_pos.to_int())
+
+        black_guards = []
+        for black_guard_pos in black_guards_pos:
+            black_guards.append(black_guard_pos.to_int())
+
+        # Duplicate position checks
+        if (white_queen[0] in black_queen
+            or white_queen[0] in white_guards
+            or white_queen[0] in black_guards):
+            raise ValueError("Duplicate position: White Queen is superposed with another piece")
+        if (black_queen[0] in white_guards
+            or black_queen[0] in black_guards):
+            raise ValueError("Duplicate position: Black Queen is superposed with another piece")
+        # No need to check for white_guard -> white_guard or black_guard -> black_guard duplicates
+        # as the Bitboard constructor handles it correctly
+        if any(white_guard in black_guards for white_guard in white_guards):
+            raise ValueError("Duplicate position: A white Guard is superposed with another piece")
+
+        self.queens = [Bitboard(white_queen), Bitboard(black_queen)]
+        self.guards = [Bitboard(white_guards), Bitboard(black_guards)]
+
+    def is_cell_empty(self, pos : Position) -> bool:
+        """
+        Assumes the given cell is on the playable board.
+        Returns True if the cell at the given position is has no piece on it.
+        """
+        if pos.to_int() in UNPLAYABLE_CELLS:
+            raise ValueError("The given position is not on the playable board.")
+        index = pos.to_int()
+        return not (self.queens[Color.WHITE.value].get_bit(index) or self.queens[Color.BLACK.value].get_bit(index)
+                    or self.guards[Color.WHITE.value].get_bit(index) or self.guards[Color.BLACK.value].get_bit(index))
+
+    def is_piece_of_correct_color(self, pos : Position, color : Color) -> bool:
+        """
+        Should be called only on a cell with a piece on it.
+
+        Returns True if the cell at the given position is occupied  && by a piece of the given color.
+        """
+        index = pos.to_int()
+        return (self.queens[color.value].get_bit(index) or self.guards[color.value].get_bit(index))
+
+    def get_queen_position(self, color) -> Position:
+        """
+        Returns the position of the queen of the color passed as argument.
+
+        :param color: The color of the queen.
+        :type color: Color (to be implemented in the project)
+
+        :return: The position of the queen of the passed color.
+        :rtype: class:`agon_project.model.Moves.Position.Position`
+        """
+        queen_int_pos = self.queens[color.value].to_int_list()[0]
+        return Position(queen_int_pos // COLS, queen_int_pos % COLS)
+
+    def get_guards_positions(self, color) -> list[Position]:
+        """
+        Returns a list of the positions of every guard of the color passed as argument.
+
+        :param color: The color of the guards.
+        :type color: Color (to be implemented in the project)
+
+        :return: The list of all positions of the guards of the passed color.
+        :rtype: list[ class:`agon_project.model.Moves.Position.Position` ]
+        """
+        guards = []
+        for guard_int_pos in self.guards[color.value].to_int_list():
+            guards.append(Position(guard_int_pos // COLS, guard_int_pos % COLS))
+        return guards
+
+    def get_captured_pieces_positions(self, color) -> list[Position]:
+        """
+        Returns a list of the positions of all captured pieces of the color passed as argument.
+        A captured piece is a piece surrounded in two opposite directions by pieces of the
+        opposite player.
+
+        :param color: The wanted color of the queen.
+        :type color: Color (to be implemented in the project)
+
+        :return: The list of all positions of the guards of the passed color.
+        :rtype: list[ class:`agon_project.model.Moves.Position.Position` ]
+        """
+        bits_player = self.queens[color.value].or_op(self.guards[color.value])
+        bits_opponent = (self.queens[color.opposite().value]
+                         .or_op(self.guards[color.opposite().value]))
+        captured_pieces = []
+
+        for direction, direction_opposite in [(Direction.EAST, Direction.WEST),
+                                  (Direction.NORTHWEST, Direction.SOUTHEAST),
+                                  (Direction.NORTHEAST, Direction.SOUTHWEST)]:
+            captured_pieces.extend(
+                # Squares capturable by opponent
+                bits_opponent.shift_direction(direction)
+                .and_op(bits_opponent.shift_direction(direction_opposite))
+                # Player pieces on squares capturable by opponent
+                .and_op(bits_player).to_int_list()
+            )
+
+        captured_pieces_position = []
+        for piece_pos in captured_pieces:
+            captured_pieces_position.append(Position(piece_pos // COLS, piece_pos % COLS))
+
+        return captured_pieces_position
+
+
+    def get_controlled_cells_positions(self, color) -> list[Position]:
+        """
+        Returns a list of all cells controlled by the player passed as argument.
+        A controlled cell is a cell surrounded on two opposite sides by the player's pieces.
+        A piece can not control a square if it is captured or has an enemy piece on the opposite
+        side of that square. In the latter case, the ally piece may still control another
+        neighbouring square.
+
+        :param color: The wanted color of the queen.
+        :type color: Color (to be implemented in the project)
+
+        :return: The list of all positions of the guards of the passed color.
+        :rtype: list[ class:`agon_project.model.Moves.Position.Position` ]
+        """
+        bits_player = self.queens[color.value].or_op(self.guards[color.value])
+        bits_opponent = (self.queens[color.opposite().value]
+                         .or_op(self.guards[color.opposite().value]))
+        player_captured_pieces = list(map(Position.to_int,
+                                          self.get_captured_pieces_positions(color)))
+        opponent_captured_pieces = list(map(Position.to_int,
+                                            self.get_captured_pieces_positions(color.opposite())))
+        bits_player_uncaptured = bits_player.xor_op(Bitboard(player_captured_pieces))
+        bits_opponent_uncaptured = bits_opponent.xor_op(Bitboard(opponent_captured_pieces))
+        controlled_squares = []
+
+        for direction, direction_opposite in [(Direction.EAST, Direction.WEST),
+                                  (Direction.NORTHWEST, Direction.SOUTHEAST),
+                                  (Direction.NORTHEAST, Direction.SOUTHWEST)]:
+            # Player pieces without enemy piece that threaten capture in direction
+            bits_player_can_control_direction = bits_player_uncaptured.xor_op(
+                bits_player_uncaptured.and_op(bits_opponent_uncaptured.shift_direction(direction))
+            )
+            # Player pieces without enemy piece that threaten capture in opposite_direction
+            bits_player_can_control_direction_opposite = bits_player_uncaptured.xor_op(
+                bits_player_uncaptured.and_op(bits_opponent_uncaptured
+                                              .shift_direction(direction_opposite))
+            )
+            # Squares with player not-threatened player pieces on each side
+            controlled_squares.extend(bits_player_can_control_direction.shift_direction(direction)
+                                      .and_op(bits_player_can_control_direction_opposite
+                                              .shift_direction(direction_opposite))
+                                      .to_int_list())
+
+        controlled_squares_position = []
+        for square_pos in controlled_squares:
+            controlled_squares_position.append(Position(square_pos // COLS, square_pos % COLS))
+
+        return controlled_squares_position
+
+    @staticmethod
+    def distance_from_center(pos : Position) -> int:
+        """
+        Returns the distance between the current cell and the center of the board.
+        The distance is defined as the minimum number of moves that have to be played
+        to reach the center of the board from the current cell.
+
+        :param pos: The position of the source cell.
+        :type pos: class:`agon_project.model.Moves.Position.Position`
+
+        :raises ValueError: The position passed as argument is outside of the board.
+
+        :return: The distance between the cell passed as argument and the center of the board.
+        :rtype: int
+        """
+        if not 0 <= pos.get_col() < COLS or not 0 <= pos.get_row() < COLS:
+            raise ValueError("Position out of bound")
+        source_row = pos.get_row()
+        source_col = pos.get_col()
+        center_row = 5
+        center_col = 5
+
+        # Source is on the upper-left or bottom-right quadrant of the board
+        if ((source_row < center_row and source_col < center_col)
+            or (source_row > center_row and source_col > center_col)):
+            # The distance is Chebychev distance
+            distance = max(abs(source_row - center_row),
+                           abs(source_col - center_col))
+        else:
+            # The distance is Manhattan distance
+            distance = abs(source_row - center_row) + abs(source_col - center_col)
+
+        return distance
+
+    def move_piece(self, start : Position, end : Position, player) -> None:
+        """
+        Apply a move to the bitboards.
+        This method assumes the move has already been validated by the game model :
+        the position given is on a piece and the destination is legal.
+
+        :param start: The start position of the move.
+        :type start: class:`agon_project.model.Moves.Position.Position`
+        :param end: The end position of the move.
+        :type end: class:`agon_project.model.Moves.Position.Position`
+        :param color: The color of the player making the move.
+        :type color: Color (to be implemented in the project)
+        """
+        start_index = start.to_int()
+        end_index = end.to_int()
+
+        # Determine if the move is on the queen or a guard
+        if start_index in self.queens[player.value].to_int_list():
+            self.queens[player.value].clear_bit(start_index)
+            self.queens[player.value].set_bit(end_index)
+        else:
+            self.guards[player.value].clear_bit(start_index)
+            self.guards[player.value].set_bit(end_index)
+
+    def is_wall(self, pos : Position) -> bool:
+        """
+        Returns True if the coordinate at the given position is not on a playable cell.
+        """
+        return pos.to_int() in UNPLAYABLE_CELLS
+    
+    def get_piece_at(self, pos : Position) -> str:
+        """
+        Assumes the given position is in bounds of the playable cells.
+        Returns the piece at the given position.
+        """
+        index = pos.to_int()
+        if self.queens[Color.WHITE.value].get_bit(index):
+            return "Q"
+        if self.queens[Color.BLACK.value].get_bit(index):
+            return "q"
+        if self.guards[Color.WHITE.value].get_bit(index):
+            return "X"
+        if self.guards[Color.BLACK.value].get_bit(index):
+            return "O"
+        return "_"

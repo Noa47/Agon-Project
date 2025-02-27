@@ -1,0 +1,648 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+
+    <title>Tests for Bitboard &#8212; agon-1  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/classic.css" />
+    
+    <script data-url_root="../../../" id="documentation_options" src="../../../_static/documentation_options.js"></script>
+    <script src="../../../_static/jquery.js"></script>
+    <script src="../../../_static/underscore.js"></script>
+    <script src="../../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+    <script src="../../../_static/doctools.js"></script>
+    <script src="../../../_static/sphinx_highlight.js"></script>
+    
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="prev" title="Bitboard" href="../../model/bitboard.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../../../py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="../../model/bitboard.html" title="Bitboard"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../../index.html">agon-1  documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../../model/model.html" >Model</a> &#187;</li>
+          <li class="nav-item nav-item-2"><a href="../../model/bitboard.html" accesskey="U">Bitboard</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Tests for Bitboard</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="module-tests.model.test_bitboard">
+<span id="tests-for-bitboard"></span><h1>Tests for Bitboard<a class="headerlink" href="#module-tests.model.test_bitboard" title="Permalink to this heading"></a></h1>
+<p>A test case to check the agon_project.model.bitboard module</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardAndOp">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_bitboard.</span></span><span class="sig-name descname"><span class="pre">TestBitboardAndOp</span></span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardAndOp" title="Permalink to this definition"></a></dt>
+<dd><p>Test class for the and_op method of the Bitboard class.
+This method is defined for two valid bitboards.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardAndOp.test_bitboard_and_op_invalid">
+<span class="sig-name descname"><span class="pre">test_bitboard_and_op_invalid</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardAndOp.test_bitboard_and_op_invalid" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if using the and operation using a non-bitboard argument fails.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardAndOp.test_bitboard_and_op_multiple_bitboards">
+<span class="sig-name descname"><span class="pre">test_bitboard_and_op_multiple_bitboards</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardAndOp.test_bitboard_and_op_multiple_bitboards" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if using chaining and operations on three arbitrary bitboards works as expected.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardClearBit">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_bitboard.</span></span><span class="sig-name descname"><span class="pre">TestBitboardClearBit</span></span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardClearBit" title="Permalink to this definition"></a></dt>
+<dd><p>Test class for the clear_bit method of the Bitboard class
+This method valid function domain is [[0, 121]]</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardClearBit.test_clear_bit">
+<span class="sig-name descname"><span class="pre">test_clear_bit</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardClearBit.test_clear_bit" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if clearing a bit yields the expected result</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardClearBit.test_clear_bit_already_clear">
+<span class="sig-name descname"><span class="pre">test_clear_bit_already_clear</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardClearBit.test_clear_bit_already_clear" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if clearing a bit already on yields the expected result</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardClearBit.test_clear_bit_invalid_negative">
+<span class="sig-name descname"><span class="pre">test_clear_bit_invalid_negative</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardClearBit.test_clear_bit_invalid_negative" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if trying to clear a negative bit raises an exception</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardClearBit.test_clear_bit_invalid_number">
+<span class="sig-name descname"><span class="pre">test_clear_bit_invalid_number</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardClearBit.test_clear_bit_invalid_number" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if trying to clear a bit using a float instead of an integer raises an exception</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardClearBit.test_clear_bit_invalid_positive">
+<span class="sig-name descname"><span class="pre">test_clear_bit_invalid_positive</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardClearBit.test_clear_bit_invalid_positive" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if trying to clear a bit beyond the upper bound raises an exception</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardClearBit.test_clear_bit_max_valid">
+<span class="sig-name descname"><span class="pre">test_clear_bit_max_valid</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardClearBit.test_clear_bit_max_valid" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if clearing the maximum bit allowed by the function yields the expected result</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardClearBit.test_clear_bit_multiple_clears">
+<span class="sig-name descname"><span class="pre">test_clear_bit_multiple_clears</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardClearBit.test_clear_bit_multiple_clears" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if clearing multiple bits on the same bitboard yields the expected result</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardConstructor">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_bitboard.</span></span><span class="sig-name descname"><span class="pre">TestBitboardConstructor</span></span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardConstructor" title="Permalink to this definition"></a></dt>
+<dd><p>Test class for the constructor of the Bitboard class.
+This method’s valid function domain is [[0, 2^121]], or an array of integers between [[0, 121]].</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardConstructor.test_constructor">
+<span class="sig-name descname"><span class="pre">test_constructor</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardConstructor.test_constructor" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if initializing a bitboard using an array sets its bits correctly.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardConstructor.test_constructor_empty">
+<span class="sig-name descname"><span class="pre">test_constructor_empty</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardConstructor.test_constructor_empty" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if initializing a bitboard without using arguments creates an empty bitboard.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardConstructor.test_constructor_invalid_argument">
+<span class="sig-name descname"><span class="pre">test_constructor_invalid_argument</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardConstructor.test_constructor_invalid_argument" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if using the constructor with an array containing a non-integer argument fails.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardConstructor.test_constructor_invalid_negative">
+<span class="sig-name descname"><span class="pre">test_constructor_invalid_negative</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardConstructor.test_constructor_invalid_negative" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if using the constructor with a negative argument fails.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardConstructor.test_constructor_invalid_positive">
+<span class="sig-name descname"><span class="pre">test_constructor_invalid_positive</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardConstructor.test_constructor_invalid_positive" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if using the constructor with an argument beyond MAX fails.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardConstructor.test_constructor_new_vs_old">
+<span class="sig-name descname"><span class="pre">test_constructor_new_vs_old</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardConstructor.test_constructor_new_vs_old" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if bitboards initialized through the old constructor
+and the new constructors are equal.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardDilationAllDirections">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_bitboard.</span></span><span class="sig-name descname"><span class="pre">TestBitboardDilationAllDirections</span></span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardDilationAllDirections" title="Permalink to this definition"></a></dt>
+<dd><p>Test class for the dilation_all method of the Bitboard class.
+This method is defined for a valid bitboard.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardDilationAllDirections.test_bitboard_dilation_all">
+<span class="sig-name descname"><span class="pre">test_bitboard_dilation_all</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardDilationAllDirections.test_bitboard_dilation_all" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if using the dilation on a bitboard where the 
+only on-bit is at index 1 works as expected.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardDilationAllDirections.test_bitboard_dilation_all_center">
+<span class="sig-name descname"><span class="pre">test_bitboard_dilation_all_center</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardDilationAllDirections.test_bitboard_dilation_all_center" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if using the dilation on a bitboard where the
+only on-bit is at index 60 (board center) works as expected.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardDilationAllDirections.test_bitboard_dilation_all_empty_bitboard">
+<span class="sig-name descname"><span class="pre">test_bitboard_dilation_all_empty_bitboard</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardDilationAllDirections.test_bitboard_dilation_all_empty_bitboard" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if using the dilation on an empty bitboard does not change it.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardGetBit">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_bitboard.</span></span><span class="sig-name descname"><span class="pre">TestBitboardGetBit</span></span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardGetBit" title="Permalink to this definition"></a></dt>
+<dd><p>Test class for the get_bit method of the Bitboard class.
+This method valid function domain is [[0, 121]]</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardGetBit.test_get_bit">
+<span class="sig-name descname"><span class="pre">test_get_bit</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardGetBit.test_get_bit" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if using the get bit method on an on-bit works</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardGetBit.test_get_bit_invalid_negative">
+<span class="sig-name descname"><span class="pre">test_get_bit_invalid_negative</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardGetBit.test_get_bit_invalid_negative" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if using the get bit method with a negative argument fails.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardGetBit.test_get_bit_invalid_number">
+<span class="sig-name descname"><span class="pre">test_get_bit_invalid_number</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardGetBit.test_get_bit_invalid_number" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if using the get bit method with a non-integer argument fails.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardGetBit.test_get_bit_invalid_positive">
+<span class="sig-name descname"><span class="pre">test_get_bit_invalid_positive</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardGetBit.test_get_bit_invalid_positive" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if using the get bit method with a positive argument beyond MAX fails.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardGetBit.test_get_bit_off_values">
+<span class="sig-name descname"><span class="pre">test_get_bit_off_values</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardGetBit.test_get_bit_off_values" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if using the get bit method on all bits of a bitboard where all bits
+are off works</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardLshiftOp">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_bitboard.</span></span><span class="sig-name descname"><span class="pre">TestBitboardLshiftOp</span></span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardLshiftOp" title="Permalink to this definition"></a></dt>
+<dd><p>Test class for the lshift_op method of the Bitboard class.
+This method valid function domain is [[0, +infinite[[</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardLshiftOp.test_bitboard_lshift_op_empty_bitboard">
+<span class="sig-name descname"><span class="pre">test_bitboard_lshift_op_empty_bitboard</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardLshiftOp.test_bitboard_lshift_op_empty_bitboard" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if using the lshift operation once on an empty bitboard works as expected.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardLshiftOp.test_bitboard_lshift_op_negative">
+<span class="sig-name descname"><span class="pre">test_bitboard_lshift_op_negative</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardLshiftOp.test_bitboard_lshift_op_negative" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if using a negative number as the argument fails.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardLshiftOp.test_bitboard_lshift_op_number">
+<span class="sig-name descname"><span class="pre">test_bitboard_lshift_op_number</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardLshiftOp.test_bitboard_lshift_op_number" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if using a non-integer value as the argument fails.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardLshiftOp.test_bitboard_lshift_op_one">
+<span class="sig-name descname"><span class="pre">test_bitboard_lshift_op_one</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardLshiftOp.test_bitboard_lshift_op_one" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if using the lshift operation once on a bitboard with a single
+bit set works as expected.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardLshiftOp.test_bitboard_lshift_op_truncate_above_max">
+<span class="sig-name descname"><span class="pre">test_bitboard_lshift_op_truncate_above_max</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardLshiftOp.test_bitboard_lshift_op_truncate_above_max" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if using the lshift operation on a non-empty bitboard truncates values
+that would go over the maximum allowed.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardLshiftOp.test_bitboard_lshift_op_twenty">
+<span class="sig-name descname"><span class="pre">test_bitboard_lshift_op_twenty</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardLshiftOp.test_bitboard_lshift_op_twenty" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if using the lshift operation 20 times on a bitboard with a single
+bit set works as expected.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardNotOp">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_bitboard.</span></span><span class="sig-name descname"><span class="pre">TestBitboardNotOp</span></span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardNotOp" title="Permalink to this definition"></a></dt>
+<dd><p>Test class for the not_op method of the Bitboard class.
+This method is defined for a valid bitboard.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardNotOp.test_bitboard_not_op">
+<span class="sig-name descname"><span class="pre">test_bitboard_not_op</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardNotOp.test_bitboard_not_op" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if using the not operation on an arbitrary bitboard.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardNotOp.test_bitboard_not_op_empty_bitboard">
+<span class="sig-name descname"><span class="pre">test_bitboard_not_op_empty_bitboard</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardNotOp.test_bitboard_not_op_empty_bitboard" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if using the not operation on an empty bitboard turns every off-bits
+to on-bits.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardNotOp.test_bitboard_not_op_twice">
+<span class="sig-name descname"><span class="pre">test_bitboard_not_op_twice</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardNotOp.test_bitboard_not_op_twice" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if using the not operation twice in a row on an arbitrary bitboard
+reverts back to the original state.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardOrOp">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_bitboard.</span></span><span class="sig-name descname"><span class="pre">TestBitboardOrOp</span></span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardOrOp" title="Permalink to this definition"></a></dt>
+<dd><p>Test class for the or_op method of the Bitboard class.
+This method is defined for two valid bitboards.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardOrOp.test_bitboard_or_op">
+<span class="sig-name descname"><span class="pre">test_bitboard_or_op</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardOrOp.test_bitboard_or_op" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if using the or operation on two arbitrary bitboard works as expected.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardOrOp.test_bitboard_or_op_bitboard_on_empty_bitboard">
+<span class="sig-name descname"><span class="pre">test_bitboard_or_op_bitboard_on_empty_bitboard</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardOrOp.test_bitboard_or_op_bitboard_on_empty_bitboard" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if using the xor operation from an arbitrary bitboard using an empty bitboard
+works as expected.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardOrOp.test_bitboard_or_op_empty_bitboard_on_bitboard">
+<span class="sig-name descname"><span class="pre">test_bitboard_or_op_empty_bitboard_on_bitboard</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardOrOp.test_bitboard_or_op_empty_bitboard_on_bitboard" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if using the xor operation from an empty bitboard using an arbitrary bitboard
+works as expected.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardOrOp.test_bitboard_or_op_empty_union">
+<span class="sig-name descname"><span class="pre">test_bitboard_or_op_empty_union</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardOrOp.test_bitboard_or_op_empty_union" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if using the or operation on two disjoint arbitrary bitboard
+turns it into an empty bitboard.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardOrOp.test_bitboard_or_op_invalid">
+<span class="sig-name descname"><span class="pre">test_bitboard_or_op_invalid</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardOrOp.test_bitboard_or_op_invalid" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if using the or operation using a non-bitboard argument fails.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardRshiftOp">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_bitboard.</span></span><span class="sig-name descname"><span class="pre">TestBitboardRshiftOp</span></span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardRshiftOp" title="Permalink to this definition"></a></dt>
+<dd><p>Test class for the rshift_op method of the Bitboard class.
+This method valid function domain is [[0, +infinite[[</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardRshiftOp.test_bitboard_rshift_op_empty_bitboard">
+<span class="sig-name descname"><span class="pre">test_bitboard_rshift_op_empty_bitboard</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardRshiftOp.test_bitboard_rshift_op_empty_bitboard" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if using the rshift operation on an empty bitboard works as expected.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardRshiftOp.test_bitboard_rshift_op_negative">
+<span class="sig-name descname"><span class="pre">test_bitboard_rshift_op_negative</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardRshiftOp.test_bitboard_rshift_op_negative" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if using a negative number as the argument fails.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardRshiftOp.test_bitboard_rshift_op_number">
+<span class="sig-name descname"><span class="pre">test_bitboard_rshift_op_number</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardRshiftOp.test_bitboard_rshift_op_number" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if using a non-integer value as the argument fails.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardRshiftOp.test_bitboard_rshift_op_one">
+<span class="sig-name descname"><span class="pre">test_bitboard_rshift_op_one</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardRshiftOp.test_bitboard_rshift_op_one" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if using the rshift operation once on a bitboard with a single
+bit set works as expected.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardRshiftOp.test_bitboard_rshift_op_truncate_below_min">
+<span class="sig-name descname"><span class="pre">test_bitboard_rshift_op_truncate_below_min</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardRshiftOp.test_bitboard_rshift_op_truncate_below_min" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if using the rshift operation on a non-empty bitboard truncates values
+that would go below 0.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardRshiftOp.test_bitboard_rshift_op_twenty">
+<span class="sig-name descname"><span class="pre">test_bitboard_rshift_op_twenty</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardRshiftOp.test_bitboard_rshift_op_twenty" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if using the rshift operation 20 times on a bitboard with a single
+bit set works as expected.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardSetBit">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_bitboard.</span></span><span class="sig-name descname"><span class="pre">TestBitboardSetBit</span></span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardSetBit" title="Permalink to this definition"></a></dt>
+<dd><p>Test class for the set_bit method of the Bitboard class.
+This method’s valid function domain is [[0, 121]]</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardSetBit.test_set_bit">
+<span class="sig-name descname"><span class="pre">test_set_bit</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardSetBit.test_set_bit" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if setting a bit yields the expected result</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardSetBit.test_set_bit_already_set">
+<span class="sig-name descname"><span class="pre">test_set_bit_already_set</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardSetBit.test_set_bit_already_set" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if setting a bit already on yields the expected result</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardSetBit.test_set_bit_invalid_negative">
+<span class="sig-name descname"><span class="pre">test_set_bit_invalid_negative</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardSetBit.test_set_bit_invalid_negative" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if trying to set a negative bit raises an exception</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardSetBit.test_set_bit_invalid_number">
+<span class="sig-name descname"><span class="pre">test_set_bit_invalid_number</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardSetBit.test_set_bit_invalid_number" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if trying to set a bit using a float instead of an integer raises an exception</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardSetBit.test_set_bit_invalid_positive">
+<span class="sig-name descname"><span class="pre">test_set_bit_invalid_positive</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardSetBit.test_set_bit_invalid_positive" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if trying to set a bit beyond the upper bound raises an exception</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardSetBit.test_set_bit_max_valid">
+<span class="sig-name descname"><span class="pre">test_set_bit_max_valid</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardSetBit.test_set_bit_max_valid" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if setting the maximum bit allowed by the function yields the expected result</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardSetBit.test_set_bit_multiple_sets">
+<span class="sig-name descname"><span class="pre">test_set_bit_multiple_sets</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardSetBit.test_set_bit_multiple_sets" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if setting multiple bits on the same bitboard yields the expected result</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardToIntList">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_bitboard.</span></span><span class="sig-name descname"><span class="pre">TestBitboardToIntList</span></span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardToIntList" title="Permalink to this definition"></a></dt>
+<dd><p>Test class for the to_int method of the Bitboard class.
+This method is defined for a valid bitboard.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardToIntList.test_bitboard_to_int_list">
+<span class="sig-name descname"><span class="pre">test_bitboard_to_int_list</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardToIntList.test_bitboard_to_int_list" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if the integer array returned by the function is correct.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardXorOp">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_bitboard.</span></span><span class="sig-name descname"><span class="pre">TestBitboardXorOp</span></span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardXorOp" title="Permalink to this definition"></a></dt>
+<dd><p>Test class for the xor_op method of the Bitboard class.
+This method is defined for two valid bitboards.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardXorOp.test_bitboard_xor_op">
+<span class="sig-name descname"><span class="pre">test_bitboard_xor_op</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardXorOp.test_bitboard_xor_op" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if using the xor operation on two arbitrary bitboard works as expected.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardXorOp.test_bitboard_xor_op_bitboard_on_empty_bitboard">
+<span class="sig-name descname"><span class="pre">test_bitboard_xor_op_bitboard_on_empty_bitboard</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardXorOp.test_bitboard_xor_op_bitboard_on_empty_bitboard" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if using the xor operation from an arbitrary bitboard using an empty bitboard
+works as expected.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardXorOp.test_bitboard_xor_op_empty_bitboard_on_bitboard">
+<span class="sig-name descname"><span class="pre">test_bitboard_xor_op_empty_bitboard_on_bitboard</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardXorOp.test_bitboard_xor_op_empty_bitboard_on_bitboard" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if using the xor operation from an empty bitboard using an arbitrary bitboard
+works as expected.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardXorOp.test_bitboard_xor_op_empty_exclusive_union">
+<span class="sig-name descname"><span class="pre">test_bitboard_xor_op_empty_exclusive_union</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardXorOp.test_bitboard_xor_op_empty_exclusive_union" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if using the xor operation on an arbitrary bitboard and itself
+turns it into an empty bitboard.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_bitboard.TestBitboardXorOp.test_bitboard_xor_op_invalid">
+<span class="sig-name descname"><span class="pre">test_bitboard_xor_op_invalid</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_bitboard.TestBitboardXorOp.test_bitboard_xor_op_invalid" title="Permalink to this definition"></a></dt>
+<dd><p>Tests if using the xor operation using a non-bitboard argument fails.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+  <div>
+    <h3><a href="../../../index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">Tests for Bitboard</a><ul>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardAndOp"><code class="docutils literal notranslate"><span class="pre">TestBitboardAndOp</span></code></a><ul>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardAndOp.test_bitboard_and_op_invalid"><code class="docutils literal notranslate"><span class="pre">TestBitboardAndOp.test_bitboard_and_op_invalid()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardAndOp.test_bitboard_and_op_multiple_bitboards"><code class="docutils literal notranslate"><span class="pre">TestBitboardAndOp.test_bitboard_and_op_multiple_bitboards()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardClearBit"><code class="docutils literal notranslate"><span class="pre">TestBitboardClearBit</span></code></a><ul>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardClearBit.test_clear_bit"><code class="docutils literal notranslate"><span class="pre">TestBitboardClearBit.test_clear_bit()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardClearBit.test_clear_bit_already_clear"><code class="docutils literal notranslate"><span class="pre">TestBitboardClearBit.test_clear_bit_already_clear()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardClearBit.test_clear_bit_invalid_negative"><code class="docutils literal notranslate"><span class="pre">TestBitboardClearBit.test_clear_bit_invalid_negative()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardClearBit.test_clear_bit_invalid_number"><code class="docutils literal notranslate"><span class="pre">TestBitboardClearBit.test_clear_bit_invalid_number()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardClearBit.test_clear_bit_invalid_positive"><code class="docutils literal notranslate"><span class="pre">TestBitboardClearBit.test_clear_bit_invalid_positive()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardClearBit.test_clear_bit_max_valid"><code class="docutils literal notranslate"><span class="pre">TestBitboardClearBit.test_clear_bit_max_valid()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardClearBit.test_clear_bit_multiple_clears"><code class="docutils literal notranslate"><span class="pre">TestBitboardClearBit.test_clear_bit_multiple_clears()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardConstructor"><code class="docutils literal notranslate"><span class="pre">TestBitboardConstructor</span></code></a><ul>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardConstructor.test_constructor"><code class="docutils literal notranslate"><span class="pre">TestBitboardConstructor.test_constructor()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardConstructor.test_constructor_empty"><code class="docutils literal notranslate"><span class="pre">TestBitboardConstructor.test_constructor_empty()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardConstructor.test_constructor_invalid_argument"><code class="docutils literal notranslate"><span class="pre">TestBitboardConstructor.test_constructor_invalid_argument()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardConstructor.test_constructor_invalid_negative"><code class="docutils literal notranslate"><span class="pre">TestBitboardConstructor.test_constructor_invalid_negative()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardConstructor.test_constructor_invalid_positive"><code class="docutils literal notranslate"><span class="pre">TestBitboardConstructor.test_constructor_invalid_positive()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardConstructor.test_constructor_new_vs_old"><code class="docutils literal notranslate"><span class="pre">TestBitboardConstructor.test_constructor_new_vs_old()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardDilationAllDirections"><code class="docutils literal notranslate"><span class="pre">TestBitboardDilationAllDirections</span></code></a><ul>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardDilationAllDirections.test_bitboard_dilation_all"><code class="docutils literal notranslate"><span class="pre">TestBitboardDilationAllDirections.test_bitboard_dilation_all()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardDilationAllDirections.test_bitboard_dilation_all_center"><code class="docutils literal notranslate"><span class="pre">TestBitboardDilationAllDirections.test_bitboard_dilation_all_center()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardDilationAllDirections.test_bitboard_dilation_all_empty_bitboard"><code class="docutils literal notranslate"><span class="pre">TestBitboardDilationAllDirections.test_bitboard_dilation_all_empty_bitboard()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardGetBit"><code class="docutils literal notranslate"><span class="pre">TestBitboardGetBit</span></code></a><ul>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardGetBit.test_get_bit"><code class="docutils literal notranslate"><span class="pre">TestBitboardGetBit.test_get_bit()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardGetBit.test_get_bit_invalid_negative"><code class="docutils literal notranslate"><span class="pre">TestBitboardGetBit.test_get_bit_invalid_negative()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardGetBit.test_get_bit_invalid_number"><code class="docutils literal notranslate"><span class="pre">TestBitboardGetBit.test_get_bit_invalid_number()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardGetBit.test_get_bit_invalid_positive"><code class="docutils literal notranslate"><span class="pre">TestBitboardGetBit.test_get_bit_invalid_positive()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardGetBit.test_get_bit_off_values"><code class="docutils literal notranslate"><span class="pre">TestBitboardGetBit.test_get_bit_off_values()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardLshiftOp"><code class="docutils literal notranslate"><span class="pre">TestBitboardLshiftOp</span></code></a><ul>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardLshiftOp.test_bitboard_lshift_op_empty_bitboard"><code class="docutils literal notranslate"><span class="pre">TestBitboardLshiftOp.test_bitboard_lshift_op_empty_bitboard()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardLshiftOp.test_bitboard_lshift_op_negative"><code class="docutils literal notranslate"><span class="pre">TestBitboardLshiftOp.test_bitboard_lshift_op_negative()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardLshiftOp.test_bitboard_lshift_op_number"><code class="docutils literal notranslate"><span class="pre">TestBitboardLshiftOp.test_bitboard_lshift_op_number()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardLshiftOp.test_bitboard_lshift_op_one"><code class="docutils literal notranslate"><span class="pre">TestBitboardLshiftOp.test_bitboard_lshift_op_one()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardLshiftOp.test_bitboard_lshift_op_truncate_above_max"><code class="docutils literal notranslate"><span class="pre">TestBitboardLshiftOp.test_bitboard_lshift_op_truncate_above_max()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardLshiftOp.test_bitboard_lshift_op_twenty"><code class="docutils literal notranslate"><span class="pre">TestBitboardLshiftOp.test_bitboard_lshift_op_twenty()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardNotOp"><code class="docutils literal notranslate"><span class="pre">TestBitboardNotOp</span></code></a><ul>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardNotOp.test_bitboard_not_op"><code class="docutils literal notranslate"><span class="pre">TestBitboardNotOp.test_bitboard_not_op()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardNotOp.test_bitboard_not_op_empty_bitboard"><code class="docutils literal notranslate"><span class="pre">TestBitboardNotOp.test_bitboard_not_op_empty_bitboard()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardNotOp.test_bitboard_not_op_twice"><code class="docutils literal notranslate"><span class="pre">TestBitboardNotOp.test_bitboard_not_op_twice()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardOrOp"><code class="docutils literal notranslate"><span class="pre">TestBitboardOrOp</span></code></a><ul>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardOrOp.test_bitboard_or_op"><code class="docutils literal notranslate"><span class="pre">TestBitboardOrOp.test_bitboard_or_op()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardOrOp.test_bitboard_or_op_bitboard_on_empty_bitboard"><code class="docutils literal notranslate"><span class="pre">TestBitboardOrOp.test_bitboard_or_op_bitboard_on_empty_bitboard()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardOrOp.test_bitboard_or_op_empty_bitboard_on_bitboard"><code class="docutils literal notranslate"><span class="pre">TestBitboardOrOp.test_bitboard_or_op_empty_bitboard_on_bitboard()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardOrOp.test_bitboard_or_op_empty_union"><code class="docutils literal notranslate"><span class="pre">TestBitboardOrOp.test_bitboard_or_op_empty_union()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardOrOp.test_bitboard_or_op_invalid"><code class="docutils literal notranslate"><span class="pre">TestBitboardOrOp.test_bitboard_or_op_invalid()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardRshiftOp"><code class="docutils literal notranslate"><span class="pre">TestBitboardRshiftOp</span></code></a><ul>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardRshiftOp.test_bitboard_rshift_op_empty_bitboard"><code class="docutils literal notranslate"><span class="pre">TestBitboardRshiftOp.test_bitboard_rshift_op_empty_bitboard()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardRshiftOp.test_bitboard_rshift_op_negative"><code class="docutils literal notranslate"><span class="pre">TestBitboardRshiftOp.test_bitboard_rshift_op_negative()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardRshiftOp.test_bitboard_rshift_op_number"><code class="docutils literal notranslate"><span class="pre">TestBitboardRshiftOp.test_bitboard_rshift_op_number()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardRshiftOp.test_bitboard_rshift_op_one"><code class="docutils literal notranslate"><span class="pre">TestBitboardRshiftOp.test_bitboard_rshift_op_one()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardRshiftOp.test_bitboard_rshift_op_truncate_below_min"><code class="docutils literal notranslate"><span class="pre">TestBitboardRshiftOp.test_bitboard_rshift_op_truncate_below_min()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardRshiftOp.test_bitboard_rshift_op_twenty"><code class="docutils literal notranslate"><span class="pre">TestBitboardRshiftOp.test_bitboard_rshift_op_twenty()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardSetBit"><code class="docutils literal notranslate"><span class="pre">TestBitboardSetBit</span></code></a><ul>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardSetBit.test_set_bit"><code class="docutils literal notranslate"><span class="pre">TestBitboardSetBit.test_set_bit()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardSetBit.test_set_bit_already_set"><code class="docutils literal notranslate"><span class="pre">TestBitboardSetBit.test_set_bit_already_set()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardSetBit.test_set_bit_invalid_negative"><code class="docutils literal notranslate"><span class="pre">TestBitboardSetBit.test_set_bit_invalid_negative()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardSetBit.test_set_bit_invalid_number"><code class="docutils literal notranslate"><span class="pre">TestBitboardSetBit.test_set_bit_invalid_number()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardSetBit.test_set_bit_invalid_positive"><code class="docutils literal notranslate"><span class="pre">TestBitboardSetBit.test_set_bit_invalid_positive()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardSetBit.test_set_bit_max_valid"><code class="docutils literal notranslate"><span class="pre">TestBitboardSetBit.test_set_bit_max_valid()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardSetBit.test_set_bit_multiple_sets"><code class="docutils literal notranslate"><span class="pre">TestBitboardSetBit.test_set_bit_multiple_sets()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardToIntList"><code class="docutils literal notranslate"><span class="pre">TestBitboardToIntList</span></code></a><ul>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardToIntList.test_bitboard_to_int_list"><code class="docutils literal notranslate"><span class="pre">TestBitboardToIntList.test_bitboard_to_int_list()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardXorOp"><code class="docutils literal notranslate"><span class="pre">TestBitboardXorOp</span></code></a><ul>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardXorOp.test_bitboard_xor_op"><code class="docutils literal notranslate"><span class="pre">TestBitboardXorOp.test_bitboard_xor_op()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardXorOp.test_bitboard_xor_op_bitboard_on_empty_bitboard"><code class="docutils literal notranslate"><span class="pre">TestBitboardXorOp.test_bitboard_xor_op_bitboard_on_empty_bitboard()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardXorOp.test_bitboard_xor_op_empty_bitboard_on_bitboard"><code class="docutils literal notranslate"><span class="pre">TestBitboardXorOp.test_bitboard_xor_op_empty_bitboard_on_bitboard()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardXorOp.test_bitboard_xor_op_empty_exclusive_union"><code class="docutils literal notranslate"><span class="pre">TestBitboardXorOp.test_bitboard_xor_op_empty_exclusive_union()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_bitboard.TestBitboardXorOp.test_bitboard_xor_op_invalid"><code class="docutils literal notranslate"><span class="pre">TestBitboardXorOp.test_bitboard_xor_op_invalid()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="../../model/bitboard.html"
+                          title="previous chapter">Bitboard</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../../../_sources/rst_files/tests/model/bitboard_tests.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../../../py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="../../model/bitboard.html" title="Bitboard"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../../index.html">agon-1  documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../../model/model.html" >Model</a> &#187;</li>
+          <li class="nav-item nav-item-2"><a href="../../model/bitboard.html" >Bitboard</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Tests for Bitboard</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, PARIS Noa, MOLZA Jeremy, LY Duc Huy, CAPEL Maxime, KADIONIK Sacha.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 5.3.0.
+    </div>
+  </body>
+</html>

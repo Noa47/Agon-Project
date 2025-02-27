@@ -1,0 +1,8 @@
+__pycache__
+.venv
+.pytest_cache
+build*
+*coverage
+.idea/*
+.vscode/*
+*.egg-info/
