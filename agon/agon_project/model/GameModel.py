@@ -93,6 +93,7 @@ class GameModel:
         """
         Returns the string representation of the board
         A string of length 121 with the following characters:
+        
             - 'Q' for the white queen
             - 'q' for the black queen
             - 'X' for the white guards
@@ -112,3 +113,12 @@ class GameModel:
                 else:
                     board_string += self.board.get_piece_at(pos)
         return board_string
+
+pos1 = Position(0,3)
+pos2 = Position(0,0)
+model = GameModel(Board(pos1, pos2))
+board_as_string = model.get_board()
+print(board_as_string)
+print(board_as_string.index('Q'))
+print(board_as_string.index('q'))
+print(len(board_as_string))
