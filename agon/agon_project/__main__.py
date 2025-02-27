@@ -1,7 +1,9 @@
 import argparse
 
 from agon_project import __version__
-from agon_project.vue.view_cli import CliTest
+from agon_project.vue.view_cli import CliTest, AgonCLI
+from agon_project.controller.game_controller import GameController
+from agon_project.model.GameModel import make_default_model
 
 class Agon:
     
@@ -40,8 +42,7 @@ class Agon:
             print(f"Save file: {args.save_file}")
         if args.verbose:
             print("Verbose mode enabled")
-        if args.debug:
-            print("Debug mode enabled")
+    
 
     def run(self):
         args = self.parser.parse_args()
@@ -52,3 +53,11 @@ def main():
     agon = Agon()
     agon.run()
     CliTest()
+
+def test_game():
+    model = make_default_model()
+    view = AgonCLI(6) # why did you put 6 in the test
+    controller = GameController(model, view)
+    controller.start_game()
+
+test_game()

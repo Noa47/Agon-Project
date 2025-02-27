@@ -10,7 +10,7 @@ class AgonCLI():
     def get_board_size(self):
         return self.board_size
     
-    def get_user_move(self, player) -> str:
+    def get_user_move(self) -> str:
         """
         Gets the move in ABA-pro notation and returns the string
         Example :   c4 d5 ; b4 b5
@@ -22,8 +22,8 @@ class AgonCLI():
             - else return an error with the "syntax error" message
         The legality of the move will be checked in the model
         """ 
-        move = input(player+" enter a valid move (e.g., 'a2 b3'): ")
-        if self.validate_move(move.toLower()):
+        move = input("enter a valid move (e.g., 'a2 b3'): ")
+        if self.validate_move(move.lower()):
             return move
         else:
             print("Syntax error")

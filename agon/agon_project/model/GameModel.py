@@ -113,3 +113,14 @@ class GameModel:
                 else:
                     board_string += self.board.get_piece_at(pos)
         return board_string
+
+def make_default_model() -> GameModel:
+    list_white_guards = []
+    list_black_guards = []
+    for i in WHITE_GUARDS:
+        list_white_guards.append(Position.from_int(i))
+    for i in BLACK_GUARDS:
+        list_black_guards.append(Position.from_int(i))
+    board = Board(Position.from_int(WHITE_QUEEN), Position.from_int(BLACK_QUEEN), list_white_guards, list_black_guards)
+    model = GameModel(board)
+    return model

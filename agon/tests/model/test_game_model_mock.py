@@ -1,6 +1,6 @@
 import pytest
 from unittest.mock import Mock, patch
-from agon_project.model.game_model import GameModel
+from agon.agon_project.model.GameModel import GameModel
 from agon_project.model.color import Color
 from agon_project.model.moves.move import Move
 from agon_project.model.board import Board

@@ -1,4 +1,4 @@
-from agon_project.model.game_model import GameModel
+from agon_project.model.GameModel import GameModel
 from agon_project.vue.view_cli import AgonCLI
 
 class GameController:
@@ -17,4 +17,3 @@ class GameController:
                 self.game_view.display_message("Invalid move. Please try again.")
         self.game_view.display_board(self.game_model.get_board())
         self.game_view.display_message("Game over!")
-
