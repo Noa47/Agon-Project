@@ -1,21 +1,10 @@
 """Test module for the agon_project.model.board module"""
-
-from enum import Enum
 import pytest
 
-from agon_project.model.Board import Board
-from agon_project.model.Moves.Position import Position
-from agon_project.model.Constants import UNPLAYABLE_CELLS, PLAYABLE_CELLS
-from agon_project.model.Constants import MAX
-# Remove then import
-class Color(Enum):
-    WHITE = 0
-    BLACK = 1
-
-    def opposite(self):
-        if self == Color.WHITE:
-            return Color.BLACK
-        return Color.WHITE
+from agon_project.model.board import Board
+from agon_project.model.moves.position import Position
+from agon_project.model.constants import UNPLAYABLE_CELLS, PLAYABLE_CELLS, MAX
+from agon_project.model.color import Color
 
 class TestBoardConstructor:
     """Test class for the constructor of the Board class."""

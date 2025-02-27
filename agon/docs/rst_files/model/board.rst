@@ -1,7 +1,7 @@
 Board
 ===========
 
-.. automodule:: agon_project.model.Board
+.. automodule:: agon_project.model.board
     :members:
 
 

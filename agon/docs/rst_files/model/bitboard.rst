@@ -1,7 +1,7 @@
 Bitboard
 ===========
 
-.. automodule:: agon_project.model.Bitboard
+.. automodule:: agon_project.model.bitboard
     :members:
 
 

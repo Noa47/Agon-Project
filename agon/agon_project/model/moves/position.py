@@ -1,4 +1,4 @@
-from agon_project.model.Constants import COLS, MIN, MAX
+from agon_project.model.constants import COLS, MIN, MAX
 
 class Position:
     def __init__(self, _row : int, _col : int):
