@@ -36,7 +36,7 @@ Agon est un jeu de stratégie au tour par tour pour deux joueurs, où chaque jou
 
 ### Prérequis
 
-- Python 3.8+
+- Python 3.12+
 - pip
 
 ### Instructions
@@ -49,9 +49,8 @@ cd nom-du-projet
 
 2. Créer un environnement virtuel (recommandé) :
 ```bash
-python -m venv venv
-source venv/bin/activate  # Sur Linux/MacOS
-venv\Scripts\activate  # Sur Windows
+python -m venv .venv
+source .venv/bin/activate  # Sur Linux/MacOS
 ```
 
 3. Installer les dépendances :
@@ -72,7 +71,7 @@ La documentation sera générée dans le répertoire `_build/html/`.
 
 ## Utilisation 🖥️
 
-Lancer le projet
+Lancer le projet : 
 ```bash
 Agon
 ```
