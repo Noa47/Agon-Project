@@ -48,11 +48,11 @@
         <div class="bodywrapper">
           <div class="body" role="main">
             
-  <section id="module-agon_project.model.Board">
-<span id="board"></span><h1>Board<a class="headerlink" href="#module-agon_project.model.Board" title="Permalink to this heading"></a></h1>
+  <section id="module-agon_project.model.board">
+<span id="board"></span><h1>Board<a class="headerlink" href="#module-agon_project.model.board" title="Permalink to this heading"></a></h1>
 <dl class="py class">
-<dt class="sig sig-object py" id="agon_project.model.Board.Board">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">agon_project.model.Board.</span></span><span class="sig-name descname"><span class="pre">Board</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">white_queen_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">black_queen_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">white_guards_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">agon_project.model.Moves.Position.Position</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">black_guards_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">agon_project.model.Moves.Position.Position</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.model.Board.Board" title="Permalink to this definition"></a></dt>
+<dt class="sig sig-object py" id="agon_project.model.board.Board">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">agon_project.model.board.</span></span><span class="sig-name descname"><span class="pre">Board</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">white_queen_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">black_queen_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">white_guards_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">agon_project.model.moves.position.Position</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">black_guards_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">agon_project.model.moves.position.Position</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.model.board.Board" title="Permalink to this definition"></a></dt>
 <dd><p>An hexagonal board for the game Agon.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -72,8 +72,8 @@ Position duplicates between guards of the same color are ignored instead.</p></l
 </dd>
 </dl>
 <dl class="py method">
-<dt class="sig sig-object py" id="agon_project.model.Board.Board.distance_from_center">
-<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">distance_from_center</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Position</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#agon_project.model.Board.Board.distance_from_center" title="Permalink to this definition"></a></dt>
+<dt class="sig sig-object py" id="agon_project.model.board.Board.distance_from_center">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">distance_from_center</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Position</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#agon_project.model.board.Board.distance_from_center" title="Permalink to this definition"></a></dt>
 <dd><p>Returns the distance between the current cell and the center of the board.
 The distance is defined as the minimum number of moves that have to be played
 to reach the center of the board from the current cell.</p>
@@ -94,14 +94,14 @@ to reach the center of the board from the current cell.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="agon_project.model.Board.Board.get_captured_pieces_positions">
-<span class="sig-name descname"><span class="pre">get_captured_pieces_positions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">color</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">agon_project.model.Moves.Position.Position</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#agon_project.model.Board.Board.get_captured_pieces_positions" title="Permalink to this definition"></a></dt>
+<dt class="sig sig-object py" id="agon_project.model.board.Board.get_captured_pieces_positions">
+<span class="sig-name descname"><span class="pre">get_captured_pieces_positions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">color</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">agon_project.model.moves.position.Position</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#agon_project.model.board.Board.get_captured_pieces_positions" title="Permalink to this definition"></a></dt>
 <dd><p>Returns a list of the positions of all captured pieces of the color passed as argument.
 A captured piece is a piece surrounded in two opposite directions by pieces of the
 opposite player.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>color</strong> (<a class="reference internal" href="../tests/model/test_board.html#tests.model.test_board.Color" title="tests.model.test_board.Color"><em>Color</em></a><em> (</em><em>to be implemented in the project</em><em>)</em>) – The wanted color of the queen.</p>
+<dd class="field-odd"><p><strong>color</strong> (<em>Color</em><em> (</em><em>to be implemented in the project</em><em>)</em>) – The wanted color of the queen.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The list of all positions of the guards of the passed color.</p>
@@ -113,8 +113,8 @@ opposite player.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="agon_project.model.Board.Board.get_controlled_cells_positions">
-<span class="sig-name descname"><span class="pre">get_controlled_cells_positions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">color</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">agon_project.model.Moves.Position.Position</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#agon_project.model.Board.Board.get_controlled_cells_positions" title="Permalink to this definition"></a></dt>
+<dt class="sig sig-object py" id="agon_project.model.board.Board.get_controlled_cells_positions">
+<span class="sig-name descname"><span class="pre">get_controlled_cells_positions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">color</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">agon_project.model.moves.position.Position</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#agon_project.model.board.Board.get_controlled_cells_positions" title="Permalink to this definition"></a></dt>
 <dd><p>Returns a list of all cells controlled by the player passed as argument.
 A controlled cell is a cell surrounded on two opposite sides by the player’s pieces.
 A piece can not control a square if it is captured or has an enemy piece on the opposite
@@ -122,7 +122,7 @@ side of that square. In the latter case, the ally piece may still control anothe
 neighbouring square.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>color</strong> (<a class="reference internal" href="../tests/model/test_board.html#tests.model.test_board.Color" title="tests.model.test_board.Color"><em>Color</em></a><em> (</em><em>to be implemented in the project</em><em>)</em>) – The wanted color of the queen.</p>
+<dd class="field-odd"><p><strong>color</strong> (<em>Color</em><em> (</em><em>to be implemented in the project</em><em>)</em>) – The wanted color of the queen.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The list of all positions of the guards of the passed color.</p>
@@ -134,12 +134,12 @@ neighbouring square.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="agon_project.model.Board.Board.get_guards_positions">
-<span class="sig-name descname"><span class="pre">get_guards_positions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">color</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">agon_project.model.Moves.Position.Position</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#agon_project.model.Board.Board.get_guards_positions" title="Permalink to this definition"></a></dt>
+<dt class="sig sig-object py" id="agon_project.model.board.Board.get_guards_positions">
+<span class="sig-name descname"><span class="pre">get_guards_positions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">color</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">agon_project.model.moves.position.Position</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#agon_project.model.board.Board.get_guards_positions" title="Permalink to this definition"></a></dt>
 <dd><p>Returns a list of the positions of every guard of the color passed as argument.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>color</strong> (<a class="reference internal" href="../tests/model/test_board.html#tests.model.test_board.Color" title="tests.model.test_board.Color"><em>Color</em></a><em> (</em><em>to be implemented in the project</em><em>)</em>) – The color of the guards.</p>
+<dd class="field-odd"><p><strong>color</strong> (<em>Color</em><em> (</em><em>to be implemented in the project</em><em>)</em>) – The color of the guards.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The list of all positions of the guards of the passed color.</p>
@@ -151,12 +151,19 @@ neighbouring square.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="agon_project.model.Board.Board.get_queen_position">
-<span class="sig-name descname"><span class="pre">get_queen_position</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">color</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Position</span></span></span><a class="headerlink" href="#agon_project.model.Board.Board.get_queen_position" title="Permalink to this definition"></a></dt>
+<dt class="sig sig-object py" id="agon_project.model.board.Board.get_piece_at">
+<span class="sig-name descname"><span class="pre">get_piece_at</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Position</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#agon_project.model.board.Board.get_piece_at" title="Permalink to this definition"></a></dt>
+<dd><p>Assumes the given position is in bounds of the playable cells.
+Returns the piece at the given position.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.model.board.Board.get_queen_position">
+<span class="sig-name descname"><span class="pre">get_queen_position</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">color</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Position</span></span></span><a class="headerlink" href="#agon_project.model.board.Board.get_queen_position" title="Permalink to this definition"></a></dt>
 <dd><p>Returns the position of the queen of the color passed as argument.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>color</strong> (<a class="reference internal" href="../tests/model/test_board.html#tests.model.test_board.Color" title="tests.model.test_board.Color"><em>Color</em></a><em> (</em><em>to be implemented in the project</em><em>)</em>) – The color of the queen.</p>
+<dd class="field-odd"><p><strong>color</strong> (<em>Color</em><em> (</em><em>to be implemented in the project</em><em>)</em>) – The color of the queen.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The position of the queen of the passed color.</p>
@@ -168,8 +175,28 @@ neighbouring square.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="agon_project.model.Board.Board.move_piece">
-<span class="sig-name descname"><span class="pre">move_piece</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">player</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#agon_project.model.Board.Board.move_piece" title="Permalink to this definition"></a></dt>
+<dt class="sig sig-object py" id="agon_project.model.board.Board.is_cell_empty">
+<span class="sig-name descname"><span class="pre">is_cell_empty</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Position</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#agon_project.model.board.Board.is_cell_empty" title="Permalink to this definition"></a></dt>
+<dd><p>Assumes the given cell is on the playable board.
+Returns True if the cell at the given position is has no piece on it.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.model.board.Board.is_piece_of_correct_color">
+<span class="sig-name descname"><span class="pre">is_piece_of_correct_color</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Color</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#agon_project.model.board.Board.is_piece_of_correct_color" title="Permalink to this definition"></a></dt>
+<dd><p>Should be called only on a cell with a piece on it.</p>
+<p>Returns True if the cell at the given position is occupied  &amp;&amp; by a piece of the given color.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.model.board.Board.is_wall">
+<span class="sig-name descname"><span class="pre">is_wall</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Position</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#agon_project.model.board.Board.is_wall" title="Permalink to this definition"></a></dt>
+<dd><p>Returns True if the coordinate at the given position is not on a playable cell.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.model.board.Board.move_piece">
+<span class="sig-name descname"><span class="pre">move_piece</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">player</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#agon_project.model.board.Board.move_piece" title="Permalink to this definition"></a></dt>
 <dd><p>Apply a move to the bitboards.
 This method assumes the move has already been validated by the game model :
 the position given is on a piece and the destination is legal.</p>
@@ -178,7 +205,7 @@ the position given is on a piece and the destination is legal.</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>start</strong> (class:<cite>agon_project.model.Moves.Position.Position</cite>) – The start position of the move.</p></li>
 <li><p><strong>end</strong> (class:<cite>agon_project.model.Moves.Position.Position</cite>) – The end position of the move.</p></li>
-<li><p><strong>color</strong> (<a class="reference internal" href="../tests/model/test_board.html#tests.model.test_board.Color" title="tests.model.test_board.Color"><em>Color</em></a><em> (</em><em>to be implemented in the project</em><em>)</em>) – The color of the player making the move.</p></li>
+<li><p><strong>color</strong> (<em>Color</em><em> (</em><em>to be implemented in the project</em><em>)</em>) – The color of the player making the move.</p></li>
 </ul>
 </dd>
 </dl>
@@ -193,7 +220,6 @@ the position given is on a piece and the destination is legal.</p>
 <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../tests/model/test_board.html">Tests for Bitboard</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../tests/model/test_board.html#tests.model.test_board.Color"><code class="docutils literal notranslate"><span class="pre">Color</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="../tests/model/test_board.html#tests.model.test_board.TestBoardConstructor"><code class="docutils literal notranslate"><span class="pre">TestBoardConstructor</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="../tests/model/test_board.html#tests.model.test_board.TestBoardGetQueenPosition"><code class="docutils literal notranslate"><span class="pre">TestBoardGetQueenPosition</span></code></a></li>
 </ul>
@@ -213,13 +239,17 @@ the position given is on a piece and the destination is legal.</p>
     <h3><a href="../../index.html">Table of Contents</a></h3>
     <ul>
 <li><a class="reference internal" href="#">Board</a><ul>
-<li><a class="reference internal" href="#agon_project.model.Board.Board"><code class="docutils literal notranslate"><span class="pre">Board</span></code></a><ul>
-<li><a class="reference internal" href="#agon_project.model.Board.Board.distance_from_center"><code class="docutils literal notranslate"><span class="pre">Board.distance_from_center()</span></code></a></li>
-<li><a class="reference internal" href="#agon_project.model.Board.Board.get_captured_pieces_positions"><code class="docutils literal notranslate"><span class="pre">Board.get_captured_pieces_positions()</span></code></a></li>
-<li><a class="reference internal" href="#agon_project.model.Board.Board.get_controlled_cells_positions"><code class="docutils literal notranslate"><span class="pre">Board.get_controlled_cells_positions()</span></code></a></li>
-<li><a class="reference internal" href="#agon_project.model.Board.Board.get_guards_positions"><code class="docutils literal notranslate"><span class="pre">Board.get_guards_positions()</span></code></a></li>
-<li><a class="reference internal" href="#agon_project.model.Board.Board.get_queen_position"><code class="docutils literal notranslate"><span class="pre">Board.get_queen_position()</span></code></a></li>
-<li><a class="reference internal" href="#agon_project.model.Board.Board.move_piece"><code class="docutils literal notranslate"><span class="pre">Board.move_piece()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.model.board.Board"><code class="docutils literal notranslate"><span class="pre">Board</span></code></a><ul>
+<li><a class="reference internal" href="#agon_project.model.board.Board.distance_from_center"><code class="docutils literal notranslate"><span class="pre">Board.distance_from_center()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.model.board.Board.get_captured_pieces_positions"><code class="docutils literal notranslate"><span class="pre">Board.get_captured_pieces_positions()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.model.board.Board.get_controlled_cells_positions"><code class="docutils literal notranslate"><span class="pre">Board.get_controlled_cells_positions()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.model.board.Board.get_guards_positions"><code class="docutils literal notranslate"><span class="pre">Board.get_guards_positions()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.model.board.Board.get_piece_at"><code class="docutils literal notranslate"><span class="pre">Board.get_piece_at()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.model.board.Board.get_queen_position"><code class="docutils literal notranslate"><span class="pre">Board.get_queen_position()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.model.board.Board.is_cell_empty"><code class="docutils literal notranslate"><span class="pre">Board.is_cell_empty()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.model.board.Board.is_piece_of_correct_color"><code class="docutils literal notranslate"><span class="pre">Board.is_piece_of_correct_color()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.model.board.Board.is_wall"><code class="docutils literal notranslate"><span class="pre">Board.is_wall()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.model.board.Board.move_piece"><code class="docutils literal notranslate"><span class="pre">Board.move_piece()</span></code></a></li>
 </ul>
 </li>
 </ul>
