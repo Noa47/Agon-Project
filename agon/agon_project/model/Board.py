@@ -258,7 +258,7 @@ class Board:
         """
         return pos.to_int() in UNPLAYABLE_CELLS
     
-    def get_piece(self, pos : Position) -> str:
+    def get_piece_at(self, pos : Position) -> str:
         """
         Assumes the given position is in bounds of the playable cells.
         Returns the piece at the given position.
