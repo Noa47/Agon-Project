@@ -73,7 +73,7 @@ La documentation sera générée dans le répertoire `_build/html/`.
 
 Lancer le projet : 
 ```bash
-Agon
+agon
 ```
 
 Options de ligne de commande
