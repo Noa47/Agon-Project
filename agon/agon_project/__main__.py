@@ -1,7 +1,7 @@
 import argparse
 
 from agon_project import __version__
-from agon_project.vue.cli import CliTest
+from agon_project.vue.view_cli import CliTest
 
 class Agon:
     

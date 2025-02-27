@@ -1,5 +1,5 @@
 from enum import Enum
-from agon_project.model.constants import COLS, MAX, MIN
+from agon_project.constants import COLS, MAX, MIN
 
 class Direction(Enum):
     """

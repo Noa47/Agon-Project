@@ -1,6 +1,6 @@
 from agon_project.model.bitboard import Bitboard, Direction, MAX, MIN, COLS
 from agon_project.model.moves.position import Position
-from agon_project.model.constants import COLS, UNPLAYABLE_CELLS, PLAYABLE_CELLS
+from agon_project.constants import COLS, UNPLAYABLE_CELLS, PLAYABLE_CELLS
 from agon_project.model.color import Color
 
 class Board:

@@ -3,7 +3,7 @@ import pytest
 
 from agon_project.model.board import Board
 from agon_project.model.moves.position import Position
-from agon_project.model.constants import UNPLAYABLE_CELLS, PLAYABLE_CELLS, MAX
+from agon_project.constants import UNPLAYABLE_CELLS, PLAYABLE_CELLS, MAX
 from agon_project.model.color import Color
 
 class TestBoardConstructor:

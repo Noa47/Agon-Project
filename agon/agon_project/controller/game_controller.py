@@ -1,8 +1,8 @@
 from agon_project.model.game_model import GameModel
-from agon_project.vue.game_view import GameView
+from agon_project.vue.view_cli import AgonCLI
 
 class GameController:
-    def __init__(self, model: GameModel, view: GameView):
+    def __init__(self, model: GameModel, view: AgonCLI):
         self.game_model = model
         self.game_view = view
     
