@@ -31,4 +31,4 @@ addopts = [ # Add options for pytest
 ]
 
 [project.scripts]
-Agon = "agon_project.__main__:main"
+agon = "agon_project.__main__:main"
