@@ -1,4 +1,4 @@
-from agon_project.model.bitboard import Bitboard, Direction, MAX, MIN, COLS
+from agon_project.model.bitboard import Bitboard, Direction
 from agon_project.model.moves.position import Position
 from agon_project.constants import COLS, UNPLAYABLE_CELLS, PLAYABLE_CELLS
 from agon_project.model.color import Color
@@ -70,14 +70,16 @@ class Board:
         if pos.to_int() in UNPLAYABLE_CELLS:
             raise ValueError("The given position is not on the playable board.")
         index = pos.to_int()
-        return not (self.queens[Color.WHITE.value].get_bit(index) or self.queens[Color.BLACK.value].get_bit(index)
-                    or self.guards[Color.WHITE.value].get_bit(index) or self.guards[Color.BLACK.value].get_bit(index))
+        return not (self.queens[Color.WHITE.value].get_bit(index)
+                    or self.queens[Color.BLACK.value].get_bit(index)
+                    or self.guards[Color.WHITE.value].get_bit(index)
+                    or self.guards[Color.BLACK.value].get_bit(index))
 
     def is_piece_of_correct_color(self, pos : Position, color : Color) -> bool:
         """
         Should be called only on a cell with a piece on it.
 
-        Returns True if the cell at the given position is occupied  && by a piece of the given color.
+        Returns True if the cell at the given position is occupied && by a piece of the given color.
         """
         index = pos.to_int()
         return (self.queens[color.value].get_bit(index) or self.guards[color.value].get_bit(index))
@@ -257,7 +259,7 @@ class Board:
         Returns True if the coordinate at the given position is not on a playable cell.
         """
         return pos.to_int() in UNPLAYABLE_CELLS
-    
+
     def get_piece_at(self, pos : Position) -> str:
         """
         Assumes the given position is in bounds of the playable cells.

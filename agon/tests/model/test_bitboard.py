@@ -9,7 +9,7 @@ class TestBitboardConstructor:
     """Test class for the constructor of the Bitboard class.
     This method's valid function domain is [[0, 2^121]], or an array of integers between [[0, 121]].
     """
-    # Tests positifs
+    # Positive tests
     def test_constructor(self):
         """Tests if initializing a bitboard using an array sets its bits correctly."""
         x = Bitboard([1, 3, 5, 7, 9, 11, 13, 15, 17, 19])
@@ -22,6 +22,7 @@ class TestBitboardConstructor:
         assert x.bits == 0
 
     def test_constructor_max_number(self):
+        """Tests if initializing the largest valid square of a bitboard works."""
         x = Bitboard([MAX])
         assert x.bits == pow(2,MAX)
 
@@ -33,7 +34,7 @@ class TestBitboardConstructor:
             + pow(2,9) + pow(2,11) + pow(2,13) + pow(2,15) + pow(2,17) + pow(2,19))
         assert x.bits == y.bits
 
-    # Tests négatifs
+    # Negative tests
     def test_constructor_invalid_negative(self):
         """Tests if using the constructor with a negative argument fails."""
         with pytest.raises(Exception):
@@ -55,7 +56,7 @@ class TestBitboardSetBit:
     """Test class for the set_bit method of the Bitboard class.
     This method's valid function domain is [[0, 121]]
     """
-    # Tests positifs
+    # Positive tests
     def test_set_bit(self):
         """Tests if setting a bit yields the expected result"""
         x = Bitboard()
@@ -85,7 +86,7 @@ class TestBitboardSetBit:
         assert x.bits == expected_result
 
 
-    # Tests négatifs
+    # Negative tests
     def test_set_bit_invalid_negative(self):
         """Tests if trying to set a negative bit raises an exception"""
         with pytest.raises(ValueError):
@@ -109,13 +110,15 @@ class TestBitboardGetBit:
     """Test class for the get_bit method of the Bitboard class.
     This method valid function domain is [[0, 121]]
     """
-    # Tests positifs
+    # Positive tests
     def test_get_bit(self):
         """Tests if using the get bit method on an on-bit works"""
         x = Bitboard([8])
         assert x.get_bit(8) == 1
 
     def test_get_bit_on_values(self):
+        """Tests if using the get_bit method on a bitboard where all bits are on
+        returns the correct values."""
         x = Bitboard(pow(2, MAX)-1)
         for i in range(MIN, MAX):
             assert x.get_bit(i) == 1
@@ -127,7 +130,7 @@ class TestBitboardGetBit:
         for i in range(MIN, MAX):
             assert x.get_bit(i) == 0
 
-    # Tests négatifs
+    # Negative tests
     def test_get_bit_invalid_negative(self):
         """Tests if using the get bit method with a negative argument fails."""
         with pytest.raises(ValueError):
@@ -151,7 +154,7 @@ class TestBitboardClearBit:
     """Test class for the clear_bit method of the Bitboard class
     This method valid function domain is [[0, 121]]
     """
-    # Tests positifs
+    # Positive tests
     def test_clear_bit(self):
         """Tests if clearing a bit yields the expected result"""
         x = Bitboard([3])
@@ -179,7 +182,7 @@ class TestBitboardClearBit:
         assert x.bits == pow(2, 6)
 
 
-    # Tests négatifs
+    # Negative tests
     def test_clear_bit_invalid_negative(self):
         """Tests if trying to clear a negative bit raises an exception"""
         with pytest.raises(ValueError):
@@ -202,8 +205,9 @@ class TestBitboardClearBit:
 class TestBitboardAndOp:
     """Test class for the and_op method of the Bitboard class.
     This method is defined for two valid bitboards."""
-    # Tests positifs
+    # Positive tests
     def test_bitboard_and_op(self):
+        """Tests if using the and_op operation on two identical bitboards works as expected."""
         b1 = Bitboard([5])
         b2 = Bitboard(32)
         assert b1.and_op(b2).bits == b2.bits
@@ -220,11 +224,13 @@ class TestBitboardAndOp:
         assert b1.and_op(b2).and_op(b3).bits == (pow(2, 25) - 1)
 
     def test_bitboard_and_op_empty_intersection(self):
+        """Tests if using the and operation on two bitboards with no common value creates a bitboard
+        with no on-bit."""
         b1 = Bitboard([7])
         b2 = Bitboard(pow(2, 8))
         assert b1.and_op(b2).bits == 0
 
-    # Tests négatifs
+    # Negative tests
     def test_bitboard_and_op_invalid(self):
         """Tests if using the and operation using a non-bitboard argument fails."""
         with pytest.raises(Exception):
@@ -235,7 +241,7 @@ class TestBitboardAndOp:
 class TestBitboardOrOp:
     """Test class for the or_op method of the Bitboard class.
     This method is defined for two valid bitboards."""
-    # Tests positifs
+    # Positive tests
     def test_bitboard_or_op(self):
         """Tests if using the or operation on two arbitrary bitboard works as expected."""
         b1 = Bitboard(8756912)
@@ -263,7 +269,7 @@ class TestBitboardOrOp:
         b2 = Bitboard()
         assert b1.or_op(b2).bits == 478962
 
-    # Tests négatifs
+    # Negative tests
     def test_bitboard_or_op_invalid(self):
         """Tests if using the or operation using a non-bitboard argument fails."""
         with pytest.raises(Exception):
@@ -274,7 +280,7 @@ class TestBitboardOrOp:
 class TestBitboardXorOp:
     """Test class for the xor_op method of the Bitboard class.
     This method is defined for two valid bitboards."""
-    # Tests positifs
+    # Positive tests
     def test_bitboard_xor_op(self):
         """Tests if using the xor operation on two arbitrary bitboard works as expected."""
         b1 = Bitboard(78999153)
@@ -301,7 +307,7 @@ class TestBitboardXorOp:
         b2 = Bitboard()
         assert b1.xor_op(b2).bits == 4879
 
-    # Tests négatifs
+    # Negative tests
     def test_bitboard_xor_op_invalid(self):
         """Tests if using the xor operation using a non-bitboard argument fails."""
         with pytest.raises(Exception):
@@ -312,7 +318,7 @@ class TestBitboardXorOp:
 class TestBitboardNotOp:
     """Test class for the not_op method of the Bitboard class.
     This method is defined for a valid bitboard."""
-    # Tests positifs
+    # Positive tests
     def test_bitboard_not_op(self):
         """Tests if using the not operation on an arbitrary bitboard."""
         b1 = Bitboard(4789911351)
@@ -330,13 +336,13 @@ class TestBitboardNotOp:
         b1 = Bitboard()
         assert b1.not_op().bits == pow(2, MAX) - 1
 
-    # Pas de tests négatifs (aucun domaine de validité)
+    # Pas de Negative tests (aucun domaine de validité)
 
 
 class TestBitboardLshiftOp:
     """Test class for the lshift_op method of the Bitboard class.
     This method valid function domain is [[0, +infinite[["""
-    # Tests positifs
+    # Positive tests
     def test_bitboard_lshift_op_one(self):
         """Tests if using the lshift operation once on a bitboard with a single
         bit set works as expected."""
@@ -360,7 +366,7 @@ class TestBitboardLshiftOp:
         x = Bitboard((1 << MAX-1) + 1)
         assert x.lshift_op(10).bits == 1024
 
-    # Tests négatifs
+    # Negative tests
     def test_bitboard_lshift_op_negative(self):
         """Tests if using a negative number as the argument fails."""
         with pytest.raises(ValueError):
@@ -377,7 +383,7 @@ class TestBitboardLshiftOp:
 class TestBitboardRshiftOp:
     """Test class for the rshift_op method of the Bitboard class.
     This method valid function domain is [[0, +infinite[["""
-    # Tests positifs
+    # Positive tests
     def test_bitboard_rshift_op_one(self):
         """Tests if using the rshift operation once on a bitboard with a single
         bit set works as expected."""
@@ -401,7 +407,7 @@ class TestBitboardRshiftOp:
         x = Bitboard(1 << 8)
         assert x.rshift_op(10).bits == 0
 
-    # Tests négatifs
+    # Negative tests
     def test_bitboard_rshift_op_negative(self):
         """Tests if using a negative number as the argument fails."""
         with pytest.raises(ValueError):
@@ -418,7 +424,7 @@ class TestBitboardRshiftOp:
 class TestBitboardDilationAllDirections:
     """Test class for the dilation_all method of the Bitboard class.
     This method is defined for a valid bitboard."""
-    # Tests positifs
+    # Positive tests
     def test_bitboard_dilation_all(self):
         """Tests if using the dilation on a bitboard where the 
         only on-bit is at index 1 works as expected."""
@@ -441,7 +447,7 @@ class TestBitboardDilationAllDirections:
 class TestBitboardToIntList:
     """Test class for the to_int method of the Bitboard class.
     This method is defined for a valid bitboard."""
-    # Tests positifs
+    # Positive tests
     def test_bitboard_to_int_list(self):
         """Tests if the integer array returned by the function is correct."""
         x = Bitboard(8 + 256 + 2048 + 65536 + (1 << 57))
