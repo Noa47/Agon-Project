@@ -209,7 +209,7 @@ class Board:
         :return: The distance between the cell passed as argument and the center of the board.
         :rtype: int
         """
-        if not 0 <= pos.get_col() < COLS or not 0 <= pos.get_row() < COLS:
+        if pos.to_int() not in PLAYABLE_CELLS:
             raise ValueError("Position out of bound")
         source_row = pos.get_row()
         source_col = pos.get_col()
