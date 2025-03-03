@@ -22,7 +22,7 @@ class TestGetMoveHistory:
         gm = GameModel.make_default_model()
         gm.apply_move(Move(Position(5, 0), Position(5, 1)))
         gm.apply_move(Move(Position(1, 7), Position(0, 6)))
-        expected_result = {0 : "O f1-f2 X b7-b6"}
+        expected_result = {0 : "O f1-f2 X b8-a7"}
 
         assert gm.get_move_history() == expected_result
 
@@ -42,7 +42,7 @@ class TestGetMoveHistory:
         gm.apply_move(Move(Position(7, 9), Position(6, 8)))
         expected_result = {
             0 : "O h11-h10 X k7-j6",
-            1 : "O h10-j9"
+            1 : "O h10-g9"
         }
 
         assert gm.get_move_history() == expected_result
@@ -59,7 +59,7 @@ class TestGetMoveHistory:
 
         gm.apply_move(Move(Position(2, 2), Position(2, 3)))
         gm.apply_move(Move(Position(2, 4), Position(8, 7)))
-        expected_result = {0 : "O c4-c5 X c6-i6"}
+        expected_result = {0 : "O c3-c4 X c5-i8"}
 
         assert gm.get_move_history() == expected_result
 

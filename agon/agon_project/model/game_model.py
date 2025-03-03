@@ -38,12 +38,31 @@ class GameModel:
         The string value represents the moves played that turn."""
         turn_nb = len(self.move_history) // 2
         res = {}
+        rows = "abcdefghijk"
         for i in range(0, turn_nb):
-            res[i] = "O " + "X "
+            white_move = self.move_history[2 * i]
+            black_move = self.move_history[2 * i + 1]
+            white_move_str = (rows[white_move.get_src().get_row()]
+                              + str(white_move.get_src().get_col() + 1)
+                              + "-"
+                              + rows[white_move.get_dst().get_row()]
+                              + str(white_move.get_dst().get_col() + 1))
+            black_move_str = (rows[black_move.get_src().get_row()]
+                              + str(black_move.get_src().get_col() + 1)
+                              + "-"
+                              + rows[black_move.get_dst().get_row()]
+                              + str(black_move.get_dst().get_col() + 1))
+            res[i] = "O " + white_move_str + " X " + black_move_str
 
         # Odd number of moves played
         if len(self.move_history) % 2:
-            res[turn_nb] = "O "
+            white_move = self.move_history[2 * turn_nb]
+            white_move_str = (rows[white_move.get_src().get_row()]
+                              + str(white_move.get_src().get_col() + 1)
+                              + "-"
+                              + rows[white_move.get_dst().get_row()]
+                              + str(white_move.get_dst().get_col() + 1))
+            res[turn_nb] = "O " + white_move_str
 
         return res
 
