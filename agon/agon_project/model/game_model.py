@@ -2,16 +2,16 @@ from agon_project.model.moves.move import Move
 from agon_project.model.color import Color
 from agon_project.model.board import Board
 from agon_project.model.moves.position import Position
-from agon_project.constants import *
+from agon_project.constants import COLS, MIN, WHITE_QUEEN, BLACK_QUEEN, WHITE_GUARDS, BLACK_GUARDS
 
 class GameModel:
+    """
+    Our game engine class.
+    This class will be responsible for the game logic.
+    Contains the current player enum and the board object.
+    The game will always start with white player
+    """
     def __init__(self, board : Board):
-        """
-        Our game engine class.
-        This class will be responsible for the game logic.
-        Contains the current player enum and the board object.
-        The game will always start with white player
-        """
         self.current_player = Color.WHITE
         self.board = board
 
@@ -51,20 +51,20 @@ class GameModel:
         Requires that the str already passed syntax checking
         """
         # move is form "a1 a10"
-        
+
         split_string = move_str.split()
         src_str, dst_str = split_string[0], split_string[1]
-        
+
         # Convert letter to number using ord
         src_row = ord(src_str[0]) - ord('a')
         src_col = int(src_str[1:]) - 1
-        
+
         dst_row = ord(dst_str[0]) - ord('a')
         dst_col = int(dst_str[1:]) - 1
-        
+
         src = Position(src_row, src_col)
         dst = Position(dst_row, dst_col)
-        
+
         return Move(src, dst)
 
     def apply_move(self, move : Move) -> None:
@@ -72,7 +72,6 @@ class GameModel:
         Calls the move_piece method from the board object
         """
         self.board.move_piece(move.get_src(), move.get_dst(), self.current_player)
-        
 
     def validate_move(self, move : Move) -> bool:
         """
@@ -83,7 +82,8 @@ class GameModel:
         - the source cell's piece corresponds to the current player
         - the destination cell is empty
         """
-        is_on_valid_start = self.board.is_piece_of_correct_color(move.get_src(), self.current_player)
+        is_on_valid_start = self.board.is_piece_of_correct_color(
+            move.get_src(), self.current_player)
         distinct_src_dst = move.get_src() != move.get_dst()
         is_empty_dst = self.board.is_cell_empty(move.get_dst())
 
@@ -115,12 +115,14 @@ class GameModel:
         return board_string
 
 def make_default_model() -> GameModel:
+    """Creates the default setup for agon."""
     list_white_guards = []
     list_black_guards = []
     for i in WHITE_GUARDS:
         list_white_guards.append(Position.from_int(i))
     for i in BLACK_GUARDS:
         list_black_guards.append(Position.from_int(i))
-    board = Board(Position.from_int(WHITE_QUEEN), Position.from_int(BLACK_QUEEN), list_white_guards, list_black_guards)
+    board = Board(Position.from_int(WHITE_QUEEN), Position.from_int(BLACK_QUEEN),
+                  list_white_guards, list_black_guards)
     model = GameModel(board)
     return model

@@ -1,4 +1,4 @@
-from agon_project.model.GameModel import GameModel
+from agon_project.model.game_model import GameModel
 from agon_project.vue.view_cli import AgonCLI
 
 class GameController:

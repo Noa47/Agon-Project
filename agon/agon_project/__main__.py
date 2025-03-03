@@ -1,12 +1,12 @@
 import argparse
 
 from agon_project import __version__
-from agon_project.vue.view_cli import CliTest, AgonCLI
+from agon_project.vue.view_cli import cli_test, AgonCLI
 from agon_project.controller.game_controller import GameController
-from agon_project.model.GameModel import make_default_model
+from agon_project.model.game_model import make_default_model
 
 class Agon:
-    
+
     def __init__(self):
         """
         Starting point of the program.
@@ -42,7 +42,6 @@ class Agon:
             print(f"Save file: {args.save_file}")
         if args.verbose:
             print("Verbose mode enabled")
-    
 
     def run(self):
         args = self.parser.parse_args()
@@ -52,7 +51,7 @@ class Agon:
 def main():
     agon = Agon()
     agon.run()
-    CliTest()
+    cli_test()
 
 def test_game():
     model = make_default_model()
