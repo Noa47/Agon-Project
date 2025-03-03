@@ -5,7 +5,7 @@ class GameController:
     def __init__(self, model: GameModel, view: AgonCLI):
         self.game_model = model
         self.game_view = view
-    
+
     def start_game(self):
         while not self.game_model.is_game_over():
             self.game_view.display_board(self.game_model.get_board())

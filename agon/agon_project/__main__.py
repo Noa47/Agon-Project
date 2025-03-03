@@ -3,7 +3,7 @@ import argparse
 from agon_project import __version__
 from agon_project.vue.view_cli import cli_test, AgonCLI
 from agon_project.controller.game_controller import GameController
-from agon_project.model.game_model import make_default_model
+from agon_project.model.game_model import GameModel
 
 class Agon:
 
@@ -54,7 +54,7 @@ def main():
     cli_test()
 
 def test_game():
-    model = make_default_model()
+    model = GameModel.make_default_model()
     view = AgonCLI(6) # why did you put 6 in the test
     controller = GameController(model, view)
     controller.start_game()

@@ -14,6 +14,7 @@ class GameModel:
     def __init__(self, board : Board):
         self.current_player = Color.WHITE
         self.board = board
+        self.move_history = []
 
 
     def change_player(self) -> None:
@@ -31,6 +32,20 @@ class GameModel:
         """
         return self.current_player
 
+    def get_move_history(self):
+        """Returns the move history as a int:string dictionary.
+        The integer key represents the turn number.
+        The string value represents the moves played that turn."""
+        turn_nb = len(self.move_history) // 2
+        res = {}
+        for i in range(0, turn_nb):
+            res[i] = "O " + "X "
+
+        # Odd number of moves played
+        if len(self.move_history) % 2:
+            res[turn_nb] = "O "
+
+        return res
 
     def is_game_over(self) -> bool:
         """
@@ -72,6 +87,7 @@ class GameModel:
         Calls the move_piece method from the board object
         """
         self.board.move_piece(move.get_src(), move.get_dst(), self.current_player)
+        self.move_history.append(move)
 
     def validate_move(self, move : Move) -> bool:
         """
@@ -114,15 +130,16 @@ class GameModel:
                     board_string += self.board.get_piece_at(pos)
         return board_string
 
-def make_default_model() -> GameModel:
-    """Creates the default setup for agon."""
-    list_white_guards = []
-    list_black_guards = []
-    for i in WHITE_GUARDS:
-        list_white_guards.append(Position.from_int(i))
-    for i in BLACK_GUARDS:
-        list_black_guards.append(Position.from_int(i))
-    board = Board(Position.from_int(WHITE_QUEEN), Position.from_int(BLACK_QUEEN),
-                  list_white_guards, list_black_guards)
-    model = GameModel(board)
-    return model
+    @staticmethod
+    def make_default_model() -> 'GameModel':
+        """Creates the default setup for agon."""
+        list_white_guards = []
+        list_black_guards = []
+        for i in WHITE_GUARDS:
+            list_white_guards.append(Position.from_int(i))
+        for i in BLACK_GUARDS:
+            list_black_guards.append(Position.from_int(i))
+        board = Board(Position.from_int(WHITE_QUEEN), Position.from_int(BLACK_QUEEN),
+                      list_white_guards, list_black_guards)
+        model = GameModel(board)
+        return model

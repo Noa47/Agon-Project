@@ -14,6 +14,55 @@ def test_get_current_player():
     expected_cur_player = Color.WHITE
     assert actual_cur_player == expected_cur_player
 
+class TestGetMoveHistory:
+    """Tests the get_move_history method of the Board class"""
+    # Positive tests
+    def test_get_move_history(self):
+        """Tests if using the method after playing a few moves gives the correct result."""
+        gm = GameModel.make_default_model()
+        gm.apply_move(Move(Position(5, 0), Position(5, 1)))
+        gm.apply_move(Move(Position(1, 7), Position(0, 6)))
+        expected_result = {0 : "O f1-f2 X b7-b6"}
+
+        assert gm.get_move_history() == expected_result
+
+    def test_get_move_history_empty(self):
+        """Tests if using the method while no move has been played returns an empty dictionary."""
+        gm = GameModel.make_default_model()
+        assert not gm.get_move_history()
+
+    def test_get_move_history_odd_amount_of_moves(self):
+        """Tests if using the method after an odd amount of moves has been played 
+        (e.g.: both players played a few turns, then the method is called after white played
+        but black didn't yet) gives the correct result."""
+        gm = GameModel.make_default_model()
+        gm.apply_move(Move(Position(7, 10), Position(7, 9)))
+        gm.apply_move(Move(Position(10, 6), Position(9, 5)))
+
+        gm.apply_move(Move(Position(7, 9), Position(6, 8)))
+        expected_result = {
+            0 : "O h11-h10 X k7-j6",
+            1 : "O h10-j9"
+        }
+
+        assert gm.get_move_history() == expected_result
+
+    def test_get_move_history_after_capture_reposition(self):
+        """Tests if using the method after a capture piece has been repositioned
+        gives the correct result."""
+        white_queen = Position(2, 2)
+        black_queen = Position(2, 4)
+        white_guards = [Position(2, 5)]
+        black_guards = []
+        b = Board(white_queen, black_queen, white_guards, black_guards)
+        gm = GameModel(b)
+
+        gm.apply_move(Move(Position(2, 2), Position(2, 3)))
+        gm.apply_move(Move(Position(2, 4), Position(8, 7)))
+        expected_result = {0 : "O c4-c5 X c6-i6"}
+
+        assert gm.get_move_history() == expected_result
+
 def test_change_player():
     pos1 = Position(0,0)
     pos2 = Position(0,2)
@@ -40,7 +89,7 @@ def test_apply_move():
     pos2 = Position(0,0)
     target = Position(4,4)
     model = GameModel(Board(pos1, pos2))
-    
+
     # Are the cells correclty occupied?
     assert model.board.is_cell_empty(pos1) is False
     assert model.board.is_cell_empty(pos2) is False
@@ -63,7 +112,7 @@ def test_get_board_full():
         w_guards.append(Position.from_int(cell_id)) 
     for cell_id in BLACK_GUARDS:
         b_guards.append(Position.from_int(cell_id))
-    
+
     default_board = Board(w_queen, b_queen, w_guards, b_guards)
     model = GameModel(default_board)
 
@@ -75,7 +124,7 @@ def test_get_board_simple():
     pos2 = Position(0,0)
     model = GameModel(Board(pos1, pos2))
     board_as_string = model.get_board()
-    
+
     # the board should be a string of 121 characters
     assert len(board_as_string) == 121
     # the board should contain the two pieces
