@@ -117,12 +117,36 @@ class GameModel:
         - the source cell's piece corresponds to the current player
         - the destination cell is empty
         """
-        is_on_valid_start = self.board.is_piece_of_correct_color(
-            move.get_src(), self.current_player)
-        distinct_src_dst = move.get_src() != move.get_dst()
-        is_empty_dst = self.board.is_cell_empty(move.get_dst())
+        try:
+            is_on_valid_start = self.board.is_piece_of_correct_color(
+                move.get_src(), self.current_player)
+            distinct_src_dst = move.get_src() != move.get_dst()
+            is_empty_dst = self.board.is_cell_empty(move.get_dst())
+        except ValueError:
+            return False
+        valid_move_distance = (self.board.distance_from_center(move.get_src())
+                        >= self.board.distance_from_center(move.get_dst()))
+        captured_piece_list = self.board.get_captured_pieces_positions(self.current_player)
+        dst_not_controlled = (move.get_dst()
+            not in self.board.get_controlled_cells_positions(self.current_player.opposite()))
 
-        return is_on_valid_start and distinct_src_dst and is_empty_dst
+        valid_capture_move = True
+        if captured_piece_list:
+            valid_capture_move = valid_capture_move and move.get_src() in captured_piece_list
+            if self.board.get_queen_position(self.current_player) in captured_piece_list:
+                valid_capture_move = (valid_capture_move
+                    and move.get_src() == self.board.get_queen_position(self.current_player))
+            else:
+                valid_move_distance = (valid_move_distance
+                    and self.board.distance_from_center(move.get_dst()) == 5)
+        else:
+            valid_move_distance = (valid_move_distance
+                and (move.get_src().to_int() - move.get_dst().to_int())
+                in [1, -1, 11, -11, 12, -12])
+
+        return (is_on_valid_start and distinct_src_dst
+                and is_empty_dst and valid_move_distance
+                and valid_capture_move and dst_not_controlled)
 
     def get_board(self) -> str:
         """

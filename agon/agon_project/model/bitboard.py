@@ -96,7 +96,7 @@ class Bitboard:
         """
         Perform the LEFTSHIFT operation on the current bitboard
         """
-        return Bitboard( (self.bits << index) & ((2 << MAX) - 1))
+        return Bitboard( ((self.bits << index) & ((1 << MAX) - 1)))
 
     def rshift_op(self, index : int) -> "Bitboard":
         "Rright shift bin op"
