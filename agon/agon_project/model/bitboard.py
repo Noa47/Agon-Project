@@ -121,7 +121,7 @@ class Bitboard:
                         | (self.bits >> COLS)
                         | (self.bits << COLS)
                         | (self.bits >> (COLS + 1))
-                        | (self.bits << (COLS - 1)))
+                        | (self.bits << (COLS + 1)))
 
     def to_int_list(self) -> list[int]:
         """

@@ -76,7 +76,7 @@ class GameModel:
         Look into having an class that stores the end of game information for display
         For now, the game runs forever
         """
-        return False
+        return self.board.is_final_position()
 
     def convert_move(self, move_str: str) -> Move:
         """
@@ -131,8 +131,8 @@ class GameModel:
         
             - 'Q' for the white queen
             - 'q' for the black queen
-            - 'X' for the white guards
-            - 'O' for the black guards
+            - 'O' for the white guards
+            - 'X' for the black guards
             - '_' for the empty cells
             - '#' for the walls
         """

@@ -32,7 +32,7 @@ def test_get_current_player(game_model):
     assert game_model.get_current_player() == Color.BLACK
 
 def test_is_game_over(game_model):
-    assert game_model.is_game_over() == False
+    assert game_model.is_game_over()
 
 """
 

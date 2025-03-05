@@ -51,12 +51,10 @@ class Agon:
 def main():
     agon = Agon()
     agon.run()
-    cli_test()
+    test_game()
 
 def test_game():
     model = GameModel.make_default_model()
     view = AgonCLI(6) # why did you put 6 in the test
     controller = GameController(model, view)
     controller.start_game()
-
-test_game()

@@ -471,3 +471,103 @@ class TestBoardIsCellEmpty:
         for i in UNPLAYABLE_CELLS:
             with pytest.raises(ValueError):
                 b.is_cell_empty(Position.from_int(i))
+
+class TestBoardIsFinalPosition:
+    """Test class for the is_final_position method of the Board class."""
+    def test_white_win(self):
+        """"""
+        white_queen = Position(5, 5)
+        black_queen = Position(5, 10)
+        white_guards = [Position(6, 6),
+                        Position(5, 6),
+                        Position(4, 5),
+                        Position(4, 4),
+                        Position(5, 4),
+                        Position(6, 5)]
+        b = Board(white_queen, black_queen, white_guards, [])
+
+        assert b.is_final_position()
+
+    def test_black_win(self):
+        """"""
+        white_queen = Position(5, 5)
+        black_queen = Position(5, 10)
+        white_guards = [Position(6, 6),
+                        Position(4, 5),
+                        Position(4, 4),
+                        Position(5, 4)
+                        ]
+        black_guards = [Position(6, 5),
+                        Position(5, 6)]
+        b = Board(white_queen, black_queen, white_guards, black_guards)
+
+        assert b.is_final_position()
+
+    def test_white_queen_center_draw(self):
+        """"""
+        white_queen = Position(5, 0)
+        black_queen = Position(5, 5)
+        white_guards = [Position(4, 4),
+                        Position(4, 5)]
+        black_guards = [Position(6, 6),
+                        Position(5, 6),
+                        Position(5, 4),
+                        Position(6, 5)]
+        b = Board(white_queen, black_queen, white_guards, black_guards)
+
+        assert b.is_final_position()
+
+    def test_black_queen_center_draw(self):
+        """"""
+        white_queen = Position(5, 0)
+        black_queen = Position(5, 5)
+        black_guards = [Position(6, 6),
+                        Position(5, 6),
+                        Position(4, 5),
+                        Position(4, 4),
+                        Position(5, 4),
+                        Position(6, 5)]
+        b = Board(white_queen, black_queen, [], black_guards)
+
+    def test_white_loss(self):
+        """"""
+        white_queen = Position(5, 0)
+        black_queen = Position(0, 0)
+        white_guards = [Position(6, 6),
+                        Position(5, 6),
+                        Position(4, 5),
+                        Position(4, 4),
+                        Position(5, 4),
+                        Position(6, 5)]
+        b = Board(white_queen, black_queen, white_guards, [])
+
+        assert b.is_final_position()
+
+    def test_black_loss(self):
+        """"""
+        white_queen = Position(5, 0)
+        black_queen = Position(5, 10)
+        black_guards = [Position(6, 6),
+                        Position(5, 6),
+                        Position(4, 5),
+                        Position(4, 4),
+                        Position(5, 4),
+                        Position(6, 5)]
+        b = Board(white_queen, black_queen, [], black_guards)
+
+        assert b.is_final_position()
+
+    def test_not_final(self):
+        """"""
+        white_queen = Position(5, 0)
+        black_queen = Position(5, 10)
+        white_guards = [Position(6, 6),
+                        Position(5, 6),
+                        Position(4, 5),
+                        Position(4, 4),
+                        Position(5, 4),
+                        ]
+        black_guards = [Position(6, 5)]
+        b = Board(white_queen, black_queen, white_guards, black_guards)
+
+        assert not b.is_final_position()

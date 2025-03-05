@@ -429,14 +429,14 @@ class TestBitboardDilationAllDirections:
         """Tests if using the dilation on a bitboard where the 
         only on-bit is at index 1 works as expected."""
         x = Bitboard(1)
-        assert x.dilation_all_directions().bits == 1 + 2 + 1024 + 2048
+        assert x.dilation_all_directions().bits == Bitboard([0, 1, 11, 12]).bits
 
     def test_bitboard_dilation_all_center(self):
         """Tests if using the dilation on a bitboard where the
         only on-bit is at index 60 (board center) works as expected."""
         x = Bitboard(0 << 60)
         assert x.dilation_all_directions(). bits == (
-            0 << 49  +  0 << 50  +  0 << 59  +  0 << 60  +  0 << 61  +  0 << 70  +  0 << 71)
+            0 << 48  +  0 << 49  +  0 << 59  +  0 << 60  +  0 << 61  +  0 << 71  +  0 << 72)
 
     def test_bitboard_dilation_all_empty_bitboard(self):
         """Tests if using the dilation on an empty bitboard does not change it."""

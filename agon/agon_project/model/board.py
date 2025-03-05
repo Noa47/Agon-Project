@@ -271,7 +271,28 @@ class Board:
         if self.queens[Color.BLACK.value].get_bit(index):
             return "q"
         if self.guards[Color.WHITE.value].get_bit(index):
-            return "X"
-        if self.guards[Color.BLACK.value].get_bit(index):
             return "O"
+        if self.guards[Color.BLACK.value].get_bit(index):
+            return "X"
         return "_"
+
+    def is_final_position(self) -> bool:
+        """
+        Returns true if the game is in a winning/drawing position.
+        Returns false otherwise.
+        """
+        central_square = 60
+        for color in [Color.WHITE, Color.BLACK]:
+            win = (Bitboard([central_square]).dilation_all_directions().bits
+                     == self.queens[color.value].or_op(self.guards[color.value]).bits)
+            loss = (Bitboard([central_square]).dilation_all_directions()
+                    .xor_op(Bitboard([central_square])).bits
+                    == self.guards[color.value].bits)
+            draw = (Bitboard([central_square]).bits == self.queens[color.value].bits
+                    and Bitboard([central_square]).dilation_all_directions()
+                        .xor_op(Bitboard([central_square])).bits
+                    == self.guards[color.value].or_op(self.guards[color.opposite().value])
+                    .and_op(Bitboard([central_square]).dilation_all_directions()).bits)
+            if win or loss or draw:
+                return True
+        return False
