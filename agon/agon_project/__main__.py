@@ -1,7 +1,10 @@
 import argparse
-
 from agon_project import __version__
+import gi
+gi.require_version('Gtk', '3.0')
+from gi.repository import Gtk, Gdk
 from agon_project.vue.view_cli import cli_test, AgonCLI
+from agon_project.vue.view_gui import HexagonGrid, MainWindow
 from agon_project.controller.game_controller import GameController
 from agon_project.model.game_model import GameModel
 
@@ -25,7 +28,7 @@ class Agon:
     def start_game(self, args):
         print("Starting the game...")
         if args.gui:
-            print("GUI mode starting...")
+            test_game_gui()
         if args.version:
             print("Agon version:", __version__)
         if args.debug:
@@ -51,10 +54,20 @@ class Agon:
 def main():
     agon = Agon()
     agon.run()
-    test_game()
+    test_game_cli()
 
-def test_game():
+def test_game_cli():
     model = GameModel.make_default_model()
     view = AgonCLI(6) # why did you put 6 in the test
     controller = GameController(model, view)
+    controller.start_game()
+
+def test_game_gui():
+    model = GameModel.make_default_model()
+    board_string= "#####_X__O_####O_____X###________##X_______O#__________Q_________q__________#X_______O##________###O_____X####_X__O_#####"
+    win = MainWindow(board_string) 
+    win.connect("destroy", Gtk.main_quit)
+    win.show_all()
+    Gtk.main()
+    controller = GameController(model, HexagonGrid)
     controller.start_game()
