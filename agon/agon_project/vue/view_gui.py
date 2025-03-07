@@ -9,10 +9,10 @@ BOARD_SIZE = 11 #Définition de la taille de la matrice pour le plateau de jeu (
 
 class HexagonGrid(Gtk.DrawingArea):
 
-    def __init__(self, board_string, parent_window):
+    def __init__(self, board_string,controller=None):
         super().__init__()
         self.board_string = board_string
-        self.parent_window = parent_window
+        self.controller = controller
         self.game_matrix = self.create_game_matrix()  # Matrice basée dynamiquement sur la chaîne de caract
         self.connect("draw", self.on_draw)
         self.connect("motion-notify-event", self.on_mouse_move)
@@ -20,6 +20,7 @@ class HexagonGrid(Gtk.DrawingArea):
         self.set_events(Gdk.EventMask.POINTER_MOTION_MASK | Gdk.EventMask.BUTTON_PRESS_MASK)
         self.hovered_hexagon = None
         self.first_click_position = None
+        self.move_str = None 
 
     #Creation de la matrice dynamique selon la chaine de caractères
     def create_game_matrix(self):
@@ -173,7 +174,7 @@ class HexagonGrid(Gtk.DrawingArea):
                 # Premier clic : vérifier si l'hexagone contient un cercle
                 if cell_value in ["O", "Q", "X", "q"]:
                     self.first_click_position = (row, col)
-                    print(f"Premier clic sur l'hexagone : {self.hovered_hexagon}")
+                    print(f"Premier clic sur l'hexagone : {self.CoordinatesConverter(self.hovered_hexagon)}")
                 else:
                     print("Veuillez cliquer sur un hexagone contenant un cercle.")
             else:
@@ -181,7 +182,7 @@ class HexagonGrid(Gtk.DrawingArea):
                 if cell_value in ["O", "Q", "X", "q"]:
                     # Mettre à jour le premier clic avec les nouvelles coordonnées
                     self.first_click_position = (row, col)
-                    print(f"Premier clic sur l'hexagone : {self.hovered_hexagon}")
+                    print(f"Premier clic sur l'hexagone : {self.CoordinatesConverter(self.hovered_hexagon)}")
                 else:
                     # Récupérer les coordonnées du premier et deuxième clic
                     first_row, first_col = self.first_click_position
@@ -194,24 +195,31 @@ class HexagonGrid(Gtk.DrawingArea):
                     # Afficher les coordonnées
                     print(f"Déplacement de {first_coord} à {second_coord}")
 
+                    self.move_str = first_coord+' '+second_coord
+                    self.controller.handle_move()
                     # Réinitialiser la variable temporaire
                     self.first_click_position = None
-                    return self.get_user_move(first_coord+' '+second_coord)
+                    
 
     # récupère le premier élément du tuple des coordoonnées pour le convertir en lettre (max 'K' car plateau de taille 11)
     def CoordinatesConverter(self,n):
         letter = str(chr(75 - n[0]).lower())  # 75 correspond à 'K'
         return letter+str(n[1]+1)
 
-    def get_user_move(self,move):
-        print(move)
-        return move
+
+    def get_user_move(self):
+        result = self.move_str
+        self.move_str = None
+        return result
+
+    def display_message(self,message):
+        print(message)
 
     def display_board(self, new_board_string):
-        """Met à jour l'affichage du plateau avec une nouvelle chaîne de caractères."""
+        #Met à jour l'affichage du plateau avec une nouvelle chaîne de caractères
         self.board_string = new_board_string
         self.game_matrix = self.create_game_matrix()  # Recrée la matrice
-        self.queue_draw()  # Force le redessin
+        self.queue_draw()  # redessine le plateau
 
 class MainWindow(Gtk.Window):
     def __init__(self, board_string):
@@ -230,7 +238,7 @@ class MainWindow(Gtk.Window):
         right_panel2 = Gtk.Box()
 
         # Passer la chaîne de caractères à HexagonGrid
-        self.hex_grid = HexagonGrid(board_string, self) 
+        self.hex_grid = HexagonGrid(board_string) 
         left_panel.pack_start(self.hex_grid, True, True, 0)
 
         # Chargement du fichier CSS
@@ -255,6 +263,3 @@ class MainWindow(Gtk.Window):
         main_grid.attach(right_panel1, 1, 0, 1, 1)
         main_grid.attach(right_panel2, 1, 1, 1, 1)
 
-
-if __name__ == "__main__":
-    print("le main")

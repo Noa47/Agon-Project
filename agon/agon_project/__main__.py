@@ -29,32 +29,32 @@ class Agon:
         print("Starting the game...")
         if args.gui:
             test_game_gui()
-        if args.version:
+        elif args.version:
             print("Agon version:", __version__)
-        if args.debug:
+        elif args.debug:
             print("Debug mode enabled")
-        if args.blitz:
+        elif args.blitz:
             print("Blitz mode enabled")
             if args.time:
                 print(f"Blitz mode duration: {args.time} minutes")
-        if args.contest:
+        elif args.contest:
             print(f"Loading game from {args.contest}...")
-        if args.ia:
+        elif args.ia:
             print("IA mode enabled")
-        if args.save_file:
+        elif args.save_file:
             print(f"Save file: {args.save_file}")
-        if args.verbose:
+        elif args.verbose:
             print("Verbose mode enabled")
+        else :
+            test_game_cli()
 
     def run(self):
         args = self.parser.parse_args()
-
         self.start_game(args)
 
 def main():
     agon = Agon()
     agon.run()
-    test_game_cli()
 
 def test_game_cli():
     model = GameModel.make_default_model()
@@ -66,8 +66,9 @@ def test_game_gui():
     model = GameModel.make_default_model()
     board_string= "#####_X__O_####O_____X###________##X_______O#__________Q_________q__________#X_______O##________###O_____X####_X__O_#####"
     win = MainWindow(board_string) 
+    view = win.hex_grid
+    controller = GameController(model,view)
+    win.hex_grid.controller = controller
     win.connect("destroy", Gtk.main_quit)
     win.show_all()
     Gtk.main()
-    controller = GameController(model, HexagonGrid)
-    controller.start_game()
