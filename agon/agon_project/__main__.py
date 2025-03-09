@@ -1,7 +1,10 @@
 import argparse
-
 from agon_project import __version__
+import gi
+gi.require_version('Gtk', '3.0')
+from gi.repository import Gtk, Gdk
 from agon_project.vue.view_cli import cli_test, AgonCLI
+from agon_project.vue.view_gui import HexagonGrid, MainWindow
 from agon_project.controller.game_controller import GameController
 from agon_project.model.game_model import GameModel
 
@@ -25,36 +28,46 @@ class Agon:
     def start_game(self, args):
         print("Starting the game...")
         if args.gui:
-            print("GUI mode starting...")
-        if args.version:
+            test_game_gui()
+        elif args.version:
             print("Agon version:", __version__)
-        if args.debug:
+        elif args.debug:
             print("Debug mode enabled")
-        if args.blitz:
+        elif args.blitz:
             print("Blitz mode enabled")
             if args.time:
                 print(f"Blitz mode duration: {args.time} minutes")
-        if args.contest:
+        elif args.contest:
             print(f"Loading game from {args.contest}...")
-        if args.ia:
+        elif args.ia:
             print("IA mode enabled")
-        if args.save_file:
+        elif args.save_file:
             print(f"Save file: {args.save_file}")
-        if args.verbose:
+        elif args.verbose:
             print("Verbose mode enabled")
+        else :
+            test_game_cli()
 
     def run(self):
         args = self.parser.parse_args()
-
         self.start_game(args)
 
 def main():
     agon = Agon()
     agon.run()
-    test_game()
 
-def test_game():
+def test_game_cli():
     model = GameModel.make_default_model()
     view = AgonCLI(6) # why did you put 6 in the test
     controller = GameController(model, view)
     controller.start_game()
+
+def test_game_gui():
+    model = GameModel.make_default_model()
+    win = MainWindow() 
+    view = win.hex_grid
+    controller = GameController(model,view)
+    win.hex_grid.controller = controller
+    win.connect("destroy", Gtk.main_quit)
+    win.show_all()
+    Gtk.main()
