@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>CLI &#8212; agon-1  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/classic.css?v=37ac6e95" />
+    
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="GUI" href="view_gui.html" />
+    <link rel="prev" title="View" href="view.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../../py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="view_gui.html" title="GUI"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="view.html" title="View"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">agon-1  documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="view.html" accesskey="U">View</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">CLI</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="module-agon_project.vue.view_cli">
+<span id="cli"></span><h1>CLI<a class="headerlink" href="#module-agon_project.vue.view_cli" title="Link to this heading"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="agon_project.vue.view_cli.AgonCLI">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">agon_project.vue.view_cli.</span></span><span class="sig-name descname"><span class="pre">AgonCLI</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">_board_size</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.vue.view_cli.AgonCLI" title="Link to this definition"></a></dt>
+<dd><p>The command-line interface (CLI) view of the Agon game.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.vue.view_cli.AgonCLI.display_board">
+<span class="sig-name descname"><span class="pre">display_board</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">board</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.vue.view_cli.AgonCLI.display_board" title="Link to this definition"></a></dt>
+<dd><p>Print the board of the game from the board string format (Used by the controller)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.vue.view_cli.AgonCLI.display_end_game_msg">
+<span class="sig-name descname"><span class="pre">display_end_game_msg</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">winner</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.vue.view_cli.AgonCLI.display_end_game_msg" title="Link to this definition"></a></dt>
+<dd><p>Display the end of the game message with the winner</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.vue.view_cli.AgonCLI.display_message">
+<span class="sig-name descname"><span class="pre">display_message</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#agon_project.vue.view_cli.AgonCLI.display_message" title="Link to this definition"></a></dt>
+<dd><p>Display a message to the user.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>msg</strong> (<em>str</em>) – The message to display.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.vue.view_cli.AgonCLI.get_board_size">
+<span class="sig-name descname"><span class="pre">get_board_size</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.vue.view_cli.AgonCLI.get_board_size" title="Link to this definition"></a></dt>
+<dd><p>Return the size of the board</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.vue.view_cli.AgonCLI.get_user_move">
+<span class="sig-name descname"><span class="pre">get_user_move</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#agon_project.vue.view_cli.AgonCLI.get_user_move" title="Link to this definition"></a></dt>
+<dd><p>Gets the move in ABA-pro notation and returns the string
+Example :   c4 d5 ; b4 b5</p>
+<dl class="simple">
+<dt>Ensures that the string returned is the correct format:</dt><dd><ul class="simple">
+<li><p>2 strings separated by a space</p></li>
+<li><p>each string starts with a letter between a-k inclusive</p></li>
+<li><p>followed by a number between 1-11 inclusive</p></li>
+<li><p>else return an error with the “syntax error” message</p></li>
+</ul>
+</dd>
+</dl>
+<p>The legality of the move will be checked in the model</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.vue.view_cli.AgonCLI.validate_move">
+<span class="sig-name descname"><span class="pre">validate_move</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">move</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#agon_project.vue.view_cli.AgonCLI.validate_move" title="Link to this definition"></a></dt>
+<dd><p>Validates the move string format</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+  <div>
+    <h3><a href="../../index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">CLI</a><ul>
+<li><a class="reference internal" href="#agon_project.vue.view_cli.AgonCLI"><code class="docutils literal notranslate"><span class="pre">AgonCLI</span></code></a><ul>
+<li><a class="reference internal" href="#agon_project.vue.view_cli.AgonCLI.display_board"><code class="docutils literal notranslate"><span class="pre">AgonCLI.display_board()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.vue.view_cli.AgonCLI.display_end_game_msg"><code class="docutils literal notranslate"><span class="pre">AgonCLI.display_end_game_msg()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.vue.view_cli.AgonCLI.display_message"><code class="docutils literal notranslate"><span class="pre">AgonCLI.display_message()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.vue.view_cli.AgonCLI.get_board_size"><code class="docutils literal notranslate"><span class="pre">AgonCLI.get_board_size()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.vue.view_cli.AgonCLI.get_user_move"><code class="docutils literal notranslate"><span class="pre">AgonCLI.get_user_move()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.vue.view_cli.AgonCLI.validate_move"><code class="docutils literal notranslate"><span class="pre">AgonCLI.validate_move()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="view.html"
+                          title="previous chapter">View</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="view_gui.html"
+                          title="next chapter">GUI</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../../_sources/rst_files/view/view_cli.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../../py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="view_gui.html" title="GUI"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="view.html" title="View"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">agon-1  documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="view.html" >View</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">CLI</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2025, PARIS Noa, MOLZA Jeremy, LY Duc Huy, CAPEL Maxime, KADIONIK Sacha.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
+    </div>
+  </body>
+</html>

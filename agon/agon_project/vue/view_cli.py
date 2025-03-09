@@ -1,14 +1,13 @@
-
-
 class AgonCLI():
-    board_size = 0
-
+    """
+    The command-line interface (CLI) view of the Agon game.
+    """
     def __init__(self, _board_size):
         print("Lancement de la partie ")
         self.board_size = _board_size
 
     def get_board_size(self):
-        """Returns the size of the CLI board"""
+        """Return the size of the board"""
         return self.board_size
 
     def get_user_move(self) -> str:
@@ -21,6 +20,7 @@ class AgonCLI():
             - each string starts with a letter between a-k inclusive
             - followed by a number between 1-11 inclusive
             - else return an error with the "syntax error" message
+
         The legality of the move will be checked in the model
         """
         move = input("enter a valid move (e.g., 'a2 b3'): ")
@@ -30,9 +30,7 @@ class AgonCLI():
             print("Syntax error")
 
     def validate_move(self, move: str) -> bool:
-        """
-        Validates the move string format
-        """
+        """Validates the move string format"""
         parts = move.lower().split()
         if len(parts) != 2:
             return False
@@ -51,16 +49,37 @@ class AgonCLI():
 
     # Convert the string to a matrix of size*size
     def __string_to_matrix(self, string, size):
+        """
+        Convert the string string to a matrix of size*size
+
+        :param string: The board in string format.
+        :type string: str 
+        :param size: The the size of the board.
+        :type size: int
+        :return: The matrix of the board
+        :rtype: list[list[str]]
+        """
         matrix = [[' ']*size for _ in range(size)]
         for i, char in enumerate(string[:size*size]):
             matrix[i // size][i % size] = char
         return matrix
 
-    def __print_index(self,size):
+    def __print_bottom_index(self,size):
+        """Print the bottom indexes of the board"""
         print(*range(1, size + 1), end=" ")
         print()
 
     def __print_border_hex(self,index,size,pos):
+        """
+        Print the border of the hexagon board based on the position pos
+
+        :param index: The row index of the matrix (used to know if we are in the upper or lower side of the board).
+        :type index: int 
+        :param size: The the size of the board.
+        :type size: int
+        :param pos: Position (0 = left, 1 = right).
+        :type pos: int
+        """
         if pos == 0:
             if index < size-1:
                 print("/", end="")
@@ -78,6 +97,7 @@ class AgonCLI():
 
     # Print the board from the matrix
     def __print_agon_board(self,board,size):
+        """Print the board of the game from the matrix"""
         letters = "KJIHGFEDCBA"
         lenght = 2*size-1
         for i in range(0, lenght):
@@ -91,7 +111,7 @@ class AgonCLI():
             for j in range(0, lenght):
                 if board[i][j] != "#":
                     endline=" "
-                    if j==lenght-1 or i>size and j==lenght-spaces-1:
+                    if j==lenght-1 or i>=size and j==lenght-spaces-1:
                         endline=""
                     if board[i][j] == "_":
                         if(i==5 and j==5):
@@ -106,10 +126,11 @@ class AgonCLI():
             print()
 
         print(" " * (spaces+3), end="")
-        self.__print_index(size)
+        self.__print_bottom_index(size)
 
     # Setup the matrix from the board string and print the board
     def display_board(self,board):
+        """ Print the board of the game from the board string format (Used by the controller)"""
         size = self.get_board_size()
         board_len = 2*size - 1
         board = self.__string_to_matrix(board, board_len)
@@ -117,18 +138,14 @@ class AgonCLI():
 
     # Display the end of the game
     def display_end_game_msg(self, winner):
+        """Display the end of the game message with the winner"""
         print(f"Game over! The winner is {winner}")
 
     def display_message(self, msg : str) -> None:
+        """
+        Display a message to the user.
+
+        :param msg: The message to display.
+        :type msg: str
+        """
         print(msg)
-
-def cli_test():
-
-    board_string1= "#####_X__O_####O_____X###________##X_______O#__________Q_________q__________#X_______O##________###O_____X####_X__O_#####"
-
-    cli = AgonCLI(6)
-    cli.display_board(board_string1)
-
-if __name__ == "__main__":
-    cli_test()
-    
