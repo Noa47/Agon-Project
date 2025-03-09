@@ -2,6 +2,7 @@ from agon_project.model.bitboard import Bitboard, Direction
 from agon_project.model.moves.position import Position
 from agon_project.constants import COLS, UNPLAYABLE_CELLS, PLAYABLE_CELLS
 from agon_project.model.color import Color
+from agon_project.model.end_of_game_status import Winner, EndgameCondition, EndOfGameStatus
 
 class Board:
     """
@@ -276,10 +277,12 @@ class Board:
             return "X"
         return "_"
 
-    def is_final_position(self) -> bool:
+    def is_final_position(self) -> EndOfGameStatus:
         """
-        Returns true if the game is in a winning/drawing position.
-        Returns false otherwise.
+        Returns a EndOfGameStatus with the winner and the cause of the win
+        if the game is in a winning/drawing position.
+        Returns None otherwise.
+        These values can be evaluated to true/false respectively.
         """
         central_square = 60
         for color in [Color.WHITE, Color.BLACK]:
@@ -293,6 +296,11 @@ class Board:
                         .xor_op(Bitboard([central_square])).bits
                     == self.guards[color.value].or_op(self.guards[color.opposite().value])
                     .and_op(Bitboard([central_square]).dilation_all_directions()).bits)
-            if win or loss or draw:
-                return True
-        return False
+            if win:
+                return EndOfGameStatus(Winner(color.value), EndgameCondition.CONTROLLED_THRONE)
+            if loss:
+                return EndOfGameStatus(Winner(color.opposite().value),
+                                       EndgameCondition.SURROUNDED_EMPTY_THRONE)
+            if draw:
+                return EndOfGameStatus(Winner.DRAW, EndgameCondition.DRAWING_POSITION)
+        return None

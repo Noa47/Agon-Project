@@ -32,7 +32,7 @@ class GameModel:
         """
         return self.current_player
 
-    def get_move_history(self):
+    def get_move_history(self) -> dict[int, str]:
         """Returns the move history as a int:string dictionary.
         The integer key represents the turn number.
         The string value represents the moves played that turn."""
@@ -76,7 +76,17 @@ class GameModel:
         Look into having an class that stores the end of game information for display
         For now, the game runs forever
         """
-        return self.board.is_final_position()
+        return bool(self.board.is_final_position())
+
+    def get_winner(self) -> str:
+        """Returns a string with the winner (or draw if there isn't) and the cause of the win.
+        Because an empty string is falsey and a non-empty string is truey, maybe we can merge this
+        function with is_game_over?"""
+        endgame_status = self.board.is_final_position()
+        if not endgame_status:
+            return ""
+        #TODO: beter formatting for the string
+        return endgame_status.winner.name + " by " + endgame_status.condition.name
 
     def convert_move(self, move_str: str) -> Move:
         """
@@ -134,11 +144,11 @@ class GameModel:
         if captured_piece_list:
             valid_capture_move = valid_capture_move and move.get_src() in captured_piece_list
             if self.board.get_queen_position(self.current_player) in captured_piece_list:
+                valid_move_distance = True
                 valid_capture_move = (valid_capture_move
                     and move.get_src() == self.board.get_queen_position(self.current_player))
             else:
-                valid_move_distance = (valid_move_distance
-                    and self.board.distance_from_center(move.get_dst()) == 5)
+                valid_move_distance = self.board.distance_from_center(move.get_dst()) == 5
         else:
             valid_move_distance = (valid_move_distance
                 and (move.get_src().to_int() - move.get_dst().to_int())
