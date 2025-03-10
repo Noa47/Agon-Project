@@ -8,15 +8,15 @@ BOARD_SIZE = 11  # Defines the size of the board matrix (should not be changed)
 
 
 class HexagonGrid(Gtk.DrawingArea):
-        """
-        This class represents the hexagonal grid for the game board.
-        It handles the drawing of the board, mouse events, and interaction logic.
-        
-        :param win: Reference to the main window
-        :type win: MainWindow
-        :param controller: Reference to the game controller
-        :type controller: game_controller
-        """
+    """
+    This class represents the hexagonal grid for the game board.
+    It handles the drawing of the board, mouse events, and interaction logic.
+    
+    :param win: Reference to the main window
+    :type win: MainWindow
+    :param controller: Reference to the game controller
+    :type controller: game_controller
+    """
     def __init__(self, win,controller=None):
         super().__init__()
         self.board_string = "#####_X__O_####O_____X###________##X_______O#__________Q_________q__________#X_______O##________###O_____X####_X__O_#####"

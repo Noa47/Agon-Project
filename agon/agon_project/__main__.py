@@ -3,7 +3,7 @@ from agon_project import __version__
 import gi
 gi.require_version('Gtk', '3.0')
 from gi.repository import Gtk, Gdk
-from agon_project.vue.view_cli import cli_test, AgonCLI
+from agon_project.vue.view_cli import AgonCLI
 from agon_project.vue.view_gui import HexagonGrid, MainWindow
 from agon_project.controller.game_controller import GameController
 from agon_project.model.game_model import GameModel
