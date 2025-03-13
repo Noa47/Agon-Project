@@ -2,10 +2,10 @@
 
 Ce dépôt contient trois répertoires importants:
 
-- `<project_name>/`: Code source du projet.
+- `./agon-1/agon`: Code source du projet.
 
-- `reports/preliminary`: Code LaTeX du rapport préliminaire.
-- `reports/final`: Code LaTeX du rapport final.
+- `./reports/preliminary`: Code LaTeX du rapport préliminaire.
+- `./reports/final`: Code LaTeX du rapport final.
 
 # Agon-1 🚀
 
@@ -43,8 +43,8 @@ Agon est un jeu de stratégie au tour par tour pour deux joueurs, où chaque jou
 
 1. Cloner le dépôt :
 ```bash
-git clone https://github.com/votre-utilisateur/nom-du-projet.git
-cd nom-du-projet
+git clone https://gitlab.emi.u-bordeaux.fr/pdp-2025/agon-1.git
+cd agon-1
 ```
 
 2. Créer un environnement virtuel (recommandé) :

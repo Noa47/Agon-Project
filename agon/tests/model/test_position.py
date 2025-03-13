@@ -1,7 +1,7 @@
 import pytest
 
 from agon_project.model.moves.position import Position
-from agon_project.model.constants import COLS, MAX
+from agon_project.constants import COLS, MAX
 
 def test_default_constructor():
     # Positive tests

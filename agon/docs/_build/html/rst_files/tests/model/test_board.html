@@ -1,27 +1,25 @@
-
 <!DOCTYPE html>
 
-<html lang="en">
+<html lang="en" data-content_root="../../../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Tests for Bitboard &#8212; agon-1  documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/classic.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/classic.css?v=37ac6e95" />
     
-    <script data-url_root="../../../" id="documentation_options" src="../../../_static/documentation_options.js"></script>
-    <script src="../../../_static/jquery.js"></script>
-    <script src="../../../_static/underscore.js"></script>
-    <script src="../../../_static/_sphinx_javascript_frameworks_compat.js"></script>
-    <script src="../../../_static/doctools.js"></script>
-    <script src="../../../_static/sphinx_highlight.js"></script>
+    <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="prev" title="Board" href="../../model/board.html" /> 
   </head><body>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -46,55 +44,116 @@
           <div class="body" role="main">
             
   <section id="module-tests.model.test_board">
-<span id="tests-for-bitboard"></span><h1>Tests for Bitboard<a class="headerlink" href="#module-tests.model.test_board" title="Permalink to this heading"></a></h1>
+<span id="tests-for-bitboard"></span><h1>Tests for Bitboard<a class="headerlink" href="#module-tests.model.test_board" title="Link to this heading"></a></h1>
 <p>Test module for the agon_project.model.board module</p>
 <dl class="py class">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardCapturedPiecesPositions">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_board.</span></span><span class="sig-name descname"><span class="pre">TestBoardCapturedPiecesPositions</span></span><a class="headerlink" href="#tests.model.test_board.TestBoardCapturedPiecesPositions" title="Link to this definition"></a></dt>
+<dd><p>Test class for the get_captured_pieces_positions method of the Board class.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardCapturedPiecesPositions.test_captured_pieces_positions">
+<span class="sig-name descname"><span class="pre">test_captured_pieces_positions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardCapturedPiecesPositions.test_captured_pieces_positions" title="Link to this definition"></a></dt>
+<dd><p>Tests if using the method on a board with a single capture yields the expected result.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardCapturedPiecesPositions.test_captured_pieces_positions_multiple_captures">
+<span class="sig-name descname"><span class="pre">test_captured_pieces_positions_multiple_captures</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardCapturedPiecesPositions.test_captured_pieces_positions_multiple_captures" title="Link to this definition"></a></dt>
+<dd><p>Tests if using the method on a board with multiple captures by the same player yields
+the expected result.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardCapturedPiecesPositions.test_captured_pieces_positions_multiple_captures_both_players">
+<span class="sig-name descname"><span class="pre">test_captured_pieces_positions_multiple_captures_both_players</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardCapturedPiecesPositions.test_captured_pieces_positions_multiple_captures_both_players" title="Link to this definition"></a></dt>
+<dd><p>Tests if using the method on a board with multiple captures by both players
+yields the expected result.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardCapturedPiecesPositions.test_captured_pieces_positions_no_capture">
+<span class="sig-name descname"><span class="pre">test_captured_pieces_positions_no_capture</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardCapturedPiecesPositions.test_captured_pieces_positions_no_capture" title="Link to this definition"></a></dt>
+<dd><p>Tests if using the method on a board with no capture, but where positions might
+be mistaken as such yields the correct result.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
 <dt class="sig sig-object py" id="tests.model.test_board.TestBoardConstructor">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_board.</span></span><span class="sig-name descname"><span class="pre">TestBoardConstructor</span></span><a class="headerlink" href="#tests.model.test_board.TestBoardConstructor" title="Permalink to this definition"></a></dt>
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_board.</span></span><span class="sig-name descname"><span class="pre">TestBoardConstructor</span></span><a class="headerlink" href="#tests.model.test_board.TestBoardConstructor" title="Link to this definition"></a></dt>
 <dd><p>Test class for the constructor of the Board class.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="tests.model.test_board.TestBoardConstructor.test_constructor_guards">
-<span class="sig-name descname"><span class="pre">test_constructor_guards</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardConstructor.test_constructor_guards" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">test_constructor_guards</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardConstructor.test_constructor_guards" title="Link to this definition"></a></dt>
 <dd><p>Tests if initializing a board using the standart agon board setup
 places the guards in the correct spots.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardConstructor.test_constructor_invalid_duplicate_position_black_queen_on_guard">
+<span class="sig-name descname"><span class="pre">test_constructor_invalid_duplicate_position_black_queen_on_guard</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardConstructor.test_constructor_invalid_duplicate_position_black_queen_on_guard" title="Link to this definition"></a></dt>
+<dd><p>Tests if trying to create a board where the black queen is on the same position
+as a black guard fails.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="tests.model.test_board.TestBoardConstructor.test_constructor_invalid_duplicate_position_queens">
-<span class="sig-name descname"><span class="pre">test_constructor_invalid_duplicate_position_queens</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardConstructor.test_constructor_invalid_duplicate_position_queens" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">test_constructor_invalid_duplicate_position_queens</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardConstructor.test_constructor_invalid_duplicate_position_queens" title="Link to this definition"></a></dt>
 <dd><p>Tests if trying to create a board where the same position appears twice in
 different sub-boards (which would result in two different pieces overlapping) fails.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="tests.model.test_board.TestBoardConstructor.test_constructor_invalid_oob_positions_black_guards">
-<span class="sig-name descname"><span class="pre">test_constructor_invalid_oob_positions_black_guards</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardConstructor.test_constructor_invalid_oob_positions_black_guards" title="Permalink to this definition"></a></dt>
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardConstructor.test_constructor_invalid_duplicate_position_white_guard_on_black_guard">
+<span class="sig-name descname"><span class="pre">test_constructor_invalid_duplicate_position_white_guard_on_black_guard</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardConstructor.test_constructor_invalid_duplicate_position_white_guard_on_black_guard" title="Link to this definition"></a></dt>
+<dd><p>Tests if trying to create a board where a white guard is on the same position
+as a black guard fails.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardConstructor.test_constructor_invalid_oob_positions_guards">
+<span class="sig-name descname"><span class="pre">test_constructor_invalid_oob_positions_guards</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardConstructor.test_constructor_invalid_oob_positions_guards" title="Link to this definition"></a></dt>
 <dd><p>Tests if trying to create a board while passing an out-of-bound
 white guard position fails.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="tests.model.test_board.TestBoardConstructor.test_constructor_invalid_oob_positions_queen">
-<span class="sig-name descname"><span class="pre">test_constructor_invalid_oob_positions_queen</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardConstructor.test_constructor_invalid_oob_positions_queen" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">test_constructor_invalid_oob_positions_queen</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardConstructor.test_constructor_invalid_oob_positions_queen" title="Link to this definition"></a></dt>
 <dd><p>Tests if trying to create a board while passing an out-of-bound queen position fails.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="tests.model.test_board.TestBoardConstructor.test_constructor_invalid_oob_positions_white_guards">
-<span class="sig-name descname"><span class="pre">test_constructor_invalid_oob_positions_white_guards</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardConstructor.test_constructor_invalid_oob_positions_white_guards" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">test_constructor_invalid_oob_positions_white_guards</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardConstructor.test_constructor_invalid_oob_positions_white_guards" title="Link to this definition"></a></dt>
 <dd><p>Tests if trying to create a board while passing an out-of-bound
 white guard position fails.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="tests.model.test_board.TestBoardConstructor.test_constructor_invalid_transition_bit_positions">
-<span class="sig-name descname"><span class="pre">test_constructor_invalid_transition_bit_positions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardConstructor.test_constructor_invalid_transition_bit_positions" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">test_constructor_invalid_transition_bit_positions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardConstructor.test_constructor_invalid_transition_bit_positions" title="Link to this definition"></a></dt>
 <dd><p>Tests if trying to create a board while passing a position on a transition bit fails.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardConstructor.test_constructor_invalid_transition_bit_positions_black_guards">
+<span class="sig-name descname"><span class="pre">test_constructor_invalid_transition_bit_positions_black_guards</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardConstructor.test_constructor_invalid_transition_bit_positions_black_guards" title="Link to this definition"></a></dt>
+<dd><p>Tests if trying to create a board while passing a black guard position
+out of bound fails.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardConstructor.test_constructor_invalid_transition_bit_positions_white_guards">
+<span class="sig-name descname"><span class="pre">test_constructor_invalid_transition_bit_positions_white_guards</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardConstructor.test_constructor_invalid_transition_bit_positions_white_guards" title="Link to this definition"></a></dt>
+<dd><p>Tests if trying to create a board while passing a white guard position
+out of bound fails.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="tests.model.test_board.TestBoardConstructor.test_constructor_queens">
-<span class="sig-name descname"><span class="pre">test_constructor_queens</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardConstructor.test_constructor_queens" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">test_constructor_queens</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardConstructor.test_constructor_queens" title="Link to this definition"></a></dt>
 <dd><p>Tests if initializing a board using the standart agon board setup
 places the queens in the correct spots.</p>
 </dd></dl>
@@ -102,19 +161,203 @@ places the queens in the correct spots.</p>
 </dd></dl>
 
 <dl class="py class">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardDistanceFromCenter">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_board.</span></span><span class="sig-name descname"><span class="pre">TestBoardDistanceFromCenter</span></span><a class="headerlink" href="#tests.model.test_board.TestBoardDistanceFromCenter" title="Link to this definition"></a></dt>
+<dd><p>Test class for the distance_from_center method of the Board class.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardDistanceFromCenter.test_distance_from_center_five">
+<span class="sig-name descname"><span class="pre">test_distance_from_center_five</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardDistanceFromCenter.test_distance_from_center_five" title="Link to this definition"></a></dt>
+<dd><p>Tests if the method yields the correct result when applied to a position
+five squares away from the center.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardDistanceFromCenter.test_distance_from_center_four">
+<span class="sig-name descname"><span class="pre">test_distance_from_center_four</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardDistanceFromCenter.test_distance_from_center_four" title="Link to this definition"></a></dt>
+<dd><p>“Tests if the method yields the correct result when applied to a position
+four squares away from the center.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardDistanceFromCenter.test_distance_from_center_one">
+<span class="sig-name descname"><span class="pre">test_distance_from_center_one</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardDistanceFromCenter.test_distance_from_center_one" title="Link to this definition"></a></dt>
+<dd><p>Tests if the method yields the correct result when applied to a position
+one square away from the center.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardDistanceFromCenter.test_distance_from_center_oob">
+<span class="sig-name descname"><span class="pre">test_distance_from_center_oob</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardDistanceFromCenter.test_distance_from_center_oob" title="Link to this definition"></a></dt>
+<dd><p>Tests if using the method on an out of bound position fails.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardDistanceFromCenter.test_distance_from_center_three">
+<span class="sig-name descname"><span class="pre">test_distance_from_center_three</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardDistanceFromCenter.test_distance_from_center_three" title="Link to this definition"></a></dt>
+<dd><p>Tests if the method yields the correct result when applied to a position
+three squares away from the center.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardDistanceFromCenter.test_distance_from_center_two">
+<span class="sig-name descname"><span class="pre">test_distance_from_center_two</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardDistanceFromCenter.test_distance_from_center_two" title="Link to this definition"></a></dt>
+<dd><p>Tests if the method yields the correct result when applied to a position
+two squares away from the center.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardDistanceFromCenter.test_distance_from_center_zero">
+<span class="sig-name descname"><span class="pre">test_distance_from_center_zero</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardDistanceFromCenter.test_distance_from_center_zero" title="Link to this definition"></a></dt>
+<dd><p>Tests if the method yields the correct result when applied to the center itself.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardGetControlledCellsPositions">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_board.</span></span><span class="sig-name descname"><span class="pre">TestBoardGetControlledCellsPositions</span></span><a class="headerlink" href="#tests.model.test_board.TestBoardGetControlledCellsPositions" title="Link to this definition"></a></dt>
+<dd><p>Test class for the get_controlled_cells_positions method of the Board class.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardGetControlledCellsPositions.test_controlled_cells_position_two_directions">
+<span class="sig-name descname"><span class="pre">test_controlled_cells_position_two_directions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardGetControlledCellsPositions.test_controlled_cells_position_two_directions" title="Link to this definition"></a></dt>
+<dd><p>Tests if a square surrounded in a couple of direction by two same color pieces,
+but one of the couple direction is not controlling while the other is
+still considers the cell as controlled.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardGetControlledCellsPositions.test_controlled_cells_positions">
+<span class="sig-name descname"><span class="pre">test_controlled_cells_positions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardGetControlledCellsPositions.test_controlled_cells_positions" title="Link to this definition"></a></dt>
+<dd><p>Tests if the get_controlled_cells_positions method of the Board class yields
+the correct result on a simple situation where each player controls one square.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardGetControlledCellsPositions.test_controlled_cells_positions_capturable_piece_do_not_control">
+<span class="sig-name descname"><span class="pre">test_controlled_cells_positions_capturable_piece_do_not_control</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardGetControlledCellsPositions.test_controlled_cells_positions_capturable_piece_do_not_control" title="Link to this definition"></a></dt>
+<dd><p>Tests if a square surrounded in both direction by two same color pieces,
+but with an enemy move on that square resulting in one of those two pieces being captured
+is NOT considered as controlled.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardGetControlledCellsPositions.test_controlled_cells_positions_captured_piece_do_not_control">
+<span class="sig-name descname"><span class="pre">test_controlled_cells_positions_captured_piece_do_not_control</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardGetControlledCellsPositions.test_controlled_cells_positions_captured_piece_do_not_control" title="Link to this definition"></a></dt>
+<dd><p>Tests if a square surrounded in both direction by two same color pieces,
+but with one of them being captured is NOT considered as controlled.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardGetControlledCellsPositions.test_controlled_cells_positions_no_cell">
+<span class="sig-name descname"><span class="pre">test_controlled_cells_positions_no_cell</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardGetControlledCellsPositions.test_controlled_cells_positions_no_cell" title="Link to this definition"></a></dt>
+<dd><p>Tests if using the method on a board with no controlled square, but where positions might
+be mistaken as such yields the correct result.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardGetGuardsPositions">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_board.</span></span><span class="sig-name descname"><span class="pre">TestBoardGetGuardsPositions</span></span><a class="headerlink" href="#tests.model.test_board.TestBoardGetGuardsPositions" title="Link to this definition"></a></dt>
+<dd><p>Test class for the get_guards_positions method of the Board class.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardGetGuardsPositions.test_get_guards_positions_black">
+<span class="sig-name descname"><span class="pre">test_get_guards_positions_black</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardGetGuardsPositions.test_get_guards_positions_black" title="Link to this definition"></a></dt>
+<dd><p>Tests if the function gives the correct result on the black guards of the
+default agon board setup.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardGetGuardsPositions.test_get_guards_positions_white">
+<span class="sig-name descname"><span class="pre">test_get_guards_positions_white</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardGetGuardsPositions.test_get_guards_positions_white" title="Link to this definition"></a></dt>
+<dd><p>Tests if the function gives the correct result on the white guards of the
+default agon board setup.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
 <dt class="sig sig-object py" id="tests.model.test_board.TestBoardGetQueenPosition">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_board.</span></span><span class="sig-name descname"><span class="pre">TestBoardGetQueenPosition</span></span><a class="headerlink" href="#tests.model.test_board.TestBoardGetQueenPosition" title="Permalink to this definition"></a></dt>
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_board.</span></span><span class="sig-name descname"><span class="pre">TestBoardGetQueenPosition</span></span><a class="headerlink" href="#tests.model.test_board.TestBoardGetQueenPosition" title="Link to this definition"></a></dt>
 <dd><p>Test class for the get_queen_position method of the board class.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="tests.model.test_board.TestBoardGetQueenPosition.test_get_queen_position_black">
-<span class="sig-name descname"><span class="pre">test_get_queen_position_black</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardGetQueenPosition.test_get_queen_position_black" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">test_get_queen_position_black</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardGetQueenPosition.test_get_queen_position_black" title="Link to this definition"></a></dt>
 <dd><p>Tests if getting the position of a black queen works as expected.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="tests.model.test_board.TestBoardGetQueenPosition.test_get_queen_position_white">
-<span class="sig-name descname"><span class="pre">test_get_queen_position_white</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardGetQueenPosition.test_get_queen_position_white" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">test_get_queen_position_white</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardGetQueenPosition.test_get_queen_position_white" title="Link to this definition"></a></dt>
 <dd><p>Tests if getting the position of a white queen works as expected.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardIsCellEmpty">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_board.</span></span><span class="sig-name descname"><span class="pre">TestBoardIsCellEmpty</span></span><a class="headerlink" href="#tests.model.test_board.TestBoardIsCellEmpty" title="Link to this definition"></a></dt>
+<dd><p>Test class for the is_cell_empty method of the Board class.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardIsCellEmpty.test_empty_cell_on_wall">
+<span class="sig-name descname"><span class="pre">test_empty_cell_on_wall</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardIsCellEmpty.test_empty_cell_on_wall" title="Link to this definition"></a></dt>
+<dd><p>Tests if using the method on out of bound positions fails.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardIsCellEmpty.test_is_cell_empty_no_piece">
+<span class="sig-name descname"><span class="pre">test_is_cell_empty_no_piece</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardIsCellEmpty.test_is_cell_empty_no_piece" title="Link to this definition"></a></dt>
+<dd><p>Tests if using the method on an empty square returns true.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardIsCellEmpty.test_is_cell_empty_queens">
+<span class="sig-name descname"><span class="pre">test_is_cell_empty_queens</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardIsCellEmpty.test_is_cell_empty_queens" title="Link to this definition"></a></dt>
+<dd><p>Tests if using the method on queens returns false.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardIsFinalPosition">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_board.</span></span><span class="sig-name descname"><span class="pre">TestBoardIsFinalPosition</span></span><a class="headerlink" href="#tests.model.test_board.TestBoardIsFinalPosition" title="Link to this definition"></a></dt>
+<dd><p>Test class for the is_final_position method of the Board class.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardIsPieceOfCorrectColor">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_board.</span></span><span class="sig-name descname"><span class="pre">TestBoardIsPieceOfCorrectColor</span></span><a class="headerlink" href="#tests.model.test_board.TestBoardIsPieceOfCorrectColor" title="Link to this definition"></a></dt>
+<dd><p>Test class for the is_piece_of_correct_color method of the Board class.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardIsPieceOfCorrectColor.test_piece_of_correct_color_black_queen">
+<span class="sig-name descname"><span class="pre">test_piece_of_correct_color_black_queen</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardIsPieceOfCorrectColor.test_piece_of_correct_color_black_queen" title="Link to this definition"></a></dt>
+<dd><p>Tests if using the method on the black queen returns false if asked
+if the piece is white, and true if asked if the piece is black</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardIsPieceOfCorrectColor.test_piece_of_correct_color_white_queen">
+<span class="sig-name descname"><span class="pre">test_piece_of_correct_color_white_queen</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardIsPieceOfCorrectColor.test_piece_of_correct_color_white_queen" title="Link to this definition"></a></dt>
+<dd><p>Tests if using the method on the white queen returns true if asked if the piece is white,
+and false if asked if the piece is black</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardMovePiece">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_board.</span></span><span class="sig-name descname"><span class="pre">TestBoardMovePiece</span></span><a class="headerlink" href="#tests.model.test_board.TestBoardMovePiece" title="Link to this definition"></a></dt>
+<dd><p>Test class for the move_piece method of the Board class</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardMovePiece.test_move_piece_white_guard">
+<span class="sig-name descname"><span class="pre">test_move_piece_white_guard</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardMovePiece.test_move_piece_white_guard" title="Link to this definition"></a></dt>
+<dd><p>Tests if using the method on a white guard yields the expected result.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardMovePiece.test_move_piece_white_queen">
+<span class="sig-name descname"><span class="pre">test_move_piece_white_queen</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardMovePiece.test_move_piece_white_queen" title="Link to this definition"></a></dt>
+<dd><p>Tests if using the method on the white queen yields the expected result.</p>
 </dd></dl>
 
 </dd></dl>
@@ -126,25 +369,76 @@ places the queens in the correct spots.</p>
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
   <div>
     <h3><a href="../../../index.html">Table of Contents</a></h3>
     <ul>
 <li><a class="reference internal" href="#">Tests for Bitboard</a><ul>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardCapturedPiecesPositions"><code class="docutils literal notranslate"><span class="pre">TestBoardCapturedPiecesPositions</span></code></a><ul>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardCapturedPiecesPositions.test_captured_pieces_positions"><code class="docutils literal notranslate"><span class="pre">TestBoardCapturedPiecesPositions.test_captured_pieces_positions()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardCapturedPiecesPositions.test_captured_pieces_positions_multiple_captures"><code class="docutils literal notranslate"><span class="pre">TestBoardCapturedPiecesPositions.test_captured_pieces_positions_multiple_captures()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardCapturedPiecesPositions.test_captured_pieces_positions_multiple_captures_both_players"><code class="docutils literal notranslate"><span class="pre">TestBoardCapturedPiecesPositions.test_captured_pieces_positions_multiple_captures_both_players()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardCapturedPiecesPositions.test_captured_pieces_positions_no_capture"><code class="docutils literal notranslate"><span class="pre">TestBoardCapturedPiecesPositions.test_captured_pieces_positions_no_capture()</span></code></a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#tests.model.test_board.TestBoardConstructor"><code class="docutils literal notranslate"><span class="pre">TestBoardConstructor</span></code></a><ul>
 <li><a class="reference internal" href="#tests.model.test_board.TestBoardConstructor.test_constructor_guards"><code class="docutils literal notranslate"><span class="pre">TestBoardConstructor.test_constructor_guards()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardConstructor.test_constructor_invalid_duplicate_position_black_queen_on_guard"><code class="docutils literal notranslate"><span class="pre">TestBoardConstructor.test_constructor_invalid_duplicate_position_black_queen_on_guard()</span></code></a></li>
 <li><a class="reference internal" href="#tests.model.test_board.TestBoardConstructor.test_constructor_invalid_duplicate_position_queens"><code class="docutils literal notranslate"><span class="pre">TestBoardConstructor.test_constructor_invalid_duplicate_position_queens()</span></code></a></li>
-<li><a class="reference internal" href="#tests.model.test_board.TestBoardConstructor.test_constructor_invalid_oob_positions_black_guards"><code class="docutils literal notranslate"><span class="pre">TestBoardConstructor.test_constructor_invalid_oob_positions_black_guards()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardConstructor.test_constructor_invalid_duplicate_position_white_guard_on_black_guard"><code class="docutils literal notranslate"><span class="pre">TestBoardConstructor.test_constructor_invalid_duplicate_position_white_guard_on_black_guard()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardConstructor.test_constructor_invalid_oob_positions_guards"><code class="docutils literal notranslate"><span class="pre">TestBoardConstructor.test_constructor_invalid_oob_positions_guards()</span></code></a></li>
 <li><a class="reference internal" href="#tests.model.test_board.TestBoardConstructor.test_constructor_invalid_oob_positions_queen"><code class="docutils literal notranslate"><span class="pre">TestBoardConstructor.test_constructor_invalid_oob_positions_queen()</span></code></a></li>
 <li><a class="reference internal" href="#tests.model.test_board.TestBoardConstructor.test_constructor_invalid_oob_positions_white_guards"><code class="docutils literal notranslate"><span class="pre">TestBoardConstructor.test_constructor_invalid_oob_positions_white_guards()</span></code></a></li>
 <li><a class="reference internal" href="#tests.model.test_board.TestBoardConstructor.test_constructor_invalid_transition_bit_positions"><code class="docutils literal notranslate"><span class="pre">TestBoardConstructor.test_constructor_invalid_transition_bit_positions()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardConstructor.test_constructor_invalid_transition_bit_positions_black_guards"><code class="docutils literal notranslate"><span class="pre">TestBoardConstructor.test_constructor_invalid_transition_bit_positions_black_guards()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardConstructor.test_constructor_invalid_transition_bit_positions_white_guards"><code class="docutils literal notranslate"><span class="pre">TestBoardConstructor.test_constructor_invalid_transition_bit_positions_white_guards()</span></code></a></li>
 <li><a class="reference internal" href="#tests.model.test_board.TestBoardConstructor.test_constructor_queens"><code class="docutils literal notranslate"><span class="pre">TestBoardConstructor.test_constructor_queens()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardDistanceFromCenter"><code class="docutils literal notranslate"><span class="pre">TestBoardDistanceFromCenter</span></code></a><ul>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardDistanceFromCenter.test_distance_from_center_five"><code class="docutils literal notranslate"><span class="pre">TestBoardDistanceFromCenter.test_distance_from_center_five()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardDistanceFromCenter.test_distance_from_center_four"><code class="docutils literal notranslate"><span class="pre">TestBoardDistanceFromCenter.test_distance_from_center_four()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardDistanceFromCenter.test_distance_from_center_one"><code class="docutils literal notranslate"><span class="pre">TestBoardDistanceFromCenter.test_distance_from_center_one()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardDistanceFromCenter.test_distance_from_center_oob"><code class="docutils literal notranslate"><span class="pre">TestBoardDistanceFromCenter.test_distance_from_center_oob()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardDistanceFromCenter.test_distance_from_center_three"><code class="docutils literal notranslate"><span class="pre">TestBoardDistanceFromCenter.test_distance_from_center_three()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardDistanceFromCenter.test_distance_from_center_two"><code class="docutils literal notranslate"><span class="pre">TestBoardDistanceFromCenter.test_distance_from_center_two()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardDistanceFromCenter.test_distance_from_center_zero"><code class="docutils literal notranslate"><span class="pre">TestBoardDistanceFromCenter.test_distance_from_center_zero()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardGetControlledCellsPositions"><code class="docutils literal notranslate"><span class="pre">TestBoardGetControlledCellsPositions</span></code></a><ul>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardGetControlledCellsPositions.test_controlled_cells_position_two_directions"><code class="docutils literal notranslate"><span class="pre">TestBoardGetControlledCellsPositions.test_controlled_cells_position_two_directions()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardGetControlledCellsPositions.test_controlled_cells_positions"><code class="docutils literal notranslate"><span class="pre">TestBoardGetControlledCellsPositions.test_controlled_cells_positions()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardGetControlledCellsPositions.test_controlled_cells_positions_capturable_piece_do_not_control"><code class="docutils literal notranslate"><span class="pre">TestBoardGetControlledCellsPositions.test_controlled_cells_positions_capturable_piece_do_not_control()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardGetControlledCellsPositions.test_controlled_cells_positions_captured_piece_do_not_control"><code class="docutils literal notranslate"><span class="pre">TestBoardGetControlledCellsPositions.test_controlled_cells_positions_captured_piece_do_not_control()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardGetControlledCellsPositions.test_controlled_cells_positions_no_cell"><code class="docutils literal notranslate"><span class="pre">TestBoardGetControlledCellsPositions.test_controlled_cells_positions_no_cell()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardGetGuardsPositions"><code class="docutils literal notranslate"><span class="pre">TestBoardGetGuardsPositions</span></code></a><ul>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardGetGuardsPositions.test_get_guards_positions_black"><code class="docutils literal notranslate"><span class="pre">TestBoardGetGuardsPositions.test_get_guards_positions_black()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardGetGuardsPositions.test_get_guards_positions_white"><code class="docutils literal notranslate"><span class="pre">TestBoardGetGuardsPositions.test_get_guards_positions_white()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#tests.model.test_board.TestBoardGetQueenPosition"><code class="docutils literal notranslate"><span class="pre">TestBoardGetQueenPosition</span></code></a><ul>
 <li><a class="reference internal" href="#tests.model.test_board.TestBoardGetQueenPosition.test_get_queen_position_black"><code class="docutils literal notranslate"><span class="pre">TestBoardGetQueenPosition.test_get_queen_position_black()</span></code></a></li>
 <li><a class="reference internal" href="#tests.model.test_board.TestBoardGetQueenPosition.test_get_queen_position_white"><code class="docutils literal notranslate"><span class="pre">TestBoardGetQueenPosition.test_get_queen_position_white()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardIsCellEmpty"><code class="docutils literal notranslate"><span class="pre">TestBoardIsCellEmpty</span></code></a><ul>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardIsCellEmpty.test_empty_cell_on_wall"><code class="docutils literal notranslate"><span class="pre">TestBoardIsCellEmpty.test_empty_cell_on_wall()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardIsCellEmpty.test_is_cell_empty_no_piece"><code class="docutils literal notranslate"><span class="pre">TestBoardIsCellEmpty.test_is_cell_empty_no_piece()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardIsCellEmpty.test_is_cell_empty_queens"><code class="docutils literal notranslate"><span class="pre">TestBoardIsCellEmpty.test_is_cell_empty_queens()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardIsFinalPosition"><code class="docutils literal notranslate"><span class="pre">TestBoardIsFinalPosition</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardIsPieceOfCorrectColor"><code class="docutils literal notranslate"><span class="pre">TestBoardIsPieceOfCorrectColor</span></code></a><ul>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardIsPieceOfCorrectColor.test_piece_of_correct_color_black_queen"><code class="docutils literal notranslate"><span class="pre">TestBoardIsPieceOfCorrectColor.test_piece_of_correct_color_black_queen()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardIsPieceOfCorrectColor.test_piece_of_correct_color_white_queen"><code class="docutils literal notranslate"><span class="pre">TestBoardIsPieceOfCorrectColor.test_piece_of_correct_color_white_queen()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardMovePiece"><code class="docutils literal notranslate"><span class="pre">TestBoardMovePiece</span></code></a><ul>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardMovePiece.test_move_piece_white_guard"><code class="docutils literal notranslate"><span class="pre">TestBoardMovePiece.test_move_piece_white_guard()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardMovePiece.test_move_piece_white_queen"><code class="docutils literal notranslate"><span class="pre">TestBoardMovePiece.test_move_piece_white_queen()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -164,7 +458,7 @@ places the queens in the correct spots.</p>
             rel="nofollow">Show Source</a></li>
     </ul>
    </div>
-<div id="searchbox" style="display: none" role="search">
+<search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="../../../search.html" method="get">
@@ -172,13 +466,13 @@ places the queens in the correct spots.</p>
       <input type="submit" value="Go" />
     </form>
     </div>
-</div>
+</search>
 <script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -197,8 +491,8 @@ places the queens in the correct spots.</p>
       </ul>
     </div>
     <div class="footer" role="contentinfo">
-        &#169; Copyright 2025, PARIS Noa, MOLZA Jeremy, LY Duc Huy, CAPEL Maxime, KADIONIK Sacha.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 5.3.0.
+    &#169; Copyright 2025, PARIS Noa, MOLZA Jeremy, LY Duc Huy, CAPEL Maxime, KADIONIK Sacha.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
     </div>
   </body>
 </html>

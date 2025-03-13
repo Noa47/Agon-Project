@@ -1,7 +1,8 @@
-from agon_project.model.bitboard import Bitboard, Direction, MAX, MIN, COLS
+from agon_project.model.bitboard import Bitboard, Direction
 from agon_project.model.moves.position import Position
-from agon_project.model.constants import COLS, UNPLAYABLE_CELLS, PLAYABLE_CELLS
+from agon_project.constants import COLS, UNPLAYABLE_CELLS, PLAYABLE_CELLS
 from agon_project.model.color import Color
+from agon_project.model.end_of_game_status import Winner, EndgameCondition, EndOfGameStatus
 
 class Board:
     """
@@ -70,14 +71,16 @@ class Board:
         if pos.to_int() in UNPLAYABLE_CELLS:
             raise ValueError("The given position is not on the playable board.")
         index = pos.to_int()
-        return not (self.queens[Color.WHITE.value].get_bit(index) or self.queens[Color.BLACK.value].get_bit(index)
-                    or self.guards[Color.WHITE.value].get_bit(index) or self.guards[Color.BLACK.value].get_bit(index))
+        return not (self.queens[Color.WHITE.value].get_bit(index)
+                    or self.queens[Color.BLACK.value].get_bit(index)
+                    or self.guards[Color.WHITE.value].get_bit(index)
+                    or self.guards[Color.BLACK.value].get_bit(index))
 
     def is_piece_of_correct_color(self, pos : Position, color : Color) -> bool:
         """
         Should be called only on a cell with a piece on it.
 
-        Returns True if the cell at the given position is occupied  && by a piece of the given color.
+        Returns True if the cell at the given position is occupied && by a piece of the given color.
         """
         index = pos.to_int()
         return (self.queens[color.value].get_bit(index) or self.guards[color.value].get_bit(index))
@@ -209,7 +212,7 @@ class Board:
         :return: The distance between the cell passed as argument and the center of the board.
         :rtype: int
         """
-        if not 0 <= pos.get_col() < COLS or not 0 <= pos.get_row() < COLS:
+        if pos.to_int() not in PLAYABLE_CELLS:
             raise ValueError("Position out of bound")
         source_row = pos.get_row()
         source_col = pos.get_col()
@@ -257,7 +260,7 @@ class Board:
         Returns True if the coordinate at the given position is not on a playable cell.
         """
         return pos.to_int() in UNPLAYABLE_CELLS
-    
+
     def get_piece_at(self, pos : Position) -> str:
         """
         Assumes the given position is in bounds of the playable cells.
@@ -269,7 +272,35 @@ class Board:
         if self.queens[Color.BLACK.value].get_bit(index):
             return "q"
         if self.guards[Color.WHITE.value].get_bit(index):
-            return "X"
-        if self.guards[Color.BLACK.value].get_bit(index):
             return "O"
+        if self.guards[Color.BLACK.value].get_bit(index):
+            return "X"
         return "_"
+
+    def is_final_position(self) -> EndOfGameStatus:
+        """
+        Returns a EndOfGameStatus with the winner and the cause of the win
+        if the game is in a winning/drawing position.
+        Returns None otherwise.
+        These values can be evaluated to true/false respectively.
+        """
+        central_square = 60
+        for color in [Color.WHITE, Color.BLACK]:
+            win = (Bitboard([central_square]).dilation_all_directions().bits
+                     == self.queens[color.value].or_op(self.guards[color.value]).bits)
+            loss = (Bitboard([central_square]).dilation_all_directions()
+                    .xor_op(Bitboard([central_square])).bits
+                    == self.guards[color.value].bits)
+            draw = (Bitboard([central_square]).bits == self.queens[color.value].bits
+                    and Bitboard([central_square]).dilation_all_directions()
+                        .xor_op(Bitboard([central_square])).bits
+                    == self.guards[color.value].or_op(self.guards[color.opposite().value])
+                    .and_op(Bitboard([central_square]).dilation_all_directions()).bits)
+            if win:
+                return EndOfGameStatus(Winner(color.value), EndgameCondition.CONTROLLED_THRONE)
+            if loss:
+                return EndOfGameStatus(Winner(color.opposite().value),
+                                       EndgameCondition.SURROUNDED_EMPTY_THRONE)
+            if draw:
+                return EndOfGameStatus(Winner.DRAW, EndgameCondition.DRAWING_POSITION)
+        return None

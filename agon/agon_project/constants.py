@@ -27,7 +27,7 @@ UNPLAYABLE_CELLS = [i for i in range(MAX) if i not in PLAYABLE_CELLS]
 DEFAULT_BOARD_STR = "#####_X__O_####O_____X###________##X_______O#__________Q_________q__________#X_______O##________###O_____X####_X__O_#####"
 
 # indices of the guards and queens on the board
-WHITE_GUARDS = [1,17,33,79,109,116]
-BLACK_GUARDS = [4,11,41,87,103,119]
 WHITE_QUEEN = 55
+WHITE_GUARDS = [4,11,41,87,103,119]
 BLACK_QUEEN = 65
+BLACK_GUARDS = [1,17,33,79,109,116]

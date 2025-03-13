@@ -1,5 +1,5 @@
 from enum import Enum
-from agon_project.model.constants import COLS, MAX, MIN
+from agon_project.constants import COLS, MAX, MIN
 
 class Direction(Enum):
     """
@@ -96,7 +96,7 @@ class Bitboard:
         """
         Perform the LEFTSHIFT operation on the current bitboard
         """
-        return Bitboard( (self.bits << index) & ((2 << MAX) - 1))
+        return Bitboard( ((self.bits << index) & ((1 << MAX) - 1)))
 
     def rshift_op(self, index : int) -> "Bitboard":
         "Rright shift bin op"
@@ -121,7 +121,7 @@ class Bitboard:
                         | (self.bits >> COLS)
                         | (self.bits << COLS)
                         | (self.bits >> (COLS + 1))
-                        | (self.bits << (COLS - 1)))
+                        | (self.bits << (COLS + 1)))
 
     def to_int_list(self) -> list[int]:
         """

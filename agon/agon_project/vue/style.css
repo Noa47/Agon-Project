@@ -1,0 +1,48 @@
+/* Style pour la fenêtre */
+.main-grid {
+    background-color: #606060; 
+}
+
+/* Style pour le panneau gauche */
+.left-panel {
+    background-color: #2d2d2d;  
+    min-width: 700px;
+    min-height: 650px;
+
+    
+    margin-left: 20px;
+    margin-right: 20px;
+
+   
+    margin-top: 20px;
+    margin-bottom: 20px;
+
+    padding: 10px;
+}
+/* Style pour le panneau droite */
+.right-panel1 {
+    background-color: #2d2d2d; 
+    min-width: 500px;
+    min-height: 600px;
+
+   
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+.right-panel2 {
+    background-color: #2d2d2d;  
+    color: rgb(255, 255, 255); 
+    font-weight : bold;
+    min-width: 400px;
+    min-height: 150px;
+
+   
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+/* Style général pour la fenêtre */
+window {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
