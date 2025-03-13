@@ -12,10 +12,12 @@ class GameController:
         self.game_view.display_board(self.game_model.get_board())
         while not self.game_model.is_game_over():
             while self.move_str is None:
-                self.move_str= self.game_view.get_user_move()
+                self.move_str = self.game_view.get_user_move()
+                if self.move_str.startswith('-'):
+                    self.handle_command(self.move_str)
+                    self.move_str = None
             self.handle_move()
         self.game_view.display_end_game_msg(self.game_model.get_winner())
-
 
     def handle_move(self):
         if self.name_view == "HexagonGrid":
@@ -32,3 +34,30 @@ class GameController:
                                         move_history[len(move_history)-1])
         self.move_str = None
         self.game_view.display_board(self.game_model.get_board())
+
+    def handle_command(self, command: str):
+        special_commands = {
+            "-s": self.save_game,
+            "-q": self.quit_game,
+            "-u": self.undo_move,
+            "-r": self.restart_game,
+            # Add more commands here
+        }
+        # Execute the command if it exists
+        if command in special_commands:
+            special_commands[command]()
+        else:
+            print(f"Unknown command: {command}")
+
+    def save_game(self):
+        print("Game saved")
+
+    def quit_game(self):
+        print("Game quit")
+        exit()
+
+    def undo_move(self):
+        print("Move undone")
+
+    def restart_game(self):
+        print("Game restarted")

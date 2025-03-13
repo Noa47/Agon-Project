@@ -1,4 +1,6 @@
-class AgonCLI():
+import argparse
+
+class AgonCLI:
     """
     The command-line interface (CLI) view of the Agon game.
     """
@@ -23,15 +25,21 @@ class AgonCLI():
 
         The legality of the move will be checked in the model
         """
-        move = input("enter a valid move (e.g., 'a2 b3'): ")
-        if self.validate_move(move.lower()):
-            return move
-        else:
-            print("Syntax error")
+        while True:
+            move = input("enter a valid move (e.g., 'a2 b3') or a command (-s, -q, -u, -r): ").strip().lower()
+            if move.startswith('-'):
+                if self.validate_command(move):
+                    return move
+                else:
+                    print("Invalid command. Please try again.")
+            elif self.validate_move(move):
+                return move
+            else:
+                print("Syntax error. Please try again.")
 
     def validate_move(self, move: str) -> bool:
         """Validates the move string format"""
-        parts = move.lower().split()
+        parts = move.split()
         if len(parts) != 2:
             return False
         start, end = parts
@@ -46,6 +54,11 @@ class AgonCLI():
         if not 1 <= int(start[1:]) <= 11 or not 1 <= int(end[1:]) <= 11:
             return False
         return True
+
+    def validate_command(self, command: str) -> bool:
+        """Validates the command format"""
+        valid_commands = ['-s', '-q', '-u', '-r']
+        return command in valid_commands
 
     # Convert the string to a matrix of size*size
     def __string_to_matrix(self, string, size):
@@ -64,12 +77,12 @@ class AgonCLI():
             matrix[i // size][i % size] = char
         return matrix
 
-    def __print_bottom_index(self,size):
+    def __print_bottom_index(self, size):
         """Print the bottom indexes of the board"""
         print(*range(1, size + 1), end=" ")
         print()
 
-    def __print_border_hex(self,index,size,pos):
+    def __print_border_hex(self, index, size, pos):
         """
         Print the border of the hexagon board based on the position pos
 
@@ -96,7 +109,7 @@ class AgonCLI():
                 print("/", end="")
 
     # Print the board from the matrix
-    def __print_agon_board(self,board,size):
+    def __print_agon_board(self, board, size):
         """Print the board of the game from the matrix"""
         letters = "KJIHGFEDCBA"
         lenght = 2*size-1
@@ -106,7 +119,7 @@ class AgonCLI():
 
             print(letters[i-11], end=" ")
 
-            self.__print_border_hex(i,size,0)
+            self.__print_border_hex(i, size, 0)
 
             for j in range(0, lenght):
                 if board[i][j] != "#":
@@ -120,7 +133,7 @@ class AgonCLI():
                             print("_", end=endline)
                     else:
                         print(board[i][j], end=endline)
-            self.__print_border_hex(i,size,1)
+            self.__print_border_hex(i, size, 1)
             if i >= size:
                 print("",(size+lenght)-i, end="")
             print()
@@ -129,19 +142,19 @@ class AgonCLI():
         self.__print_bottom_index(size)
 
     # Setup the matrix from the board string and print the board
-    def display_board(self,board):
+    def display_board(self, board):
         """ Print the board of the game from the board string format (Used by the controller)"""
         size = self.get_board_size()
         board_len = 2*size - 1
         board = self.__string_to_matrix(board, board_len)
-        self.__print_agon_board(board,size)
+        self.__print_agon_board(board, size)
 
     # Display the end of the game
     def display_end_game_msg(self, winner):
         """Display the end of the game message with the winner"""
         print(f"Game over! The winner is {winner}")
 
-    def display_message(self, msg : str) -> None:
+    def display_message(self, msg: str) -> None:
         """
         Display a message to the user.
 
