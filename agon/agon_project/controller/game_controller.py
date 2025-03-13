@@ -1,5 +1,6 @@
 from agon_project.model.game_model import GameModel
 from agon_project.vue.view_cli import AgonCLI
+import os
 
 class GameController:
     def __init__(self, model: GameModel, view: AgonCLI):
@@ -49,8 +50,17 @@ class GameController:
         else:
             print(f"Unknown command: {command}")
 
-    def save_game(self):
-        print("Game saved")
+    def save_game(self, folder_path="/home/dly/uni/agon-1/agon/saves"):
+        # Ensure the folder exists
+        os.makedirs(folder_path, exist_ok=True)
+        # Get the ASCII representation of the board from the model
+        board = self.game_model.get_board()
+        # Ask the user for the file name
+        file_name = input("Enter the file name to save the game: ")
+        file_path = os.path.join(folder_path, file_name + ".txt")
+        with open(file_path, "w") as file:
+            file.write(board)
+        print(f"Game saved to {file_path}")
 
     def quit_game(self):
         print("Game quit")
