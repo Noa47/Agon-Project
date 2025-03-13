@@ -51,15 +51,23 @@ class GameController:
             print(f"Unknown command: {command}")
 
     def save_game(self, folder_path="./saves"):
+        """
+        Creates a file that can be restaured to save a game
+        first line is the current player
+        second is the board
+        third will be the move history
+        """
         # Ensure the folder exists
         os.makedirs(folder_path, exist_ok=True)
         # Get the ASCII representation of the board from the model
         board = self.game_model.get_board()
+        current_player = self.game_model.get_current_player_code()
         # Ask the user for the file name
         file_name = input("Enter the file name to save the game: ")
         file_path = os.path.join(folder_path, file_name + ".txt")
         with open(file_path, "w") as file:
-            file.write(board)
+            file.write(current_player + "\n")
+            file.write(board + "\n")
         print(f"Game saved to {file_path}")
 
     def quit_game(self):
