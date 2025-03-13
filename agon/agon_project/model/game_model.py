@@ -31,7 +31,15 @@ class GameModel:
         Returns the current player object
         """
         return self.current_player
-
+    
+    def get_current_player_code(self) -> str:
+        """
+        Returns O if white, X if Black
+        """
+        if self.current_player == Color.BLACK :
+            return "X"
+        return "O"
+    
     def get_move_history(self) -> dict[int, str]:
         """Returns the move history as a int:string dictionary.
         The integer key represents the turn number.
