@@ -15,6 +15,7 @@ class GameController:
         while not self.game_model.is_game_over():
             while self.move_str is None:
                 self.move_str = self.game_view.get_user_move()
+                #handling commands here
                 if self.move_str.startswith('-'):
                     self.handle_command(self.move_str)
                     self.move_str = None
@@ -38,6 +39,10 @@ class GameController:
         self.game_view.display_board(self.game_model.get_board())
 
     def handle_command(self, command: str):
+        """
+        This method calls the appropriate method to handle the given command
+        We cannot chain commands yet, only one single command per input
+        """
         special_commands = {
             "-s": self.save_game,
             "-q": self.quit_game,
@@ -57,6 +62,8 @@ class GameController:
         first line is the current player
         second is the board
         third will be the move history
+
+        The name of the saved file is based on the time the method is called.
         """
         
         # Ensure the folder exists

@@ -76,9 +76,10 @@ Lancer le projet :
 agon
 ```
 
-Options de ligne de commande
+Options de ligne de commande pendant la boucle de jeu
 ```bash
-# A compléter
+-s : sauvegarder le jeu dans un fichier situé dans agon/agon_project/saves
+-q : quitter le programme
 ```
 
 ## Tests 🧪
