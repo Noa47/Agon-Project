@@ -56,7 +56,7 @@ class GameController:
         else:
             print(f"Unknown command: {command}")
 
-    def save_game(self, folder_path="./saves"):
+    def save_game(self, folder_path="./agon/agon_project/saves"):
         """
         Creates a file that can be restored to save a game
         first line is the current player
