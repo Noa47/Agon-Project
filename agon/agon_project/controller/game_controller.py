@@ -50,7 +50,7 @@ class GameController:
         else:
             print(f"Unknown command: {command}")
 
-    def save_game(self, folder_path="/home/dly/uni/agon-1/agon/saves"):
+    def save_game(self, folder_path="./saves"):
         # Ensure the folder exists
         os.makedirs(folder_path, exist_ok=True)
         # Get the ASCII representation of the board from the model
