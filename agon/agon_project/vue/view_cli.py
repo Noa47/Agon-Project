@@ -47,14 +47,17 @@ class AgonCLI:
                 print("Syntax error. Please try again.")
 
     def validate_move(self, move: str) -> bool:
-        """Validates the move string format"""
+        """
+        The given string move is already stripped and lowercased.
+        """
         parts = move.split()
         if len(parts) != 2:
             return False
         start, end = parts
-        if len(start) < 2 or len(end) < 2:
+        # coordinate is between 2 and 3 characters
+        if (len(start) < 2 or len(start) > 3) or (len(end) < 2 or len(end) > 3):
             return False
-        if start[0] not in 'abcdefghijk' or end[0] not in 'abcdefghijk':
+        if start[0] and end[0] not in "abcdefghijk":
             return False
         if not start[1:].isdigit() or not end[1:].isdigit():
             return False

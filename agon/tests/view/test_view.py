@@ -14,6 +14,10 @@ class TestValidateMove():
 
     def test_validate_move_invalid_format(self):
         view = AgonCLI(6)
+        assert view.validate_move("") is False
+        assert view.validate_move("a1") is False
+        assert view.validate_move("a1 a2 a3") is False
+        assert view.validate_move("a a") is False
         assert view.validate_move("a1a2") is False
         assert view.validate_move("a1-a2") is False
         assert view.validate_move("a1,a2") is False
