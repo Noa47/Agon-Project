@@ -303,4 +303,4 @@ class Board:
                                        EndgameCondition.SURROUNDED_EMPTY_THRONE)
             if draw:
                 return EndOfGameStatus(Winner.DRAW, EndgameCondition.DRAWING_POSITION)
-        return None
+        return EndOfGameStatus(Winner.NONE, EndgameCondition.GAME_STILL_IN_PROGRESS)

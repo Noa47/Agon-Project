@@ -1,8 +1,11 @@
+from typing import List
+
 from agon_project.model.moves.move import Move
 from agon_project.model.color import Color
 from agon_project.model.board import Board
 from agon_project.model.moves.position import Position
 from agon_project.constants import COLS, MIN, WHITE_QUEEN, BLACK_QUEEN, WHITE_GUARDS, BLACK_GUARDS
+from agon_project.model.end_of_game_status import EndgameCondition
 
 class GameModel:
     """
@@ -14,8 +17,7 @@ class GameModel:
     def __init__(self, board : Board):
         self.current_player = Color.WHITE
         self.board = board
-        self.move_history = []
-
+        self.move_history: List[Move] = []
 
     def change_player(self) -> None:
         """
@@ -40,37 +42,21 @@ class GameModel:
             return "X"
         return "O"
     
-    def get_move_history(self) -> dict[int, str]:
+    def get_move_history(self) -> list[str]:
         """Returns the move history as a int:string dictionary.
         The integer key represents the turn number.
         The string value represents the moves played that turn."""
-        turn_nb = len(self.move_history) // 2
-        res = {}
-        rows = "abcdefghijk"
-        for i in range(0, turn_nb):
-            white_move = self.move_history[2 * i]
-            black_move = self.move_history[2 * i + 1]
-            white_move_str = (rows[white_move.get_src().get_row()]
-                              + str(white_move.get_src().get_col() + 1)
-                              + "-"
-                              + rows[white_move.get_dst().get_row()]
-                              + str(white_move.get_dst().get_col() + 1))
-            black_move_str = (rows[black_move.get_src().get_row()]
-                              + str(black_move.get_src().get_col() + 1)
-                              + "-"
-                              + rows[black_move.get_dst().get_row()]
-                              + str(black_move.get_dst().get_col() + 1))
-            res[i] = "O " + white_move_str + " X " + black_move_str
-
-        # Odd number of moves played
-        if len(self.move_history) % 2:
-            white_move = self.move_history[2 * turn_nb]
-            white_move_str = (rows[white_move.get_src().get_row()]
-                              + str(white_move.get_src().get_col() + 1)
-                              + "-"
-                              + rows[white_move.get_dst().get_row()]
-                              + str(white_move.get_dst().get_col() + 1))
-            res[turn_nb] = "O " + white_move_str
+        move_nb = len(self.move_history)
+        res: List[str] = []
+        
+        for i in range(0, move_nb):
+            move = self.move_history[i]
+            if i%2 == 0:
+                move_str = "O " + move.to_string()
+                res.append(move_str)
+            else:
+                move_str = " X " + move.to_string()
+                res[i//2] = res[i//2] + move_str
 
         return res
 
@@ -84,7 +70,8 @@ class GameModel:
         Look into having an class that stores the end of game information for display
         For now, the game runs forever
         """
-        return bool(self.board.is_final_position())
+        endgame_status = self.board.is_final_position()
+        return (endgame_status.get_endgame_condition() != EndgameCondition.GAME_STILL_IN_PROGRESS)
 
     def get_winner(self) -> str:
         """Returns a string with the winner (or draw if there isn't) and the cause of the win.
@@ -102,22 +89,8 @@ class GameModel:
 
         Requires that the str already passed syntax checking
         """
-        # move is form "a1 a10"
-
-        split_string = move_str.split()
-        src_str, dst_str = split_string[0], split_string[1]
-
-        # Convert letter to number using ord
-        src_row = ord(src_str[0]) - ord('a')
-        src_col = int(src_str[1:]) - 1
-
-        dst_row = ord(dst_str[0]) - ord('a')
-        dst_col = int(dst_str[1:]) - 1
-
-        src = Position(src_row, src_col)
-        dst = Position(dst_row, dst_col)
-
-        return Move(src, dst)
+        return Move.from_string(move_str)
+        
 
     def apply_move(self, move : Move) -> None:
         """
