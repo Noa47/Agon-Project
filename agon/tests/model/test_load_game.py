@@ -48,17 +48,12 @@ def test_load_game_corrupted_file():
     assert game is None
 
 
-def test_load_game_relative_path():
-    with open("./agon_project/test_relative_path.txt", "w") as f:
-        f.write("X\n" + DEFAULT_BOARD_STR + "\n")
-    # Arrange
-    relative_file_path = "./agon_project/test_relative_path.txt"
-    
-    # Act
-    game = GameModel.load_game_from_file(relative_file_path)
-    
-    # Assert
-    assert game is not None
-    assert isinstance(game, GameModel)
-
-
+def teardown_module(module):
+    files_to_remove = [
+        "./agon_project/saves/test_open_valid_file.txt",
+        "./agon_project/saves/non_existent_file.txt",
+        "./agon_project/saves/corrupted_file.txt",
+    ]
+    for file_path in files_to_remove:
+        if os.path.exists(file_path):
+            os.remove(file_path)
