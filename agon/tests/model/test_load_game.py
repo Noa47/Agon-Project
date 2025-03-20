@@ -1,6 +1,7 @@
 import pytest
 import os
 from agon_project.constants import DEFAULT_BOARD_STR
+
 from agon_project.model.game_model import GameModel
 
 

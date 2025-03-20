@@ -2,6 +2,8 @@ from agon_project.model.moves.move import Move
 from agon_project.model.color import Color
 from agon_project.model.board import Board
 from agon_project.model.moves.position import Position
+import sys
+
 from agon_project.constants import COLS, MIN, WHITE_QUEEN, BLACK_QUEEN, WHITE_GUARDS, BLACK_GUARDS
 
 class GameModel:
@@ -11,8 +13,8 @@ class GameModel:
     Contains the current player enum and the board object.
     The game will always start with white player
     """
-    def __init__(self, board : Board):
-        self.current_player = Color.WHITE
+    def __init__(self, board: Board, current_player=Color.WHITE):
+        self.current_player = current_player
         self.board = board
         self.move_history = []
 
@@ -204,3 +206,50 @@ class GameModel:
                       list_white_guards, list_black_guards)
         model = GameModel(board)
         return model
+
+    @staticmethod
+    def load_game_from_file(file: str) -> 'GameModel':
+        """
+        Loads a game from a given file (absolute or relative path from the dir agon).
+        Sets the current player and the board configuration.
+        The first line of the file is the current player ('O' for white, 'X' for black).
+        The second line of the file is the board string.
+        """
+        if not file:
+            sys.stderr.write("Error: File path cannot be empty.\n")
+            return None
+
+        try:
+            with open(file, "r") as f:
+                content = f.read()
+        except FileNotFoundError:
+            sys.stderr.write(f"Error: File '{file}' not found.\n")
+            return None
+        except Exception as e:
+            sys.stderr.write(f"Error: Unable to read the file: {e}\n")
+            return None
+
+        lines = content.strip().split("\n")
+        if len(lines) < 2:
+            sys.stderr.write("Error: File must contain at least two lines (current player and board string).\n")
+            return None
+
+        current_player, board_string = lines[0], lines[1]
+
+        if current_player not in "XO":
+            sys.stderr.write("Error: Invalid current player in the file. Must be 'O' or 'X'.\n")
+            return None
+
+        try:
+            # Determine the current player
+            player_color = Color.WHITE if current_player == "O" else Color.BLACK
+
+            # Initialize the board from the board string
+            board = Board.initialise_from_string(board_string)
+
+            # Create the GameModel instance
+            model = GameModel(board, player_color)
+            return model
+        except Exception as e:
+            sys.stderr.write(f"Error: An unexpected error occurred while initializing the game: {e}\n")
+            return None

@@ -316,15 +316,15 @@ class MainWindow(Gtk.Window):
         main_grid = Gtk.Grid()
         self.add(main_grid)
 
-        left_panel = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-        right_panel1 = Gtk.Box()
+        self.left_panel = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        self.right_panel1 = Gtk.Box()
         self.right_panel2 = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
 
         self.message_label = Gtk.Label(label="Bienvenue dans Agone !")
         self.right_panel2.pack_start(self.message_label, False, False, 10)
 
         self.hex_grid = HexagonGrid(self) 
-        left_panel.pack_start(self.hex_grid, True, True, 0)
+        self.left_panel.pack_start(self.hex_grid, True, True, 0)
 
         base_dir = Path(__file__).parent.resolve()
         css_path = os.path.join(base_dir, "style.css")
@@ -337,12 +337,12 @@ class MainWindow(Gtk.Window):
         )
 
         main_grid.get_style_context().add_class("main-grid")
-        left_panel.get_style_context().add_class("left-panel")
-        right_panel1.get_style_context().add_class("right-panel1")
+        self.left_panel.get_style_context().add_class("left-panel")
+        self.right_panel1.get_style_context().add_class("right-panel1")
         self.right_panel2.get_style_context().add_class("right-panel2")
 
-        main_grid.attach(left_panel, 0, 0, 1, 2)
-        main_grid.attach(right_panel1, 1, 0, 1, 1)
+        main_grid.attach(self.left_panel, 0, 0, 1, 2)
+        main_grid.attach(self.right_panel1, 1, 0, 1, 1)
         main_grid.attach(self.right_panel2, 1, 1, 1, 1)
 
     def update_message(self, message):
