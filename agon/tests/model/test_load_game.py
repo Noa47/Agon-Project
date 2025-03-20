@@ -49,8 +49,10 @@ def test_load_game_corrupted_file():
 
 
 def test_load_game_relative_path():
+    with open("./agon_project/test_relative_path.txt", "w") as f:
+        f.write("X\n" + DEFAULT_BOARD_STR + "\n")
     # Arrange
-    relative_file_path = "./saves/20250320_075809.txt"
+    relative_file_path = "./agon_project/test_relative_path.txt"
     
     # Act
     game = GameModel.load_game_from_file(relative_file_path)
@@ -59,13 +61,4 @@ def test_load_game_relative_path():
     assert game is not None
     assert isinstance(game, GameModel)
 
-def test_load_game_absolute_path():
-    # Arrange
-    absolute_file_path = os.path.abspath("/home/dly/uni/agon-1/agon/agon_project/saves/20250320_075809.txt")
-    
-    # Act
-    game = GameModel.load_game_from_file(absolute_file_path)
-    
-    # Assert
-    assert game is not None
-    assert isinstance(game, GameModel)
+
