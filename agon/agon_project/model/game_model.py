@@ -200,28 +200,28 @@ class GameModel:
         """
         if not file:
             sys.stderr.write("Error: File path cannot be empty.\n")
-            return None
+            exit(0)
 
         try:
             with open(file, "r") as f:
                 content = f.read()
         except FileNotFoundError:
             sys.stderr.write(f"Error: File '{file}' not found.\n")
-            return None
+            exit(0)
         except Exception as e:
             sys.stderr.write(f"Error: Unable to read the file: {e}\n")
-            return None
+            exit(0)
 
         lines = content.strip().split("\n")
         if len(lines) < 2:
             sys.stderr.write("Error: File must contain at least two lines (current player and board string).\n")
-            return None
+            exit(0)
 
         current_player, board_string = lines[0], lines[1]
 
         if current_player not in "XO":
             sys.stderr.write("Error: Invalid current player in the file. Must be 'O' or 'X'.\n")
-            return None
+            exit(0)
 
         try:
             # Determine the current player
@@ -235,4 +235,4 @@ class GameModel:
             return model
         except Exception as e:
             sys.stderr.write(f"Error: An unexpected error occurred while initializing the game: {e}\n")
-            return None
+            exit(0)
