@@ -277,33 +277,34 @@ class Board:
             return "X"
         return "_"
 
-    def is_final_position(self) -> EndOfGameStatus:
+    def is_final_position(self, color) -> EndOfGameStatus:
         """
         Returns a EndOfGameStatus with the winner and the cause of the win
-        if the game is in a winning/drawing position.
+        if the player passed as argument played a winning/drawing/losing move.
         Returns None otherwise.
         These values can be evaluated to true/false respectively.
         """
         central_square = 60
-        for color in [Color.WHITE, Color.BLACK]:
-            win = (Bitboard([central_square]).dilation_all_directions().bits
-                     == self.queens[color.value].or_op(self.guards[color.value]).bits)
-            loss = (Bitboard([central_square]).dilation_all_directions()
+        win = (Bitboard([central_square]).dilation_all_directions().bits
+                == self.queens[color.value].or_op(self.guards[color.value]).bits)
+        loss = (Bitboard([central_square]).dilation_all_directions()
+                .xor_op(Bitboard([central_square])).bits
+                == self.guards[color.value].bits)
+        draw = (Bitboard([central_square]).bits == self.queens[color.value].bits
+                and Bitboard([central_square]).dilation_all_directions()
                     .xor_op(Bitboard([central_square])).bits
-                    == self.guards[color.value].bits)
-            draw = (Bitboard([central_square]).bits == self.queens[color.value].bits
-                    and Bitboard([central_square]).dilation_all_directions()
-                        .xor_op(Bitboard([central_square])).bits
-                    == self.guards[color.value].or_op(self.guards[color.opposite().value])
-                    .and_op(Bitboard([central_square]).dilation_all_directions()).bits)
-            if win:
-                return EndOfGameStatus(Winner(color.value), EndgameCondition.CONTROLLED_THRONE)
-            if loss:
-                return EndOfGameStatus(Winner(color.opposite().value),
-                                       EndgameCondition.SURROUNDED_EMPTY_THRONE)
-            if draw:
-                return EndOfGameStatus(Winner.DRAW, EndgameCondition.DRAWING_POSITION)
-        return EndOfGameStatus(Winner.NONE, EndgameCondition.GAME_STILL_IN_PROGRESS)
+                == self.guards[color.value].or_op(self.guards[color.opposite().value])
+                .and_op(Bitboard([central_square]).dilation_all_directions()).bits)
+        if win:
+            return EndOfGameStatus(Winner(color.value), EndgameCondition.CONTROLLED_THRONE)
+        if loss:
+            return EndOfGameStatus(Winner(color.opposite().value),
+                                    EndgameCondition.SURROUNDED_EMPTY_THRONE)
+        if draw:
+            return EndOfGameStatus(Winner.DRAW, EndgameCondition.DRAWING_POSITION)
+        return None
+        
+        #return EndOfGameStatus(Winner.NONE, EndgameCondition.GAME_STILL_IN_PROGRESS)
 
     @staticmethod
     def initialise_from_string(board_string: str) -> 'Board':
