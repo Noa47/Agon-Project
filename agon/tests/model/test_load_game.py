@@ -28,10 +28,10 @@ def test_load_game_invalid_file():
     invalid_file_path = "./agon_project/saves/non_existent_file.txt"
     
     # Act
-    game = GameModel.load_game_from_file(invalid_file_path)
     
-    # Assert
-    assert game is None
+    with pytest.raises(SystemExit) as excinfo:
+        GameModel.load_game_from_file(invalid_file_path)
+    assert excinfo.value.code == 0
 
 def test_load_game_corrupted_file():
     if not os.path.exists("./agon_project/saves"):
@@ -41,11 +41,11 @@ def test_load_game_corrupted_file():
     # Arrange
     corrupted_file_path = "./agon/agon_project/saves/corrupted_file.txt"
     
-    # Act & Assert
-    game = GameModel.load_game_from_file(corrupted_file_path)
     
     # Assert
-    assert game is None
+    with pytest.raises(SystemExit) as excinfo:
+        GameModel.load_game_from_file(corrupted_file_path)
+    assert excinfo.value.code == 0
 
 
 def teardown_module(module):
