@@ -238,7 +238,7 @@ class GameModel:
             board = Board.initialise_from_string(board_string)
             
             # Create the GameModel instance
-            model = GameModel(player_color, board)
+            model = GameModel(board, player_color)
             print("sucess in loading the game from file")
             return model
         except FileNotFoundError:
