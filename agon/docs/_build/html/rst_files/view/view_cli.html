@@ -50,17 +50,17 @@
 <span id="cli"></span><h1>CLI<a class="headerlink" href="#module-agon_project.vue.view_cli" title="Link to this heading"></a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="agon_project.vue.view_cli.AgonCLI">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">agon_project.vue.view_cli.</span></span><span class="sig-name descname"><span class="pre">AgonCLI</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">_board_size</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.vue.view_cli.AgonCLI" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">agon_project.vue.view_cli.</span></span><span class="sig-name descname"><span class="pre">AgonCLI</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">_board_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.vue.view_cli.AgonCLI" title="Link to this definition"></a></dt>
 <dd><p>The command-line interface (CLI) view of the Agon game.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="agon_project.vue.view_cli.AgonCLI.display_board">
-<span class="sig-name descname"><span class="pre">display_board</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">board</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.vue.view_cli.AgonCLI.display_board" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">display_board</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">board</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#agon_project.vue.view_cli.AgonCLI.display_board" title="Link to this definition"></a></dt>
 <dd><p>Print the board of the game from the board string format (Used by the controller)</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="agon_project.vue.view_cli.AgonCLI.display_end_game_msg">
-<span class="sig-name descname"><span class="pre">display_end_game_msg</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">winner</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.vue.view_cli.AgonCLI.display_end_game_msg" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">display_end_game_msg</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">winner</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#agon_project.vue.view_cli.AgonCLI.display_end_game_msg" title="Link to this definition"></a></dt>
 <dd><p>Display the end of the game message with the winner</p>
 </dd></dl>
 
@@ -73,12 +73,6 @@
 <dd class="field-odd"><p><strong>msg</strong> (<em>str</em>) – The message to display.</p>
 </dd>
 </dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="agon_project.vue.view_cli.AgonCLI.get_board_size">
-<span class="sig-name descname"><span class="pre">get_board_size</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.vue.view_cli.AgonCLI.get_board_size" title="Link to this definition"></a></dt>
-<dd><p>Return the size of the board</p>
 </dd></dl>
 
 <dl class="py method">
@@ -96,6 +90,12 @@ Example :   c4 d5 ; b4 b5</p>
 </dd>
 </dl>
 <p>The legality of the move will be checked in the model</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.vue.view_cli.AgonCLI.validate_command">
+<span class="sig-name descname"><span class="pre">validate_command</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">command</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#agon_project.vue.view_cli.AgonCLI.validate_command" title="Link to this definition"></a></dt>
+<dd><p>Validates the command format</p>
 </dd></dl>
 
 <dl class="py method">
@@ -123,8 +123,8 @@ Example :   c4 d5 ; b4 b5</p>
 <li><a class="reference internal" href="#agon_project.vue.view_cli.AgonCLI.display_board"><code class="docutils literal notranslate"><span class="pre">AgonCLI.display_board()</span></code></a></li>
 <li><a class="reference internal" href="#agon_project.vue.view_cli.AgonCLI.display_end_game_msg"><code class="docutils literal notranslate"><span class="pre">AgonCLI.display_end_game_msg()</span></code></a></li>
 <li><a class="reference internal" href="#agon_project.vue.view_cli.AgonCLI.display_message"><code class="docutils literal notranslate"><span class="pre">AgonCLI.display_message()</span></code></a></li>
-<li><a class="reference internal" href="#agon_project.vue.view_cli.AgonCLI.get_board_size"><code class="docutils literal notranslate"><span class="pre">AgonCLI.get_board_size()</span></code></a></li>
 <li><a class="reference internal" href="#agon_project.vue.view_cli.AgonCLI.get_user_move"><code class="docutils literal notranslate"><span class="pre">AgonCLI.get_user_move()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.vue.view_cli.AgonCLI.validate_command"><code class="docutils literal notranslate"><span class="pre">AgonCLI.validate_command()</span></code></a></li>
 <li><a class="reference internal" href="#agon_project.vue.view_cli.AgonCLI.validate_move"><code class="docutils literal notranslate"><span class="pre">AgonCLI.validate_move()</span></code></a></li>
 </ul>
 </li>
