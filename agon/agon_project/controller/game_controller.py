@@ -101,5 +101,3 @@ class GameController:
 
     def restart_game(self):
         print("Game restarted")
-        self.game_model.restart_game()
-        self.game_view.display_board(self.game_model.get_board())
