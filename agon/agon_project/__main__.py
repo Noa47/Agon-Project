@@ -59,7 +59,7 @@ def main():
 
 def test_game_cli():
     model = GameModel.make_default_model()
-    view = AgonCLI(6) # why did you put 6 in the test
+    view = AgonCLI()
     controller = GameController(model, view)
     controller.start_game()
 

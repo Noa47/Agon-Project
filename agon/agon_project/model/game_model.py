@@ -166,6 +166,16 @@ class GameModel:
                     board_string += self.board.get_piece_at(pos)
         return board_string
 
+    def restart_game(self):
+        """
+        Restarts the game by returning all pieces to their original positions
+        
+        """
+        self.board = Board(Position.from_int(WHITE_QUEEN), Position.from_int(BLACK_QUEEN),
+                      [Position.from_int(i) for i in WHITE_GUARDS], [Position.from_int(i) for i in BLACK_GUARDS])
+        self.move_history = []
+        self.current_player = Color.WHITE
+
     @staticmethod
     def make_default_model() -> 'GameModel':
         """Creates the default setup for agon."""
