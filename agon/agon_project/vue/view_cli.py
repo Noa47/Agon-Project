@@ -1,16 +1,25 @@
 import argparse
 
+BOARD_SIZE = 6 # Defines the size of the board (6 by default, should not be changed)
+BOARD_LENGHT = (BOARD_SIZE*2 - 1)  # Defines the lenght of the board (should not be changed)
+
 class AgonCLI:
     """
     The command-line interface (CLI) view of the Agon game.
     """
-    def __init__(self, _board_size):
-        print("Lancement de la partie ")
-        self.board_size = _board_size
+    def __init__(self, _board_size=BOARD_SIZE) -> None:
+        if not(isinstance(_board_size, int)):
+            raise TypeError("The board size must be an integer")
+        if _board_size < 3:
+            raise ValueError("The board size must be at least 3")
+        print("Lancement de la partie")
+        BOARD_SIZE = _board_size
 
-    def get_board_size(self):
-        """Return the size of the board"""
-        return self.board_size
+    def get_board_size(self) -> int:
+        return BOARD_SIZE
+    
+    def get_board_lenght(self) -> int:
+        return BOARD_LENGHT
 
     def get_user_move(self) -> str:
         """
@@ -61,7 +70,7 @@ class AgonCLI:
         return command in valid_commands
 
     # Convert the string to a matrix of size*size
-    def __string_to_matrix(self, string, size):
+    def __string_to_matrix(self, string: str, size:int) -> list[list[str]]:
         """
         Convert the string string to a matrix of size*size
 
@@ -72,17 +81,21 @@ class AgonCLI:
         :return: The matrix of the board
         :rtype: list[list[str]]
         """
+        if not(isinstance(string, str)):
+            raise TypeError("The string must be a string")
+        if len(string) != size*size:
+            raise ValueError("The string is not in the correct size format")
         matrix = [[' ']*size for _ in range(size)]
         for i, char in enumerate(string[:size*size]):
             matrix[i // size][i % size] = char
         return matrix
 
-    def __print_bottom_index(self, size):
+    def __print_bottom_index(self, size:int) -> None:
         """Print the bottom indexes of the board"""
         print(*range(1, size + 1), end=" ")
         print()
 
-    def __print_border_hex(self, index, size, pos):
+    def __print_border_hex(self, index:int, size:int, pos:int) -> None:
         """
         Print the border of the hexagon board based on the position pos
 
@@ -109,10 +122,12 @@ class AgonCLI:
                 print("/", end="")
 
     # Print the board from the matrix
-    def __print_agon_board(self, board, size):
-        """Print the board of the game from the matrix"""
+    def __print_agon_board(self, board:list[list[str]], size:int) -> None:
+        """
+        Print the board of the game from the matrix
+        """
         letters = "KJIHGFEDCBA"
-        lenght = 2*size-1
+        lenght = self.get_board_lenght()
         for i in range(0, lenght):
             spaces = abs(size - 1 - i)
             print(" " * (spaces), end="")
@@ -142,15 +157,15 @@ class AgonCLI:
         self.__print_bottom_index(size)
 
     # Setup the matrix from the board string and print the board
-    def display_board(self, board):
+    def display_board(self, board: str) -> None:
         """ Print the board of the game from the board string format (Used by the controller)"""
         size = self.get_board_size()
-        board_len = 2*size - 1
+        board_len = self.get_board_lenght()
         board = self.__string_to_matrix(board, board_len)
         self.__print_agon_board(board, size)
 
     # Display the end of the game
-    def display_end_game_msg(self, winner):
+    def display_end_game_msg(self, winner: str) -> None:
         """Display the end of the game message with the winner"""
         print(f"Game over! The winner is {winner}")
 

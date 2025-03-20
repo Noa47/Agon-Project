@@ -56,14 +56,16 @@ class GameController:
         else:
             print(f"Unknown command: {command}")
 
-    def save_game(self, folder_path="./saves"):
+    def save_game(self, folder_path="./agon_project/saves"):
         """
         Creates a file that can be restored to save a game
-        first line is the current player
-        second is the board
-        third will be the move history
+        The first line is the current player ('O' for white, 'X' for black)
+        The second is the board's ascii representation
+        
+        Files are saved in 'agon/agon_project/saves '
 
-        The name of the saved file is based on the time the method is called.
+        The name of the saved file automatic and is the current date and time
+        we can look to implement a way to name the file in the future + overwriting an existing save file
         """
         
         # Ensure the folder exists
@@ -84,10 +86,17 @@ class GameController:
         print(f"Game saved to {file_path}")
 
     def quit_game(self):
+        """
+        Exits the game, but checks if user wants to save first
+        """
+        answer = input("Do you want to save the game? Y/n\n")
+        if answer.lower() == "y":
+            self.save_game()
         print("Game quit")
         exit()
 
     def undo_move(self):
+        #TODO: Implement undo move
         print("Move undone")
 
     def restart_game(self):

@@ -18,6 +18,7 @@ dependencies = [
   "pytest-cov", # code coverage plugin
   "sphinx", # Doc generator
   "sphinx_rtd_theme", # ReadTHeDocs theme for sphinx
+  "PyGObject"
 ]
 
 [tool.setuptools.dynamic]

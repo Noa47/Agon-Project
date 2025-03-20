@@ -50,7 +50,7 @@
 <span id="board"></span><h1>Board<a class="headerlink" href="#module-agon_project.model.board" title="Link to this heading"></a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="agon_project.model.board.Board">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">agon_project.model.board.</span></span><span class="sig-name descname"><span class="pre">Board</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">white_queen_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">black_queen_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">white_guards_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">Position</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">black_guards_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">Position</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.model.board.Board" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">agon_project.model.board.</span></span><span class="sig-name descname"><span class="pre">Board</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">white_queen_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">black_queen_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">white_guards_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">Position</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">black_guards_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">Position</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.model.board.Board" title="Link to this definition"></a></dt>
 <dd><p>An hexagonal board for the game Agon.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -173,6 +173,35 @@ Returns the piece at the given position.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="agon_project.model.board.Board.initialise_from_string">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">initialise_from_string</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">board_string</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#agon_project.model.board.Board" title="agon_project.model.board.Board"><span class="pre">Board</span></a></span></span><a class="headerlink" href="#agon_project.model.board.Board.initialise_from_string" title="Link to this definition"></a></dt>
+<dd><p>Given a string representation of the board, initializes a Board instance.
+The string format should represent the board row by row, with the following symbols:
+- ‘#’ for unplayable cells
+- ‘_’ for empty playable cells
+- ‘Q’ for the white queen
+- ‘q’ for the black queen
+- ‘O’ for white guards
+- ‘X’ for black guards</p>
+<p>Example format:
+#####_X__O_####O_____X###________##X_______O#__________Q_________q__________#X_______O##________###O_____X####_X__O_#####</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>board_string</strong> (<em>str</em>) – The string representation of the board.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If the string format is invalid or positions are duplicated.</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>An instance of the Board class.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#agon_project.model.board.Board" title="agon_project.model.board.Board">Board</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="agon_project.model.board.Board.is_cell_empty">
 <span class="sig-name descname"><span class="pre">is_cell_empty</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Position</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#agon_project.model.board.Board.is_cell_empty" title="Link to this definition"></a></dt>
 <dd><p>Assumes the given cell is on the playable board.
@@ -181,9 +210,9 @@ Returns True if the cell at the given position is has no piece on it.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="agon_project.model.board.Board.is_final_position">
-<span class="sig-name descname"><span class="pre">is_final_position</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">EndOfGameStatus</span></span></span><a class="headerlink" href="#agon_project.model.board.Board.is_final_position" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">is_final_position</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">color</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">EndOfGameStatus</span></span></span><a class="headerlink" href="#agon_project.model.board.Board.is_final_position" title="Link to this definition"></a></dt>
 <dd><p>Returns a EndOfGameStatus with the winner and the cause of the win
-if the game is in a winning/drawing position.
+if the player passed as argument played a winning/drawing/losing move.
 Returns None otherwise.
 These values can be evaluated to true/false respectively.</p>
 </dd></dl>
@@ -261,6 +290,7 @@ the position given is on a piece and the destination is legal.</p>
 <li><a class="reference internal" href="#agon_project.model.board.Board.get_guards_positions"><code class="docutils literal notranslate"><span class="pre">Board.get_guards_positions()</span></code></a></li>
 <li><a class="reference internal" href="#agon_project.model.board.Board.get_piece_at"><code class="docutils literal notranslate"><span class="pre">Board.get_piece_at()</span></code></a></li>
 <li><a class="reference internal" href="#agon_project.model.board.Board.get_queen_position"><code class="docutils literal notranslate"><span class="pre">Board.get_queen_position()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.model.board.Board.initialise_from_string"><code class="docutils literal notranslate"><span class="pre">Board.initialise_from_string()</span></code></a></li>
 <li><a class="reference internal" href="#agon_project.model.board.Board.is_cell_empty"><code class="docutils literal notranslate"><span class="pre">Board.is_cell_empty()</span></code></a></li>
 <li><a class="reference internal" href="#agon_project.model.board.Board.is_final_position"><code class="docutils literal notranslate"><span class="pre">Board.is_final_position()</span></code></a></li>
 <li><a class="reference internal" href="#agon_project.model.board.Board.is_piece_of_correct_color"><code class="docutils literal notranslate"><span class="pre">Board.is_piece_of_correct_color()</span></code></a></li>

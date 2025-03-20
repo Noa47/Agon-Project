@@ -39,6 +39,7 @@ class Agon:
                 print(f"Blitz mode duration: {args.time} minutes")
         elif args.contest:
             print(f"Loading game from {args.contest}...")
+            test_load_game_cli(args.contest)
         elif args.ia:
             print("IA mode enabled")
         elif args.save_file:
@@ -58,7 +59,7 @@ def main():
 
 def test_game_cli():
     model = GameModel.make_default_model()
-    view = AgonCLI(6) # why did you put 6 in the test
+    view = AgonCLI()
     controller = GameController(model, view)
     controller.start_game()
 
@@ -71,3 +72,9 @@ def test_game_gui():
     win.connect("destroy", Gtk.main_quit)
     win.show_all()
     Gtk.main()
+
+def test_load_game_cli(file):
+    model = GameModel.load_game_from_file(file)
+    view = AgonCLI(6) 
+    controller = GameController(model, view)
+    controller.start_game()

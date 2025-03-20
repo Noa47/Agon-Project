@@ -486,22 +486,23 @@ class TestBoardIsFinalPosition:
                         Position(6, 5)]
         b = Board(white_queen, black_queen, white_guards, [])
 
-        assert b.is_final_position()
+        assert b.is_final_position(Color.WHITE)
+        assert not b.is_final_position(Color.BLACK)
 
     def test_black_win(self):
         """"""
-        white_queen = Position(5, 5)
-        black_queen = Position(5, 10)
-        white_guards = [Position(6, 6),
+        white_queen = Position(5, 0)
+        black_queen = Position(5, 5)
+        black_guards = [Position(6, 6),
+                        Position(5, 6),
                         Position(4, 5),
                         Position(4, 4),
-                        Position(5, 4)
-                        ]
-        black_guards = [Position(6, 5),
-                        Position(5, 6)]
-        b = Board(white_queen, black_queen, white_guards, black_guards)
+                        Position(5, 4),
+                        Position(6, 5)]
+        b = Board(white_queen, black_queen, [], black_guards)
 
-        assert b.is_final_position()
+        assert not b.is_final_position(Color.WHITE)
+        assert b.is_final_position(Color.BLACK)
 
     def test_white_queen_center_draw(self):
         """"""
@@ -515,19 +516,24 @@ class TestBoardIsFinalPosition:
                         Position(6, 5)]
         b = Board(white_queen, black_queen, white_guards, black_guards)
 
-        assert b.is_final_position()
+        assert not b.is_final_position(Color.WHITE)
+        assert b.is_final_position(Color.BLACK)
 
     def test_black_queen_center_draw(self):
         """"""
-        white_queen = Position(5, 0)
-        black_queen = Position(5, 5)
-        black_guards = [Position(6, 6),
-                        Position(5, 6),
+        white_queen = Position(5, 5)
+        black_queen = Position(5, 10)
+        white_guards = [Position(6, 6),
                         Position(4, 5),
                         Position(4, 4),
-                        Position(5, 4),
-                        Position(6, 5)]
-        b = Board(white_queen, black_queen, [], black_guards)
+                        Position(5, 4)
+                        ]
+        black_guards = [Position(6, 5),
+                        Position(5, 6)]
+        b = Board(white_queen, black_queen, white_guards, black_guards)
+
+        assert b.is_final_position(Color.WHITE)
+        assert not b.is_final_position(Color.BLACK)
 
     def test_white_loss(self):
         """"""
@@ -541,7 +547,8 @@ class TestBoardIsFinalPosition:
                         Position(6, 5)]
         b = Board(white_queen, black_queen, white_guards, [])
 
-        assert b.is_final_position()
+        assert b.is_final_position(Color.WHITE)
+        assert not b.is_final_position(Color.BLACK)
 
     def test_black_loss(self):
         """"""
@@ -555,7 +562,8 @@ class TestBoardIsFinalPosition:
                         Position(6, 5)]
         b = Board(white_queen, black_queen, [], black_guards)
 
-        assert b.is_final_position()
+        assert not b.is_final_position(Color.WHITE)
+        assert b.is_final_position(Color.BLACK)
 
     def test_not_final(self):
         """"""
@@ -570,4 +578,5 @@ class TestBoardIsFinalPosition:
         black_guards = [Position(6, 5)]
         b = Board(white_queen, black_queen, white_guards, black_guards)
 
-        assert not b.is_final_position()
+        assert not b.is_final_position(Color.WHITE)
+        assert not b.is_final_position(Color.BLACK)
