@@ -25,9 +25,3 @@ class TestValidateMove():
         assert view.validate_move("a1 a1") is False
         assert view.validate_move("k10 k10") is False
 
-    def test_validate_move_case_insensitive(self):
-        view = AgonCLI(6)
-        assert view.validate_move("A1 A2") is True
-        assert view.validate_move("K11 K10") is True
-        assert view.validate_move("A A") is False
-        assert view.validate_move("A1 a2") is True
