@@ -1,6 +1,6 @@
 from agon_project.model.bitboard import Bitboard, Direction
 from agon_project.model.moves.position import Position
-from agon_project.constants import COLS, UNPLAYABLE_CELLS, PLAYABLE_CELLS
+from agon_project.constants import COLS, UNPLAYABLE_CELLS, PLAYABLE_CELLS, UNPLAYABLE_CELLS_STR_INDICES, PLAYABLE_CELLS_STR_INDICES
 from agon_project.model.color import Color
 from agon_project.model.end_of_game_status import Winner, EndgameCondition, EndOfGameStatus
 
@@ -304,3 +304,70 @@ class Board:
             if draw:
                 return EndOfGameStatus(Winner.DRAW, EndgameCondition.DRAWING_POSITION)
         return EndOfGameStatus(Winner.NONE, EndgameCondition.GAME_STILL_IN_PROGRESS)
+
+    @staticmethod
+    def initialise_from_string(board_string: str) -> 'Board':
+        """
+        Given a string representation of the board, initializes a Board instance.
+        The string format should represent the board row by row, with the following symbols:
+        - '#' for unplayable cells
+        - '_' for empty playable cells
+        - 'Q' for the white queen
+        - 'q' for the black queen
+        - 'O' for white guards
+        - 'X' for black guards
+
+        Example format:
+        #####_X__O_####O_____X###________##X_______O#__________Q_________q__________#X_______O##________###O_____X####_X__O_#####
+
+        :param board_string: The string representation of the board.
+        :type board_string: str
+
+        :raises ValueError: If the string format is invalid or positions are duplicated.
+
+        :return: An instance of the Board class.
+        :rtype: Board
+        """
+        if len(board_string) != len(PLAYABLE_CELLS) + len(UNPLAYABLE_CELLS):
+            raise ValueError("Invalid board string length")
+
+        white_queen_pos = None
+        black_queen_pos = None
+        white_guards_pos = []
+        black_guards_pos = []
+
+        for index, char in enumerate(board_string):
+            if char == '#':
+                if index not in UNPLAYABLE_CELLS_STR_INDICES:
+                    raise ValueError("Invalid unplayable cell position in board string")
+            elif char == '_':
+                if index not in PLAYABLE_CELLS_STR_INDICES:
+                    raise ValueError("Invalid playable cell position in board string")
+            elif char == 'Q':
+                if white_queen_pos is not None:
+                    raise ValueError("Duplicate white queen position in board string")
+                # Convert the index to match the game's coordinate system
+                row = (len(board_string) - 1 - index) // COLS
+                col = index % COLS
+                white_queen_pos = Position(row, col)
+            elif char == 'q':
+                if black_queen_pos is not None:
+                    raise ValueError("Duplicate black queen position in board string")
+                row = (len(board_string) - 1 - index) // COLS
+                col = index % COLS
+                black_queen_pos = Position(row, col)
+            elif char == 'O':
+                row = (len(board_string) - 1 - index) // COLS
+                col = index % COLS
+                white_guards_pos.append(Position(row, col))
+            elif char == 'X':
+                row = (len(board_string) - 1 - index) // COLS
+                col = index % COLS
+                black_guards_pos.append(Position(row, col))
+            else:
+                raise ValueError(f"Invalid character '{char}' in board string")
+
+        if white_queen_pos is None or black_queen_pos is None:
+            raise ValueError("Missing queen positions in board string")
+
+        return Board(white_queen_pos, black_queen_pos, white_guards_pos, black_guards_pos)
