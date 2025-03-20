@@ -18,6 +18,15 @@ class GameModel:
         self.board = board
         self.move_history = []
 
+    def restart_game(self):
+        """
+        Restarts the game by returning all pieces to their original positions
+        
+        """
+        self.board = Board(Position.from_int(WHITE_QUEEN), Position.from_int(BLACK_QUEEN),
+                      [Position.from_int(i) for i in WHITE_GUARDS], [Position.from_int(i) for i in BLACK_GUARDS])
+        self.move_history = []
+        self.current_player = Color.WHITE
 
     def change_player(self) -> None:
         """
