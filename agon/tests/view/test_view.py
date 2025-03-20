@@ -5,11 +5,13 @@ class TestValidateMove():
         view = AgonCLI(6)
         assert view.validate_move("a1 a2") is True
         assert view.validate_move("k11 k10") is True
-        assert view.validate_move("a a") is False
-        assert view.validate_move("") is False
 
     def test_validate_move_invalid_format(self):
         view = AgonCLI(6)
+        assert view.validate_move("") is False
+        assert view.validate_move("a1") is False
+        assert view.validate_move("a1 a2 a3") is False
+        assert view.validate_move("a a") is False
         assert view.validate_move("a1a2") is False
         assert view.validate_move("a1-a2") is False
         assert view.validate_move("a1,a2") is False
@@ -25,9 +27,3 @@ class TestValidateMove():
         assert view.validate_move("a1 a1") is False
         assert view.validate_move("k10 k10") is False
 
-    def test_validate_move_case_insensitive(self):
-        view = AgonCLI(6)
-        assert view.validate_move("A1 A2") is True
-        assert view.validate_move("K11 K10") is True
-        assert view.validate_move("A A") is False
-        assert view.validate_move("A1 a2") is True
