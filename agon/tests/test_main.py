@@ -48,6 +48,6 @@ class TestMainScript:
 
     def test_main_contest_flag(self):
         """Test que --contest lance le mode contest"""
-        result = self.run_main(["--contest"])
+        result = self.run_main(["-c tests/test_save.txt"])
         assert result.returncode == 0
         assert "Loading game from " in result.stdout
