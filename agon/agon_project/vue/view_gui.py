@@ -5,7 +5,7 @@ from pathlib import Path
 gi.require_version('Gtk', '3.0')
 from gi.repository import Gtk, Gdk
 
-BOARD_SIZE = 11  # Taille du plateau (ne pas modifier)
+BOARD_SIZE = 11  # Defines the size of the board matrix (should not be changed)
 HEX_SIZE_RATIO = 1.8
 HEX_HEIGHT_FACTOR = math.sqrt(3) 
 HEX_ROW_OFFSET = 0.9 
@@ -36,11 +36,13 @@ class Hexagon:
         :return: Notation string
         :rtype: str
         """
-        letter = chr(75 - self.row).lower()  # 75 correspond à 'K' en ASCII
-        return f"{letter}{self.col + 1}"
+        if self.is_playable:
+            letter = chr(75 - self.row).lower()  # 75 correspond à 'K' en ASCII
+            return f"{letter}{self.col + 1}"
+        raise ValueError("Must be a playable hexagon")
     
-    def information(self):
-        print(f"x:{self.col}; y:{self.row}; value:{self.value}")
+    def __information__(self):
+        return f"Hexagon(row={self.row}, col={self.col}, value='{self.value}')"
 
 class HexagonGrid(Gtk.DrawingArea):
     """
@@ -240,12 +242,12 @@ class HexagonGrid(Gtk.DrawingArea):
                 if hexagon.value in ["O", "Q", "X", "q"]:
                     self.first_click_position = (row, col)
                     print(f"Premier clic sur : {hexagon.coordinate()}")
-                    hexagon.information()
+                    print(hexagon.__information__())
             else:
                 if hexagon.value in ["O", "Q", "X", "q"]:
                     self.first_click_position = (row, col)
                     print(f"Premier clic sur : {hexagon.coordinate()}")
-                    hexagon.information()
+                    print(hexagon.__information__())
                 else:
                     start_hex = self.game_matrix[self.first_click_position[0]][self.first_click_position[1]]
                     end_hex = hexagon

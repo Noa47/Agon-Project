@@ -1,8 +1,9 @@
 import pytest
-from agon_project.vue.view_gui import HexagonGrid, MainWindow
+from agon_project.vue.view_gui import HexagonGrid, MainWindow, Hexagon
 import gi
 gi.require_version('Gtk', '3.0')
 from gi.repository import Gtk, Gdk
+BOARD_SIZE = 11
 
 def test_main_window_initialization():
     win = MainWindow()
@@ -12,13 +13,42 @@ def test_main_window_initialization():
     assert isinstance(win.right_panel2, Gtk.Box)
     assert isinstance(win.message_label, Gtk.Label)
 
+def test_hexagon_initialization():
+    hexagon = Hexagon(0, 0, 'X')
+    assert hexagon.row == 0
+    assert hexagon.col == 0
+    assert hexagon.value == 'X'
+    assert hexagon.is_playable is True
+
 def test_coordinates_converter():
-    grid = HexagonGrid(None)
-    assert grid.CoordinatesConverter((0, 0)) == "k1"
-    assert grid.CoordinatesConverter((10, 10)) == "a11"
+    hexagon = Hexagon(10, 0, 'X')
+    hexagon2 = Hexagon(10, 1, '_')
+    hexagon3 = Hexagon(0, 0, '#')
+    assert hexagon.coordinate() == "a1"
+    assert hexagon2.coordinate() == "a2"
+    with pytest.raises(ValueError):
+        hexagon3.coordinate()
+
+def test_display_board():
+    win = MainWindow()
+    grid = win.hex_grid
+
+    new_board = "#####_X__O_####O_____X###________##X_______O#__________Q_________q__________#X_______O##________###O_____X####_X__O_#####"
+    grid.display_board(new_board)
+
+    assert len(grid.game_matrix) == BOARD_SIZE
+    for row in grid.game_matrix:
+        assert len(row) == BOARD_SIZE
+
+    for row in grid.game_matrix:
+        for cell in row:
+            assert isinstance(cell, Hexagon)
+            
+    expected_values = list(new_board)
+    for row in range(BOARD_SIZE):
+        for col in range(BOARD_SIZE):
+            assert grid.game_matrix[row][col].value == expected_values[row * BOARD_SIZE + col]
 
 """
-def test_mouse_move_updates_hovered_hexagon():
-    TO DO ~ Test pour vérifier si le mouvement de la souris est toujours detecté aux bonnes coordoonées du board
-    assert hovered_hexagon == coordoonnées de la souris
+def test_label_update():
 """
