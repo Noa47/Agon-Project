@@ -73,7 +73,7 @@ class GameModel:
         For now, the game runs forever
         """
         endgame_status = self.board.is_final_position(self.current_player)
-        return (endgame_status.get_endgame_condition() != EndgameCondition.GAME_STILL_IN_PROGRESS)
+        return bool(endgame_status)
 
     def get_winner(self) -> str:
         """Returns a string with the winner (or draw if there isn't) and the cause of the win.
