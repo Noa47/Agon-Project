@@ -346,7 +346,7 @@ class MainWindow(Gtk.Window):
         for tab in tabs:
             tab_label = Gtk.Label(label=tab["label"])
             tab_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-            tab["content_adder"](tab_box)  # Dynamically call the appropriate content adder
+            tab["content_adder"](tab_box)
             self.right_panel1.append_page(tab_box, tab_label)
 
     def add_buttons_to_container(self, container, buttons):
@@ -360,6 +360,7 @@ class MainWindow(Gtk.Window):
         """
         for label in buttons:
             button = Gtk.Button(label=label)
+            button.get_style_context().add_class("notebook-button")
             container.pack_start(button, False, False, 5)
 
     def add_file_menu(self, container):
