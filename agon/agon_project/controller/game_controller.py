@@ -90,7 +90,7 @@ class GameController:
         Exits the game, but checks if user wants to save first
         """
         answer = input("Do you want to save the game? Y/n\n")
-        if answer.lower() == "y":
+        if answer in ["", "Y", "y"]:
             self.save_game()
         print("Game quit")
         exit()
