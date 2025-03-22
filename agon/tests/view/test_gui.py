@@ -9,7 +9,7 @@ def test_main_window_initialization():
     win = MainWindow()
     assert isinstance(win.hex_grid, HexagonGrid)
     assert isinstance(win.left_panel, Gtk.Box)
-    assert isinstance(win.right_panel1, Gtk.Box)
+    assert isinstance(win.right_panel1, Gtk.Notebook)
     assert isinstance(win.right_panel2, Gtk.Box)
     assert isinstance(win.message_label, Gtk.Label)
 
