@@ -303,8 +303,10 @@ class MainWindow(Gtk.Window):
         self.add(main_grid)
 
         self.left_panel = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-        self.right_panel1 = Gtk.Box()
+        self.right_panel1 = Gtk.Notebook()
         self.right_panel2 = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+
+        self.add_tabs_to_right_panel1()
 
         self.message_label = Gtk.Label(label="Bienvenue dans Agone !")
         self.right_panel2.pack_start(self.message_label, False, False, 10)
@@ -330,6 +332,56 @@ class MainWindow(Gtk.Window):
         main_grid.attach(self.left_panel, 0, 0, 1, 2)
         main_grid.attach(self.right_panel1, 1, 0, 1, 1)
         main_grid.attach(self.right_panel2, 1, 1, 1, 1)
+
+    def add_tabs_to_right_panel1(self):
+        """
+        Adds tabs to right_panel1 dynamically based on predefined tab configurations.
+        """
+        tabs = [
+            {"label": "File", "content_adder": self.add_file_menu},
+            {"label": "Game", "content_adder": self.add_game_menu},
+            {"label": "About", "content_adder": self.add_about_menu},
+        ]
+
+        for tab in tabs:
+            tab_label = Gtk.Label(label=tab["label"])
+            tab_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+            tab["content_adder"](tab_box)  # Dynamically call the appropriate content adder
+            self.right_panel1.append_page(tab_box, tab_label)
+
+    def add_buttons_to_container(self, container, buttons):
+        """
+        Adds a list of buttons to a given container.
+
+        :param container: The container to which buttons will be added.
+        :type container: Gtk.Box
+        :param buttons: A list of button labels.
+        :type buttons: list[str]
+        """
+        for label in buttons:
+            button = Gtk.Button(label=label)
+            container.pack_start(button, False, False, 5)
+
+    def add_file_menu(self, container):
+        """
+        Adds the File menu content to the given container.
+        """
+        buttons = ["New Game", "Load Game", "Save Game", "Quit", "Help", "Settings"]
+        self.add_buttons_to_container(container, buttons)
+
+    def add_game_menu(self, container):
+        """
+        Adds the Game menu content to the given container.
+        """
+        buttons = ["Hint", "Undo", "Redo"]
+        self.add_buttons_to_container(container, buttons)
+
+    def add_about_menu(self, container):
+        """
+        Adds the About menu content to the given container.
+        """
+        buttons = ["Version", "Authors"]
+        self.add_buttons_to_container(container, buttons)
 
     def update_message(self, message):
         """
