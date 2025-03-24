@@ -1,7 +1,8 @@
-from agon_project.model.game_model import GameModel
-from agon_project.vue.view_cli import AgonCLI
+""""""
 import os
 from datetime import datetime
+from agon_project.model.game_model import GameModel
+from agon_project.vue.view_cli import AgonCLI
 
 class GameController:
     def __init__(self, model: GameModel, view: AgonCLI):
@@ -20,7 +21,8 @@ class GameController:
                     self.handle_command(self.move_str)
                     self.move_str = None
             self.handle_move()
-        self.game_view.display_end_game_msg(self.game_model.get_winner())
+        winner = self.game_model.get_winner()
+        self.game_view.display_end_game_msg(winner[0] + " by " + winner[1])
 
     def handle_move(self):
         if self.name_view == "HexagonGrid":

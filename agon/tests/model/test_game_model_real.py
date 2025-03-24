@@ -1,9 +1,12 @@
+"""Test module for the agon_project.model.board module"""
 from agon_project.model.moves.move import Move
 from agon_project.model.color import Color
 from agon_project.model.board import Board
 from agon_project.model.moves.position import Position
-from agon_project.constants import *
+from agon_project.constants import (WHITE_QUEEN, BLACK_QUEEN, WHITE_GUARDS,
+                                    BLACK_GUARDS, DEFAULT_BOARD_STR)
 from agon_project.model.game_model import GameModel
+from agon_project.model.end_of_game_status import EndgameCondition, Winner
 
 def test_get_current_player():
     pos1 = Position(0,0)
@@ -14,33 +17,145 @@ def test_get_current_player():
     expected_cur_player = Color.WHITE
     assert actual_cur_player == expected_cur_player
 
-class TestIsGameOver:
-    """Tests the is_game_over method of the GameModel class"""
+class TestGetWinner:
+    """Tests the get_winner method of the GameModel class"""
 
-    def test_is_game_over_white_win(self):
+    def test_get_winner_white_win(self):
         """Tests if the game is considered over if white is in a winning position."""
+        white_queen = Position(5, 5)
+        black_queen = Position(5, 10)
+        white_guards = [Position(6, 6),
+                        Position(5, 6),
+                        Position(4, 5),
+                        Position(4, 4),
+                        Position(5, 4),
+                        Position(6, 5)]
+        b = Board(white_queen, black_queen, white_guards, [])
+        gm = GameModel(b, Color.WHITE)
 
-    def test_is_game_over_black_win(self):
+        assert gm.is_game_over()
+
+        expected_result = [Winner.WHITE.name, EndgameCondition.CONTROLLED_THRONE.name]
+        assert gm.get_winner() == expected_result
+
+    def test_get_winner_black_win(self):
         """Tests if the game is considered over if black is in a winning position."""
+        white_queen = Position(5, 0)
+        black_queen = Position(5, 5)
+        black_guards = [Position(6, 6),
+                        Position(5, 6),
+                        Position(4, 5),
+                        Position(4, 4),
+                        Position(5, 4),
+                        Position(6, 5)]
+        b = Board(white_queen, black_queen, [], black_guards)
+        gm = GameModel(b, Color.BLACK)
 
-    def test_is_game_over_draw_white_move(self):
+        assert gm.is_game_over()
+        expected_result = [Winner.BLACK.name, EndgameCondition.CONTROLLED_THRONE.name]
+        assert gm.get_winner() == expected_result
+
+    def test_get_winner_draw_white_move(self):
         """Tests if the game is considered over after white plays a drawing move."""
+        white_queen = Position(5, 0)
+        black_queen = Position(5, 5)
+        white_guards = [Position(4, 4),
+                        Position(4, 5)]
+        black_guards = [Position(6, 6),
+                        Position(5, 6),
+                        Position(5, 4),
+                        Position(6, 5)]
+        b = Board(white_queen, black_queen, white_guards, black_guards)
+        gm = GameModel(b, Color.BLACK)
 
-    def test_is_game_over_draw_black_move(self):
+        assert gm.is_game_over()
+        expected_result = [Winner.DRAW.name, EndgameCondition.DRAWING_POSITION.name]
+        assert gm.get_winner() == expected_result
+
+    def test_get_winner_draw_black_move(self):
         """Tests if the game is considered over after black plays a drawing move."""
+        white_queen = Position(5, 5)
+        black_queen = Position(5, 10)
+        white_guards = [Position(6, 6),
+                        Position(4, 5),
+                        Position(4, 4),
+                        Position(5, 4)]
+        black_guards = [Position(6, 5),
+                        Position(5, 6)]
+        b = Board(white_queen, black_queen, white_guards, black_guards)
+        gm = GameModel(b, Color.WHITE)
 
-    def test_is_game_over_white_losing_move(self):
+        assert gm.is_game_over()
+        expected_result = [Winner.DRAW.name, EndgameCondition.DRAWING_POSITION.name]
+        assert gm.get_winner() == expected_result
+
+    def test_get_winner_white_losing_move(self):
         """Tests if the game is considered over if white is in a losing position."""
+        white_queen = Position(5, 0)
+        black_queen = Position(0, 0)
+        white_guards = [Position(6, 6),
+                        Position(5, 6),
+                        Position(4, 5),
+                        Position(4, 4),
+                        Position(5, 4),
+                        Position(6, 5)]
+        b = Board(white_queen, black_queen, white_guards, [])
+        gm = GameModel(b, Color.WHITE)
 
-    def test_is_game_over_black_losing_move(self):
+        assert gm.is_game_over()
+        expected_result = [Winner.BLACK.name, EndgameCondition.SURROUNDED_EMPTY_THRONE.name]
+        assert gm.get_winner() == expected_result
+
+    def test_get_winner_black_losing_move(self):
         """Tests if the game is considered over if black is in a losing position."""
+        white_queen = Position(5, 0)
+        black_queen = Position(5, 10)
+        black_guards = [Position(6, 6),
+                        Position(5, 6),
+                        Position(4, 5),
+                        Position(4, 4),
+                        Position(5, 4),
+                        Position(6, 5)]
+        b = Board(white_queen, black_queen, [], black_guards)
+        gm = GameModel(b, Color.BLACK)
 
-    def test_is_game_over_false(self):
+        assert gm.is_game_over()
+        expected_result = [Winner.WHITE.name, EndgameCondition.SURROUNDED_EMPTY_THRONE.name]
+        assert gm.get_winner() == expected_result
+
+    def test_get_winner_false(self):
         """Tests if the game is not considered over when not in an end position."""
+        white_queen = Position(5, 0)
+        black_queen = Position(5, 10)
+        white_guards = [Position(6, 6),
+                        Position(5, 6),
+                        Position(4, 5),
+                        Position(4, 4),
+                        Position(5, 4),
+                        ]
+        black_guards = [Position(6, 5)]
+        b = Board(white_queen, black_queen, white_guards, black_guards)
+        gm = GameModel(b, Color.WHITE)
 
-    def test_is_game_over_false_center_surrounded_no_queen(self):
+        assert not gm.is_game_over()
+        assert not gm.get_winner()
+
+    def test_get_winner_false_center_surrounded_no_queen(self):
         """Tests if the game is not considered over when the center hex is
         surrounded by pieces of different colors, but without a queen on the center hex."""
+        white_queen = Position(5, 0)
+        black_queen = Position(0, 0)
+        white_guards = [Position(6, 6),
+                        Position(5, 6),
+                        Position(4, 5)]
+        black_guards = [Position(4, 4),
+                        Position(5, 4),
+                        Position(6, 5)]
+        b = Board(white_queen, black_queen, white_guards, black_guards)
+        gm = GameModel(b, Color.WHITE)
+
+        assert not gm.is_game_over()
+        assert not gm.get_winner()
 
 class TestValidateMove:
     """Tests the validate_move method of the GameModel class"""
@@ -314,7 +429,7 @@ def test_get_board_full():
 
     w_guards, b_guards = [], []
     for cell_id in WHITE_GUARDS:
-        w_guards.append(Position.from_int(cell_id)) 
+        w_guards.append(Position.from_int(cell_id))
     for cell_id in BLACK_GUARDS:
         b_guards.append(Position.from_int(cell_id))
 
@@ -322,7 +437,7 @@ def test_get_board_full():
     model = GameModel(default_board)
 
     board_as_string = model.get_board()
-    pass
+    assert board_as_string == DEFAULT_BOARD_STR
 
 def test_get_board_simple():
     pos1 = Position(0,3)

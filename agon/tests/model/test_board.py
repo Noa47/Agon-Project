@@ -475,7 +475,7 @@ class TestBoardIsCellEmpty:
 class TestBoardIsFinalPosition:
     """Test class for the is_final_position method of the Board class."""
     def test_white_win(self):
-        """"""
+        """Tests if the method gives the correct result if white is in a winning position"""
         white_queen = Position(5, 5)
         black_queen = Position(5, 10)
         white_guards = [Position(6, 6),
@@ -490,7 +490,7 @@ class TestBoardIsFinalPosition:
         assert not b.is_final_position(Color.BLACK)
 
     def test_black_win(self):
-        """"""
+        """Tests if the method gives the correct result if black is in a winning position"""
         white_queen = Position(5, 0)
         black_queen = Position(5, 5)
         black_guards = [Position(6, 6),
@@ -504,8 +504,9 @@ class TestBoardIsFinalPosition:
         assert not b.is_final_position(Color.WHITE)
         assert b.is_final_position(Color.BLACK)
 
-    def test_white_queen_center_draw(self):
-        """"""
+    def test_black_queen_center_draw(self):
+        """Tests if the method gives the correct result if the game is a draw,
+        with white's queen in the center of the board."""
         white_queen = Position(5, 0)
         black_queen = Position(5, 5)
         white_guards = [Position(4, 4),
@@ -519,8 +520,9 @@ class TestBoardIsFinalPosition:
         assert not b.is_final_position(Color.WHITE)
         assert b.is_final_position(Color.BLACK)
 
-    def test_black_queen_center_draw(self):
-        """"""
+    def test_white_queen_center_draw(self):
+        """Tests if the method gives the correct result if the game is a draw,
+        with black's queen in the center of the board."""
         white_queen = Position(5, 5)
         black_queen = Position(5, 10)
         white_guards = [Position(6, 6),
@@ -536,7 +538,8 @@ class TestBoardIsFinalPosition:
         assert not b.is_final_position(Color.BLACK)
 
     def test_white_loss(self):
-        """"""
+        """Tests if the method gives the correct result if white surrounded the center square
+        with their guards, but without their queen in the center"""
         white_queen = Position(5, 0)
         black_queen = Position(0, 0)
         white_guards = [Position(6, 6),
@@ -551,7 +554,8 @@ class TestBoardIsFinalPosition:
         assert not b.is_final_position(Color.BLACK)
 
     def test_black_loss(self):
-        """"""
+        """Tests if the method gives the correct result if black surrounded the center square
+        with their guards, but without their queen in the center"""
         white_queen = Position(5, 0)
         black_queen = Position(5, 10)
         black_guards = [Position(6, 6),
@@ -566,7 +570,7 @@ class TestBoardIsFinalPosition:
         assert b.is_final_position(Color.BLACK)
 
     def test_not_final(self):
-        """"""
+        """Tests if the method gives the correct result if the game is not over"""
         white_queen = Position(5, 0)
         black_queen = Position(5, 10)
         white_guards = [Position(6, 6),

@@ -8,8 +8,8 @@ from agon_project.model.board import Board
 from agon_project.model.moves.position import Position
 from agon_project.model.bitboard import Direction
 
-from agon_project.constants import COLS, MIN, WHITE_QUEEN, BLACK_QUEEN, WHITE_GUARDS, BLACK_GUARDS, PLAYABLE_CELLS
-from agon_project.model.end_of_game_status import EndgameCondition
+from agon_project.constants import (COLS, MIN, WHITE_QUEEN, BLACK_QUEEN,
+                                    WHITE_GUARDS, BLACK_GUARDS, PLAYABLE_CELLS)
 
 class GameModel:
     """
@@ -69,15 +69,14 @@ class GameModel:
         endgame_status = self.board.is_final_position(self.current_player)
         return bool(endgame_status)
 
-    def get_winner(self) -> str:
+    def get_winner(self) -> list[str]:
         """Returns a string with the winner (or draw if there isn't) and the cause of the win.
         Because an empty string is falsey and a non-empty string is truey, maybe we can merge this
         function with is_game_over?"""
         endgame_status = self.board.is_final_position(self.current_player)
         if not endgame_status:
-            return ""
-        #TODO: beter formatting for the string
-        return endgame_status.winner.name + " by " + endgame_status.condition.name
+            return []
+        return [endgame_status.get_winner().name, endgame_status.get_endgame_condition().name]
 
     def convert_move(self, move_str: str) -> Move:
         """
@@ -171,8 +170,10 @@ class GameModel:
         Restarts the game by returning all pieces to their original positions
         
         """
-        self.board = Board(Position.from_int(WHITE_QUEEN), Position.from_int(BLACK_QUEEN),
-                      [Position.from_int(i) for i in WHITE_GUARDS], [Position.from_int(i) for i in BLACK_GUARDS])
+        self.board = Board(Position.from_int(WHITE_QUEEN),
+                           Position.from_int(BLACK_QUEEN),
+                          [Position.from_int(i) for i in WHITE_GUARDS],
+                          [Position.from_int(i) for i in BLACK_GUARDS])
         self.move_history = []
         self.current_player = Color.WHITE
 
@@ -214,7 +215,8 @@ class GameModel:
 
         lines = content.strip().split("\n")
         if len(lines) < 2:
-            sys.stderr.write("Error: File must contain at least two lines (current player and board string).\n")
+            sys.stderr.write("Error: File must contain at least two lines "
+            "(current player and board string).\n")
             exit(0)
 
         current_player, board_string = lines[0], lines[1]
