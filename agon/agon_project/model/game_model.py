@@ -62,13 +62,13 @@ class GameModel:
         For now, only the board state matters for this function.
         """
         # Checking for opposite player because change player would have been applied by then
-        return self.board.is_final_position(self.current_player).is_over()
+        return self.board.is_final_position(self.current_player.opposite()).is_over()
 
     def get_winner(self) -> list[str]:
         """Returns a string with the winner (or draw if there isn't) and the cause of the win.
         Because an empty string is falsey and a non-empty string is truey, maybe we can merge this
         function with is_game_over?"""
-        endgame_status = self.board.is_final_position(self.current_player)
+        endgame_status = self.board.is_final_position(self.current_player.opposite())
         if not endgame_status.is_over():
             return []
         return [endgame_status.get_winner().name, endgame_status.get_endgame_condition().name]

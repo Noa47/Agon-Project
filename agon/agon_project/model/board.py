@@ -281,8 +281,8 @@ class Board:
         """
         Returns a EndOfGameStatus with the winner and the cause of the win
         if the player passed as argument played a winning/drawing/losing move.
-        Returns None otherwise.
-        These values can be evaluated to true/false respectively.
+        Returns an EndOfGameStatus with NONE as the winner otherwise.
+        These values can be evaluated to true/false using the is_over method.
         """
         central_square = 60
         win = (Bitboard([central_square]).dilation_all_directions().bits
@@ -290,11 +290,14 @@ class Board:
         loss = (Bitboard([central_square]).dilation_all_directions()
                 .xor_op(Bitboard([central_square])).bits
                 == self.guards[color.value].bits)
-        draw = (Bitboard([central_square]).bits == self.queens[color.value].bits
+        draw = ((Bitboard([central_square]).bits == self.queens[color.opposite().value].bits
+                 or Bitboard([central_square]).bits == self.queens[color.value].bits)
                 and Bitboard([central_square]).dilation_all_directions()
                     .xor_op(Bitboard([central_square])).bits
                 == self.guards[color.value].or_op(self.guards[color.opposite().value])
-                .and_op(Bitboard([central_square]).dilation_all_directions()).bits)
+                .and_op(Bitboard([central_square]).dilation_all_directions()).bits
+                and Bitboard([central_square]).dilation_all_directions()
+                    .and_op(self.guards[color.value]).bits)
         if win:
             return EndOfGameStatus(Winner(color.value), EndgameCondition.CONTROLLED_THRONE)
         if loss:

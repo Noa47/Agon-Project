@@ -31,7 +31,7 @@ class TestGetWinner:
                         Position(5, 4),
                         Position(6, 5)]
         b = Board(white_queen, black_queen, white_guards, [])
-        gm = GameModel(b, Color.WHITE)
+        gm = GameModel(b, Color.BLACK)
 
         assert gm.is_game_over()
 
@@ -49,7 +49,7 @@ class TestGetWinner:
                         Position(5, 4),
                         Position(6, 5)]
         b = Board(white_queen, black_queen, [], black_guards)
-        gm = GameModel(b, Color.BLACK)
+        gm = GameModel(b, Color.WHITE)
 
         assert gm.is_game_over()
         expected_result = [Winner.BLACK.name, EndgameCondition.CONTROLLED_THRONE.name]
@@ -100,7 +100,7 @@ class TestGetWinner:
                         Position(5, 4),
                         Position(6, 5)]
         b = Board(white_queen, black_queen, white_guards, [])
-        gm = GameModel(b, Color.WHITE)
+        gm = GameModel(b, Color.BLACK)
 
         assert gm.is_game_over()
         expected_result = [Winner.BLACK.name, EndgameCondition.SURROUNDED_EMPTY_THRONE.name]
@@ -117,7 +117,7 @@ class TestGetWinner:
                         Position(5, 4),
                         Position(6, 5)]
         b = Board(white_queen, black_queen, [], black_guards)
-        gm = GameModel(b, Color.BLACK)
+        gm = GameModel(b, Color.WHITE)
 
         assert gm.is_game_over()
         expected_result = [Winner.WHITE.name, EndgameCondition.SURROUNDED_EMPTY_THRONE.name]

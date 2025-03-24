@@ -517,7 +517,7 @@ class TestBoardIsFinalPosition:
                         Position(6, 5)]
         b = Board(white_queen, black_queen, white_guards, black_guards)
 
-        assert not b.is_final_position(Color.WHITE).is_over()
+        assert b.is_final_position(Color.WHITE).is_over()
         assert b.is_final_position(Color.BLACK).is_over()
 
     def test_white_queen_center_draw(self):
@@ -535,7 +535,7 @@ class TestBoardIsFinalPosition:
         b = Board(white_queen, black_queen, white_guards, black_guards)
 
         assert b.is_final_position(Color.WHITE).is_over()
-        assert not b.is_final_position(Color.BLACK).is_over()
+        assert b.is_final_position(Color.BLACK).is_over()
 
     def test_white_loss(self):
         """Tests if the method gives the correct result if white surrounded the center square
