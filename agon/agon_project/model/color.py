@@ -12,3 +12,10 @@ class Color(Enum):
         if self == Color.WHITE:
             return Color.BLACK
         return Color.WHITE
+
+    def to_string(self):
+        """Returns the string code representation of the color
+        (O for white, X for black)"""
+        if self == Color.WHITE :
+            return "O"
+        return "X"

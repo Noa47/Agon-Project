@@ -1,12 +1,14 @@
+""""""
+import sys
 from typing import List
 
 from agon_project.model.moves.move import Move
 from agon_project.model.color import Color
 from agon_project.model.board import Board
 from agon_project.model.moves.position import Position
-import sys
+from agon_project.model.bitboard import Direction
 
-from agon_project.constants import COLS, MIN, WHITE_QUEEN, BLACK_QUEEN, WHITE_GUARDS, BLACK_GUARDS
+from agon_project.constants import COLS, MIN, WHITE_QUEEN, BLACK_QUEEN, WHITE_GUARDS, BLACK_GUARDS, PLAYABLE_CELLS
 from agon_project.model.end_of_game_status import EndgameCondition
 
 class GameModel:
@@ -35,22 +37,14 @@ class GameModel:
         Returns the current player object
         """
         return self.current_player
-    
-    def get_current_player_code(self) -> str:
-        """
-        Returns O if white, X if Black
-        """
-        if self.current_player == Color.BLACK :
-            return "X"
-        return "O"
-    
+
     def get_move_history(self) -> list[str]:
-        """Returns the move history as a int:string dictionary.
-        The integer key represents the turn number.
-        The string value represents the moves played that turn."""
+        """Returns the move history as a string list.
+        The turn number is the index of an element +1.
+        The string element represents the moves played that turn."""
         move_nb = len(self.move_history)
         res: List[str] = []
-        
+
         for i in range(0, move_nb):
             move = self.move_history[i]
             if i%2 == 0:
@@ -92,7 +86,6 @@ class GameModel:
         Requires that the str already passed syntax checking
         """
         return Move.from_string(move_str)
-        
 
     def apply_move(self, move : Move) -> None:
         """
@@ -110,36 +103,43 @@ class GameModel:
         - the source cell's piece corresponds to the current player
         - the destination cell is empty
         """
-        try:
-            is_on_valid_start = self.board.is_piece_of_correct_color(
-                move.get_src(), self.current_player)
-            distinct_src_dst = move.get_src() != move.get_dst()
-            is_empty_dst = self.board.is_cell_empty(move.get_dst())
-        except ValueError:
+        if (move.get_src().to_int() not in PLAYABLE_CELLS
+        or move.get_dst().to_int() not in PLAYABLE_CELLS):
             return False
-        valid_move_distance = (self.board.distance_from_center(move.get_src())
-                        >= self.board.distance_from_center(move.get_dst()))
-        captured_piece_list = self.board.get_captured_pieces_positions(self.current_player)
-        dst_not_controlled = (move.get_dst()
-            not in self.board.get_controlled_cells_positions(self.current_player.opposite()))
 
-        valid_capture_move = True
-        if captured_piece_list:
-            valid_capture_move = valid_capture_move and move.get_src() in captured_piece_list
-            if self.board.get_queen_position(self.current_player) in captured_piece_list:
-                valid_move_distance = True
-                valid_capture_move = (valid_capture_move
-                    and move.get_src() == self.board.get_queen_position(self.current_player))
+        # General move rules
+        valid_src = (move.get_src() in self.board.get_guards_positions(self.current_player)
+                     or move.get_src() == self.board.get_queen_position(self.current_player))
+        valid_dst = self.board.is_cell_empty(move.get_dst())
+        uncontrolled_dst = (move.get_dst() not in
+                        self.board.get_controlled_cells_positions(self.current_player.opposite()))
+
+        captured_pieces = self.board.get_captured_pieces_positions(self.current_player)
+
+        # Captured piece move rules
+        if captured_pieces:
+            # Queen is captured
+            if self.board.get_queen_position(self.current_player) in captured_pieces:
+                queen_reposition = (move.get_src()
+                                    == self.board.get_queen_position(self.current_player))
+                return valid_src and valid_dst and uncontrolled_dst and queen_reposition
+            # Queen isn't captured
             else:
-                valid_move_distance = self.board.distance_from_center(move.get_dst()) == 5
-        else:
-            valid_move_distance = (valid_move_distance
-                and (move.get_src().to_int() - move.get_dst().to_int())
-                in [1, -1, 11, -11, 12, -12])
+                move_to_edge = self.board.distance_from_center(move.get_dst()) == 5
+                return valid_src and valid_dst and uncontrolled_dst and move_to_edge
 
-        return (is_on_valid_start and distinct_src_dst
-                and is_empty_dst and valid_move_distance
-                and valid_capture_move and dst_not_controlled)
+        # Uncaptured piece move rules
+        else:
+            forward_move = (self.board.distance_from_center(move.get_src())
+                            >= self.board.distance_from_center(move.get_dst()))
+            # Guards can't access the center cell
+            if move.get_src() in self.board.get_guards_positions(self.current_player):
+                forward_move = forward_move and self.board.distance_from_center(move.get_dst()) != 0
+            # Distance check: we check that the moves is only 1 cell long
+            valid_directions = set(item.value for item in Direction)
+            move_direction = move.get_src().to_int() - move.get_dst().to_int()
+            one_cell_move = move_direction in valid_directions
+            return valid_src and valid_dst and uncontrolled_dst and forward_move and one_cell_move
 
     def get_board(self) -> str:
         """
