@@ -58,23 +58,18 @@ class GameModel:
 
     def is_game_over(self) -> bool:
         """
-        Checks for game winning conditions : 
-            - queen in center with all the guards ?
-            - also checks for possible draws
-            - in the future, check for time constraint
-        If any of these are met, True is returned
-        Look into having an class that stores the end of game information for display
-        For now, the game runs forever
+        Checks if the game is over and returns the result.
+        For now, only the board state matters for this function.
         """
-        endgame_status = self.board.is_final_position(self.current_player)
-        return bool(endgame_status)
+        # Checking for opposite player because change player would have been applied by then
+        return self.board.is_final_position(self.current_player).is_over()
 
     def get_winner(self) -> list[str]:
         """Returns a string with the winner (or draw if there isn't) and the cause of the win.
         Because an empty string is falsey and a non-empty string is truey, maybe we can merge this
         function with is_game_over?"""
         endgame_status = self.board.is_final_position(self.current_player)
-        if not endgame_status:
+        if not endgame_status.is_over():
             return []
         return [endgame_status.get_winner().name, endgame_status.get_endgame_condition().name]
 

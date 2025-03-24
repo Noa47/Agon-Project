@@ -486,8 +486,8 @@ class TestBoardIsFinalPosition:
                         Position(6, 5)]
         b = Board(white_queen, black_queen, white_guards, [])
 
-        assert b.is_final_position(Color.WHITE)
-        assert not b.is_final_position(Color.BLACK)
+        assert b.is_final_position(Color.WHITE).is_over()
+        assert not b.is_final_position(Color.BLACK).is_over()
 
     def test_black_win(self):
         """Tests if the method gives the correct result if black is in a winning position"""
@@ -501,8 +501,8 @@ class TestBoardIsFinalPosition:
                         Position(6, 5)]
         b = Board(white_queen, black_queen, [], black_guards)
 
-        assert not b.is_final_position(Color.WHITE)
-        assert b.is_final_position(Color.BLACK)
+        assert not b.is_final_position(Color.WHITE).is_over()
+        assert b.is_final_position(Color.BLACK).is_over()
 
     def test_black_queen_center_draw(self):
         """Tests if the method gives the correct result if the game is a draw,
@@ -517,8 +517,8 @@ class TestBoardIsFinalPosition:
                         Position(6, 5)]
         b = Board(white_queen, black_queen, white_guards, black_guards)
 
-        assert not b.is_final_position(Color.WHITE)
-        assert b.is_final_position(Color.BLACK)
+        assert not b.is_final_position(Color.WHITE).is_over()
+        assert b.is_final_position(Color.BLACK).is_over()
 
     def test_white_queen_center_draw(self):
         """Tests if the method gives the correct result if the game is a draw,
@@ -534,8 +534,8 @@ class TestBoardIsFinalPosition:
                         Position(5, 6)]
         b = Board(white_queen, black_queen, white_guards, black_guards)
 
-        assert b.is_final_position(Color.WHITE)
-        assert not b.is_final_position(Color.BLACK)
+        assert b.is_final_position(Color.WHITE).is_over()
+        assert not b.is_final_position(Color.BLACK).is_over()
 
     def test_white_loss(self):
         """Tests if the method gives the correct result if white surrounded the center square
@@ -550,8 +550,8 @@ class TestBoardIsFinalPosition:
                         Position(6, 5)]
         b = Board(white_queen, black_queen, white_guards, [])
 
-        assert b.is_final_position(Color.WHITE)
-        assert not b.is_final_position(Color.BLACK)
+        assert b.is_final_position(Color.WHITE).is_over()
+        assert not b.is_final_position(Color.BLACK).is_over()
 
     def test_black_loss(self):
         """Tests if the method gives the correct result if black surrounded the center square
@@ -566,8 +566,8 @@ class TestBoardIsFinalPosition:
                         Position(6, 5)]
         b = Board(white_queen, black_queen, [], black_guards)
 
-        assert not b.is_final_position(Color.WHITE)
-        assert b.is_final_position(Color.BLACK)
+        assert not b.is_final_position(Color.WHITE).is_over()
+        assert b.is_final_position(Color.BLACK).is_over()
 
     def test_not_final(self):
         """Tests if the method gives the correct result if the game is not over"""
@@ -582,5 +582,5 @@ class TestBoardIsFinalPosition:
         black_guards = [Position(6, 5)]
         b = Board(white_queen, black_queen, white_guards, black_guards)
 
-        assert not b.is_final_position(Color.WHITE)
-        assert not b.is_final_position(Color.BLACK)
+        assert not b.is_final_position(Color.WHITE).is_over()
+        assert not b.is_final_position(Color.BLACK).is_over()
