@@ -105,12 +105,28 @@ class GameController:
         print("Hint displayed")
 
     def undo_move(self):
-        #TODO: Implement undo move
-        print("Move undone")
-    
+        """
+        Undoes the last move using the model's undo method.
+        Displays the updated board or an error message if no move can be undone.
+        """
+        if len(self.game_model.undo_stack) == 0:
+            self.game_view.display_message("No moves to undo.")
+        else:
+            self.game_model.undo()
+            self.game_view.display_message("Move undone.")
+            self.game_view.display_board(self.game_model.get_board())
+
     def redo_move(self):
-        #TODO: Implement redo move
-        print("Move redone")
+        """
+        Redoes the last undone move using the model's redo method.
+        Displays the updated board or an error message if no move can be redone.
+        """
+        if len(self.game_model.redo_stack) == 0:
+            self.game_view.display_message("No moves to redo.")
+        else:
+            self.game_model.redo()
+            self.game_view.display_message("Move redone.")
+            self.game_view.display_board(self.game_model.get_board())
 
     def restart_game(self):
         print("Game restarted")
