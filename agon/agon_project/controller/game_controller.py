@@ -1,7 +1,8 @@
-from agon_project.model.game_model import GameModel
-from agon_project.vue.view_cli import AgonCLI
+""""""
 import os
 from datetime import datetime
+from agon_project.model.game_model import GameModel
+from agon_project.vue.view_cli import AgonCLI
 
 class GameController:
     def __init__(self, model: GameModel, view: AgonCLI):
@@ -20,7 +21,8 @@ class GameController:
                     self.handle_command(self.move_str)
                     self.move_str = None
             self.handle_move()
-        self.game_view.display_end_game_msg(self.game_model.get_winner())
+        winner = self.game_model.get_winner()
+        self.game_view.display_end_game_msg(winner[0] + " by " + winner[1])
 
     def handle_move(self):
         if self.name_view == "HexagonGrid":
@@ -66,22 +68,22 @@ class GameController:
         The name of the saved file automatic and is the current date and time
         we can look to implement a way to name the file in the future + overwriting an existing save file
         """
-        
+
         # Ensure the folder exists
         os.makedirs(folder_path, exist_ok=True)
-        
+
         # Get the ASCII representation of the board from the model
         board = self.game_model.get_board()
-        current_player = self.game_model.get_current_player_code()
-        
+        current_player = self.game_model.get_current_player().to_string()
+
         # Generate the file name from the current date and time
         file_name = datetime.now().strftime("%Y%m%d_%H%M%S")
         file_path = os.path.join(folder_path, file_name + ".txt")
-        
+
         with open(file_path, "w") as file:
             file.write(current_player + "\n")
             file.write(board + "\n")
-        
+
         print(f"Game saved to {file_path}")
 
     def load_game(self, file_path = None):

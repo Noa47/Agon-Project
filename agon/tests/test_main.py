@@ -10,7 +10,7 @@ class TestMainScript:
     def run_main(self, args):
         """Exécute main.py avec des arguments"""
         result = subprocess.run(
-            ["Agon"] + args,  # Exécute main.py
+            ["agon"] + args,  # Exécute main.py
             capture_output=True,
             text=True
         )
