@@ -28,7 +28,6 @@ class GameController:
         move = self.game_model.convert_move(self.move_str)
         if self.game_model.validate_move(move):
             self.game_model.apply_move(move)
-            self.game_model.change_player()
         else:
             self.game_view.display_message("Invalid move. Please try again.")
         move_history = self.game_model.get_move_history()

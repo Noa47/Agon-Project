@@ -20,6 +20,8 @@ class GameModel:
         self.current_player = current_player
         self.board = board
         self.move_history: List[Move] = []
+        self.undo_stack: List[Move] = []
+        self.redo_stack: List[Move] = []
 
     def change_player(self) -> None:
         """
@@ -92,7 +94,6 @@ class GameModel:
         Requires that the str already passed syntax checking
         """
         return Move.from_string(move_str)
-        
 
     def apply_move(self, move : Move) -> None:
         """
@@ -100,6 +101,31 @@ class GameModel:
         """
         self.board.move_piece(move.get_src(), move.get_dst(), self.current_player)
         self.move_history.append(move)
+        self.undo_stack.append(move)
+        self.redo_stack = []
+        self.change_player()
+
+    def undo(self) -> None:
+        """Cancels the last move that was played using apply_move or redo.
+        Does nothing if no move was played."""
+        if len(self.undo_stack) == 0:
+            return
+        last_move = self.undo_stack.pop()
+        self.board.move_piece(last_move.get_dst(), last_move.get_src(),
+                              self.current_player.opposite())
+        self.redo_stack.append(last_move)
+        self.change_player()
+
+    def redo(self) -> None:
+        """Replays the last move that was undone by the undo method.
+        Does nothing if no move was undone since the last move played."""
+        if len(self.redo_stack) == 0:
+            return
+        last_move = self.redo_stack.pop()
+        self.board.move_piece(last_move.get_src(), last_move.get_dst(),
+                              self.current_player)
+        self.undo_stack.append(last_move)
+        self.change_player()
 
     def validate_move(self, move : Move) -> bool:
         """
