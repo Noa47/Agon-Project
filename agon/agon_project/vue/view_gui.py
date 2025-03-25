@@ -51,8 +51,6 @@ class HexagonGrid(Gtk.DrawingArea):
     
     :param win: Reference to the main window
     :type win: MainWindow
-    :param controller: Reference to the game controller
-    :type controller: game_controller
     """
     def __init__(self, win):
         super().__init__()
