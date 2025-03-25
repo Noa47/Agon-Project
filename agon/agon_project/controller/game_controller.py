@@ -85,6 +85,10 @@ class GameController:
         
         print(f"Game saved to {file_path}")
 
+    def load_game(self, file_path = None):
+        #TODO: Implement load game
+        print("Game loaded")
+
     def quit_game(self):
         """
         Exits the game, but checks if user wants to save first
@@ -95,9 +99,17 @@ class GameController:
         print("Game quit")
         exit()
 
+    def display_hint(self):
+        #TODO: Implement hint
+        print("Hint displayed")
+
     def undo_move(self):
         #TODO: Implement undo move
         print("Move undone")
+    
+    def redo_move(self):
+        #TODO: Implement redo move
+        print("Move redone")
 
     def restart_game(self):
         print("Game restarted")

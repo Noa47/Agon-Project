@@ -67,8 +67,8 @@ def test_game_gui():
     model = GameModel.make_default_model()
     win = MainWindow() 
     view = win.hex_grid
-    controller = GameController(model,view)
-    win.hex_grid.controller = controller
+    controller = GameController(model, view)
+    win.controller = controller
     win.connect("destroy", Gtk.main_quit)
     win.show_all()
     Gtk.main()

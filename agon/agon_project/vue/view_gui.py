@@ -54,11 +54,10 @@ class HexagonGrid(Gtk.DrawingArea):
     :param controller: Reference to the game controller
     :type controller: game_controller
     """
-    def __init__(self, win, controller=None):
+    def __init__(self, win):
         super().__init__()
-        self.board_string = "#####_X__O_####O_____X###________##X_______O#__________Q_________q__________#X_______O##________###O_____X####_X__O_#####"
-        self.controller = controller
         self.win = win
+        self.board_string = "#####_X__O_####O_____X###________##X_______O#__________Q_________q__________#X_______O##________###O_____X####_X__O_#####"
         self.game_matrix = self.create_game_matrix()
         self.hovered_hexagon = None
         self.first_click_position = None
@@ -252,7 +251,7 @@ class HexagonGrid(Gtk.DrawingArea):
                     start_hex = self.game_matrix[self.first_click_position[0]][self.first_click_position[1]]
                     end_hex = hexagon
                     self.move_str = f"{start_hex.coordinate()} {end_hex.coordinate()}"
-                    self.controller.handle_move()
+                    self.win.controller.handle_move()
                     self.first_click_position = None
 
     def get_user_move(self):
@@ -295,6 +294,7 @@ class MainWindow(Gtk.Window):
     """
     def __init__(self):
         super().__init__(title="Agone")
+        self.controller = None
         self.set_default_size(1280, 720)
         self.set_size_request(1280, 720)
         self.set_resizable(False)
@@ -358,9 +358,25 @@ class MainWindow(Gtk.Window):
         :param buttons: A list of button labels.
         :type buttons: list[str]
         """
+        button_actions = {
+            "New Game": self.on_new_game,
+            "Load Game": self.on_load_game,
+            "Save Game": self.on_save_game,
+            "Quit": self.on_quit_game,
+            "Help": self.on_display_help,
+            "Settings": self.on_display_settings,
+            "Hint": self.on_display_hint,
+            "Undo": self.on_undo_move,
+            "Redo": self.on_redo_move,
+            "Version": self.on_display_version,
+            "Authors": self.on_display_authors,
+        }
+
         for label in buttons:
             button = Gtk.Button(label=label)
             button.get_style_context().add_class("notebook-button")
+            if label in button_actions:
+                button.connect("clicked", button_actions[label])
             container.pack_start(button, False, False, 5)
 
     def add_file_menu(self, container):
@@ -392,3 +408,43 @@ class MainWindow(Gtk.Window):
         :type message: str
         """
         self.message_label.set_text(message)
+
+    def on_new_game(self, widget):
+        if self.controller:
+            self.controller.restart_game()
+
+    def on_load_game(self, widget):
+        if self.controller:
+            self.controller.load_game()
+
+    def on_save_game(self, widget):
+        if self.controller:
+            self.controller.save_game()
+
+    def on_quit_game(self, widget):
+        if self.controller:
+            self.controller.quit_game()
+
+    def on_display_help(self, widget):
+        self.update_message("Help: How to play Agone")
+
+    def on_display_settings(self, widget):
+        self.update_message("Settings: Game settings")
+
+    def on_display_hint(self, widget):
+        if self.controller:
+            self.controller.display_hint()
+
+    def on_undo_move(self, widget):
+        if self.controller:
+            self.controller.undo_move()
+
+    def on_redo_move(self, widget):
+        if self.controller:
+            self.controller.redo_move()
+
+    def on_display_version(self, widget):
+        self.update_message("Version: 1.0")
+
+    def on_display_authors(self, widget):
+        self.update_message("Authors: Team Agone")
