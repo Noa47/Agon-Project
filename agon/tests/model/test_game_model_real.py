@@ -101,6 +101,119 @@ def test_apply_move():
     assert model.board.is_cell_empty(pos1) is True
     assert model.board.is_cell_empty(target) is False
 
+class TestUndoRedo:
+    """Test class for the undo and redo methods of the GameModel class"""
+    # Positive tests
+    def test_undo_no_move(self):
+        """Tests if the method undo do not change the model if there is no move to cancel"""
+        gm = GameModel.make_default_model()
+        expected_player = gm.get_current_player()
+        expected_board = gm.get_board()
+
+        gm.undo()
+        assert gm.get_current_player() == expected_player
+        assert gm.get_board() == expected_board
+
+    def test_redo_no_move(self):
+        """Tests if the method redo do not change the model if there is no move to replay"""
+        gm = GameModel.make_default_model()
+        expected_player = gm.get_current_player()
+        expected_board = gm.get_board()
+
+        gm.redo()
+        assert gm.get_current_player() == expected_player
+        assert gm.get_board() == expected_board
+
+    def test_undo_one_move(self):
+        """Tests if the method undo successfuly cancels a single move that was played"""
+        gm = GameModel.make_default_model()
+        expected_player = gm.get_current_player()
+        expected_board = gm.get_board()
+
+        gm.apply_move(Move.from_string("f1 f2"))
+        gm.undo()
+        assert gm.get_current_player() == expected_player
+        assert gm.get_board() == expected_board
+
+    def test_redo_one_move(self):
+        """Tests if the method redo successfuly replays a single move that was played"""
+        gm = GameModel.make_default_model()
+        gm.apply_move(Move.from_string("f1 f2"))
+        expected_player = gm.get_current_player()
+        expected_board = gm.get_board()
+
+        gm.undo()
+        gm.redo()
+        assert gm.get_current_player() == expected_player
+        assert gm.get_board() == expected_board
+
+    def test_undo_once_multiple_moves(self):
+        """Tests if the method undo cancels a single move
+        if used once after playing multiple moves"""
+        gm = GameModel.make_default_model()
+        gm.apply_move(Move.from_string("f1 f2"))
+        expected_player = gm.get_current_player()
+        expected_board = gm.get_board()
+        gm.apply_move(Move.from_string("j11 i10"))
+
+        gm.undo()
+        assert gm.get_current_player() == expected_player
+        assert gm.get_board() == expected_board
+
+    def test_redo_once_multiple_moves(self):
+        """Tests if the method redo replays a single move
+        if used once after playing multiple moves"""
+        gm = GameModel.make_default_model()
+        gm.apply_move(Move.from_string("f1 f2"))
+        expected_player = gm.get_current_player()
+        expected_board = gm.get_board()
+        gm.apply_move(Move.from_string("j11 i10"))
+
+        gm.undo()
+        gm.undo()
+        gm.redo()
+        assert gm.get_current_player() == expected_player
+        assert gm.get_board() == expected_board
+
+    def test_undo_multiple_moves(self):
+        """Tests if the undo method is able to cancel all moves
+        that were played since the start of the game if called enough"""
+
+    def test_redo_multiple_moves(self):
+        """Tests if the redo method is able to replays all moves
+        that were undone since the last move played if called enough"""
+
+    def test_undo_after_redo(self):
+        """Tests if the undo method is able to cancle a move that was just
+        replayed using redo"""
+        gm = GameModel.make_default_model()
+        gm.apply_move(Move.from_string("f1 f2"))
+        expected_player = gm.get_current_player()
+        expected_board = gm.get_board()
+        gm.apply_move(Move.from_string("j11 i10"))
+
+        gm.undo()
+        gm.redo()
+        gm.undo()
+        assert gm.get_current_player() == expected_player
+        assert gm.get_board() == expected_board
+
+    def test_redo_move_played_after_undo(self):
+        """Tests if the redo method doesn't change the state of the game
+        if a move was played since the last call of undo"""
+        gm = GameModel.make_default_model()
+        gm.apply_move(Move.from_string("f1 f2"))
+        gm.apply_move(Move.from_string("j11 i10"))
+
+        gm.undo()
+        gm.apply_move(Move.from_string("h3 g3"))
+        expected_player = gm.get_current_player()
+        expected_board = gm.get_board()
+        gm.redo()
+        assert gm.get_current_player() == expected_player
+        assert gm.get_board() == expected_board
+
+
 def test_get_board_full():
     # displaying the default board
     w_queen = Position.from_int(WHITE_QUEEN)
