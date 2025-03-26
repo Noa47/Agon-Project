@@ -109,7 +109,7 @@ class GameController:
         Undoes the last move using the model's undo method.
         Displays the updated board or an error message if no move can be undone.
         """
-        if len(self.game_model.undo_stack) == 0:
+        if len(self.game_model.move_history) == 0:
             self.game_view.display_message("No moves to undo.")
         else:
             self.game_model.undo()

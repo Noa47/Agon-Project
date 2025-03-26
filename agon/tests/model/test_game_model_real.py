@@ -430,31 +430,37 @@ class TestUndoRedo:
         gm = GameModel.make_default_model()
         expected_player = gm.get_current_player()
         expected_board = gm.get_board()
+        expected_history = gm.get_move_history()
 
         gm.undo()
         assert gm.get_current_player() == expected_player
         assert gm.get_board() == expected_board
+        assert gm.get_move_history() == expected_history
 
     def test_redo_no_move(self):
         """Tests if the method redo do not change the model if there is no move to replay"""
         gm = GameModel.make_default_model()
         expected_player = gm.get_current_player()
         expected_board = gm.get_board()
+        expected_history = gm.get_move_history()
 
         gm.redo()
         assert gm.get_current_player() == expected_player
         assert gm.get_board() == expected_board
+        assert gm.get_move_history() == expected_history
 
     def test_undo_one_move(self):
         """Tests if the method undo successfuly cancels a single move that was played"""
         gm = GameModel.make_default_model()
         expected_player = gm.get_current_player()
         expected_board = gm.get_board()
+        expected_history = gm.get_move_history()
 
         gm.apply_move(Move.from_string("f1 f2"))
         gm.undo()
         assert gm.get_current_player() == expected_player
         assert gm.get_board() == expected_board
+        assert gm.get_move_history() == expected_history
 
     def test_redo_one_move(self):
         """Tests if the method redo successfuly replays a single move that was played"""
@@ -462,11 +468,13 @@ class TestUndoRedo:
         gm.apply_move(Move.from_string("f1 f2"))
         expected_player = gm.get_current_player()
         expected_board = gm.get_board()
+        expected_history = gm.get_move_history()
 
         gm.undo()
         gm.redo()
         assert gm.get_current_player() == expected_player
         assert gm.get_board() == expected_board
+        assert gm.get_move_history() == expected_history
 
     def test_undo_once_multiple_moves(self):
         """Tests if the method undo cancels a single move
@@ -475,11 +483,13 @@ class TestUndoRedo:
         gm.apply_move(Move.from_string("f1 f2"))
         expected_player = gm.get_current_player()
         expected_board = gm.get_board()
+        expected_history = gm.get_move_history()
         gm.apply_move(Move.from_string("j11 i10"))
 
         gm.undo()
         assert gm.get_current_player() == expected_player
         assert gm.get_board() == expected_board
+        assert gm.get_move_history() == expected_history
 
     def test_redo_once_multiple_moves(self):
         """Tests if the method redo replays a single move
@@ -488,6 +498,7 @@ class TestUndoRedo:
         gm.apply_move(Move.from_string("f1 f2"))
         expected_player = gm.get_current_player()
         expected_board = gm.get_board()
+        expected_history = gm.get_move_history()
         gm.apply_move(Move.from_string("j11 i10"))
 
         gm.undo()
@@ -495,6 +506,7 @@ class TestUndoRedo:
         gm.redo()
         assert gm.get_current_player() == expected_player
         assert gm.get_board() == expected_board
+        assert gm.get_move_history() == expected_history
 
     def test_undo_multiple_moves(self):
         """Tests if the undo method is able to cancel all moves
@@ -511,6 +523,7 @@ class TestUndoRedo:
         gm.apply_move(Move.from_string("f1 f2"))
         expected_player = gm.get_current_player()
         expected_board = gm.get_board()
+        expected_history = gm.get_move_history()
         gm.apply_move(Move.from_string("j11 i10"))
 
         gm.undo()
@@ -518,6 +531,7 @@ class TestUndoRedo:
         gm.undo()
         assert gm.get_current_player() == expected_player
         assert gm.get_board() == expected_board
+        assert gm.get_move_history() == expected_history
 
     def test_redo_move_played_after_undo(self):
         """Tests if the redo method doesn't change the state of the game
@@ -530,9 +544,11 @@ class TestUndoRedo:
         gm.apply_move(Move.from_string("h3 g3"))
         expected_player = gm.get_current_player()
         expected_board = gm.get_board()
+        expected_history = gm.get_move_history()
         gm.redo()
         assert gm.get_current_player() == expected_player
         assert gm.get_board() == expected_board
+        assert gm.get_move_history() == expected_history
 
 
 def test_get_board_full():

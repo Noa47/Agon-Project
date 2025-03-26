@@ -1,4 +1,4 @@
-""""""
+"""The GameModel module for our MVC architecture of the Agon game"""
 import sys
 from typing import List
 
@@ -15,24 +15,20 @@ class GameModel:
     """
     Our game engine class.
     This class will be responsible for the game logic.
-    Contains the current player enum and the board object.
-    The game will always start with white player
+    Contains the current player enum, the board object, and the move history of a game.
+    The game will starts with white player by default.
     """
     def __init__(self, board: Board, current_player=Color.WHITE):
         self.current_player = current_player
         self.board = board
         self.move_history: List[Move] = []
-        self.undo_stack: List[Move] = []
         self.redo_stack: List[Move] = []
 
     def change_player(self) -> None:
         """
         Changes the current player
         """
-        if self.current_player == Color.WHITE:
-            self.current_player = Color.BLACK
-        else:
-            self.current_player = Color.WHITE
+        self.current_player = self.current_player.opposite()
 
     def get_current_player(self) -> Color:
         """
@@ -89,16 +85,15 @@ class GameModel:
         """
         self.board.move_piece(move.get_src(), move.get_dst(), self.current_player)
         self.move_history.append(move)
-        self.undo_stack.append(move)
         self.redo_stack = []
         self.change_player()
 
     def undo(self) -> None:
         """Cancels the last move that was played using apply_move or redo.
         Does nothing if no move was played."""
-        if len(self.undo_stack) == 0:
+        if len(self.move_history) == 0:
             return
-        last_move = self.undo_stack.pop()
+        last_move = self.move_history.pop()
         self.board.move_piece(last_move.get_dst(), last_move.get_src(),
                               self.current_player.opposite())
         self.redo_stack.append(last_move)
@@ -112,7 +107,7 @@ class GameModel:
         last_move = self.redo_stack.pop()
         self.board.move_piece(last_move.get_src(), last_move.get_dst(),
                               self.current_player)
-        self.undo_stack.append(last_move)
+        self.move_history.append(last_move)
         self.change_player()
 
     def validate_move(self, move : Move) -> bool:
@@ -223,29 +218,29 @@ class GameModel:
         """
         if not file:
             sys.stderr.write("Error: File path cannot be empty.\n")
-            exit(0)
+            sys.exit(0)
 
         try:
-            with open(file, "r") as f:
+            with open(file, mode="r", encoding="utf-8") as f:
                 content = f.read()
         except FileNotFoundError:
             sys.stderr.write(f"Error: File '{file}' not found.\n")
-            exit(0)
-        except Exception as e:
+            sys.exit(0)
+        except OSError as e:    # Generic I/O error
             sys.stderr.write(f"Error: Unable to read the file: {e}\n")
-            exit(0)
+            sys.exit(0)
 
         lines = content.strip().split("\n")
         if len(lines) < 2:
             sys.stderr.write("Error: File must contain at least two lines "
             "(current player and board string).\n")
-            exit(0)
+            sys.exit(0)
 
         current_player, board_string = lines[0], lines[1]
 
         if current_player not in "XO":
             sys.stderr.write("Error: Invalid current player in the file. Must be 'O' or 'X'.\n")
-            exit(0)
+            sys.exit(0)
 
         try:
             # Determine the current player
@@ -257,6 +252,7 @@ class GameModel:
             # Create the GameModel instance
             model = GameModel(board, player_color)
             return model
-        except Exception as e:
-            sys.stderr.write(f"Error: An unexpected error occurred while initializing the game: {e}\n")
-            exit(0)
+        except ValueError as e:
+            sys.stderr.write(f"Error: An unexpected error occurred"
+                             f"while initializing the game: {e}\n")
+            sys.exit(0)
