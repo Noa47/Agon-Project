@@ -94,9 +94,12 @@ class GameController:
         """
         Exits the game, but checks if user wants to save first
         """
-        answer = input("Do you want to save the game? Y/n\n")
-        if answer in ["", "Y", "y"]:
+        if self.name_view == "HexagonGrid":
             self.save_game()
+        else:
+            answer = input("Do you want to save the game? Y/n\n")
+            if answer in ["", "Y", "y"]:
+                self.save_game()
         print("Game quit")
         exit()
 
