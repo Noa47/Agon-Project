@@ -90,6 +90,16 @@
     margin-bottom: 20px;
 }
 
+textview {
+    background: none; /* Empêche l'écrasement du fond */
+    border-radius: 10px;
+}
+
+textview text {
+    background-color: #2d2d2d;  /* Couleur de fond */
+    color: white; /* Couleur du texte */
+}
+
 /* Style général pour la fenêtre */
 window {
     font-family: Arial, sans-serif;

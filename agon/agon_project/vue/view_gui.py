@@ -306,8 +306,21 @@ class MainWindow(Gtk.Window):
 
         self.add_tabs_to_right_panel1()
 
-        self.message_label = Gtk.Label(label="Bienvenue dans Agone !")
-        self.right_panel2.pack_start(self.message_label, False, False, 10)
+        self.message_label = Gtk.TextView(
+            editable=False,
+            wrap_mode=Gtk.WrapMode.WORD,
+            justification=Gtk.Justification.CENTER
+        )
+        
+        label_text = self.message_label.get_buffer()
+        label_text.set_text("\n\nBienvenue dans Agone !")
+
+        scroll_window = Gtk.ScrolledWindow()
+        scroll_window.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.AUTOMATIC)
+        scroll_window.set_size_request(300, 100)
+        scroll_window.add(self.message_label)
+
+        self.right_panel2.pack_start(scroll_window, True, True, 10)
 
         self.hex_grid = HexagonGrid(self)
         self.left_panel.pack_start(self.hex_grid, True, True, 0)
@@ -405,7 +418,8 @@ class MainWindow(Gtk.Window):
         :param message: The text message to display.
         :type message: str
         """
-        self.message_label.set_text(message)
+        label_text = self.message_label.get_buffer()
+        label_text.set_text(message)
 
     def on_new_game(self, widget):
         if self.controller:
@@ -424,7 +438,7 @@ class MainWindow(Gtk.Window):
             self.controller.quit_game()
 
     def on_display_help(self, widget):
-        self.update_message("Help: How to play Agone")
+        self.update_message("Help: How to play Agone\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt")
 
     def on_display_settings(self, widget):
         self.update_message("Settings: Game settings")
