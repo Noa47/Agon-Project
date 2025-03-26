@@ -1,6 +1,7 @@
 import gi
 import math
 import os
+import cairo
 from pathlib import Path
 gi.require_version('Gtk', '3.0')
 from gi.repository import Gtk, Gdk
@@ -110,7 +111,49 @@ class HexagonGrid(Gtk.DrawingArea):
         cr.stroke()
         cr.restore()
 
-    def draw_circle(self, cr, x, y, radius, color, special):
+    def draw_image(self, cr, x, y, radius, special):
+        """
+        Draws an image representing a piece state or the middle of the board.
+
+        :param cr: Cairo context for drawing
+        :type cr: cairo.Context
+        :param x: X-coordinate of the circle center
+        :type x: float
+        :param y: Y-coordinate of the circle center
+        :type y: float
+        :param radius: Radius of the circle
+        :type radius: float
+        :param special: Indicates if the image is for a queen (1) or the middle of the board (0)
+        :type special: int
+        """
+        if special == 1:
+                image_path = self.win.found_file("assets/crown.png")
+                target_width = radius * 2  
+        if special == 0:
+                image_path = self.win.found_file("assets/star.png")
+                target_width = radius * 2.5  
+
+        original_surface = cairo.ImageSurface.create_from_png(image_path)
+                
+        scale_factor = target_width / original_surface.get_width()
+        target_height = original_surface.get_height() * scale_factor
+       
+        scaled_surface = cairo.ImageSurface(
+            cairo.FORMAT_ARGB32,
+            int(target_width),
+            int(target_height) ) 
+      
+        cr_scale = cairo.Context(scaled_surface)
+        cr_scale.scale(scale_factor, scale_factor)
+        cr_scale.set_source_surface(original_surface, 0, 0)
+        cr_scale.paint()
+
+        image_x = x - target_width / 2
+        image_y = y - target_height / 2
+        cr.set_source_surface(scaled_surface, image_x, image_y)
+        cr.paint()
+
+    def draw_circle(self, cr, x, y, radius, color):
         """
         Draws a circle representing a game piece.
 
@@ -124,8 +167,6 @@ class HexagonGrid(Gtk.DrawingArea):
         :type radius: float
         :param color: RGB color tuple of the circle
         :type color: tuple(float, float, float)
-        :param special: Indicates if the piece is a "queen" (1 for queen, 0 for a guard)
-        :type special: int
         """
         cr.save()
         cr.set_source_rgb(*color)
@@ -134,12 +175,10 @@ class HexagonGrid(Gtk.DrawingArea):
         cr.set_source_rgb(0, 0, 0)
         cr.set_line_width(radius * 0.2)
         cr.stroke()
-        if special == 1:
-            cr.set_source_rgb(1, 1, 1)
-            cr.set_font_size(radius * 0.8)
-            cr.move_to(x - radius * 0.3, y + radius * 0.3)
-            cr.show_text("Q")
         cr.restore()
+
+    def hex_distance(self,q1, r1, q2, r2):
+        return (abs(q1 - q2) + abs(r1 - r2) + abs((q1 + r1) - (q2 + r2))) // 2
 
     def on_draw(self, widget, cr):
         """
@@ -156,6 +195,9 @@ class HexagonGrid(Gtk.DrawingArea):
         hex_width = hex_size * HEX_SIZE_RATIO
         hex_height = hex_size * HEX_HEIGHT_FACTOR
 
+        center_row = BOARD_SIZE // 2
+        center_col = BOARD_SIZE // 2
+        
         for row_idx, row in enumerate(self.game_matrix):
             playable_hexagons = [h for h in row if h.is_playable]
             if not playable_hexagons:
@@ -168,17 +210,32 @@ class HexagonGrid(Gtk.DrawingArea):
                 x = x_offset + playable_hexagons.index(hexagon) * hex_width
                 y = y_offset
 
-                fill_color = (0.5, 0.7, 1) if self.hovered_hexagon == (hexagon.row, hexagon.col) else (0.2, 0.6, 1)
+                distance = self.hex_distance(center_col, center_row, hexagon.col, hexagon.row)
+
+                if distance == 0:
+                    fill_color = (204/255, 102/255, 0/255)
+                elif distance%2 == 0:
+                    fill_color = (255/255, 165/255, 0/255) 
+                else:
+                    fill_color = (241/255, 220/255, 130/255) 
+
+                if self.hovered_hexagon == (hexagon.row, hexagon.col):
+                    fill_color = tuple(min(c + 0.3, 1.0) for c in fill_color)
+
                 self.draw_hexagon(cr, x, y, hex_size, 30, fill_color)
+                if distance == 0:
+                    self.draw_image(cr, x, y, hex_size * 0.4, 0)
 
                 if hexagon.value == "O":
-                    self.draw_circle(cr, x, y, hex_size * 0.4, (1, 0, 0), 0)
+                    self.draw_circle(cr, x, y, hex_size * 0.4, (1, 1, 1))
                 elif hexagon.value == "Q":
-                    self.draw_circle(cr, x, y, hex_size * 0.4, (1, 0, 0), 1)
+                    self.draw_circle(cr, x, y, hex_size * 0.4, (1, 1, 1))
+                    self.draw_image(cr, x, y, hex_size * 0.4, 1)
                 elif hexagon.value == "X":
-                    self.draw_circle(cr, x, y, hex_size * 0.4, (0, 0, 0), 0)
+                    self.draw_circle(cr, x, y, hex_size * 0.4, (0, 0, 0))
                 elif hexagon.value == "q":
-                    self.draw_circle(cr, x, y, hex_size * 0.4, (0, 0, 0), 1)
+                    self.draw_circle(cr, x, y, hex_size * 0.4, (0, 0, 0))
+                    self.draw_image(cr, x, y, hex_size * 0.4, 1)
 
     def on_mouse_move(self, widget, event):
         """
@@ -325,8 +382,7 @@ class MainWindow(Gtk.Window):
         self.hex_grid = HexagonGrid(self)
         self.left_panel.pack_start(self.hex_grid, True, True, 0)
 
-        base_dir = Path(__file__).parent.resolve()
-        css_path = os.path.join(base_dir, "style.css")
+        css_path = self.found_file("style.css")
         style_provider = Gtk.CssProvider()
         style_provider.load_from_path(css_path)
         Gtk.StyleContext.add_provider_for_screen(
@@ -460,3 +516,7 @@ class MainWindow(Gtk.Window):
 
     def on_display_authors(self, widget):
         self.update_message("Authors: Team Agone")
+
+    def found_file(self,path):
+        base_dir = Path(__file__).parent.resolve()
+        return os.path.join(base_dir, path)
