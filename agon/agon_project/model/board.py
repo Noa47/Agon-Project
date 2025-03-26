@@ -1,6 +1,8 @@
+"""An hexagonal board module for Agon"""
 from agon_project.model.bitboard import Bitboard, Direction
 from agon_project.model.moves.position import Position
-from agon_project.constants import COLS, UNPLAYABLE_CELLS, PLAYABLE_CELLS, UNPLAYABLE_CELLS_STR_INDICES, PLAYABLE_CELLS_STR_INDICES
+from agon_project.constants import (COLS, UNPLAYABLE_CELLS, PLAYABLE_CELLS,
+                                    UNPLAYABLE_CELLS_STR_INDICES, PLAYABLE_CELLS_STR_INDICES)
 from agon_project.model.color import Color
 from agon_project.model.end_of_game_status import Winner, EndgameCondition, EndOfGameStatus
 
