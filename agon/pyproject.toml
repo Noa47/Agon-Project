@@ -33,3 +33,6 @@ addopts = [ # Add options for pytest
 
 [project.scripts]
 agon = "agon_project.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["agon_project*"]
