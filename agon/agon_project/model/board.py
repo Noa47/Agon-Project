@@ -327,7 +327,10 @@ class Board:
         :param board_string: The string representation of the board.
         :type board_string: str
 
-        :raises ValueError: If the string format is invalid or positions are duplicated.
+        :raises ValueError: If the there are unknown characters in the string
+        :raises ValueError: If the string length is invalid
+        :raises ValueError: If the pieces are allocated on unplayable cells
+        :raises ValueError: If the number of pieces are incorrect for each player.
 
         :return: An instance of the Board class.
         :rtype: Board
@@ -373,5 +376,6 @@ class Board:
 
         if white_queen_pos is None or black_queen_pos is None:
             raise ValueError("Missing queen positions in board string")
-
+        if len(white_guards_pos) != 6 or len(black_guards_pos) != 6:
+            raise ValueError("Invalid number of guards in board string")
         return Board(white_queen_pos, black_queen_pos, white_guards_pos, black_guards_pos)
