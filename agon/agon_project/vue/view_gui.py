@@ -489,6 +489,8 @@ class MainWindow(Gtk.Window):
     def on_restart_game(self, widget):
         if self.controller:
             self.controller.restart_game()
+            self.update_message("Game restarted")
+
 
     def on_save_game(self, widget):
         if self.controller:
