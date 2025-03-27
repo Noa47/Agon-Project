@@ -450,7 +450,7 @@ class MainWindow(Gtk.Window):
         """
         Adds the File menu content to the given container.
         """
-        buttons = ["New Game", "Load Game", "Save Game", "Restart", "Quit", "Help", "Settings"]
+        buttons = ["New Game", "Load Game", "Save Game", "Quit", "Help", "Settings"]
         self.add_buttons_to_container(container, buttons)
 
     def add_game_menu(self, container):
