@@ -87,9 +87,23 @@ class GameController:
 
         print(f"Game saved to {file_path}")
 
-    def load_game(self, file_path = None):
-        #TODO: Implement load game
-        print("Game loaded")
+    def load_game(self, file_path=None):
+        """
+        Loads a saved game from a file and updates the model and view accordingly.
+        """
+        file_path = self.game_view.win.get_file_path()
+        if not file_path:
+            print("Aucun fichier sélectionné. Chargement annulé.")
+            return
+
+        try:
+            new_model = GameModel.load_game_from_file(file_path)
+            self.game_model = new_model
+
+            self.game_view.display_board(self.game_model.get_board())
+            self.game_view.display_message("Game successfully loaded.")
+        except Exception as e:
+            self.game_view.display_message(f"Failed to load game: {e}")
 
     def quit_game(self):
         """

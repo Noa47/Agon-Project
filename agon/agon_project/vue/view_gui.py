@@ -520,3 +520,27 @@ class MainWindow(Gtk.Window):
     def found_file(self,path):
         base_dir = Path(__file__).parent.resolve()
         return os.path.join(base_dir, path)
+    
+    def get_file_path(self):
+        """
+        Opens a file chooser dialog and returns the selected file path.
+        If the dialog is closed or canceled, returns None.
+        """
+        dialog = Gtk.FileChooserDialog(
+            title="Select a File",
+            parent=self,
+            action=Gtk.FileChooserAction.OPEN,
+        )
+        dialog.add_buttons(
+            Gtk.STOCK_CANCEL, Gtk.ResponseType.CANCEL,
+            Gtk.STOCK_OPEN, Gtk.ResponseType.OK
+        )
+
+        response = dialog.run()
+        file_path = None
+        if response == Gtk.ResponseType.OK:
+            file_path = dialog.get_filename()
+        elif response == Gtk.ResponseType.CANCEL:
+            print("File selection canceled.")  # Optionnel : log pour débogage
+        dialog.destroy()
+        return file_path
