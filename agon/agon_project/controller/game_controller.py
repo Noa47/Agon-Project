@@ -89,13 +89,23 @@ class GameController:
             if not file_name:
                 file_name = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
         else :
-            file_name = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")   
+            file_name = self.game_view.win.get_file_name(default=datetime.now().strftime("%Y-%m-%d_%H-%M-%S"))
+            if not file_name:
+                print("No file name provided. Save operation cancelled.")
+                return
+              
         file_path = os.path.join(folder_path, file_name + ".txt")
         if os.path.exists(file_path):
-            overwrite = input(f"The file '{file_name}.txt' already exists. Do you want to overwrite it? (Y/n): ")
-            if overwrite.lower() not in ["y", "yes", ""]:
-                print("Save operation cancelled.")
-                return
+            if self.name_view == "AgonCLI":
+                overwrite = input(f"The file '{file_name}.txt' already exists. Do you want to overwrite it? (Y/n): ")
+                if overwrite.lower() not in ["y", "yes", ""]:
+                    print("Save operation cancelled.")
+                    return
+            else:  # GUI
+                overwrite = self.game_view.win.confirm_overwrite(file_name)
+                if not overwrite:
+                    print("Save operation cancelled.")
+                    return
 
         with open(file_path, "w") as file:
             file.write(current_player + "\n")

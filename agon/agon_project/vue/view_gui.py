@@ -562,3 +562,50 @@ class MainWindow(Gtk.Window):
             print("File selection canceled.")  # Optionnel : log pour débogage
         dialog.destroy()
         return file_path
+    
+    def get_file_name(self, default=None):
+        """
+        Opens a file chooser dialog and returns the selected file name.
+        If the dialog is closed or canceled, returns None.
+        """
+        dialog = Gtk.FileChooserDialog(
+            title="Select a File",
+            parent=self,
+            action=Gtk.FileChooserAction.SAVE,
+        )
+        dialog.add_buttons(
+            Gtk.STOCK_CANCEL, Gtk.ResponseType.CANCEL,
+            Gtk.STOCK_SAVE, Gtk.ResponseType.OK
+        )
+
+        if default:
+            dialog.set_current_name(default)
+
+        response = dialog.run()
+        file_name = None
+        if response == Gtk.ResponseType.OK:
+            file_name = dialog.get_filename()
+        elif response == Gtk.ResponseType.CANCEL:
+            print("File selection canceled.")
+        dialog.destroy()
+        return file_name
+    
+    def confirm_overwrite(self, file_name):
+        """
+        Opens a confirmation dialog to ask if the user wants to overwrite an existing file.
+        
+        :param file_name: The name of the file to be overwritten.
+        :type file_name: str
+        :return: True if the user confirms, False otherwise.
+        :rtype: bool
+        """
+        dialog = Gtk.MessageDialog(
+            parent=self,
+            flags=Gtk.DialogFlags.MODAL,
+            type=Gtk.MessageType.QUESTION,
+            buttons=Gtk.ButtonsType.YES_NO,
+            message_format=f"The file '{file_name}' already exists. Do you want to overwrite it?"
+        )
+        response = dialog.run()
+        dialog.destroy()
+        return response == Gtk.ResponseType.YES
