@@ -78,9 +78,9 @@ class GameController:
 
         if self.name_view == "AgonCLI":
             file_name = input("Enter the name of the file: ")
+            if not file_name:
+                file_name = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
         else :
-            file_name = self.game_view.win.get_file_name()     
-        if not file_name:
             file_name = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")   
         file_path = os.path.join(folder_path, file_name + ".txt")
         if os.path.exists(file_path):
