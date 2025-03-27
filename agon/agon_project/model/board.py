@@ -1,6 +1,8 @@
+"""An hexagonal board module for Agon"""
 from agon_project.model.bitboard import Bitboard, Direction
 from agon_project.model.moves.position import Position
-from agon_project.constants import COLS, UNPLAYABLE_CELLS, PLAYABLE_CELLS, UNPLAYABLE_CELLS_STR_INDICES, PLAYABLE_CELLS_STR_INDICES
+from agon_project.constants import (COLS, UNPLAYABLE_CELLS, PLAYABLE_CELLS,
+                                    UNPLAYABLE_CELLS_STR_INDICES, PLAYABLE_CELLS_STR_INDICES)
 from agon_project.model.color import Color
 from agon_project.model.end_of_game_status import Winner, EndgameCondition, EndOfGameStatus
 
@@ -281,8 +283,8 @@ class Board:
         """
         Returns a EndOfGameStatus with the winner and the cause of the win
         if the player passed as argument played a winning/drawing/losing move.
-        Returns None otherwise.
-        These values can be evaluated to true/false respectively.
+        Returns an EndOfGameStatus with NONE as the winner otherwise.
+        These values can be evaluated to true/false using the is_over method.
         """
         central_square = 60
         win = (Bitboard([central_square]).dilation_all_directions().bits
@@ -290,11 +292,14 @@ class Board:
         loss = (Bitboard([central_square]).dilation_all_directions()
                 .xor_op(Bitboard([central_square])).bits
                 == self.guards[color.value].bits)
-        draw = (Bitboard([central_square]).bits == self.queens[color.value].bits
+        draw = ((Bitboard([central_square]).bits == self.queens[color.opposite().value].bits
+                 or Bitboard([central_square]).bits == self.queens[color.value].bits)
                 and Bitboard([central_square]).dilation_all_directions()
                     .xor_op(Bitboard([central_square])).bits
                 == self.guards[color.value].or_op(self.guards[color.opposite().value])
-                .and_op(Bitboard([central_square]).dilation_all_directions()).bits)
+                .and_op(Bitboard([central_square]).dilation_all_directions()).bits
+                and Bitboard([central_square]).dilation_all_directions()
+                    .and_op(self.guards[color.value]).bits)
         if win:
             return EndOfGameStatus(Winner(color.value), EndgameCondition.CONTROLLED_THRONE)
         if loss:
@@ -302,9 +307,7 @@ class Board:
                                     EndgameCondition.SURROUNDED_EMPTY_THRONE)
         if draw:
             return EndOfGameStatus(Winner.DRAW, EndgameCondition.DRAWING_POSITION)
-        return None
-        
-        #return EndOfGameStatus(Winner.NONE, EndgameCondition.GAME_STILL_IN_PROGRESS)
+        return EndOfGameStatus(Winner.NONE, EndgameCondition.GAME_STILL_IN_PROGRESS)
 
     @staticmethod
     def initialise_from_string(board_string: str) -> 'Board':
@@ -324,7 +327,10 @@ class Board:
         :param board_string: The string representation of the board.
         :type board_string: str
 
-        :raises ValueError: If the string format is invalid or positions are duplicated.
+        :raises ValueError: If the there are unknown characters in the string
+        :raises ValueError: If the string length is invalid
+        :raises ValueError: If the pieces are allocated on unplayable cells
+        :raises ValueError: If the number of pieces are incorrect for each player.
 
         :return: An instance of the Board class.
         :rtype: Board
@@ -370,5 +376,6 @@ class Board:
 
         if white_queen_pos is None or black_queen_pos is None:
             raise ValueError("Missing queen positions in board string")
-
+        if len(white_guards_pos) != 6 or len(black_guards_pos) != 6:
+            raise ValueError("Invalid number of guards in board string")
         return Board(white_queen_pos, black_queen_pos, white_guards_pos, black_guards_pos)

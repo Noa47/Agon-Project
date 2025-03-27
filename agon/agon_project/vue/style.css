@@ -19,16 +19,65 @@
 
     padding: 10px;
 }
-/* Style pour le panneau droite */
+
+/* Style pour le panneau droite (notebook) */
 .right-panel1 {
     background-color: #2d2d2d; 
+    border: none;
     min-width: 500px;
     min-height: 600px;
-
-   
     margin-top: 20px;
     margin-bottom: 20px;
 }
+
+/* Style pour l'en-tête du notebook */
+.right-panel1 header {
+    background-color: #1a1a1a;
+    border-bottom: 1px solid #3d3d3d;
+}
+
+/* Style pour les onglets */
+.right-panel1 tab {
+    background-color: #3d3d3d;
+    color: #ffffff;
+    padding: 6px 10px;
+    margin-left: 2px;
+    margin-right: 2px;
+    border-radius: 4px 4px 0 0;
+    font-weight: bold;
+}
+
+.right-panel1 tab:checked {
+    background-color: #4d4d4d;
+}
+
+.right-panel1 tab:hover {
+    background-color: #505050;
+}
+
+/* Style pour la zone de contenu */
+.right-panel1 > stack {
+    padding: 10px;
+    border-top: 1px solid #3d3d3d;
+    background-color: #3d3d3d;
+}
+
+/* Style for buttons inside notebook */
+.notebook-button {
+    background: #606060;
+    color: #ffffff;
+    border: 1px solid #505050;
+    border-radius: 4px;
+    padding: 8px 15px;
+    margin: 5px;
+}
+.notebook-button:hover {
+    background: #505050;
+}
+.notebook-button:active {
+    background: #707070;
+}
+
 .right-panel2 {
     background-color: #2d2d2d;  
     color: rgb(255, 255, 255); 
@@ -39,6 +88,16 @@
    
     margin-top: 20px;
     margin-bottom: 20px;
+}
+
+textview {
+    background: none; /* Empêche l'écrasement du fond */
+    border-radius: 10px;
+}
+
+textview text {
+    background-color: #2d2d2d;  /* Couleur de fond */
+    color: white; /* Couleur du texte */
 }
 
 /* Style général pour la fenêtre */
