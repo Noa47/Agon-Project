@@ -25,6 +25,7 @@ class GameController:
         self.game_view.display_end_game_msg(winner[0] + " by " + winner[1])
 
     def handle_move(self):
+        board_state = ""
         if self.name_view == "HexagonGrid":
             self.move_str = self.game_view.get_user_move()
         move = self.game_model.convert_move(self.move_str)
@@ -34,10 +35,10 @@ class GameController:
             self.game_view.display_message("Invalid move. Please try again.")
         move_history = self.game_model.get_move_history()
         if move_history:
-            self.game_view.display_message(str(len(move_history)) + ". " + 
-                                        move_history[len(move_history)-1])
+            board_state = str(len(move_history)) + ". " + move_history[len(move_history)-1]
         self.move_str = None
         self.game_view.display_board(self.game_model.get_board())
+        self.game_view.display_message(board_state+self.display_current_player())
 
     def handle_command(self, command: str):
         """
@@ -74,7 +75,7 @@ class GameController:
 
         # Get the ASCII representation of the board from the model
         board = self.game_model.get_board()
-        current_player = self.game_model.get_current_player().to_string()
+        current_player = self.get_current_player()
 
         # Generate the file name from the current date and time
         file_name = datetime.now().strftime("%Y%m%d_%H%M%S")
@@ -133,3 +134,17 @@ class GameController:
 
     def restart_game(self):
         print("Game restarted")
+    
+    def get_current_player(self):
+        return self.game_model.get_current_player().to_string()
+    
+    def display_current_player(self):
+        if self.name_view == "HexagonGrid":
+            match self.get_current_player():
+                case "X":
+                    Player = "BLACK"
+                case "O":
+                    Player = "WHITE"
+        else:
+            Player = self.get_current_player()
+        return "\n"+Player+" Player Turn"
