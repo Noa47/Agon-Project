@@ -288,26 +288,27 @@ class HexagonGrid(Gtk.DrawingArea):
         :param event: The event containing the mouse click data.
         :type event: Gdk.EventButton
         """
-        if event.button == 1 and self.hovered_hexagon:
-            row, col = self.hovered_hexagon
-            hexagon = self.game_matrix[row][col]
+        if not self.win.controller.game_model.is_game_over():
+            if event.button == 1 and self.hovered_hexagon:
+                row, col = self.hovered_hexagon
+                hexagon = self.game_matrix[row][col]
 
-            if self.first_click_position is None:
-                if hexagon.value in ["O", "Q", "X", "q"]:
-                    self.first_click_position = (row, col)
-                    print(f"Premier clic sur : {hexagon.coordinate()}")
-                    print(hexagon.__information__())
-            else:
-                if hexagon.value in ["O", "Q", "X", "q"]:
-                    self.first_click_position = (row, col)
-                    print(f"Premier clic sur : {hexagon.coordinate()}")
-                    print(hexagon.__information__())
+                if self.first_click_position is None:
+                    if hexagon.value in ["O", "Q", "X", "q"]:
+                        self.first_click_position = (row, col)
+                        print(f"Premier clic sur : {hexagon.coordinate()}")
+                        print(hexagon.__information__())
                 else:
-                    start_hex = self.game_matrix[self.first_click_position[0]][self.first_click_position[1]]
-                    end_hex = hexagon
-                    self.move_str = f"{start_hex.coordinate()} {end_hex.coordinate()}"
-                    self.win.controller.handle_move()
-                    self.first_click_position = None
+                    if hexagon.value in ["O", "Q", "X", "q"]:
+                        self.first_click_position = (row, col)
+                        print(f"Premier clic sur : {hexagon.coordinate()}")
+                        print(hexagon.__information__())
+                    else:
+                        start_hex = self.game_matrix[self.first_click_position[0]][self.first_click_position[1]]
+                        end_hex = hexagon
+                        self.move_str = f"{start_hex.coordinate()} {end_hex.coordinate()}"
+                        self.win.controller.handle_move()
+                        self.first_click_position = None
 
     def get_user_move(self):
         """
@@ -370,7 +371,7 @@ class MainWindow(Gtk.Window):
         )
         
         label_text = self.message_label.get_buffer()
-        label_text.set_text("\n\nBienvenue dans Agone !")
+        label_text.set_text("\n\nBienvenue dans Agone !\n\n\n\n White (O) starts the game")
 
         scroll_window = Gtk.ScrolledWindow()
         scroll_window.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.AUTOMATIC)

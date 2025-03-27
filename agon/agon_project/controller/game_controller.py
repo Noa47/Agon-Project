@@ -40,6 +40,10 @@ class GameController:
         self.move_str = None
         self.game_view.display_board(self.game_model.get_board())
         self.game_view.display_message(board_state+self.display_current_player())
+        if self.name_view == "HexagonGrid":
+            if self.game_model.is_game_over():
+                winner = self.game_model.get_winner()
+                self.game_view.display_message("GAME OVER ! Winner is "+ winner[0] + " by " + winner[1])
 
     def handle_command(self, command: str):
         """
