@@ -429,7 +429,6 @@ class MainWindow(Gtk.Window):
             "New Game": self.on_new_game,
             "Load Game": self.on_load_game,
             "Save Game": self.on_save_game,
-            "Restart": self.on_restart_game,
             "Quit": self.on_quit_game,
             "Help": self.on_display_help,
             "Settings": self.on_display_settings,
@@ -485,12 +484,6 @@ class MainWindow(Gtk.Window):
     def on_load_game(self, widget):
         if self.controller:
             self.controller.load_game()
-
-    def on_restart_game(self, widget):
-        if self.controller:
-            self.controller.restart_game()
-            self.update_message("Game restarted")
-
 
     def on_save_game(self, widget):
         if self.controller:
