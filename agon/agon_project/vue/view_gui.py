@@ -429,6 +429,7 @@ class MainWindow(Gtk.Window):
             "New Game": self.on_new_game,
             "Load Game": self.on_load_game,
             "Save Game": self.on_save_game,
+            "Restart": self.on_restart_game,
             "Quit": self.on_quit_game,
             "Help": self.on_display_help,
             "Settings": self.on_display_settings,
@@ -450,7 +451,7 @@ class MainWindow(Gtk.Window):
         """
         Adds the File menu content to the given container.
         """
-        buttons = ["New Game", "Load Game", "Save Game", "Quit", "Help", "Settings"]
+        buttons = ["New Game", "Load Game", "Save Game", "Restart", "Quit", "Help", "Settings"]
         self.add_buttons_to_container(container, buttons)
 
     def add_game_menu(self, container):
@@ -484,6 +485,10 @@ class MainWindow(Gtk.Window):
     def on_load_game(self, widget):
         if self.controller:
             self.controller.load_game()
+
+    def on_restart_game(self, widget):
+        if self.controller:
+            self.controller.restart_game()
 
     def on_save_game(self, widget):
         if self.controller:

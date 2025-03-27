@@ -49,7 +49,7 @@ class GameController:
             "-s": self.save_game,
             "-q": self.quit_game,
             "-u": self.undo_move,
-            "-r": self.restart_game,
+            "-r": self.restart,
             # Add more commands here
         }
         # Execute the command if it exists
@@ -156,6 +156,8 @@ class GameController:
             self.game_view.display_board(self.game_model.get_board())
 
     def restart_game(self):
+        self.game_model.restart_game()
+        self.game_view.display_board(self.game_model.get_board())
         print("Game restarted")
     
     def get_current_player(self):
