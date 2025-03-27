@@ -490,8 +490,25 @@ class MainWindow(Gtk.Window):
             self.controller.save_game()
 
     def on_quit_game(self, widget):
-        if self.controller:
-            self.controller.quit_game()
+        """
+        Affiche une boîte de dialogue pour confirmer si l'utilisateur veut quitter le jeu.
+        """
+        dialog = Gtk.MessageDialog(
+            parent=self,
+            flags=Gtk.DialogFlags.MODAL,
+            type=Gtk.MessageType.QUESTION,
+            buttons=Gtk.ButtonsType.YES_NO,
+            message_format="Voulez-vous sauvegarder avant de quitter ?"
+        )
+        response = dialog.run()
+
+        if response == Gtk.ResponseType.YES:
+            self.controller.save_game()  # Sauvegarde le jeu
+            Gtk.main_quit()
+        elif response == Gtk.ResponseType.NO:
+            Gtk.main_quit()
+
+        dialog.destroy()
 
     def on_display_help(self, widget):
         self.update_message("Help: How to play Agone\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt")
