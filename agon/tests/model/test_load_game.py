@@ -24,6 +24,36 @@ def test_load_game_valid_file():
     assert game is not None
     assert isinstance(game, GameModel)
 
+def test_empty_file_path():
+    # Act
+    with pytest.raises(SystemExit) as excinfo:
+        GameModel.load_game_from_file("")
+    assert excinfo.value.code == 0
+
+def test_bad_current_player():
+    if not os.path.exists("./agon_project/saves"):
+        os.makedirs("./agon_project/saves")
+    with open("./agon_project/saves/test_invalid_current_player.txt", "w") as f:
+        f.write("Z\n" + DEFAULT_BOARD_STR + "\n")
+    invalid_file_path = "./agon_project/saves/test_invalid_current_player.txt"
+
+    with pytest.raises(SystemExit) as excinfo:
+        GameModel.load_game_from_file(invalid_file_path)
+
+    assert excinfo.value.code == 0
+
+def test_invalid_number_of_lines():
+    if not os.path.exists("./agon_project/saves"):
+        os.makedirs("./agon_project/saves")
+    with open("./agon_project/saves/test_invalid_number_of_lines.txt", "w") as f:
+        f.write("X" + DEFAULT_BOARD_STR)
+    invalid_file_path = "./agon_project/saves/test_invalid_number_of_lines.txt"
+
+    with pytest.raises(SystemExit) as excinfo:
+        GameModel.load_game_from_file(invalid_file_path)
+
+    assert excinfo.value.code == 0
+
 def test_load_game_invalid_file():
     if not os.path.exists("./agon_project/saves"):
         os.makedirs("./agon_project/saves")
