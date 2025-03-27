@@ -237,6 +237,9 @@ class GameModel:
             sys.exit(0)
 
         current_player, board_string = lines[0], lines[1]
+        history = lines[2:]
+        ## TODO: Implement the history loading
+        
 
         if current_player not in "XO":
             sys.stderr.write("Error: Invalid current player in the file. Must be 'O' or 'X'.\n")

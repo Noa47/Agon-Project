@@ -12,6 +12,7 @@ class GameController:
         self.move_str = None
 
     def start_game(self):
+        self.game_view.display_message("White (O) starts the game")
         self.game_view.display_board(self.game_model.get_board())
         while not self.game_model.is_game_over():
             while self.move_str is None:
@@ -49,7 +50,8 @@ class GameController:
             "-s": self.save_game,
             "-q": self.quit_game,
             "-u": self.undo_move,
-            "-r": self.restart,
+            "-r": self.redo_move,
+            "-rs": self.restart_game,
             # Add more commands here
         }
         # Execute the command if it exists
@@ -73,6 +75,8 @@ class GameController:
         # Get the ASCII representation of the board from the model
         board = self.game_model.get_board()
         current_player = self.get_current_player()
+        history = self.game_model.get_move_history()
+        history_str = "\n".join(history)
 
         # Generate the file name from the current date and time
 
@@ -92,6 +96,7 @@ class GameController:
         with open(file_path, "w") as file:
             file.write(current_player + "\n")
             file.write(board + "\n")
+            file.write(history_str)
 
         print(f"Game saved to {file_path}")
 

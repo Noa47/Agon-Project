@@ -35,7 +35,7 @@ class AgonCLI:
         The legality of the move will be checked in the model
         """
         while True:
-            move = input("enter a valid move (e.g., 'a2 b3') or a command (-s, -q, -u, -r): ").strip().lower()
+            move = input("enter a valid move (e.g., 'a2 b3') or a command (-s, -q, -u, -r, -rs): ").strip().lower()
             if move.startswith('-'):
                 if self.validate_command(move):
                     return move
@@ -66,7 +66,7 @@ class AgonCLI:
 
     def validate_command(self, command: str) -> bool:
         """Validates the command format"""
-        valid_commands = ['-s', '-q', '-u', '-r']
+        valid_commands = ['-s', '-q', '-u', '-r', '-rs']
         return command in valid_commands
 
     # Convert the string to a matrix of size*size
