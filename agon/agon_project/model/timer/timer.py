@@ -15,6 +15,8 @@ class Timer:
     def start_timer(self):
         """
         When called, it will start the timer's countdown of the current player until it reaches 0.
+        Every second the remaining time of the current player is reduced
+        Has to be called from a thread to keep running in the background
         """
         while self.time_remaining[self.current_turn] >= 0 :
             self.time_remaining[self.current_turn] -= 1
