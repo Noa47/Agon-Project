@@ -5,6 +5,7 @@ from agon_project.model.game_model import GameModel
 from agon_project.vue.view_cli import AgonCLI
 
 class GameController:
+    """The controller of our MVC architecture."""
     def __init__(self, model: GameModel, view: AgonCLI):
         self.game_model = model
         self.game_view = view
@@ -12,6 +13,7 @@ class GameController:
         self.move_str = None
 
     def start_game(self):
+        """"""
         self.game_view.display_message("White (O) starts the game")
         self.game_view.display_board(self.game_model.get_board())
         while not self.game_model.is_game_over():
@@ -26,6 +28,7 @@ class GameController:
         self.game_view.display_end_game_msg(winner[0] + " by " + winner[1])
 
     def handle_move(self):
+        """"""
         board_state = ""
         if self.name_view == "HexagonGrid":
             self.move_str = self.game_view.get_user_move()
@@ -147,6 +150,7 @@ class GameController:
         exit()
 
     def display_hint(self):
+        """"""
         #TODO: Implement hint
         print("Hint displayed")
 
@@ -175,14 +179,17 @@ class GameController:
             self.game_view.display_board(self.game_model.get_board())
 
     def restart_game(self):
+        """"""
         self.game_model.restart_game()
         self.game_view.display_board(self.game_model.get_board())
         print("Game restarted")
     
     def get_current_player(self):
+        """"""
         return self.game_model.get_current_player().to_string()
     
     def display_current_player(self):
+        """"""
         if self.name_view == "HexagonGrid":
             match self.get_current_player():
                 case "X":

@@ -17,8 +17,8 @@
     
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Tests for Bitboard" href="../tests/model/test_board.html" />
-    <link rel="prev" title="Tests for Bitboard" href="../tests/model/test_bitboard.html" /> 
+    <link rel="next" title="Game Model" href="game_model.html" />
+    <link rel="prev" title="Bitboard" href="bitboard.html" /> 
   </head><body>
     <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
@@ -30,10 +30,10 @@
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="../tests/model/test_board.html" title="Tests for Bitboard"
+          <a href="game_model.html" title="Game Model"
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="../tests/model/test_bitboard.html" title="Tests for Bitboard"
+          <a href="bitboard.html" title="Bitboard"
              accesskey="P">previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../../index.html">agon-1  documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="model.html" accesskey="U">Model</a> &#187;</li>
@@ -48,9 +48,10 @@
             
   <section id="module-agon_project.model.board">
 <span id="board"></span><h1>Board<a class="headerlink" href="#module-agon_project.model.board" title="Link to this heading"></a></h1>
+<p>An hexagonal board module for Agon</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="agon_project.model.board.Board">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">agon_project.model.board.</span></span><span class="sig-name descname"><span class="pre">Board</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">white_queen_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">black_queen_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">white_guards_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">Position</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">black_guards_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">Position</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.model.board.Board" title="Link to this definition"></a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">agon_project.model.board.</span></span><span class="sig-name descname"><span class="pre">Board</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">white_queen_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">black_queen_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">white_guards_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">Position</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">black_guards_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">Position</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.model.board.Board" title="Link to this definition"></a></dt>
 <dd><p>An hexagonal board for the game Agon.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -71,7 +72,7 @@ Position duplicates between guards of the same color are ignored instead.</p></l
 </dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="agon_project.model.board.Board.distance_from_center">
-<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">distance_from_center</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Position</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#agon_project.model.board.Board.distance_from_center" title="Link to this definition"></a></dt>
+<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">distance_from_center</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Position</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#agon_project.model.board.Board.distance_from_center" title="Link to this definition"></a></dt>
 <dd><p>Returns the distance between the current cell and the center of the board.
 The distance is defined as the minimum number of moves that have to be played
 to reach the center of the board from the current cell.</p>
@@ -174,7 +175,7 @@ Returns the piece at the given position.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="agon_project.model.board.Board.initialise_from_string">
-<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">initialise_from_string</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">board_string</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#agon_project.model.board.Board" title="agon_project.model.board.Board"><span class="pre">Board</span></a></span></span><a class="headerlink" href="#agon_project.model.board.Board.initialise_from_string" title="Link to this definition"></a></dt>
+<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">initialise_from_string</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">board_string</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#agon_project.model.board.Board" title="agon_project.model.board.Board"><span class="pre">Board</span></a></span></span><a class="headerlink" href="#agon_project.model.board.Board.initialise_from_string" title="Link to this definition"></a></dt>
 <dd><p>Given a string representation of the board, initializes a Board instance.
 The string format should represent the board row by row, with the following symbols:
 - ‘#’ for unplayable cells
@@ -190,7 +191,12 @@ The string format should represent the board row by row, with the following symb
 <dd class="field-odd"><p><strong>board_string</strong> (<em>str</em>) – The string representation of the board.</p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>ValueError</strong> – If the string format is invalid or positions are duplicated.</p>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>ValueError</strong> – If the there are unknown characters in the string</p></li>
+<li><p><strong>ValueError</strong> – If the string length is invalid</p></li>
+<li><p><strong>ValueError</strong> – If the pieces are allocated on unplayable cells</p></li>
+<li><p><strong>ValueError</strong> – If the number of pieces are incorrect for each player.</p></li>
+</ul>
 </dd>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>An instance of the Board class.</p>
@@ -213,8 +219,8 @@ Returns True if the cell at the given position is has no piece on it.</p>
 <span class="sig-name descname"><span class="pre">is_final_position</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">color</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">EndOfGameStatus</span></span></span><a class="headerlink" href="#agon_project.model.board.Board.is_final_position" title="Link to this definition"></a></dt>
 <dd><p>Returns a EndOfGameStatus with the winner and the cause of the win
 if the player passed as argument played a winning/drawing/losing move.
-Returns None otherwise.
-These values can be evaluated to true/false respectively.</p>
+Returns an EndOfGameStatus with NONE as the winner otherwise.
+These values can be evaluated to true/false using the is_over method.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -250,27 +256,6 @@ the position given is on a piece and the destination is legal.</p>
 </dd></dl>
 
 </section>
-<section id="tests-for-board">
-<h1>Tests for Board<a class="headerlink" href="#tests-for-board" title="Link to this heading"></a></h1>
-<div class="toctree-wrapper compound">
-<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="../tests/model/test_board.html">Tests for Bitboard</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../tests/model/test_board.html#tests.model.test_board.TestBoardCapturedPiecesPositions"><code class="docutils literal notranslate"><span class="pre">TestBoardCapturedPiecesPositions</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tests/model/test_board.html#tests.model.test_board.TestBoardConstructor"><code class="docutils literal notranslate"><span class="pre">TestBoardConstructor</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tests/model/test_board.html#tests.model.test_board.TestBoardDistanceFromCenter"><code class="docutils literal notranslate"><span class="pre">TestBoardDistanceFromCenter</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tests/model/test_board.html#tests.model.test_board.TestBoardGetControlledCellsPositions"><code class="docutils literal notranslate"><span class="pre">TestBoardGetControlledCellsPositions</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tests/model/test_board.html#tests.model.test_board.TestBoardGetGuardsPositions"><code class="docutils literal notranslate"><span class="pre">TestBoardGetGuardsPositions</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tests/model/test_board.html#tests.model.test_board.TestBoardGetQueenPosition"><code class="docutils literal notranslate"><span class="pre">TestBoardGetQueenPosition</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tests/model/test_board.html#tests.model.test_board.TestBoardIsCellEmpty"><code class="docutils literal notranslate"><span class="pre">TestBoardIsCellEmpty</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tests/model/test_board.html#tests.model.test_board.TestBoardIsFinalPosition"><code class="docutils literal notranslate"><span class="pre">TestBoardIsFinalPosition</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tests/model/test_board.html#tests.model.test_board.TestBoardIsPieceOfCorrectColor"><code class="docutils literal notranslate"><span class="pre">TestBoardIsPieceOfCorrectColor</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tests/model/test_board.html#tests.model.test_board.TestBoardMovePiece"><code class="docutils literal notranslate"><span class="pre">TestBoardMovePiece</span></code></a></li>
-</ul>
-</li>
-</ul>
-</div>
-</section>
 
 
             <div class="clearer"></div>
@@ -300,19 +285,18 @@ the position given is on a piece and the destination is legal.</p>
 </li>
 </ul>
 </li>
-<li><a class="reference internal" href="#tests-for-board">Tests for Board</a></li>
 </ul>
 
   </div>
   <div>
     <h4>Previous topic</h4>
-    <p class="topless"><a href="../tests/model/test_bitboard.html"
-                          title="previous chapter">Tests for Bitboard</a></p>
+    <p class="topless"><a href="bitboard.html"
+                          title="previous chapter">Bitboard</a></p>
   </div>
   <div>
     <h4>Next topic</h4>
-    <p class="topless"><a href="../tests/model/test_board.html"
-                          title="next chapter">Tests for Bitboard</a></p>
+    <p class="topless"><a href="game_model.html"
+                          title="next chapter">Game Model</a></p>
   </div>
   <div role="note" aria-label="source link">
     <h3>This Page</h3>
@@ -345,10 +329,10 @@ the position given is on a piece and the destination is legal.</p>
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="../tests/model/test_board.html" title="Tests for Bitboard"
+          <a href="game_model.html" title="Game Model"
              >next</a> |</li>
         <li class="right" >
-          <a href="../tests/model/test_bitboard.html" title="Tests for Bitboard"
+          <a href="bitboard.html" title="Bitboard"
              >previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../../index.html">agon-1  documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="model.html" >Model</a> &#187;</li>
@@ -357,7 +341,7 @@ the position given is on a piece and the destination is legal.</p>
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2025, PARIS Noa, MOLZA Jeremy, LY Duc Huy, CAPEL Maxime, KADIONIK Sacha.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
     </div>
   </body>
 </html>

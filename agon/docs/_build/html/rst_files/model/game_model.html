@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Game Model &#8212; agon-1  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/classic.css?v=37ac6e95" />
+    
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Controller" href="../controller/controller.html" />
+    <link rel="prev" title="Board" href="board.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../../py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="../controller/controller.html" title="Controller"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="board.html" title="Board"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">agon-1  documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="model.html" accesskey="U">Model</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Game Model</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="module-agon_project.model.game_model">
+<span id="game-model"></span><h1>Game Model<a class="headerlink" href="#module-agon_project.model.game_model" title="Link to this heading"></a></h1>
+<p>The GameModel module for our MVC architecture of the Agon game</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="agon_project.model.game_model.GameModel">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">agon_project.model.game_model.</span></span><span class="sig-name descname"><span class="pre">GameModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">board</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="board.html#agon_project.model.board.Board" title="agon_project.model.board.Board"><span class="pre">Board</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">current_player</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">Color.WHITE</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.model.game_model.GameModel" title="Link to this definition"></a></dt>
+<dd><p>Our game engine class.
+This class will be responsible for the game logic.
+Contains the current player enum, the board object, and the move history of a game.
+The game will starts with white player by default.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.model.game_model.GameModel.apply_move">
+<span class="sig-name descname"><span class="pre">apply_move</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">move</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Move</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#agon_project.model.game_model.GameModel.apply_move" title="Link to this definition"></a></dt>
+<dd><p>Calls the move_piece method from the board object</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.model.game_model.GameModel.change_player">
+<span class="sig-name descname"><span class="pre">change_player</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#agon_project.model.game_model.GameModel.change_player" title="Link to this definition"></a></dt>
+<dd><p>Changes the current player</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.model.game_model.GameModel.convert_move">
+<span class="sig-name descname"><span class="pre">convert_move</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">move_str</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Move</span></span></span><a class="headerlink" href="#agon_project.model.game_model.GameModel.convert_move" title="Link to this definition"></a></dt>
+<dd><p>Converts the move string to a Move object.</p>
+<p>Requires that the str already passed syntax checking</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.model.game_model.GameModel.get_board">
+<span class="sig-name descname"><span class="pre">get_board</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#agon_project.model.game_model.GameModel.get_board" title="Link to this definition"></a></dt>
+<dd><p>Returns the string representation of the board
+A string of length 121 with the following characters:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>‘Q’ for the white queen</p></li>
+<li><p>‘q’ for the black queen</p></li>
+<li><p>‘O’ for the white guards</p></li>
+<li><p>‘X’ for the black guards</p></li>
+<li><p>‘_’ for the empty cells</p></li>
+<li><p>‘#’ for the walls</p></li>
+</ul>
+</div></blockquote>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.model.game_model.GameModel.get_current_player">
+<span class="sig-name descname"><span class="pre">get_current_player</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Color</span></span></span><a class="headerlink" href="#agon_project.model.game_model.GameModel.get_current_player" title="Link to this definition"></a></dt>
+<dd><p>Returns the current player object</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.model.game_model.GameModel.get_move_history">
+<span class="sig-name descname"><span class="pre">get_move_history</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#agon_project.model.game_model.GameModel.get_move_history" title="Link to this definition"></a></dt>
+<dd><p>Returns the move history as a string list.
+The turn number is the index of an element +1.
+The string element represents the moves played that turn.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.model.game_model.GameModel.get_winner">
+<span class="sig-name descname"><span class="pre">get_winner</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#agon_project.model.game_model.GameModel.get_winner" title="Link to this definition"></a></dt>
+<dd><p>Returns a string with the winner (or draw if there isn’t) and the cause of the win.
+Because an empty string is falsey and a non-empty string is truey, maybe we can merge this
+function with is_game_over?</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.model.game_model.GameModel.is_game_over">
+<span class="sig-name descname"><span class="pre">is_game_over</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#agon_project.model.game_model.GameModel.is_game_over" title="Link to this definition"></a></dt>
+<dd><p>Checks if the game is over and returns the result.
+For now, only the board state matters for this function.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.model.game_model.GameModel.load_game_from_file">
+<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">load_game_from_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#agon_project.model.game_model.GameModel" title="agon_project.model.game_model.GameModel"><span class="pre">GameModel</span></a></span></span><a class="headerlink" href="#agon_project.model.game_model.GameModel.load_game_from_file" title="Link to this definition"></a></dt>
+<dd><p>Loads a game from a given file (absolute or relative path from the dir agon).
+Sets the current player and the board configuration.
+The first line of the file is the current player (‘O’ for white, ‘X’ for black).
+The second line of the file is the board string.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.model.game_model.GameModel.make_default_model">
+<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">make_default_model</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#agon_project.model.game_model.GameModel" title="agon_project.model.game_model.GameModel"><span class="pre">GameModel</span></a></span></span><a class="headerlink" href="#agon_project.model.game_model.GameModel.make_default_model" title="Link to this definition"></a></dt>
+<dd><p>Creates the default setup for agon.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.model.game_model.GameModel.redo">
+<span class="sig-name descname"><span class="pre">redo</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#agon_project.model.game_model.GameModel.redo" title="Link to this definition"></a></dt>
+<dd><p>Replays the last move that was undone by the undo method.
+Does nothing if no move was undone since the last move played.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.model.game_model.GameModel.restart_game">
+<span class="sig-name descname"><span class="pre">restart_game</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.model.game_model.GameModel.restart_game" title="Link to this definition"></a></dt>
+<dd><p>Restarts the game by returning all pieces to their original positions</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.model.game_model.GameModel.undo">
+<span class="sig-name descname"><span class="pre">undo</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#agon_project.model.game_model.GameModel.undo" title="Link to this definition"></a></dt>
+<dd><p>Cancels the last move that was played using apply_move or redo.
+Does nothing if no move was played.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.model.game_model.GameModel.validate_move">
+<span class="sig-name descname"><span class="pre">validate_move</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">move</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Move</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#agon_project.model.game_model.GameModel.validate_move" title="Link to this definition"></a></dt>
+<dd><p>Validates the move.
+First version will only check if 
+- the source cell has a piece
+- the source cell is not the same as the destination cell
+- the source cell’s piece corresponds to the current player
+- the destination cell is empty</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+  <div>
+    <h3><a href="../../index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">Game Model</a><ul>
+<li><a class="reference internal" href="#agon_project.model.game_model.GameModel"><code class="docutils literal notranslate"><span class="pre">GameModel</span></code></a><ul>
+<li><a class="reference internal" href="#agon_project.model.game_model.GameModel.apply_move"><code class="docutils literal notranslate"><span class="pre">GameModel.apply_move()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.model.game_model.GameModel.change_player"><code class="docutils literal notranslate"><span class="pre">GameModel.change_player()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.model.game_model.GameModel.convert_move"><code class="docutils literal notranslate"><span class="pre">GameModel.convert_move()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.model.game_model.GameModel.get_board"><code class="docutils literal notranslate"><span class="pre">GameModel.get_board()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.model.game_model.GameModel.get_current_player"><code class="docutils literal notranslate"><span class="pre">GameModel.get_current_player()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.model.game_model.GameModel.get_move_history"><code class="docutils literal notranslate"><span class="pre">GameModel.get_move_history()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.model.game_model.GameModel.get_winner"><code class="docutils literal notranslate"><span class="pre">GameModel.get_winner()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.model.game_model.GameModel.is_game_over"><code class="docutils literal notranslate"><span class="pre">GameModel.is_game_over()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.model.game_model.GameModel.load_game_from_file"><code class="docutils literal notranslate"><span class="pre">GameModel.load_game_from_file()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.model.game_model.GameModel.make_default_model"><code class="docutils literal notranslate"><span class="pre">GameModel.make_default_model()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.model.game_model.GameModel.redo"><code class="docutils literal notranslate"><span class="pre">GameModel.redo()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.model.game_model.GameModel.restart_game"><code class="docutils literal notranslate"><span class="pre">GameModel.restart_game()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.model.game_model.GameModel.undo"><code class="docutils literal notranslate"><span class="pre">GameModel.undo()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.model.game_model.GameModel.validate_move"><code class="docutils literal notranslate"><span class="pre">GameModel.validate_move()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="board.html"
+                          title="previous chapter">Board</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="../controller/controller.html"
+                          title="next chapter">Controller</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../../_sources/rst_files/model/game_model.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../../py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="../controller/controller.html" title="Controller"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="board.html" title="Board"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">agon-1  documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="model.html" >Model</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Game Model</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2025, PARIS Noa, MOLZA Jeremy, LY Duc Huy, CAPEL Maxime, KADIONIK Sacha.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    </div>
+  </body>
+</html>
