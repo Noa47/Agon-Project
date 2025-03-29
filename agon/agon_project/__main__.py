@@ -45,27 +45,30 @@ class Agon:
 
     def start_game(self, args):
         print(_("Starting the game..."))
-        if args.gui:
-            test_game_gui()
-        elif args.version:
+        if args.version:
             print(_("Agon version:"), __version__)
-        elif args.debug:
+            return
+        if args.debug:
             print(_("Debug mode enabled"))
-        elif args.blitz:
+        if args.blitz:
             print(_("Blitz mode enabled"))
             if args.time:
                 print(_("Blitz mode duration: {time} minutes").format(time=args.time))
-        elif args.contest:
+        save_file = ""
+        if args.contest:
             print(_("Loading game from {contest}...").format(contest=args.contest))
-            test_load_game_cli(args.contest)
-        elif args.ia:
+            save_file = args.contest
+        if args.ia:
             print(_("AI mode enabled"))
-        elif args.save_file:
+        if args.save_file:
             print(_("Save file: {save_file}").format(save_file=args.save_file))
-        elif args.verbose:
+        if args.verbose:
             print(_("Verbose mode enabled"))
+
+        if args.gui:
+            test_game_gui(save_file)
         else :
-            test_game_cli()
+            test_game_cli(save_file)
 
     def run(self):
         args = self.parser.parse_args()
@@ -75,14 +78,22 @@ def main():
     agon = Agon()
     agon.run()
 
-def test_game_cli():
-    model = GameModel.make_default_model()
+def test_game_cli(save_file: str):
+    model: GameModel
+    if save_file:
+        model = GameModel.load_game_from_file(save_file)
+    else:
+        model = GameModel.make_default_model()
     view = AgonCLI()
     controller = GameController(model, view)
     controller.start_game()
 
-def test_game_gui():
-    model = GameModel.make_default_model()
+def test_game_gui(save_file: str):
+    model: GameModel
+    if save_file:
+        model = GameModel.load_game_from_file(save_file)
+    else:
+        model = GameModel.make_default_model()
     win = MainWindow()
     view = win.hex_grid
     controller = GameController(model, view)
@@ -90,9 +101,3 @@ def test_game_gui():
     win.connect("destroy", Gtk.main_quit)
     win.show_all()
     Gtk.main()
-
-def test_load_game_cli(file):
-    model = GameModel.load_game_from_file(file)
-    view = AgonCLI(6)
-    controller = GameController(model, view)
-    controller.start_game()
