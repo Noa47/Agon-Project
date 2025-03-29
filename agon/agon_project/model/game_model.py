@@ -1,5 +1,6 @@
 """The GameModel module for our MVC architecture of the Agon game"""
 import sys
+import re
 from typing import List
 
 from agon_project.model.moves.move import Move
@@ -18,10 +19,12 @@ class GameModel:
     Contains the current player enum, the board object, and the move history of a game.
     The game will starts with white player by default.
     """
-    def __init__(self, board: Board, current_player=Color.WHITE):
+    def __init__(self, board: Board, current_player=Color.WHITE, move_history: List[Move] = None):
+        if move_history is None:
+            move_history = []
         self.current_player = current_player
         self.board = board
-        self.move_history: List[Move] = []
+        self.move_history = move_history
         self.redo_stack: List[Move] = []
 
     def change_player(self) -> None:
@@ -250,8 +253,15 @@ class GameModel:
 
         current_player, board_string = lines[0], lines[1]
         history = lines[2:]
-        ## TODO: Implement the history loading
-        
+
+        move_history = []
+        # Manoury notation
+        move_regex = re.compile(r"([a-k]\d+-[a-k]\d+)")
+        for _, value in enumerate(history):
+            move_list: List[str] = move_regex.findall(value)
+            if move_list:
+                for move in move_list:
+                    move_history.append(Move.from_string(move.replace("-", " ")))
 
         if current_player not in "XO":
             sys.stderr.write("Error: Invalid current player in the file. Must be 'O' or 'X'.\n")
@@ -265,7 +275,7 @@ class GameModel:
             board = Board.initialise_from_string(board_string)
 
             # Create the GameModel instance
-            model = GameModel(board, player_color)
+            model = GameModel(board, player_color, move_history)
             return model
         except ValueError as e:
             sys.stderr.write(f"Error: An unexpected error occurred"
