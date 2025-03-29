@@ -141,7 +141,8 @@ class GameModel:
                 return valid_src and valid_dst and uncontrolled_dst and queen_reposition
             # Queen isn't captured
             else:
-                move_to_edge = self.board.distance_from_center(move.get_dst()) == 5
+                edge_distance = 5
+                move_to_edge = self.board.distance_from_center(move.get_dst()) == edge_distance
                 return valid_src and valid_dst and uncontrolled_dst and move_to_edge
 
         # Uncaptured piece move rules
@@ -149,8 +150,9 @@ class GameModel:
             forward_move = (self.board.distance_from_center(move.get_src())
                             >= self.board.distance_from_center(move.get_dst()))
             # Guards can't access the center cell
+            center_distance = 0
             if move.get_src() in self.board.get_guards_positions(self.current_player):
-                forward_move = forward_move and self.board.distance_from_center(move.get_dst()) != 0
+                forward_move = forward_move and self.board.distance_from_center(move.get_dst()) != center_distance
             # Distance check: we check that the moves is only 1 cell long
             valid_directions = set(item.value for item in Direction)
             move_direction = move.get_src().to_int() - move.get_dst().to_int()
