@@ -3,6 +3,7 @@ import configparser
 import gettext
 import os
 import gi
+gi.require_version('Gtk', '3.0')
 from gi.repository import Gtk
 from agon_project import __version__
 from agon_project.vue.view_cli import AgonCLI
@@ -10,7 +11,6 @@ from agon_project.vue.view_gui import MainWindow
 from agon_project.controller.game_controller import GameController
 from agon_project.model.game_model import GameModel
 
-gi.require_version('Gtk', '3.0')
 gettext.bindtextdomain('agon', '/agon_project/locales')
 gettext.textdomain('agon')
 # el = gettext.translation('main', localedir='agon_project/locales', languages=['fr'])
@@ -83,7 +83,7 @@ def test_game_cli():
 
 def test_game_gui():
     model = GameModel.make_default_model()
-    win = MainWindow() 
+    win = MainWindow()
     view = win.hex_grid
     controller = GameController(model, view)
     win.controller = controller
