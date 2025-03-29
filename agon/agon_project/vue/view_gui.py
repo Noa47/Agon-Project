@@ -512,14 +512,44 @@ class MainWindow(Gtk.Window):
         dialog.destroy()
 
     def on_display_help(self, widget):
-        self.update_message("Help: How to play Agone\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt")
+        """
+        Affiche une boîte de dialogue avec des instructions pour jouer au jeu.
+        """
+        dialog = Gtk.MessageDialog(
+            parent=self,
+            flags=Gtk.DialogFlags.MODAL,
+            type=Gtk.MessageType.INFO,
+            buttons=Gtk.ButtonsType.OK,
+            message_format="Instructions pour jouer à Agone :\n\n"
+                        "- Cliquez sur une pièce pour la sélectionner.\n"
+                        "- Cliquez sur une case vide pour déplacer la pièce sélectionnée.\n"
+                        "- Utilisez les commandes Undo et Redo pour annuler ou refaire des mouvements.\n"
+                        "- Le but est de contrôler le centre du plateau.\n"
+                        "- Le joueur qui contrôle le centre en premier gagne la partie.\n\n"
+                        "Bon jeu !"
+        )
+        dialog.run()
+        dialog.destroy()
 
     def on_display_settings(self, widget):
-        self.update_message("Settings: Game settings")
+        """
+        Affiche une boîte de dialogue pour configurer les paramètres du jeu.
+        """
+        # Lire les paramètres depuis .checkersrc
+        dialog = Gtk.MessageDialog(
+            parent=self,
+            flags=Gtk.DialogFlags.MODAL,
+            type=Gtk.MessageType.INFO,
+            buttons=Gtk.ButtonsType.OK,
+            message_format="Settings will be implemented here.\n\n"
+        )
+        dialog.run()
+        dialog.destroy()
 
     def on_display_hint(self, widget):
         if self.controller:
-            self.controller.display_hint()
+            hint = self.controller.display_hint()
+            self.update_message("Hint: " + hint)
 
     def on_undo_move(self, widget):
         if self.controller:
@@ -533,7 +563,27 @@ class MainWindow(Gtk.Window):
         self.update_message("Version: 1.0")
 
     def on_display_authors(self, widget):
-        self.update_message("Authors: Team Agone")
+        """
+        Affiche une boîte de dialogue avec les noms des auteurs du projet.
+        """
+        authors = [
+            "PARIS Noa",
+            "MOLZA Jeremy",
+            "LY Duc Huy",
+            "CAPEL Maxime",
+            "KADIONIK Sacha"
+        ]
+        authors_text = "\n".join(authors)
+
+        dialog = Gtk.MessageDialog(
+            parent=self,
+            flags=Gtk.DialogFlags.MODAL,
+            type=Gtk.MessageType.INFO,
+            buttons=Gtk.ButtonsType.OK,
+            message_format=f"Auteurs du projet :\n\n{authors_text}"
+        )
+        dialog.run()
+        dialog.destroy()
 
     def found_file(self,path):
         base_dir = Path(__file__).parent.resolve()
