@@ -73,7 +73,7 @@ class AgonCLI:
 
     def validate_command(self, command: str) -> bool:
         """Validates the command format"""
-        valid_commands = ['-s', '-q', '-u', '-r']
+        valid_commands = ['-s', '-q', '-u', '-r', '-rs']
         return command in valid_commands
 
     # Convert the string to a matrix of size*size

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Controller &#8212; agon-1  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/classic.css?v=37ac6e95" />
+    
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="View" href="../view/view.html" />
+    <link rel="prev" title="Game Model" href="../model/game_model.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../../py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="../view/view.html" title="View"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="../model/game_model.html" title="Game Model"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">agon-1  documentation</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Controller</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="module-agon_project.controller.game_controller">
+<span id="controller"></span><h1>Controller<a class="headerlink" href="#module-agon_project.controller.game_controller" title="Link to this heading"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="agon_project.controller.game_controller.GameController">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">agon_project.controller.game_controller.</span></span><span class="sig-name descname"><span class="pre">GameController</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../model/game_model.html#agon_project.model.game_model.GameModel" title="agon_project.model.game_model.GameModel"><span class="pre">GameModel</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">view</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../view/view_cli.html#agon_project.vue.view_cli.AgonCLI" title="agon_project.vue.view_cli.AgonCLI"><span class="pre">AgonCLI</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.controller.game_controller.GameController" title="Link to this definition"></a></dt>
+<dd><p>The controller of our MVC architecture.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.controller.game_controller.GameController.handle_command">
+<span class="sig-name descname"><span class="pre">handle_command</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">command</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.controller.game_controller.GameController.handle_command" title="Link to this definition"></a></dt>
+<dd><p>This method calls the appropriate method to handle the given command
+We cannot chain commands yet, only one single command per input</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.controller.game_controller.GameController.load_game">
+<span class="sig-name descname"><span class="pre">load_game</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.controller.game_controller.GameController.load_game" title="Link to this definition"></a></dt>
+<dd><p>Loads a saved game from a file and updates the model and view accordingly.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.controller.game_controller.GameController.quit_game">
+<span class="sig-name descname"><span class="pre">quit_game</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.controller.game_controller.GameController.quit_game" title="Link to this definition"></a></dt>
+<dd><p>Exits the game, but checks if user wants to save first</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.controller.game_controller.GameController.redo_move">
+<span class="sig-name descname"><span class="pre">redo_move</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.controller.game_controller.GameController.redo_move" title="Link to this definition"></a></dt>
+<dd><p>Redoes the last undone move using the model’s redo method.
+Displays the updated board or an error message if no move can be redone.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.controller.game_controller.GameController.save_game">
+<span class="sig-name descname"><span class="pre">save_game</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">folder_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'./agon_project/saves'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.controller.game_controller.GameController.save_game" title="Link to this definition"></a></dt>
+<dd><p>Creates a file that can be restored to save a game
+The first line is the current player (‘O’ for white, ‘X’ for black)
+The second is the board’s ascii representation</p>
+<p>Files are saved in ‘agon/agon_project/saves ‘</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.controller.game_controller.GameController.undo_move">
+<span class="sig-name descname"><span class="pre">undo_move</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.controller.game_controller.GameController.undo_move" title="Link to this definition"></a></dt>
+<dd><p>Undoes the last move using the model’s undo method.
+Displays the updated board or an error message if no move can be undone.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+  <div>
+    <h3><a href="../../index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">Controller</a><ul>
+<li><a class="reference internal" href="#agon_project.controller.game_controller.GameController"><code class="docutils literal notranslate"><span class="pre">GameController</span></code></a><ul>
+<li><a class="reference internal" href="#agon_project.controller.game_controller.GameController.handle_command"><code class="docutils literal notranslate"><span class="pre">GameController.handle_command()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.controller.game_controller.GameController.load_game"><code class="docutils literal notranslate"><span class="pre">GameController.load_game()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.controller.game_controller.GameController.quit_game"><code class="docutils literal notranslate"><span class="pre">GameController.quit_game()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.controller.game_controller.GameController.redo_move"><code class="docutils literal notranslate"><span class="pre">GameController.redo_move()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.controller.game_controller.GameController.save_game"><code class="docutils literal notranslate"><span class="pre">GameController.save_game()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.controller.game_controller.GameController.undo_move"><code class="docutils literal notranslate"><span class="pre">GameController.undo_move()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="../model/game_model.html"
+                          title="previous chapter">Game Model</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="../view/view.html"
+                          title="next chapter">View</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../../_sources/rst_files/controller/controller.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../../py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="../view/view.html" title="View"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="../model/game_model.html" title="Game Model"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">agon-1  documentation</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Controller</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2025, PARIS Noa, MOLZA Jeremy, LY Duc Huy, CAPEL Maxime, KADIONIK Sacha.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    </div>
+  </body>
+</html>

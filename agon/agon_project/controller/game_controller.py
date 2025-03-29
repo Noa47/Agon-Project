@@ -5,6 +5,7 @@ from agon_project.model.game_model import GameModel
 from agon_project.vue.view_cli import AgonCLI
 
 class GameController:
+    """The controller of our MVC architecture."""
     def __init__(self, model: GameModel, view: AgonCLI):
         self.game_model = model
         self.game_view = view
@@ -12,6 +13,8 @@ class GameController:
         self.move_str = None
 
     def start_game(self):
+        """"""
+        self.game_view.display_message("White (O) starts the game")
         self.game_view.display_board(self.game_model.get_board())
         while not self.game_model.is_game_over():
             while self.move_str is None:
@@ -25,6 +28,7 @@ class GameController:
         self.game_view.display_end_game_msg(winner[0] + " by " + winner[1])
 
     def handle_move(self):
+        """"""
         board_state = ""
         if self.name_view == "HexagonGrid":
             self.move_str = self.game_view.get_user_move()
@@ -39,6 +43,10 @@ class GameController:
         self.move_str = None
         self.game_view.display_board(self.game_model.get_board())
         self.game_view.display_message(board_state+self.display_current_player())
+        if self.name_view == "HexagonGrid":
+            if self.game_model.is_game_over():
+                winner = self.game_model.get_winner()
+                self.game_view.display_message("GAME OVER ! Winner is "+ winner[0] + " by " + winner[1])
 
     def handle_command(self, command: str):
         """
@@ -49,7 +57,8 @@ class GameController:
             "-s": self.save_game,
             "-q": self.quit_game,
             "-u": self.undo_move,
-            "-r": self.restart_game,
+            "-r": self.redo_move,
+            "-rs": self.restart_game,
             # Add more commands here
         }
         # Execute the command if it exists
@@ -73,6 +82,8 @@ class GameController:
         # Get the ASCII representation of the board from the model
         board = self.game_model.get_board()
         current_player = self.get_current_player()
+        history = self.game_model.get_move_history()
+        history_str = "\n".join(history)
 
         # Generate the file name from the current date and time
 
@@ -81,17 +92,28 @@ class GameController:
             if not file_name:
                 file_name = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
         else :
-            file_name = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")   
+            file_name = self.game_view.win.get_file_name(default=datetime.now().strftime("%Y-%m-%d_%H-%M-%S"))
+            if not file_name:
+                print("No file name provided. Save operation cancelled.")
+                return
+              
         file_path = os.path.join(folder_path, file_name + ".txt")
         if os.path.exists(file_path):
-            overwrite = input(f"The file '{file_name}.txt' already exists. Do you want to overwrite it? (Y/n): ")
-            if overwrite.lower() not in ["y", "yes", ""]:
-                print("Save operation cancelled.")
-                return
+            if self.name_view == "AgonCLI":
+                overwrite = input(f"The file '{file_name}.txt' already exists. Do you want to overwrite it? (Y/n): ")
+                if overwrite.lower() not in ["y", "yes", ""]:
+                    print("Save operation cancelled.")
+                    return
+            else:  # GUI
+                overwrite = self.game_view.win.confirm_overwrite(file_name)
+                if not overwrite:
+                    print("Save operation cancelled.")
+                    return
 
         with open(file_path, "w") as file:
             file.write(current_player + "\n")
             file.write(board + "\n")
+            file.write(history_str)
 
         print(f"Game saved to {file_path}")
 
@@ -128,8 +150,11 @@ class GameController:
         exit()
 
     def display_hint(self):
-        #TODO: Implement hint
-        print("Hint displayed")
+        """
+        Displays a notification message with the current player's hint.
+        """
+        hint = self.game_model.get_hint()
+        self.game_view.display_message(f"Hint: {hint}")
 
     def undo_move(self):
         """
@@ -156,12 +181,17 @@ class GameController:
             self.game_view.display_board(self.game_model.get_board())
 
     def restart_game(self):
+        """"""
+        self.game_model.restart_game()
+        self.game_view.display_board(self.game_model.get_board())
         print("Game restarted")
     
     def get_current_player(self):
+        """"""
         return self.game_model.get_current_player().to_string()
     
     def display_current_player(self):
+        """"""
         if self.name_view == "HexagonGrid":
             match self.get_current_player():
                 case "X":

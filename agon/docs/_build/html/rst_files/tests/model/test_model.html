@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Tests for GameModel &#8212; agon-1  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/classic.css?v=37ac6e95" />
+    
+    <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="prev" title="Tests for Bitboard" href="test_board.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../../../py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="test_board.html" title="Tests for Bitboard"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../../index.html">agon-1  documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../tests.html" accesskey="U">Tests</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Tests for GameModel</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="module-tests.model.test_game_model_real">
+<span id="tests-for-gamemodel"></span><h1>Tests for GameModel<a class="headerlink" href="#module-tests.model.test_game_model_real" title="Link to this heading"></a></h1>
+<p>Test module for the agon_project.model.board module</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestGetMoveHistory">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_game_model_real.</span></span><span class="sig-name descname"><span class="pre">TestGetMoveHistory</span></span><a class="headerlink" href="#tests.model.test_game_model_real.TestGetMoveHistory" title="Link to this definition"></a></dt>
+<dd><p>Tests the get_move_history method of the GameModel class</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestGetMoveHistory.test_get_move_history">
+<span class="sig-name descname"><span class="pre">test_get_move_history</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestGetMoveHistory.test_get_move_history" title="Link to this definition"></a></dt>
+<dd><p>Tests if using the method after playing a few moves gives the correct result.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestGetMoveHistory.test_get_move_history_after_capture_reposition">
+<span class="sig-name descname"><span class="pre">test_get_move_history_after_capture_reposition</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestGetMoveHistory.test_get_move_history_after_capture_reposition" title="Link to this definition"></a></dt>
+<dd><p>Tests if using the method after a capture piece has been repositioned
+gives the correct result.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestGetMoveHistory.test_get_move_history_empty">
+<span class="sig-name descname"><span class="pre">test_get_move_history_empty</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestGetMoveHistory.test_get_move_history_empty" title="Link to this definition"></a></dt>
+<dd><p>Tests if using the method while no move has been played returns an empty dictionary.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestGetMoveHistory.test_get_move_history_odd_amount_of_moves">
+<span class="sig-name descname"><span class="pre">test_get_move_history_odd_amount_of_moves</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestGetMoveHistory.test_get_move_history_odd_amount_of_moves" title="Link to this definition"></a></dt>
+<dd><p>Tests if using the method after an odd amount of moves has been played 
+(e.g.: both players played a few turns, then the method is called after white played
+but black didn’t yet) gives the correct result.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestGetWinner">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_game_model_real.</span></span><span class="sig-name descname"><span class="pre">TestGetWinner</span></span><a class="headerlink" href="#tests.model.test_game_model_real.TestGetWinner" title="Link to this definition"></a></dt>
+<dd><p>Tests the get_winner method of the GameModel class</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestGetWinner.test_get_winner_black_losing_move">
+<span class="sig-name descname"><span class="pre">test_get_winner_black_losing_move</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestGetWinner.test_get_winner_black_losing_move" title="Link to this definition"></a></dt>
+<dd><p>Tests if the game is considered over if black is in a losing position.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestGetWinner.test_get_winner_black_win">
+<span class="sig-name descname"><span class="pre">test_get_winner_black_win</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestGetWinner.test_get_winner_black_win" title="Link to this definition"></a></dt>
+<dd><p>Tests if the game is considered over if black is in a winning position.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestGetWinner.test_get_winner_draw_black_move">
+<span class="sig-name descname"><span class="pre">test_get_winner_draw_black_move</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestGetWinner.test_get_winner_draw_black_move" title="Link to this definition"></a></dt>
+<dd><p>Tests if the game is considered over after black plays a drawing move.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestGetWinner.test_get_winner_draw_white_move">
+<span class="sig-name descname"><span class="pre">test_get_winner_draw_white_move</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestGetWinner.test_get_winner_draw_white_move" title="Link to this definition"></a></dt>
+<dd><p>Tests if the game is considered over after white plays a drawing move.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestGetWinner.test_get_winner_false">
+<span class="sig-name descname"><span class="pre">test_get_winner_false</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestGetWinner.test_get_winner_false" title="Link to this definition"></a></dt>
+<dd><p>Tests if the game is not considered over when not in an end position.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestGetWinner.test_get_winner_false_center_surrounded_no_queen">
+<span class="sig-name descname"><span class="pre">test_get_winner_false_center_surrounded_no_queen</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestGetWinner.test_get_winner_false_center_surrounded_no_queen" title="Link to this definition"></a></dt>
+<dd><p>Tests if the game is not considered over when the center hex is
+surrounded by pieces of different colors, but without a queen on the center hex.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestGetWinner.test_get_winner_white_losing_move">
+<span class="sig-name descname"><span class="pre">test_get_winner_white_losing_move</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestGetWinner.test_get_winner_white_losing_move" title="Link to this definition"></a></dt>
+<dd><p>Tests if the game is considered over if white is in a losing position.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestGetWinner.test_get_winner_white_win">
+<span class="sig-name descname"><span class="pre">test_get_winner_white_win</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestGetWinner.test_get_winner_white_win" title="Link to this definition"></a></dt>
+<dd><p>Tests if the game is considered over if white is in a winning position.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestUndoRedo">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_game_model_real.</span></span><span class="sig-name descname"><span class="pre">TestUndoRedo</span></span><a class="headerlink" href="#tests.model.test_game_model_real.TestUndoRedo" title="Link to this definition"></a></dt>
+<dd><p>Test class for the undo and redo methods of the GameModel class</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestUndoRedo.test_redo_move_played_after_undo">
+<span class="sig-name descname"><span class="pre">test_redo_move_played_after_undo</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestUndoRedo.test_redo_move_played_after_undo" title="Link to this definition"></a></dt>
+<dd><p>Tests if the redo method doesn’t change the state of the game
+if a move was played since the last call of undo</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestUndoRedo.test_redo_multiple_moves">
+<span class="sig-name descname"><span class="pre">test_redo_multiple_moves</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestUndoRedo.test_redo_multiple_moves" title="Link to this definition"></a></dt>
+<dd><p>Tests if the redo method is able to replays all moves
+that were undone since the last move played if called enough</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestUndoRedo.test_redo_no_move">
+<span class="sig-name descname"><span class="pre">test_redo_no_move</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestUndoRedo.test_redo_no_move" title="Link to this definition"></a></dt>
+<dd><p>Tests if the method redo do not change the model if there is no move to replay</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestUndoRedo.test_redo_once_multiple_moves">
+<span class="sig-name descname"><span class="pre">test_redo_once_multiple_moves</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestUndoRedo.test_redo_once_multiple_moves" title="Link to this definition"></a></dt>
+<dd><p>Tests if the method redo replays a single move
+if used once after playing multiple moves</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestUndoRedo.test_redo_one_move">
+<span class="sig-name descname"><span class="pre">test_redo_one_move</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestUndoRedo.test_redo_one_move" title="Link to this definition"></a></dt>
+<dd><p>Tests if the method redo successfuly replays a single move that was played</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestUndoRedo.test_undo_after_redo">
+<span class="sig-name descname"><span class="pre">test_undo_after_redo</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestUndoRedo.test_undo_after_redo" title="Link to this definition"></a></dt>
+<dd><p>Tests if the undo method is able to cancle a move that was just
+replayed using redo</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestUndoRedo.test_undo_multiple_moves">
+<span class="sig-name descname"><span class="pre">test_undo_multiple_moves</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestUndoRedo.test_undo_multiple_moves" title="Link to this definition"></a></dt>
+<dd><p>Tests if the undo method is able to cancel all moves
+that were played since the start of the game if called enough</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestUndoRedo.test_undo_no_move">
+<span class="sig-name descname"><span class="pre">test_undo_no_move</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestUndoRedo.test_undo_no_move" title="Link to this definition"></a></dt>
+<dd><p>Tests if the method undo do not change the model if there is no move to cancel</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestUndoRedo.test_undo_once_multiple_moves">
+<span class="sig-name descname"><span class="pre">test_undo_once_multiple_moves</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestUndoRedo.test_undo_once_multiple_moves" title="Link to this definition"></a></dt>
+<dd><p>Tests if the method undo cancels a single move
+if used once after playing multiple moves</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestUndoRedo.test_undo_one_move">
+<span class="sig-name descname"><span class="pre">test_undo_one_move</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestUndoRedo.test_undo_one_move" title="Link to this definition"></a></dt>
+<dd><p>Tests if the method undo successfuly cancels a single move that was played</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestValidateMove">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_game_model_real.</span></span><span class="sig-name descname"><span class="pre">TestValidateMove</span></span><a class="headerlink" href="#tests.model.test_game_model_real.TestValidateMove" title="Link to this definition"></a></dt>
+<dd><p>Tests the validate_move method of the GameModel class</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestValidateMove.test_validate_move_invalid_backward_move">
+<span class="sig-name descname"><span class="pre">test_validate_move_invalid_backward_move</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestValidateMove.test_validate_move_invalid_backward_move" title="Link to this definition"></a></dt>
+<dd><p>Tests if the method returns false on a move away from the center.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestValidateMove.test_validate_move_invalid_dest_occupied">
+<span class="sig-name descname"><span class="pre">test_validate_move_invalid_dest_occupied</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestValidateMove.test_validate_move_invalid_dest_occupied" title="Link to this definition"></a></dt>
+<dd><p>Tests if the method returns false on a move to an occupied hex.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestValidateMove.test_validate_move_invalid_dest_oob">
+<span class="sig-name descname"><span class="pre">test_validate_move_invalid_dest_oob</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestValidateMove.test_validate_move_invalid_dest_oob" title="Link to this definition"></a></dt>
+<dd><p>Tests if the method returns false on a move to an Out Of Board hex.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestValidateMove.test_validate_move_invalid_distance">
+<span class="sig-name descname"><span class="pre">test_validate_move_invalid_distance</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestValidateMove.test_validate_move_invalid_distance" title="Link to this definition"></a></dt>
+<dd><p>Tests if the method returns false on a move larger than 1 hex.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestValidateMove.test_validate_move_invalid_from_default_position">
+<span class="sig-name descname"><span class="pre">test_validate_move_invalid_from_default_position</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestValidateMove.test_validate_move_invalid_from_default_position" title="Link to this definition"></a></dt>
+<dd><p>Tests if the method returns false on an invalid move from the default
+board setup of Agon.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestValidateMove.test_validate_move_invalid_guard_move_while_queen_capture">
+<span class="sig-name descname"><span class="pre">test_validate_move_invalid_guard_move_while_queen_capture</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestValidateMove.test_validate_move_invalid_guard_move_while_queen_capture" title="Link to this definition"></a></dt>
+<dd><p>Tests if the method returns false if a player tries to move a captured guard
+while they have a captured queen.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestValidateMove.test_validate_move_invalid_guard_reposition">
+<span class="sig-name descname"><span class="pre">test_validate_move_invalid_guard_reposition</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestValidateMove.test_validate_move_invalid_guard_reposition" title="Link to this definition"></a></dt>
+<dd><p>Tests if the method returns false on an invalid captured guard reposition
+(not on the outer ring of the board).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestValidateMove.test_validate_move_invalid_guard_to_center_move">
+<span class="sig-name descname"><span class="pre">test_validate_move_invalid_guard_to_center_move</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestValidateMove.test_validate_move_invalid_guard_to_center_move" title="Link to this definition"></a></dt>
+<dd><p>Tests if the method returns false on a guard move to the center hex.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestValidateMove.test_validate_move_invalid_move_on_controlled_hex">
+<span class="sig-name descname"><span class="pre">test_validate_move_invalid_move_on_controlled_hex</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestValidateMove.test_validate_move_invalid_move_on_controlled_hex" title="Link to this definition"></a></dt>
+<dd><p>Tests if the method returns false on a move to an hex controlled by the enemy player.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestValidateMove.test_validate_move_invalid_not_captured_piece_selected">
+<span class="sig-name descname"><span class="pre">test_validate_move_invalid_not_captured_piece_selected</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestValidateMove.test_validate_move_invalid_not_captured_piece_selected" title="Link to this definition"></a></dt>
+<dd><p>Tests if the method returns false if a player tries to move an uncaptured piece
+while they have captured pieces.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestValidateMove.test_validate_move_invalid_same_source_and_dest">
+<span class="sig-name descname"><span class="pre">test_validate_move_invalid_same_source_and_dest</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestValidateMove.test_validate_move_invalid_same_source_and_dest" title="Link to this definition"></a></dt>
+<dd><p>Tests if the method returns false on a move from an hex to itself.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestValidateMove.test_validate_move_invalid_source_empty">
+<span class="sig-name descname"><span class="pre">test_validate_move_invalid_source_empty</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestValidateMove.test_validate_move_invalid_source_empty" title="Link to this definition"></a></dt>
+<dd><p>Tests if the method returns false on a move from an empty hex.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestValidateMove.test_validate_move_invalid_source_oob">
+<span class="sig-name descname"><span class="pre">test_validate_move_invalid_source_oob</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestValidateMove.test_validate_move_invalid_source_oob" title="Link to this definition"></a></dt>
+<dd><p>Tests if the method returns false on a move from an Out Of Board hex.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestValidateMove.test_validate_move_invalid_source_wrong_color">
+<span class="sig-name descname"><span class="pre">test_validate_move_invalid_source_wrong_color</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestValidateMove.test_validate_move_invalid_source_wrong_color" title="Link to this definition"></a></dt>
+<dd><p>Tests if the method returns false if a player tries to move an enemy piece.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestValidateMove.test_validate_move_valid_captured_guard_reposition">
+<span class="sig-name descname"><span class="pre">test_validate_move_valid_captured_guard_reposition</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestValidateMove.test_validate_move_valid_captured_guard_reposition" title="Link to this definition"></a></dt>
+<dd><p>Tests if the method returns true on a valid captured guard reposition.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestValidateMove.test_validate_move_valid_captured_queen_reposition">
+<span class="sig-name descname"><span class="pre">test_validate_move_valid_captured_queen_reposition</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestValidateMove.test_validate_move_valid_captured_queen_reposition" title="Link to this definition"></a></dt>
+<dd><p>Tests if the method returns true on a valid captured queen reposition.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestValidateMove.test_validate_move_valid_forward_move">
+<span class="sig-name descname"><span class="pre">test_validate_move_valid_forward_move</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestValidateMove.test_validate_move_valid_forward_move" title="Link to this definition"></a></dt>
+<dd><p>Tests if the method returns true on a move toward the center.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestValidateMove.test_validate_move_valid_from_default_position">
+<span class="sig-name descname"><span class="pre">test_validate_move_valid_from_default_position</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestValidateMove.test_validate_move_valid_from_default_position" title="Link to this definition"></a></dt>
+<dd><p>Tests if the method returns true on a valid move from the default
+board setup of Agon.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestValidateMove.test_validate_move_valid_multiple_guards_captured">
+<span class="sig-name descname"><span class="pre">test_validate_move_valid_multiple_guards_captured</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestValidateMove.test_validate_move_valid_multiple_guards_captured" title="Link to this definition"></a></dt>
+<dd><p>Tests if the method returns true on a valid captured guard reposition
+if there are multiple captured guards.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestValidateMove.test_validate_move_valid_queen_to_center_move">
+<span class="sig-name descname"><span class="pre">test_validate_move_valid_queen_to_center_move</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestValidateMove.test_validate_move_valid_queen_to_center_move" title="Link to this definition"></a></dt>
+<dd><p>Tests if the method returns true on a queen move to the center hex.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestValidateMove.test_validate_move_valid_sideways_move">
+<span class="sig-name descname"><span class="pre">test_validate_move_valid_sideways_move</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestValidateMove.test_validate_move_valid_sideways_move" title="Link to this definition"></a></dt>
+<dd><p>Tests if the method returns true on a move on the same ring.</p>
+</dd></dl>
+
+</dd></dl>
+
+<span class="target" id="module-tests.model.test_load_game"></span></section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+  <div>
+    <h3><a href="../../../index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">Tests for GameModel</a><ul>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestGetMoveHistory"><code class="docutils literal notranslate"><span class="pre">TestGetMoveHistory</span></code></a><ul>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestGetMoveHistory.test_get_move_history"><code class="docutils literal notranslate"><span class="pre">TestGetMoveHistory.test_get_move_history()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestGetMoveHistory.test_get_move_history_after_capture_reposition"><code class="docutils literal notranslate"><span class="pre">TestGetMoveHistory.test_get_move_history_after_capture_reposition()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestGetMoveHistory.test_get_move_history_empty"><code class="docutils literal notranslate"><span class="pre">TestGetMoveHistory.test_get_move_history_empty()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestGetMoveHistory.test_get_move_history_odd_amount_of_moves"><code class="docutils literal notranslate"><span class="pre">TestGetMoveHistory.test_get_move_history_odd_amount_of_moves()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestGetWinner"><code class="docutils literal notranslate"><span class="pre">TestGetWinner</span></code></a><ul>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestGetWinner.test_get_winner_black_losing_move"><code class="docutils literal notranslate"><span class="pre">TestGetWinner.test_get_winner_black_losing_move()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestGetWinner.test_get_winner_black_win"><code class="docutils literal notranslate"><span class="pre">TestGetWinner.test_get_winner_black_win()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestGetWinner.test_get_winner_draw_black_move"><code class="docutils literal notranslate"><span class="pre">TestGetWinner.test_get_winner_draw_black_move()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestGetWinner.test_get_winner_draw_white_move"><code class="docutils literal notranslate"><span class="pre">TestGetWinner.test_get_winner_draw_white_move()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestGetWinner.test_get_winner_false"><code class="docutils literal notranslate"><span class="pre">TestGetWinner.test_get_winner_false()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestGetWinner.test_get_winner_false_center_surrounded_no_queen"><code class="docutils literal notranslate"><span class="pre">TestGetWinner.test_get_winner_false_center_surrounded_no_queen()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestGetWinner.test_get_winner_white_losing_move"><code class="docutils literal notranslate"><span class="pre">TestGetWinner.test_get_winner_white_losing_move()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestGetWinner.test_get_winner_white_win"><code class="docutils literal notranslate"><span class="pre">TestGetWinner.test_get_winner_white_win()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestUndoRedo"><code class="docutils literal notranslate"><span class="pre">TestUndoRedo</span></code></a><ul>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestUndoRedo.test_redo_move_played_after_undo"><code class="docutils literal notranslate"><span class="pre">TestUndoRedo.test_redo_move_played_after_undo()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestUndoRedo.test_redo_multiple_moves"><code class="docutils literal notranslate"><span class="pre">TestUndoRedo.test_redo_multiple_moves()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestUndoRedo.test_redo_no_move"><code class="docutils literal notranslate"><span class="pre">TestUndoRedo.test_redo_no_move()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestUndoRedo.test_redo_once_multiple_moves"><code class="docutils literal notranslate"><span class="pre">TestUndoRedo.test_redo_once_multiple_moves()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestUndoRedo.test_redo_one_move"><code class="docutils literal notranslate"><span class="pre">TestUndoRedo.test_redo_one_move()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestUndoRedo.test_undo_after_redo"><code class="docutils literal notranslate"><span class="pre">TestUndoRedo.test_undo_after_redo()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestUndoRedo.test_undo_multiple_moves"><code class="docutils literal notranslate"><span class="pre">TestUndoRedo.test_undo_multiple_moves()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestUndoRedo.test_undo_no_move"><code class="docutils literal notranslate"><span class="pre">TestUndoRedo.test_undo_no_move()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestUndoRedo.test_undo_once_multiple_moves"><code class="docutils literal notranslate"><span class="pre">TestUndoRedo.test_undo_once_multiple_moves()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestUndoRedo.test_undo_one_move"><code class="docutils literal notranslate"><span class="pre">TestUndoRedo.test_undo_one_move()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestValidateMove"><code class="docutils literal notranslate"><span class="pre">TestValidateMove</span></code></a><ul>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestValidateMove.test_validate_move_invalid_backward_move"><code class="docutils literal notranslate"><span class="pre">TestValidateMove.test_validate_move_invalid_backward_move()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestValidateMove.test_validate_move_invalid_dest_occupied"><code class="docutils literal notranslate"><span class="pre">TestValidateMove.test_validate_move_invalid_dest_occupied()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestValidateMove.test_validate_move_invalid_dest_oob"><code class="docutils literal notranslate"><span class="pre">TestValidateMove.test_validate_move_invalid_dest_oob()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestValidateMove.test_validate_move_invalid_distance"><code class="docutils literal notranslate"><span class="pre">TestValidateMove.test_validate_move_invalid_distance()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestValidateMove.test_validate_move_invalid_from_default_position"><code class="docutils literal notranslate"><span class="pre">TestValidateMove.test_validate_move_invalid_from_default_position()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestValidateMove.test_validate_move_invalid_guard_move_while_queen_capture"><code class="docutils literal notranslate"><span class="pre">TestValidateMove.test_validate_move_invalid_guard_move_while_queen_capture()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestValidateMove.test_validate_move_invalid_guard_reposition"><code class="docutils literal notranslate"><span class="pre">TestValidateMove.test_validate_move_invalid_guard_reposition()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestValidateMove.test_validate_move_invalid_guard_to_center_move"><code class="docutils literal notranslate"><span class="pre">TestValidateMove.test_validate_move_invalid_guard_to_center_move()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestValidateMove.test_validate_move_invalid_move_on_controlled_hex"><code class="docutils literal notranslate"><span class="pre">TestValidateMove.test_validate_move_invalid_move_on_controlled_hex()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestValidateMove.test_validate_move_invalid_not_captured_piece_selected"><code class="docutils literal notranslate"><span class="pre">TestValidateMove.test_validate_move_invalid_not_captured_piece_selected()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestValidateMove.test_validate_move_invalid_same_source_and_dest"><code class="docutils literal notranslate"><span class="pre">TestValidateMove.test_validate_move_invalid_same_source_and_dest()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestValidateMove.test_validate_move_invalid_source_empty"><code class="docutils literal notranslate"><span class="pre">TestValidateMove.test_validate_move_invalid_source_empty()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestValidateMove.test_validate_move_invalid_source_oob"><code class="docutils literal notranslate"><span class="pre">TestValidateMove.test_validate_move_invalid_source_oob()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestValidateMove.test_validate_move_invalid_source_wrong_color"><code class="docutils literal notranslate"><span class="pre">TestValidateMove.test_validate_move_invalid_source_wrong_color()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestValidateMove.test_validate_move_valid_captured_guard_reposition"><code class="docutils literal notranslate"><span class="pre">TestValidateMove.test_validate_move_valid_captured_guard_reposition()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestValidateMove.test_validate_move_valid_captured_queen_reposition"><code class="docutils literal notranslate"><span class="pre">TestValidateMove.test_validate_move_valid_captured_queen_reposition()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestValidateMove.test_validate_move_valid_forward_move"><code class="docutils literal notranslate"><span class="pre">TestValidateMove.test_validate_move_valid_forward_move()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestValidateMove.test_validate_move_valid_from_default_position"><code class="docutils literal notranslate"><span class="pre">TestValidateMove.test_validate_move_valid_from_default_position()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestValidateMove.test_validate_move_valid_multiple_guards_captured"><code class="docutils literal notranslate"><span class="pre">TestValidateMove.test_validate_move_valid_multiple_guards_captured()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestValidateMove.test_validate_move_valid_queen_to_center_move"><code class="docutils literal notranslate"><span class="pre">TestValidateMove.test_validate_move_valid_queen_to_center_move()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestValidateMove.test_validate_move_valid_sideways_move"><code class="docutils literal notranslate"><span class="pre">TestValidateMove.test_validate_move_valid_sideways_move()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="test_board.html"
+                          title="previous chapter">Tests for Bitboard</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../../../_sources/rst_files/tests/model/test_model.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../../../py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="test_board.html" title="Tests for Bitboard"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../../index.html">agon-1  documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../tests.html" >Tests</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Tests for GameModel</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2025, PARIS Noa, MOLZA Jeremy, LY Duc Huy, CAPEL Maxime, KADIONIK Sacha.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    </div>
+  </body>
+</html>

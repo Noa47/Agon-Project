@@ -288,26 +288,27 @@ class HexagonGrid(Gtk.DrawingArea):
         :param event: The event containing the mouse click data.
         :type event: Gdk.EventButton
         """
-        if event.button == 1 and self.hovered_hexagon:
-            row, col = self.hovered_hexagon
-            hexagon = self.game_matrix[row][col]
+        if not self.win.controller.game_model.is_game_over():
+            if event.button == 1 and self.hovered_hexagon:
+                row, col = self.hovered_hexagon
+                hexagon = self.game_matrix[row][col]
 
-            if self.first_click_position is None:
-                if hexagon.value in ["O", "Q", "X", "q"]:
-                    self.first_click_position = (row, col)
-                    print(f"Premier clic sur : {hexagon.coordinate()}")
-                    print(hexagon.__information__())
-            else:
-                if hexagon.value in ["O", "Q", "X", "q"]:
-                    self.first_click_position = (row, col)
-                    print(f"Premier clic sur : {hexagon.coordinate()}")
-                    print(hexagon.__information__())
+                if self.first_click_position is None:
+                    if hexagon.value in ["O", "Q", "X", "q"]:
+                        self.first_click_position = (row, col)
+                        print(f"Premier clic sur : {hexagon.coordinate()}")
+                        print(hexagon.__information__())
                 else:
-                    start_hex = self.game_matrix[self.first_click_position[0]][self.first_click_position[1]]
-                    end_hex = hexagon
-                    self.move_str = f"{start_hex.coordinate()} {end_hex.coordinate()}"
-                    self.win.controller.handle_move()
-                    self.first_click_position = None
+                    if hexagon.value in ["O", "Q", "X", "q"]:
+                        self.first_click_position = (row, col)
+                        print(f"Premier clic sur : {hexagon.coordinate()}")
+                        print(hexagon.__information__())
+                    else:
+                        start_hex = self.game_matrix[self.first_click_position[0]][self.first_click_position[1]]
+                        end_hex = hexagon
+                        self.move_str = f"{start_hex.coordinate()} {end_hex.coordinate()}"
+                        self.win.controller.handle_move()
+                        self.first_click_position = None
 
     def get_user_move(self):
         """
@@ -370,7 +371,7 @@ class MainWindow(Gtk.Window):
         )
         
         label_text = self.message_label.get_buffer()
-        label_text.set_text("\n\nBienvenue dans Agone !")
+        label_text.set_text("\n\nBienvenue dans Agone !\n\n\n\n White (O) starts the game")
 
         scroll_window = Gtk.ScrolledWindow()
         scroll_window.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.AUTOMATIC)
@@ -490,18 +491,64 @@ class MainWindow(Gtk.Window):
             self.controller.save_game()
 
     def on_quit_game(self, widget):
-        if self.controller:
-            self.controller.quit_game()
+        """
+        Affiche une boîte de dialogue pour confirmer si l'utilisateur veut quitter le jeu.
+        """
+        dialog = Gtk.MessageDialog(
+            parent=self,
+            flags=Gtk.DialogFlags.MODAL,
+            type=Gtk.MessageType.QUESTION,
+            buttons=Gtk.ButtonsType.YES_NO,
+            message_format="Voulez-vous sauvegarder avant de quitter ?"
+        )
+        response = dialog.run()
+
+        if response == Gtk.ResponseType.YES:
+            self.controller.save_game()  # Sauvegarde le jeu
+            Gtk.main_quit()
+        elif response == Gtk.ResponseType.NO:
+            Gtk.main_quit()
+
+        dialog.destroy()
 
     def on_display_help(self, widget):
-        self.update_message("Help: How to play Agone\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt")
+        """
+        Affiche une boîte de dialogue avec des instructions pour jouer au jeu.
+        """
+        dialog = Gtk.MessageDialog(
+            parent=self,
+            flags=Gtk.DialogFlags.MODAL,
+            type=Gtk.MessageType.INFO,
+            buttons=Gtk.ButtonsType.OK,
+            message_format="Instructions pour jouer à Agone :\n\n"
+                        "- Cliquez sur une pièce pour la sélectionner.\n"
+                        "- Cliquez sur une case vide pour déplacer la pièce sélectionnée.\n"
+                        "- Utilisez les commandes Undo et Redo pour annuler ou refaire des mouvements.\n"
+                        "- Le but est de contrôler le centre du plateau.\n"
+                        "- Le joueur qui contrôle le centre en premier gagne la partie.\n\n"
+                        "Bon jeu !"
+        )
+        dialog.run()
+        dialog.destroy()
 
     def on_display_settings(self, widget):
-        self.update_message("Settings: Game settings")
+        """
+        Affiche une boîte de dialogue pour configurer les paramètres du jeu.
+        """
+        # Lire les paramètres depuis .checkersrc
+        dialog = Gtk.MessageDialog(
+            parent=self,
+            flags=Gtk.DialogFlags.MODAL,
+            type=Gtk.MessageType.INFO,
+            buttons=Gtk.ButtonsType.OK,
+            message_format="Settings will be implemented here.\n\n"
+        )
+        dialog.run()
+        dialog.destroy()
 
     def on_display_hint(self, widget):
         if self.controller:
-            self.controller.display_hint()
+            hint = self.controller.display_hint()
 
     def on_undo_move(self, widget):
         if self.controller:
@@ -515,7 +562,27 @@ class MainWindow(Gtk.Window):
         self.update_message("Version: 1.0")
 
     def on_display_authors(self, widget):
-        self.update_message("Authors: Team Agone")
+        """
+        Affiche une boîte de dialogue avec les noms des auteurs du projet.
+        """
+        authors = [
+            "PARIS Noa",
+            "MOLZA Jeremy",
+            "LY Duc Huy",
+            "CAPEL Maxime",
+            "KADIONIK Sacha"
+        ]
+        authors_text = "\n".join(authors)
+
+        dialog = Gtk.MessageDialog(
+            parent=self,
+            flags=Gtk.DialogFlags.MODAL,
+            type=Gtk.MessageType.INFO,
+            buttons=Gtk.ButtonsType.OK,
+            message_format=f"Auteurs du projet :\n\n{authors_text}"
+        )
+        dialog.run()
+        dialog.destroy()
 
     def found_file(self,path):
         base_dir = Path(__file__).parent.resolve()
@@ -544,3 +611,50 @@ class MainWindow(Gtk.Window):
             print("File selection canceled.")  # Optionnel : log pour débogage
         dialog.destroy()
         return file_path
+    
+    def get_file_name(self, default=None):
+        """
+        Opens a file chooser dialog and returns the selected file name.
+        If the dialog is closed or canceled, returns None.
+        """
+        dialog = Gtk.FileChooserDialog(
+            title="Select a File",
+            parent=self,
+            action=Gtk.FileChooserAction.SAVE,
+        )
+        dialog.add_buttons(
+            Gtk.STOCK_CANCEL, Gtk.ResponseType.CANCEL,
+            Gtk.STOCK_SAVE, Gtk.ResponseType.OK
+        )
+
+        if default:
+            dialog.set_current_name(default)
+
+        response = dialog.run()
+        file_name = None
+        if response == Gtk.ResponseType.OK:
+            file_name = dialog.get_filename()
+        elif response == Gtk.ResponseType.CANCEL:
+            print("File selection canceled.")
+        dialog.destroy()
+        return file_name
+    
+    def confirm_overwrite(self, file_name):
+        """
+        Opens a confirmation dialog to ask if the user wants to overwrite an existing file.
+        
+        :param file_name: The name of the file to be overwritten.
+        :type file_name: str
+        :return: True if the user confirms, False otherwise.
+        :rtype: bool
+        """
+        dialog = Gtk.MessageDialog(
+            parent=self,
+            flags=Gtk.DialogFlags.MODAL,
+            type=Gtk.MessageType.QUESTION,
+            buttons=Gtk.ButtonsType.YES_NO,
+            message_format=f"The file '{file_name}' already exists. Do you want to overwrite it?"
+        )
+        response = dialog.run()
+        dialog.destroy()
+        return response == Gtk.ResponseType.YES
