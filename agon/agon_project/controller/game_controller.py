@@ -153,12 +153,8 @@ class GameController:
         """
         Displays a notification message with the current player's hint.
         """
-        # hint = self.game_model.get_hint()
-        hint = "test hint"  # Placeholder for actual hint logic
-        if hint:
-            return hint
-        else:
-            return "No hint available."
+        hint = self.game_model.get_hint()
+        self.game_view.display_message(f"Hint: {hint}")
 
     def undo_move(self):
         """

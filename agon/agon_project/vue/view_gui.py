@@ -549,7 +549,6 @@ class MainWindow(Gtk.Window):
     def on_display_hint(self, widget):
         if self.controller:
             hint = self.controller.display_hint()
-            self.update_message("Hint: " + hint)
 
     def on_undo_move(self, widget):
         if self.controller:

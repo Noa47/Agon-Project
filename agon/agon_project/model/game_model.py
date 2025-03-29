@@ -194,6 +194,18 @@ class GameModel:
         self.move_history = []
         self.current_player = Color.WHITE
 
+    def get_hint(self) -> str:
+        """
+        Returns a hint for the current player.
+        The hint is the first valid move found for the current player.
+        """
+        for src in PLAYABLE_CELLS:
+            for dst in PLAYABLE_CELLS:
+                move = Move(Position.from_int(src), Position.from_int(dst))
+                if self.validate_move(move):
+                    return move.to_string()
+        return "No valid moves available"
+    
     @staticmethod
     def make_default_model() -> 'GameModel':
         """Creates the default setup for agon."""
