@@ -1,14 +1,22 @@
 import argparse
 import configparser
-import gi
+import gettext
 import os
+import gi
 gi.require_version('Gtk', '3.0')
-from gi.repository import Gtk, Gdk
+from gi.repository import Gtk
 from agon_project import __version__
 from agon_project.vue.view_cli import AgonCLI
-from agon_project.vue.view_gui import HexagonGrid, MainWindow
+from agon_project.vue.view_gui import MainWindow
 from agon_project.controller.game_controller import GameController
 from agon_project.model.game_model import GameModel
+
+gettext.bindtextdomain('agon', '/agon_project/locales')
+gettext.textdomain('agon')
+# el = gettext.translation('main', localedir='agon_project/locales', languages=['fr'])
+# el.install()
+# _ = el.gettext
+_ = gettext.gettext
 
 def load_config(filename=".checkersrc"):
     config = configparser.ConfigParser()
@@ -36,26 +44,26 @@ class Agon:
         self.parser.add_argument('-a', '--ia', action='store_true', help="Enable IA mode",default=defaults.get('ai',None).lower() != 'none')
 
     def start_game(self, args):
-        print("Starting the game...")
+        print(_("Starting the game..."))
         if args.gui:
             test_game_gui()
         elif args.version:
-            print("Agon version:", __version__)
+            print(_("Agon version:"), __version__)
         elif args.debug:
-            print("Debug mode enabled")
+            print(_("Debug mode enabled"))
         elif args.blitz:
-            print("Blitz mode enabled")
+            print(_("Blitz mode enabled"))
             if args.time:
-                print(f"Blitz mode duration: {args.time} minutes")
+                print(_("Blitz mode duration: {time} minutes").format(time=args.time))
         elif args.contest:
-            print(f"Loading game from {args.contest}...")
+            print(_("Loading game from {contest}...").format(contest=args.contest))
             test_load_game_cli(args.contest)
-        elif args.ia == True:
-            print("IA mode enabled")
+        elif args.ia:
+            print(_("AI mode enabled"))
         elif args.save_file:
-            print(f"Save file: {args.save_file}")
+            print(_("Save file: {save_file}").format(save_file=args.save_file))
         elif args.verbose:
-            print("Verbose mode enabled")
+            print(_("Verbose mode enabled"))
         else :
             test_game_cli()
 
@@ -75,7 +83,7 @@ def test_game_cli():
 
 def test_game_gui():
     model = GameModel.make_default_model()
-    win = MainWindow() 
+    win = MainWindow()
     view = win.hex_grid
     controller = GameController(model, view)
     win.controller = controller
@@ -85,6 +93,6 @@ def test_game_gui():
 
 def test_load_game_cli(file):
     model = GameModel.load_game_from_file(file)
-    view = AgonCLI(6) 
+    view = AgonCLI(6)
     controller = GameController(model, view)
     controller.start_game()
