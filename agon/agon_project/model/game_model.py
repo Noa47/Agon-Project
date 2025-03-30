@@ -224,7 +224,12 @@ class GameModel:
                       list_white_guards, list_black_guards)
         model = GameModel(board)
         return model
-
+    
+    def add_clock(self):
+        """
+        adds a clock to the 
+        """
+    
     @staticmethod
     def load_game_from_file(file: str) -> 'GameModel':
         """

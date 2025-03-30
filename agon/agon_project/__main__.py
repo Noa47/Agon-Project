@@ -39,7 +39,7 @@ class Agon:
         self.parser.add_argument('-v', '--verbose', action='store_true', help="Enable verbose mode")
         self.parser.add_argument('-d', '--debug', action='store_true', help="Enable debug mode")
         self.parser.add_argument('-b', '--blitz', action='store_true', help="Enable blitz mode",default=defaults.get('blitz',False).lower() == 'true')
-        self.parser.add_argument('-t', '--time', type=int, help="Duration for blitz mode in minutes", default=int(defaults.get('time',30)))
+        self.parser.add_argument('-t', '--time', type=float, help="Duration for blitz mode in minutes", default=int(defaults.get('time',30)))
         self.parser.add_argument('-c', '--contest',type=str, help="Load game from contest")
         self.parser.add_argument('-a', '--ia', action='store_true', help="Enable IA mode",default=defaults.get('ai',None).lower() != 'none')
 
@@ -53,20 +53,20 @@ class Agon:
         if args.blitz:
             print(_("Blitz mode enabled"))
             if args.time:
-                print(_("Blitz mode duration: {time} minutes").format(time=args.time))
+                print(f"Blitz mode duration: {args.time} minutes")
+                test_game_blitz( args.time)
+            else:
+                test_game_blitz()
         save_file = ""
         if args.contest:
             print(_("Loading game from {contest}...").format(contest=args.contest))
             save_file = args.contest
-        if args.ia:
-            print(_("AI mode enabled"))
+        if args.ia == True:
+            print("IA mode enabled")
         if args.save_file:
-            print(_("Save file: {save_file}").format(save_file=args.save_file))
+            print(f"Save file: {args.save_file}")
         if args.verbose:
-            print(_("Verbose mode enabled"))
-
-        if args.gui:
-            test_game_gui(save_file)
+            print("Verbose mode enabled")
         else :
             test_game_cli(save_file)
 
@@ -86,7 +86,7 @@ def test_game_cli(save_file: str):
         model = GameModel.make_default_model()
     view = AgonCLI()
     controller = GameController(model, view)
-    controller.start_game()
+    controller.start_game_vanilla()
 
 def test_game_gui(save_file: str):
     model: GameModel
@@ -101,3 +101,16 @@ def test_game_gui(save_file: str):
     win.connect("destroy", Gtk.main_quit)
     win.show_all()
     Gtk.main()
+
+def test_load_game_cli(file):
+    model = GameModel.load_game_from_file(file)
+    view = AgonCLI(6) 
+    controller = GameController(model, view)
+    controller.start_game_vanilla()
+
+def test_game_blitz(time_constraint_minutes : int):
+    model = GameModel.make_default_model()
+    view = AgonCLI()
+    controller = GameController(model, view)
+    controller.start_game_blitz(time_constraint_minutes)
+

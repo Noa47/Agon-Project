@@ -3,6 +3,8 @@ import os
 from datetime import datetime
 from agon_project.model.game_model import GameModel
 from agon_project.vue.view_cli import AgonCLI
+from agon_project.controller.timer import Timer
+SECONDS = 60
 
 class GameController:
     """The controller of our MVC architecture."""
@@ -11,9 +13,38 @@ class GameController:
         self.game_view = view
         self.name_view = self.game_view.__class__.__name__
         self.move_str = None
+        self.timer = None
 
-    def start_game(self):
-        """"""
+    def start_game_blitz(self, timer_constraint_seconds):
+        """
+        Game loop that takes into consideration the time limit of the blitz mode
+        The time constraint should be given by the user while calling the main
+        """
+        # add the timer to the object attributes
+        self.timer = Timer( timer_constraint_seconds * SECONDS)
+        self.timer.start_timer_thread()
+        self.game_view.display_message("White (O) starts the game")
+        self.game_view.display_board(self.game_model.get_board())
+        while not self.game_model.is_game_over() and not self.timer.game_over :
+            while self.move_str is None:
+                self.timer.display_time()
+                self.move_str = self.game_view.get_user_move()
+                #handling commands here
+                if self.move_str.startswith('-'):
+                    self.handle_command(self.move_str)
+                    self.move_str = None
+            self.handle_move()
+            self.timer.switch_turn()
+        # Determine if won by timeout or game_condition
+        if self.timer.game_over :
+            self.timer.display_time()
+            self.game_view.display_end_game_msg(self.timer.return_winner() + ", opponent lost by timeout")
+        else :
+            winner = self.game_model.get_winner() 
+            self.game_view.display_end_game_msg(winner[0] + " by " + winner[1])
+
+
+    def start_game_vanilla(self):
         self.game_view.display_message("White (O) starts the game")
         self.game_view.display_board(self.game_model.get_board())
         while not self.game_model.is_game_over():
@@ -183,6 +214,9 @@ class GameController:
     def restart_game(self):
         """"""
         self.game_model.restart_game()
+        if self.timer != None :
+            self.timer.restart()
+            self.timer.start_timer_thread()
         self.game_view.display_board(self.game_model.get_board())
         print("Game restarted")
     
