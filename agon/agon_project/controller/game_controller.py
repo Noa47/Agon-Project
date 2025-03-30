@@ -12,6 +12,7 @@ class GameController:
         self.game_view = view
         self.name_view = self.game_view.__class__.__name__
         self.move_str = None
+        self.timer = None
 
     def start_game_blitz(self, timer_constraint_seconds):
         """
@@ -35,7 +36,8 @@ class GameController:
             self.timer.switch_turn()
         # Determine if won by timeout or game_condition
         if self.timer.game_over :
-            self.game_view.display_end_game_msg(self.timer.return_winner() + " lost by timeout")
+            self.timer.display_time()
+            self.game_view.display_end_game_msg(self.timer.return_winner() + ", opponent lost by timeout")
         else :
             winner = self.game_model.get_winner() 
             self.game_view.display_end_game_msg(winner[0] + " by " + winner[1])
@@ -192,6 +194,9 @@ class GameController:
 
     def restart_game(self):
         self.game_model.restart_game()
+        if self.timer != None :
+            self.timer.restart()
+            self.timer.start_timer_thread()
         self.game_view.display_board(self.game_model.get_board())
         print("Game restarted")
     
