@@ -5,6 +5,7 @@ import cairo
 from pathlib import Path
 gi.require_version('Gtk', '3.0')
 from gi.repository import Gtk, Gdk
+from agon_project import __version__
 
 BOARD_SIZE = 11  # Defines the size of the board matrix (should not be changed)
 HEX_SIZE_RATIO = 1.8
@@ -559,7 +560,7 @@ class MainWindow(Gtk.Window):
             self.controller.redo_move()
 
     def on_display_version(self, widget):
-        self.update_message("Version: 1.0")
+        self.update_message(f"Version: {__version__}")
 
     def on_display_authors(self, widget):
         """
