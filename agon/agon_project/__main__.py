@@ -67,6 +67,10 @@ class Agon:
             print(f"Save file: {args.save_file}")
         if args.verbose:
             print("Verbose mode enabled")
+
+        if args.gui:
+            test_game_gui(save_file)
+
         else :
             test_game_cli(save_file)
 
