@@ -3,8 +3,16 @@ import threading
 SECONDS = 60
 class Timer:
     """
+    This class serves as as a countdown mechanism for the blitz mode of our Agon game.
+    Call start_timer_thread to begin the default countdown (starting with white first)
+    Calling change_turn will pause the current player's clock and the other's player clock will start
+    The clock ticks until it reaches 0
+    The countdown is run on a separate thread. 
     """
-    def __init__(self, time_per_player_seconds=10):
+    def __init__(self, time_per_player_seconds=600):
+        """
+        Constructor takes the amount of seconds as an argument for the coundown of both players clocks
+        """
         self.time_limit = time_per_player_seconds
         self.time_remaining = {
             'white': time_per_player_seconds,
