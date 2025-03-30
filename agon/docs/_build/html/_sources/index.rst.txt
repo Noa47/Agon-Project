@@ -11,7 +11,10 @@ Welcome to agon-1's documentation!
    :caption: Contents:
 
    ./rst_files/model/model.rst
+   ./rst_files/controller/controller.rst
    ./rst_files/view/view.rst
+
+   ./rst_files/tests/tests.rst
 
 Indices and tables
 ==================

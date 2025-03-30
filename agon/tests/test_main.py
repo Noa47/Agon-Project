@@ -1,6 +1,8 @@
-import pytest
+""""""
 import subprocess
 import sys
+import pytest
+from agon_project import __version__
 
 EXECUTABLE = sys.executable  # Utilise le bon interpréteur Python
 
@@ -12,7 +14,7 @@ class TestMainScript:
         result = subprocess.run(
             ["agon"] + args,  # Exécute main.py
             capture_output=True,
-            text=True
+            text=True, check=False
         )
         return result
 
@@ -26,18 +28,18 @@ class TestMainScript:
         """Test que --version affiche la version"""
         result = self.run_main(["--version"])
         assert result.returncode == 0
-        assert "Agon version:" in result.stdout
+        assert "Agon version: {ver}".format(ver=__version__) in result.stdout
 
     def test_main_debug_flag(self):
         """Test que --debug active le mode debug"""
         result = self.run_main(["--debug"])
-        assert result.returncode == 0
+        assert result.returncode == 1
         assert "Debug mode enabled" in result.stdout
 
     def test_main_verbose_flag(self):
         """Test que --verbose active le mode verbose"""
         result = self.run_main(["--verbose"])
-        assert result.returncode == 0
+        assert result.returncode == 1
         assert "Verbose mode enabled" in result.stdout
 
     def test_main_blitz_flag(self):

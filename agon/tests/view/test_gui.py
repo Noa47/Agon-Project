@@ -1,5 +1,7 @@
 import pytest
 from agon_project.vue.view_gui import HexagonGrid, MainWindow, Hexagon
+from agon_project.model.game_model import GameModel
+from agon_project.controller.game_controller import GameController
 import gi
 gi.require_version('Gtk', '3.0')
 from gi.repository import Gtk, Gdk
@@ -66,7 +68,10 @@ def test_distance_from_center():
     assert grid.hex_distance(1,1,1,4) == 3
 
 def test_clic_on_board():
+    model = GameModel.make_default_model()
     win = MainWindow()
+    controller = GameController(model, win)
+    win.controller = controller
     grid = win.hex_grid
     new_board = "#####_X__O_####O_____X###________##X_______O#__________Q_________q__________#X_______O##________###O_____X####_X__O_#####"
     grid.display_board(new_board)

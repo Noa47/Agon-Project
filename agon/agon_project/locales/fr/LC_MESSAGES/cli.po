@@ -1,0 +1,37 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR ORGANIZATION
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"POT-Creation-Date: 2025-03-29 13:19+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: pygettext.py 1.5\n"
+
+
+#: agon_project/vue/view_cli.py:19
+msgid "Starting the game"
+msgstr "Début de la partie"
+
+#: agon_project/vue/view_cli.py:42
+msgid "enter a valid move (e.g., 'a2 b3') or a command (-s, -q, -u, -r): "
+msgstr "entrer un coup valide (exemple: 'a2 b3') ou une commande (-s, -q, -u, -r): "
+
+#: agon_project/vue/view_cli.py:47
+msgid "Invalid command. Please try again."
+msgstr "Commande invalide. Veuillez réessayer."
+
+#: agon_project/vue/view_cli.py:51
+msgid "Syntax error. Please try again."
+msgstr "Erreur de syntaxe. Veuillez réessayer"
+
+#: agon_project/vue/view_cli.py:174
+msgid "Game over! The winner is {winner}"
+msgstr "Fin de la partie! Le gagnant est {winner}"
+
