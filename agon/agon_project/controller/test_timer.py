@@ -1,4 +1,4 @@
-from agon_project.model.timer.timer import Timer
+from agon_project.controller.timer import Timer
 import time
 
 def test_timer():

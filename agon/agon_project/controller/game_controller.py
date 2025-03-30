@@ -3,6 +3,7 @@ import os
 from datetime import datetime
 from agon_project.model.game_model import GameModel
 from agon_project.vue.view_cli import AgonCLI
+from agon_project.controller.timer import Timer
 
 class GameController:
     def __init__(self, model: GameModel, view: AgonCLI):
@@ -11,7 +12,31 @@ class GameController:
         self.name_view = self.game_view.__class__.__name__
         self.move_str = None
 
-    def start_game(self):
+    def start_game_blitz(self, timer_constraint_minutes : int = 10):
+        """
+        Game loop that takes into consideration the time limit of the blitz mode
+        The time constraint should be given by the user while calling the main
+        """
+        # add the timer to the object attributes
+        self.timer = Timer( timer_constraint_minutes * 60)
+        self.timer.start_timer_thread()
+        self.game_view.display_message("White (O) starts the game")
+        self.game_view.display_board(self.game_model.get_board())
+        while not self.game_model.is_game_over():
+            self.timer.display_time()
+            while self.move_str is None:
+                self.move_str = self.game_view.get_user_move()
+                #handling commands here
+                if self.move_str.startswith('-'):
+                    self.handle_command(self.move_str)
+                    self.move_str = None
+            self.handle_move()
+            self.timer.switch_turn()
+        winner = self.game_model.get_winner()
+        self.game_view.display_end_game_msg(winner[0] + " by " + winner[1])
+
+
+    def start_game_vanilla(self):
         self.game_view.display_message("White (O) starts the game")
         self.game_view.display_board(self.game_model.get_board())
         while not self.game_model.is_game_over():

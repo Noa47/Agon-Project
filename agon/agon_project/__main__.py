@@ -47,6 +47,9 @@ class Agon:
             print("Blitz mode enabled")
             if args.time:
                 print(f"Blitz mode duration: {args.time} minutes")
+                test_game_blitz( args.time)
+            else:
+                test_game_blitz()
         elif args.contest:
             print(f"Loading game from {args.contest}...")
             test_load_game_cli(args.contest)
@@ -71,7 +74,7 @@ def test_game_cli():
     model = GameModel.make_default_model()
     view = AgonCLI()
     controller = GameController(model, view)
-    controller.start_game()
+    controller.start_game_vanilla()
 
 def test_game_gui():
     model = GameModel.make_default_model()
@@ -87,4 +90,10 @@ def test_load_game_cli(file):
     model = GameModel.load_game_from_file(file)
     view = AgonCLI(6) 
     controller = GameController(model, view)
-    controller.start_game()
+    controller.start_game_vanilla()
+
+def test_game_blitz(time_constraint_minutes : int):
+    model = GameModel.make_default_model()
+    view = AgonCLI()
+    controller = GameController(model, view)
+    controller.start_game_blitz(time_constraint_minutes)
