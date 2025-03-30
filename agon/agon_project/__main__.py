@@ -31,7 +31,7 @@ class Agon:
         self.parser.add_argument('-v', '--verbose', action='store_true', help="Enable verbose mode")
         self.parser.add_argument('-d', '--debug', action='store_true', help="Enable debug mode")
         self.parser.add_argument('-b', '--blitz', action='store_true', help="Enable blitz mode",default=defaults.get('blitz',False).lower() == 'true')
-        self.parser.add_argument('-t', '--time', type=int, help="Duration for blitz mode in minutes", default=int(defaults.get('time',30)))
+        self.parser.add_argument('-t', '--time', type=float, help="Duration for blitz mode in minutes", default=int(defaults.get('time',30)))
         self.parser.add_argument('-c', '--contest',type=str, help="Load game from contest")
         self.parser.add_argument('-a', '--ia', action='store_true', help="Enable IA mode",default=defaults.get('ai',None).lower() != 'none')
 

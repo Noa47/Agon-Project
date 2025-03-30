@@ -4,6 +4,7 @@ from datetime import datetime
 from agon_project.model.game_model import GameModel
 from agon_project.vue.view_cli import AgonCLI
 from agon_project.controller.timer import Timer
+SECONDS = 60
 
 class GameController:
     def __init__(self, model: GameModel, view: AgonCLI):
@@ -12,13 +13,13 @@ class GameController:
         self.name_view = self.game_view.__class__.__name__
         self.move_str = None
 
-    def start_game_blitz(self, timer_constraint_minutes : int = 10):
+    def start_game_blitz(self, timer_constraint_seconds):
         """
         Game loop that takes into consideration the time limit of the blitz mode
         The time constraint should be given by the user while calling the main
         """
         # add the timer to the object attributes
-        self.timer = Timer( timer_constraint_minutes * 2)
+        self.timer = Timer( timer_constraint_seconds * SECONDS)
         self.timer.start_timer_thread()
         self.game_view.display_message("White (O) starts the game")
         self.game_view.display_board(self.game_model.get_board())
