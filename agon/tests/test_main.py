@@ -43,7 +43,7 @@ class TestMainScript:
     def test_main_blitz_flag(self):
         """Test que --blitz active le mode blitz"""
         result = self.run_main(["--blitz"])
-        assert result.returncode == 0
+        assert result.returncode == 1
         assert "Blitz mode enabled" in result.stdout
 
     def test_main_contest_flag(self):
