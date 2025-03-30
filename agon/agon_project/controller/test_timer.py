@@ -18,7 +18,7 @@ def test_timer():
 
             # Check if the game is over
             if timer.game_over:
-                print(f"Game over! Loser: {timer.return_loser()}")
+                print(f"Game over! Loser: {timer.return_winner()}")
                 break
         timer.restart()
         timer.display_time()

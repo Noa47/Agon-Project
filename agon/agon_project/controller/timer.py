@@ -63,15 +63,15 @@ class Timer:
         with self.lock:
             self.current_turn = 'black' if self.current_turn == 'white' else 'white'
 
-    def return_loser(self):
+    def return_winner(self) -> str:
         """
-        Returns the string of the players whose time ran out
+        Returns the string of the players who won because opponent ran out of time
         If no timer has ran out yet, returns None
         """
         if self.time_remaining['white'] == 0 :
-            return 'white'
-        elif self.time_remaining['black'] == 0 :
             return 'black'
+        elif self.time_remaining['black'] == 0 :
+            return 'white'
         return None
 
     def get_time(self, player):

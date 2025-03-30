@@ -18,13 +18,13 @@ class GameController:
         The time constraint should be given by the user while calling the main
         """
         # add the timer to the object attributes
-        self.timer = Timer( timer_constraint_minutes * 60)
+        self.timer = Timer( timer_constraint_minutes * 2)
         self.timer.start_timer_thread()
         self.game_view.display_message("White (O) starts the game")
         self.game_view.display_board(self.game_model.get_board())
-        while not self.game_model.is_game_over():
-            self.timer.display_time()
+        while not self.game_model.is_game_over() and not self.timer.game_over :
             while self.move_str is None:
+                self.timer.display_time()
                 self.move_str = self.game_view.get_user_move()
                 #handling commands here
                 if self.move_str.startswith('-'):
@@ -32,8 +32,12 @@ class GameController:
                     self.move_str = None
             self.handle_move()
             self.timer.switch_turn()
-        winner = self.game_model.get_winner()
-        self.game_view.display_end_game_msg(winner[0] + " by " + winner[1])
+        # Determine if won by timeout or game_condition
+        if self.timer.game_over :
+            self.game_view.display_end_game_msg(self.timer.return_winner() + " lost by timeout")
+        else :
+            winner = self.game_model.get_winner() 
+            self.game_view.display_end_game_msg(winner[0] + " by " + winner[1])
 
 
     def start_game_vanilla(self):
