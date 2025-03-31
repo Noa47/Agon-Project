@@ -1,7 +1,6 @@
 """"""
 import subprocess
 import sys
-import pytest
 from agon_project import __version__
 
 EXECUTABLE = sys.executable  # Utilise le bon interpréteur Python
@@ -28,7 +27,7 @@ class TestMainScript:
         """Test que --version affiche la version"""
         result = self.run_main(["--version"])
         assert result.returncode == 0
-        assert "Agon version: {ver}".format(ver=__version__) in result.stdout
+        assert f"Agon version: {__version__}" in result.stdout
 
     def test_main_debug_flag(self):
         """Test que --debug active le mode debug"""
@@ -47,6 +46,13 @@ class TestMainScript:
         result = self.run_main(["--blitz"])
         assert result.returncode == 1
         assert "Blitz mode enabled" in result.stdout
+
+    def test_main_blitz_timer_started(self):
+        """Test que --blitz lance bien un timer dans le jeu"""
+        result = self.run_main(["--blitz"] + ["--time"] + ["0.1"])
+        assert "Blitz mode enabled" in result.stdout
+        assert "Blitz mode duration:" in result.stdout
+        assert "Black: 0.0m 6.0s" in result.stdout
 
     def test_main_contest_flag(self):
         """Test que --contest lance le mode contest"""
