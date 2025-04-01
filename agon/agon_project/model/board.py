@@ -4,7 +4,7 @@ from agon_project.model.moves.position import Position
 from agon_project.constants import (COLS, UNPLAYABLE_CELLS, PLAYABLE_CELLS,
                                     UNPLAYABLE_CELLS_STR_INDICES, PLAYABLE_CELLS_STR_INDICES)
 from agon_project.model.color import Color
-from agon_project.model.game_status import Winner, EndgameCondition, EndOfGameStatus
+from agon_project.model.game_status import Winner, EndgameCondition, GameStatus
 
 class Board:
     """
@@ -281,11 +281,11 @@ class Board:
             return "X"
         return "_"
 
-    def is_final_position(self, color) -> EndOfGameStatus:
+    def is_final_position(self, color) -> GameStatus:
         """
-        Returns a EndOfGameStatus with the winner and the cause of the win
+        Returns a GameStatus with the winner and the cause of the win
         if the player passed as argument played a winning/drawing/losing move.
-        Returns an EndOfGameStatus with NONE as the winner otherwise.
+        Returns an GameStatus with NONE as the winner otherwise.
         These values can be evaluated to true/false using the is_over method.
         """
         central_square = 60
@@ -303,13 +303,13 @@ class Board:
                 and Bitboard([central_square]).dilation_all_directions()
                     .and_op(self.guards[color.value]).bits)
         if win:
-            return EndOfGameStatus(Winner(color.value), EndgameCondition.CONTROLLED_THRONE)
+            return GameStatus(Winner(color.value), EndgameCondition.CONTROLLED_THRONE)
         if loss:
-            return EndOfGameStatus(Winner(color.opposite().value),
+            return GameStatus(Winner(color.opposite().value),
                                     EndgameCondition.SURROUNDED_EMPTY_THRONE)
         if draw:
-            return EndOfGameStatus(Winner.DRAW, EndgameCondition.DRAWING_POSITION)
-        return EndOfGameStatus(Winner.NONE, EndgameCondition.GAME_STILL_IN_PROGRESS)
+            return GameStatus(Winner.DRAW, EndgameCondition.DRAWING_POSITION)
+        return GameStatus(Winner.NONE, EndgameCondition.GAME_STILL_IN_PROGRESS)
 
     @staticmethod
     def initialise_from_string(board_string: str) -> 'Board':

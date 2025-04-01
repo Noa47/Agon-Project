@@ -14,7 +14,7 @@ def test_get_current_player():
     b = Board(pos1, pos2)
     model = GameModel(b)
     actual_cur_player = model.get_current_player()
-    expected_cur_player = Color.WHITE
+    expected_cur_player = str(Color.WHITE)
     assert actual_cur_player == expected_cur_player
 
 class TestGetWinner:
