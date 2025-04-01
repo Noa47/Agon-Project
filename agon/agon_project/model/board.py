@@ -9,6 +9,8 @@ from agon_project.model.game_status import Winner, EndgameCondition, EndOfGameSt
 class Board:
     """
     An hexagonal board for the game Agon.
+    It contains 2 bitboards for queens of both colors, as well as 2 bitboards
+    for guards of both colors.
 
     :param white_queen_pos: The starting position of the white queen.
     :type white_queen_pos: :class:`agon_project.model.moves.position.Position`
@@ -322,12 +324,13 @@ class Board:
         - 'X' for black guards
 
         Example format:
-        #####_X__O_####O_____X###________##X_______O#__________Q_________q__________#X_______O##________###O_____X####_X__O_#####
+        #####_X__O_####O_____X###________##X_______O#__________Q_________q__________#X_______O##
+        ________###O_____X####_X__O_#####
 
         :param board_string: The string representation of the board.
         :type board_string: str
 
-        :raises ValueError: If the there are unknown characters in the string
+        :raises ValueError: If there are unknown characters in the string
         :raises ValueError: If the string length is invalid
         :raises ValueError: If the pieces are allocated on unplayable cells
         :raises ValueError: If the number of pieces are incorrect for each player.

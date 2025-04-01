@@ -33,11 +33,11 @@ class GameModel:
         """
         self.current_player = self.current_player.opposite()
 
-    def get_current_player(self) -> Color:
+    def get_current_player(self) -> str:
         """
         Returns the current player object
         """
-        return self.current_player
+        return str(self.current_player)
 
     def get_move_history(self) -> list[str]:
         """Returns the move history as a string list.

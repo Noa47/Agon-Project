@@ -222,7 +222,7 @@ class GameController:
     
     def get_current_player(self):
         """"""
-        return self.game_model.get_current_player().to_string()
+        return self.game_model.get_current_player()
     
     def display_current_player(self):
         """"""
