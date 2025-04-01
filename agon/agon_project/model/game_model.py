@@ -49,10 +49,10 @@ class GameModel:
         for i in range(0, move_nb):
             move = self.move_history[i]
             if i%2 == 0:
-                move_str = "O " + move.to_string()
+                move_str = "O " + str(move)
                 res.append(move_str)
             else:
-                move_str = " X " + move.to_string()
+                move_str = " X " + str(move)
                 res[i//2] = res[i//2] + move_str
 
         return res
@@ -208,9 +208,9 @@ class GameModel:
             for dst in PLAYABLE_CELLS:
                 move = Move(Position.from_int(src), Position.from_int(dst))
                 if self.validate_move(move):
-                    return move.to_string()
+                    return str(move)
         return "No valid moves available"
-    
+
     @staticmethod
     def make_default_model() -> 'GameModel':
         """Creates the default setup for agon."""
@@ -224,12 +224,12 @@ class GameModel:
                       list_white_guards, list_black_guards)
         model = GameModel(board)
         return model
-    
+
     def add_clock(self):
         """
         adds a clock to the 
         """
-    
+
     @staticmethod
     def load_game_from_file(file: str) -> 'GameModel':
         """
@@ -279,10 +279,9 @@ class GameModel:
             player_color = Color.WHITE if current_player == "O" else Color.BLACK
 
             # Initialize the board from the board string
-            board = Board.initialise_from_string(board_string)
-
             # Create the GameModel instance
-            model = GameModel(board, player_color, move_history)
+            model = GameModel(Board.initialise_from_string(board_string),
+                              player_color, move_history)
             return model
         except ValueError as e:
             sys.stderr.write(f"Error: An unexpected error occurred"

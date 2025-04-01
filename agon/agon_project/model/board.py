@@ -4,20 +4,20 @@ from agon_project.model.moves.position import Position
 from agon_project.constants import (COLS, UNPLAYABLE_CELLS, PLAYABLE_CELLS,
                                     UNPLAYABLE_CELLS_STR_INDICES, PLAYABLE_CELLS_STR_INDICES)
 from agon_project.model.color import Color
-from agon_project.model.end_of_game_status import Winner, EndgameCondition, EndOfGameStatus
+from agon_project.model.game_status import Winner, EndgameCondition, EndOfGameStatus
 
 class Board:
     """
     An hexagonal board for the game Agon.
 
     :param white_queen_pos: The starting position of the white queen.
-    :type white_queen_pos: class:`agon_project.model.Moves.Position.Position`
+    :type white_queen_pos: :class:`agon_project.model.moves.position.Position`
     :param black_queen_pos: The starting position of the black queen.
-    :type black_queen_pos: class:`agon_project.model.Moves.Position.Position`
+    :type black_queen_pos: :class:`agon_project.model.moves.position.Position`
     :param white_guards_pos: A list of the starting position of every white guard, defaults to None.
-    :type white_guards_pos: class:`agon_project.model.Moves.Position.Position`
+    :type white_guards_pos: :class:`agon_project.model.moves.position.Position`
     :param black_guards_pos: A list of the starting position of every black guard, defaults to None.
-    :type black_guards_pos: class:`agon_project.model.Moves.Position.Position`
+    :type black_guards_pos: :class:`agon_project.model.moves.position.Position`
 
     :raises ValueError: Any of the position passed as argument is outside of the board.
     :raises ValueError: Any two positions passed in different arguments are duplicated.
@@ -95,7 +95,7 @@ class Board:
         :type color: Color (to be implemented in the project)
 
         :return: The position of the queen of the passed color.
-        :rtype: class:`agon_project.model.Moves.Position.Position`
+        :rtype: :class:`agon_project.model.moves.position.Position`
         """
         queen_int_pos = self.queens[color.value].to_int_list()[0]
         return Position(queen_int_pos // COLS, queen_int_pos % COLS)
@@ -108,7 +108,7 @@ class Board:
         :type color: Color (to be implemented in the project)
 
         :return: The list of all positions of the guards of the passed color.
-        :rtype: list[ class:`agon_project.model.Moves.Position.Position` ]
+        :rtype: list[ :class:`agon_project.model.moves.position.Position` ]
         """
         guards = []
         for guard_int_pos in self.guards[color.value].to_int_list():
@@ -125,7 +125,7 @@ class Board:
         :type color: Color (to be implemented in the project)
 
         :return: The list of all positions of the guards of the passed color.
-        :rtype: list[ class:`agon_project.model.Moves.Position.Position` ]
+        :rtype: list[ :class:`agon_project.model.moves.position.Position` ]
         """
         bits_player = self.queens[color.value].or_op(self.guards[color.value])
         bits_opponent = (self.queens[color.opposite().value]
@@ -162,7 +162,7 @@ class Board:
         :type color: Color (to be implemented in the project)
 
         :return: The list of all positions of the guards of the passed color.
-        :rtype: list[ class:`agon_project.model.Moves.Position.Position` ]
+        :rtype: list[ :class:`agon_project.model.moves.position.Position` ]
         """
         bits_player = self.queens[color.value].or_op(self.guards[color.value])
         bits_opponent = (self.queens[color.opposite().value]
@@ -207,7 +207,7 @@ class Board:
         to reach the center of the board from the current cell.
 
         :param pos: The position of the source cell.
-        :type pos: class:`agon_project.model.Moves.Position.Position`
+        :type pos: :class:`agon_project.model.moves.position.Position`
 
         :raises ValueError: The position passed as argument is outside of the board.
 
@@ -240,9 +240,9 @@ class Board:
         the position given is on a piece and the destination is legal.
 
         :param start: The start position of the move.
-        :type start: class:`agon_project.model.Moves.Position.Position`
+        :type start: :class:`agon_project.model.moves.position.Position`
         :param end: The end position of the move.
-        :type end: class:`agon_project.model.Moves.Position.Position`
+        :type end: :class:`agon_project.model.moves.position.Position`
         :param color: The color of the player making the move.
         :type color: Color (to be implemented in the project)
         """

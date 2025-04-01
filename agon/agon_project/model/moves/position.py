@@ -1,12 +1,12 @@
 """
-This module provides an implementation of a two dimensional representation of a position
+This module provides a two dimensional representation of a position
 on a square game board.
 """
 from agon_project.constants import COLS, MIN, MAX
 
 class Position:
     """
-    An object representing a 2D position on a square board.
+    An object representing a 2D coordinates position on a square board.
     Both the row and the column index value must be between 0 and COLS (excluded).
     The position on an hexagonal board, like in the game of Agon,
     can be infered from this object.
@@ -36,7 +36,7 @@ class Position:
         :raises ValueError: The index is out of the bounds of the board
 
         :return: The 2D position of the value passed as parameter
-        :rtype: Position
+        :rtype: :class:`agon_project.model.moves.position.Position`
         """
         if value >= MAX or value < MIN:
             raise ValueError("Given argument must be in range 0-120 included")

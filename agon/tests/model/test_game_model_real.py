@@ -6,7 +6,7 @@ from agon_project.model.moves.position import Position
 from agon_project.constants import (WHITE_QUEEN, BLACK_QUEEN, WHITE_GUARDS,
                                     BLACK_GUARDS, DEFAULT_BOARD_STR)
 from agon_project.model.game_model import GameModel
-from agon_project.model.end_of_game_status import EndgameCondition, Winner
+from agon_project.model.game_status import EndgameCondition, Winner
 
 def test_get_current_player():
     pos1 = Position(0,0)
