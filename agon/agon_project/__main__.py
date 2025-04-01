@@ -32,16 +32,33 @@ class Agon:
         Starting point of the program.
         """
         defaults = load_config()
-        self.parser = argparse.ArgumentParser(description="Agon     Game CLI")
-        self.parser.add_argument('-g', '--gui', action='store_true', help="Display the GUI version of the game")
-        self.parser.add_argument('--save-file', type=str, help="Save file to load the game from")
-        self.parser.add_argument('-V', '--version', action='store_true', help="Display the version of the game")
-        self.parser.add_argument('-v', '--verbose', action='store_true', help="Enable verbose mode")
-        self.parser.add_argument('-d', '--debug', action='store_true', help="Enable debug mode")
-        self.parser.add_argument('-b', '--blitz', action='store_true', help="Enable blitz mode",default=defaults.get('blitz',False).lower() == 'true')
-        self.parser.add_argument('-t', '--time', type=float, help="Duration for blitz mode in minutes", default=int(defaults.get('time',30)))
-        self.parser.add_argument('-c', '--contest',type=str, help="Load game from contest")
-        self.parser.add_argument('-a', '--ia', action='store_true', help="Enable IA mode",default=defaults.get('ai',None).lower() != 'none')
+        self.parser = argparse.ArgumentParser(description="Agon     Game CLI", add_help=False)
+
+        options_group = self.parser.add_argument_group("[OPTIONS]")
+        options_group.add_argument('-h', '--help',
+            action='help', help="Display this help message and exit")
+        options_group.add_argument('-g', '--gui',
+            action='store_true', help="Display the GUI version of the game")
+        options_group.add_argument('-V', '--version',
+            action='store_true', help="Display the version of the game")
+        options_group.add_argument('-v', '--verbose',
+            action='store_true', help="Enable verbose mode")
+        options_group.add_argument('-d', '--debug',
+            action='store_true', help="Enable debug mode")
+        options_group.add_argument('-b', '--blitz',
+            action='store_true', help="Enable blitz mode",
+            default=defaults.get('blitz',False).lower() == 'true')
+        options_group.add_argument('-t', '--time',
+            type=float, help="Duration for blitz mode in minutes",
+            default=int(defaults.get('time',30)))
+        options_group.add_argument('-c', '--contest',
+            type=str, help="Load game from contest")
+        options_group.add_argument('-a', '--ai',
+            action='store_true', help="Enable AI mode",
+            default=defaults.get('ai',None).lower() != 'none')
+
+        self.parser.add_argument('FILENAME',
+            nargs='?', default=None, type=str, help="Save file to load the game from")
 
     def start_game(self, args):
         print(_("Starting the game..."))
@@ -50,29 +67,31 @@ class Agon:
             return
         if args.debug:
             print(_("Debug mode enabled"))
+        if args.verbose:
+            print(_("Verbose mode enabled"))
         if args.blitz:
             print(_("Blitz mode enabled"))
             if args.time:
-                print(f"Blitz mode duration: {args.time} minutes")
+                print(_("Blitz mode duration: {time} minutes").format(time=args.time))
                 test_game_blitz( args.time)
             else:
                 test_game_blitz()
         save_file = ""
         if args.contest:
             print(_("Loading game from {contest}...").format(contest=args.contest))
+            print(_("Warning: Contest mode is currently not implemented!"))
             save_file = args.contest
-        if args.ia == True:
-            print("IA mode enabled")
-        if args.save_file:
-            print(f"Save file: {args.save_file}")
-        if args.verbose:
-            print("Verbose mode enabled")
+        if args.ai:
+            print(_("AI mode enabled"))
+            print(_("Warning: AI mode is currently not implemented!"))
+        if args.FILENAME:
+            print(_("Loading game from {save}").format(save=args.FILENAME))
+            save_file = args.FILENAME
 
         if args.gui:
-            test_game_gui(save_file)
-
+            game_gui(save_file)
         else :
-            test_game_cli(save_file)
+            game_cli(save_file)
 
     def run(self):
         args = self.parser.parse_args()
@@ -82,7 +101,7 @@ def main():
     agon = Agon()
     agon.run()
 
-def test_game_cli(save_file: str):
+def game_cli(save_file: str):
     model: GameModel
     if save_file:
         model = GameModel.load_game_from_file(save_file)
@@ -92,7 +111,7 @@ def test_game_cli(save_file: str):
     controller = GameController(model, view)
     controller.start_game_vanilla()
 
-def test_game_gui(save_file: str):
+def game_gui(save_file: str):
     model: GameModel
     if save_file:
         model = GameModel.load_game_from_file(save_file)
@@ -106,15 +125,8 @@ def test_game_gui(save_file: str):
     win.show_all()
     Gtk.main()
 
-def test_load_game_cli(file):
-    model = GameModel.load_game_from_file(file)
-    view = AgonCLI(6) 
-    controller = GameController(model, view)
-    controller.start_game_vanilla()
-
 def test_game_blitz(time_constraint_minutes : int):
     model = GameModel.make_default_model()
     view = AgonCLI()
     controller = GameController(model, view)
     controller.start_game_blitz(time_constraint_minutes)
-
