@@ -329,8 +329,12 @@ class HexagonGrid(Gtk.DrawingArea):
         :param message: The message to display
         :type message: str
         """
+        message_splitted = [p.strip() for p in message.split('\n')]
         if self.win:
-            self.win.update_message(message)
+            if len(message_splitted)==2:
+                self.win.update_message(message_splitted[0])
+                self.win.update_turn_display(message_splitted[1])
+            else: self.win.update_message(message)
         print(message)
 
     def display_board(self, new_board_string):
@@ -415,7 +419,7 @@ class MainWindow(Gtk.Window):
         )
         
         label_text = self.message_label.get_buffer()
-        label_text.set_text("\n\nBienvenue dans Agone !\n\n\n\n White (O) starts the game")
+        label_text.set_text("\n\nBienvenue dans Agone !")
 
         scroll_window = Gtk.ScrolledWindow()
         scroll_window.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.AUTOMATIC)
@@ -491,6 +495,15 @@ class MainWindow(Gtk.Window):
         """
         label_text = self.message_label.get_buffer()
         label_text.set_text(message)
+
+    def update_turn_display(self, message):
+        """
+        Updates the message label on the right panel to display player turn information.
+
+        :param message: The text message to display.
+        :type message: str
+        """
+        self.current_player_label.set_text(message)
 
     def on_new_game(self, widget):
         if self.controller:

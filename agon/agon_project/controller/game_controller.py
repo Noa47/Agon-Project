@@ -148,7 +148,7 @@ class GameController:
 
             self.game_view.display_board(self.game_model.get_board())
             self.save_path = file_path
-            self.game_view.display_message("Game successfully loaded.")
+            self.game_view.display_message("Game successfully loaded"+self.display_current_player())
         except Exception as e:
             self.game_view.display_message(f"Failed to load game: {e}")
 
@@ -182,7 +182,7 @@ class GameController:
             self.game_view.display_message("No moves to undo.")
         else:
             self.game_model.undo()
-            self.game_view.display_message("Move undone.")
+            self.game_view.display_message("Move undone."+self.display_current_player())
             self.game_view.display_board(self.game_model.get_board())
 
     def redo_move(self):
@@ -194,7 +194,7 @@ class GameController:
             self.game_view.display_message("No moves to redo.")
         else:
             self.game_model.redo()
-            self.game_view.display_message("Move redone.")
+            self.game_view.display_message("Move redone."+self.display_current_player())
             self.game_view.display_board(self.game_model.get_board())
 
     def restart_game(self):
