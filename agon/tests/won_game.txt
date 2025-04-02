@@ -1,0 +1,37 @@
+X
+#####______####__XX_q_###________##_X_______#____OO________OQO________OO____#__X__X___##___X____###_______####______#####
+O b1-c2 X a2-a3
+O c2-d3 X a3-b3
+O d3-d4 X b3-b4
+O d4-e5 X b4-b3
+O e5-e6 X d1-d2
+O f1-f2 X d2-e3
+O f2-f3 X e3-d3
+O f3-f4 X d3-e3
+O f4-f5 X e3-d3
+O f5-f6 X h3-h4
+O j5-i5 X k7-k8
+O i5-i6 X k8-j7
+O i6-h6 X j7-j8
+O h6-h7 X j8-j7
+O h7-g6 X j11-i10
+O k10-j9 X i10-j10
+O j9-i9 X j10-j9
+O i9-h8 X j9-j8
+O h8-g7 X f11-g11
+O h11-h10 X g11-g10
+O h10-g9 X g10-h10
+O g9-g8 X h10-i10
+O g8-f7 X b7-c7
+O a5-b5 X b3-c3
+O b5-c5 X c3-c4
+O c5-d5 X c7-d7
+O d5-e5 X d7-d6
+O d9-e9 X i10-h10
+O e9-f9 X h10-i10
+O f9-g9 X i10-j10
+O g9-h9 X j10-j9
+O g6-f5 X j9-j10
+O g7-g6 X j10-j9
+O h9-g8 X j9-j10
+O g8-g7

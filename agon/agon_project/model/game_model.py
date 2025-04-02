@@ -67,8 +67,7 @@ class GameModel:
 
     def get_winner(self) -> list[str]:
         """Returns a string with the winner (or draw if there isn't) and the cause of the win.
-        Because an empty string is falsey and a non-empty string is truey, maybe we can merge this
-        function with is_game_over?"""
+        Because an empty string is falsey and a non-empty string is truey, maybe we can merge this function with is_game_over?"""
         endgame_status = self.board.is_final_position(self.current_player.opposite())
         if not endgame_status.is_over():
             return []
@@ -224,11 +223,6 @@ class GameModel:
                       list_white_guards, list_black_guards)
         model = GameModel(board)
         return model
-    
-    def add_clock(self):
-        """
-        adds a clock to the 
-        """
     
     @staticmethod
     def load_game_from_file(file: str) -> 'GameModel':

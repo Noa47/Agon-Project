@@ -1,6 +1,6 @@
 import pytest
 import time
-from agon_project.controller.timer import Timer
+from agon_project.model.timer import Timer
 
 @pytest.fixture
 def timer():
