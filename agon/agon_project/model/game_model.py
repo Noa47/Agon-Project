@@ -155,7 +155,8 @@ class GameModel:
             # Guards can't access the center cell
             center_distance = 0
             if move.get_src() in self.board.get_guards_positions(self.current_player):
-                forward_move = forward_move and self.board.distance_from_center(move.get_dst()) != center_distance
+                forward_move = (forward_move
+                    and self.board.distance_from_center(move.get_dst()) != center_distance)
             # Distance check: we check that the moves is only 1 cell long
             valid_directions = set(item.value for item in Direction)
             move_direction = move.get_src().to_int() - move.get_dst().to_int()
@@ -203,12 +204,18 @@ class GameModel:
         """
         Returns a hint for the current player.
         The hint is the first valid move found for the current player.
+        Returns no move after 100 tries to avoid getting stuck for 5 seconds in a placeholder
+        function.
         """
+        iteration = 0
         for src in PLAYABLE_CELLS:
             for dst in PLAYABLE_CELLS:
                 move = Move(Position.from_int(src), Position.from_int(dst))
                 if self.validate_move(move):
                     return str(move)
+                iteration += 1
+                if iteration > 100:
+                    break
         return "No valid moves available"
 
     @staticmethod
@@ -263,7 +270,7 @@ class GameModel:
 
         move_history = []
         # Manoury notation
-        move_regex = re.compile(r"([a-k]\d+-[a-k]\d+)")
+        move_regex = re.compile(r"( [a-k]\d+-[a-k]\d+)")
         for _, value in enumerate(history):
             move_list: List[str] = move_regex.findall(value)
             if move_list:

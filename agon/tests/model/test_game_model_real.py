@@ -1,4 +1,5 @@
 """Test module for the agon_project.model.board module"""
+import pytest
 from agon_project.model.moves.move import Move
 from agon_project.model.color import Color
 from agon_project.model.board import Board
@@ -589,3 +590,98 @@ def test_get_board_simple():
     assert board_as_string.count('#') == nb_walls
     # check if the positions of the q and Q in the string are fit for the vue's specs
     assert board_as_string.index('Q') == 120 - 11 + 4
+
+class TestLoadGame:
+    """Test class for the load_game_from_file method of the GameModel class"""
+    def test_load_game_default(self):
+        """Test if method load_game_from_file creates a game model equal to the default game model
+        if used on a save from the default game model"""
+        default_gm = GameModel.make_default_model()
+        gm_from_file = GameModel.load_game_from_file("tests/test_save_board_default.txt")
+        assert gm_from_file.get_board() == default_gm.get_board()
+
+    def test_load_game_different(self):
+        """Tests if method load_game_from_file creates the correct game model if used on
+        a save different from the default model"""
+        gm_from_file = GameModel.load_game_from_file("tests/test_save.txt")
+        expected_outcome = "#####_X__O_####O_____X###________##X_______O#__________"
+        expected_outcome += "Q_________q__________#X_______O##________###_O____X####__X_O_#####"
+        assert gm_from_file.get_board() == expected_outcome
+
+    def test_load_game_history(self):
+        """Tests if method load_game_from_file also load the game history when used on a save
+        with a history"""
+        gm_from_file = GameModel.load_game_from_file("tests/test_save_history.txt")
+        expected_board = "#####_X__O_####O_____X###________##________O#_X_______X"
+        expected_board += "Q_________q________O_#X________##________###_O_O__X####______#####"
+        expected_history = ["O b1-b2 X a2-b3", "O a5-b5 X h3-g3", "O b5-b4 X b3-g11", "O d9-e9"]
+        expected_player = "X"
+        assert gm_from_file.get_board() == expected_board
+        assert gm_from_file.get_move_history() == expected_history
+        assert gm_from_file.get_current_player() == expected_player
+
+    def test_load_game_history_invalid(self):
+        """Tests if method load_game_from_file also load the game history correctly when
+        used on a save with a history containing bad inputs"""
+        gm_from_file = GameModel.load_game_from_file("tests/test_save_history_incorrect.txt")
+        expected_board = "#####_X__O_####O_____X###________##________O#_X_______X"
+        expected_board += "Q_________q________O_#X________##________###_O_O__X####______#####"
+        expected_history = ["O b1-b2 X b5-b4", "O b3-g11"]
+        expected_player = "X"
+        assert gm_from_file.get_board() == expected_board
+        assert gm_from_file.get_move_history() == expected_history
+        assert gm_from_file.get_current_player() == expected_player
+
+    def test_load_game_invalid(self):
+        """Tests if method load_game_from_file raises an exception when used
+        on a save with no reading privilege"""
+        with pytest.raises(SystemExit):
+            GameModel.load_game_from_file("agon_project/saves/test_save_privileges_too_high.txt")
+
+    def test_load_game_no_file(self):
+        """Tests if method load_game_from_file raises an exception when used on a
+        save file that doesn't exist"""
+        with pytest.raises(SystemExit):
+            GameModel.load_game_from_file("aa")
+
+class TestRestartGame:
+    """Test class for the restart_game method of the GameModel class"""
+    def test_restart_game_no_move(self):
+        """Tests if method restart_game doesn't change a GameModel that hasn't been changed
+        up until the method call"""
+        gm = GameModel.make_default_model()
+        expected_board = gm.get_board()
+        expected_history = gm.get_move_history()
+        expected_player = gm.get_current_player()
+        gm.restart_game()
+        assert gm.get_board() == expected_board
+        assert gm.get_move_history() == expected_history
+        assert gm.get_current_player() == expected_player
+
+    def test_restart_game_multiple_moves(self):
+        """Tests if method restart_game resets all part of the GameModel when called
+        on a GameModel that was modified"""
+        gm = GameModel.make_default_model()
+        expected_board = gm.get_board()
+        expected_history = gm.get_move_history()
+        expected_player = gm.get_current_player()
+
+        gm.apply_move(Move.from_string("b1 b2"))
+        gm.apply_move(Move.from_string("h3 g3"))
+        gm.apply_move(Move.from_string("d9 e9"))
+
+        gm.restart_game()
+        assert gm.get_board() == expected_board
+        assert gm.get_move_history() == expected_history
+        assert gm.get_current_player() == expected_player
+
+def test_get_hint():
+    """Tests if get_hint returns something when used on the default GameModel"""
+    gm = GameModel.make_default_model()
+    assert gm.get_hint() != "No valid moves available"
+
+def test_get_hint_no_move():
+    """Tests if get_hint returns the correct string when used on a GameModel with no
+    move for the current player"""
+    gm = GameModel(Board(Position(5, 5), Position(0, 1)))
+    assert gm.get_hint() == "No valid moves available"

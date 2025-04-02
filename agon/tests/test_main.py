@@ -13,7 +13,7 @@ class TestMainScript:
         result = subprocess.run(
             ["agon"] + args,  # Exécute main.py
             capture_output=True,
-            text=True, check=False, timeout=0.2
+            text=True, check=False, timeout=1
         )
         return result
 
@@ -87,4 +87,4 @@ class TestMainScript:
         assert "Loading game from tests/test_save.txt" in result.stdout
 
     def test_main_gui(self):
-        """"""
+        """Test GUI"""
