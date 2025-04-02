@@ -21,6 +21,8 @@ class GameModelBlitz(GameModel):
         else :
             timer_cur_player = 'black'
         self.timer = Timer(time_in_seconds, timer_cur_player)
+        self.display_time()
+        self.start_countdown()
 
     def start_countdown(self):
         """
@@ -34,6 +36,7 @@ class GameModelBlitz(GameModel):
         """        
         super().change_player()
         self.timer.switch_turn()
+        self.display_time()
 
     def is_game_over(self):
         """
