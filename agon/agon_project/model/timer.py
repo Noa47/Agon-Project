@@ -49,7 +49,7 @@ class Timer:
         with self.lock:
             if self.timer_thread is None or not self.timer_thread.is_alive():
                 self.timer_thread = threading.Thread(target=self.__start_timer)
-                self.timer_thread.setDaemon(True)  # Allows the thread to exit when the program exits
+                self.timer_thread.daemon = True  # Allows the thread to exit when the program exits
                 self.timer_thread.start()
             else:
                 print("Timer is already running.")

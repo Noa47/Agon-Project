@@ -16,7 +16,7 @@ def test_initial_state(timer):
     assert timer.time_remaining['white'] == 5
     assert timer.time_remaining['black'] == 5
     assert timer.current_turn == 'white'
-    assert not timer.game_over
+    assert not timer._game_over
 
 def test_start_timer_thread(timer):
     """
@@ -26,7 +26,7 @@ def test_start_timer_thread(timer):
     time.sleep(2)  # Wait for 2 seconds
     assert timer.time_remaining['white'] < 5
     assert timer.time_remaining['white'] >= 3
-    timer.game_over = True  # Stop the timer
+    timer._game_over = True  # Stop the timer
 
 def test_switch_turn(timer):
     """
@@ -50,7 +50,7 @@ def test_restart(timer):
     assert timer.time_remaining['white'] == 5
     assert timer.time_remaining['black'] == 5
     assert timer.current_turn == 'white'
-    assert not timer.game_over
+    assert not timer._game_over
 
 def test_return_winner(timer):
     """
@@ -81,5 +81,5 @@ def test_single_thread(timer):
     first_thread = timer.timer_thread
     timer.start_timer_thread()  # Attempt to start another thread
     assert first_thread == timer.timer_thread
-    timer.game_over = True  # Stop the timer
+    timer._game_over = True  # Stop the timer
 

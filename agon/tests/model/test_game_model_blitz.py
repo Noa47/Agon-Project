@@ -6,7 +6,7 @@ from agon_project.constants import (WHITE_QUEEN, BLACK_QUEEN, WHITE_GUARDS,
                                     BLACK_GUARDS, DEFAULT_BOARD_STR)
 from agon_project.model.game_model_blitz import GameModelBlitz
 from agon_project.model.game_model import GameModel
-from agon_project.model.end_of_game_status import EndgameCondition, Winner
+from agon_project.model.game_status import EndgameCondition, Winner
 
 from agon_project.model.timer import Timer
 import pytest
