@@ -75,7 +75,11 @@ class Agon:
                 print(_("Blitz mode duration: {time} minutes").format(time=args.time))
                 test_game_blitz( args.time)
             else:
-                test_game_blitz()
+                default_time = 30
+                print(_("Default blitz mode duration: {time} minutes").format(time=default_time))
+                test_game_blitz(default_time)
+        if args.time:
+            print(_("Warning: --time must be used with --blitz! Timer ignored."))
         save_file = ""
         if args.contest:
             print(_("Loading game from {contest}...").format(contest=args.contest))
