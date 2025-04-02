@@ -329,8 +329,12 @@ class HexagonGrid(Gtk.DrawingArea):
         :param message: The message to display
         :type message: str
         """
+        message_splitted = [p.strip() for p in message.split('\n')]
         if self.win:
-            self.win.update_message(message)
+            if len(message_splitted)==2:
+                self.win.update_message(message_splitted[0])
+                self.win.update_turn_display(message_splitted[1])
+            else: self.win.update_message(message)
         print(message)
 
     def display_board(self, new_board_string):
@@ -362,24 +366,11 @@ class MainWindow(Gtk.Window):
         self.left_panel = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         self.right_panel1 = Gtk.Notebook()
         self.right_panel2 = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        self.right_panel3 = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
 
         self.add_tabs_to_right_panel1()
-
-        self.message_label = Gtk.TextView(
-            editable=False,
-            wrap_mode=Gtk.WrapMode.WORD,
-            justification=Gtk.Justification.CENTER
-        )
-        
-        label_text = self.message_label.get_buffer()
-        label_text.set_text("\n\nBienvenue dans Agone !\n\n\n\n White (O) starts the game")
-
-        scroll_window = Gtk.ScrolledWindow()
-        scroll_window.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.AUTOMATIC)
-        scroll_window.set_size_request(300, 100)
-        scroll_window.add(self.message_label)
-
-        self.right_panel2.pack_start(scroll_window, True, True, 10)
+        self.setup_right_panel2()
+        self.setup_right_panel3()
 
         self.hex_grid = HexagonGrid(self)
         self.left_panel.pack_start(self.hex_grid, True, True, 0)
@@ -397,10 +388,12 @@ class MainWindow(Gtk.Window):
         self.left_panel.get_style_context().add_class("left-panel")
         self.right_panel1.get_style_context().add_class("right-panel1")
         self.right_panel2.get_style_context().add_class("right-panel2")
+        self.right_panel3.get_style_context().add_class("right-panel3")
 
-        main_grid.attach(self.left_panel, 0, 0, 1, 2)
+        main_grid.attach(self.left_panel, 0, 0, 1, 3)
         main_grid.attach(self.right_panel1, 1, 0, 1, 1)
         main_grid.attach(self.right_panel2, 1, 1, 1, 1)
+        main_grid.attach(self.right_panel3, 1, 2, 1, 1)
 
     def add_tabs_to_right_panel1(self):
         """
@@ -417,6 +410,30 @@ class MainWindow(Gtk.Window):
             tab_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
             tab["content_adder"](tab_box)
             self.right_panel1.append_page(tab_box, tab_label)
+
+    def setup_right_panel2(self):
+        self.message_label = Gtk.TextView(
+            editable=False,
+            wrap_mode=Gtk.WrapMode.WORD,
+            justification=Gtk.Justification.CENTER
+        )
+        
+        label_text = self.message_label.get_buffer()
+        label_text.set_text("\n\nBienvenue dans Agone !")
+
+        scroll_window = Gtk.ScrolledWindow()
+        scroll_window.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.AUTOMATIC)
+        scroll_window.set_size_request(300, 100)
+        scroll_window.add(self.message_label)
+
+        self.right_panel2.pack_start(scroll_window, True, True, 10) 
+        
+    def setup_right_panel3(self):
+        """Afficher l'état du jeu et qui joue"""
+
+        # Ajouter un label pour afficher le joueur actuel
+        self.current_player_label = Gtk.Label(label="Current Player: White (O)")
+        self.right_panel3.pack_start(self.current_player_label, True, True, 10)
 
     def add_buttons_to_container(self, container, buttons):
         """
@@ -478,6 +495,15 @@ class MainWindow(Gtk.Window):
         """
         label_text = self.message_label.get_buffer()
         label_text.set_text(message)
+
+    def update_turn_display(self, message):
+        """
+        Updates the message label on the right panel to display player turn information.
+
+        :param message: The text message to display.
+        :type message: str
+        """
+        self.current_player_label.set_text(message)
 
     def on_new_game(self, widget):
         if self.controller:

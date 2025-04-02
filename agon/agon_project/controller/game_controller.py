@@ -3,48 +3,26 @@ import os
 from datetime import datetime
 from agon_project.model.game_model import GameModel
 from agon_project.vue.view_cli import AgonCLI
-from agon_project.controller.timer import Timer
 SECONDS = 60
 
 class GameController:
-    """The controller of our MVC architecture."""
+    """
+    The controller of our MVC architecture
+    """
     def __init__(self, model: GameModel, view: AgonCLI):
+        """
+        To create the controller, we can give it either the default GameModel object of GameModelBlitz object
+        double check if we can give a guiview ? 
+        """
         self.game_model = model
         self.game_view = view
         self.name_view = self.game_view.__class__.__name__
         self.move_str = None
-        self.timer = None
 
-    def start_game_blitz(self, timer_constraint_seconds):
+    def start_game(self) -> None:
         """
-        Game loop that takes into consideration the time limit of the blitz mode
-        The time constraint should be given by the user while calling the main
+        The game loop for our CLI version
         """
-        # add the timer to the object attributes
-        self.timer = Timer( timer_constraint_seconds * SECONDS)
-        self.timer.start_timer_thread()
-        self.game_view.display_message("White (O) starts the game")
-        self.game_view.display_board(self.game_model.get_board())
-        while not self.game_model.is_game_over() and not self.timer.game_over :
-            while self.move_str is None:
-                self.timer.display_time()
-                self.move_str = self.game_view.get_user_move()
-                #handling commands here
-                if self.move_str.startswith('-'):
-                    self.handle_command(self.move_str)
-                    self.move_str = None
-            self.handle_move()
-            self.timer.switch_turn()
-        # Determine if won by timeout or game_condition
-        if self.timer.game_over :
-            self.timer.display_time()
-            self.game_view.display_end_game_msg(self.timer.return_winner() + ", opponent lost by timeout")
-        else :
-            winner = self.game_model.get_winner() 
-            self.game_view.display_end_game_msg(winner[0] + " by " + winner[1])
-
-
-    def start_game_vanilla(self):
         self.game_view.display_message("White (O) starts the game")
         self.game_view.display_board(self.game_model.get_board())
         while not self.game_model.is_game_over():
@@ -58,8 +36,13 @@ class GameController:
         winner = self.game_model.get_winner()
         self.game_view.display_end_game_msg(winner[0] + " by " + winner[1])
 
-    def handle_move(self):
-        """"""
+    def handle_move(self) -> None:
+        """
+        Receives the move from the view, checks if it is a legal move, then applies to the model
+        Requires a syntaxically correct move from the view
+        Checks for legality of the move, depending on the state of the board
+        If move is illegal, calls the view to display invalid move message
+        """
         board_state = ""
         if self.name_view == "HexagonGrid":
             self.move_str = self.game_view.get_user_move()
@@ -79,10 +62,12 @@ class GameController:
                 winner = self.game_model.get_winner()
                 self.game_view.display_message("GAME OVER ! Winner is "+ winner[0] + " by " + winner[1])
 
-    def handle_command(self, command: str):
+    def handle_command(self, command: str) -> None:
         """
         This method calls the appropriate method to handle the given command
         We cannot chain commands yet, only one single command per input
+
+        If the command is invalid (only in the case of CLI view) display an error message to stdout
         """
         special_commands = {
             "-s": self.save_game,
@@ -104,7 +89,7 @@ class GameController:
         The first line is the current player ('O' for white, 'X' for black)
         The second is the board's ascii representation
         
-        Files are saved in 'agon/agon_project/saves '
+        Files are saved in 'agon/agon_project/saves'
         """
 
         # Ensure the folder exists
@@ -163,7 +148,7 @@ class GameController:
 
             self.game_view.display_board(self.game_model.get_board())
             self.save_path = file_path
-            self.game_view.display_message("Game successfully loaded.")
+            self.game_view.display_message("Game successfully loaded"+self.display_current_player())
         except Exception as e:
             self.game_view.display_message(f"Failed to load game: {e}")
 
@@ -183,6 +168,7 @@ class GameController:
     def display_hint(self):
         """
         Displays a notification message with the current player's hint.
+        Not implemeted yet because no heuristic 
         """
         hint = self.game_model.get_hint()
         self.game_view.display_message(f"Hint: {hint}")
@@ -196,7 +182,7 @@ class GameController:
             self.game_view.display_message("No moves to undo.")
         else:
             self.game_model.undo()
-            self.game_view.display_message("Move undone.")
+            self.game_view.display_message("Move undone."+self.display_current_player())
             self.game_view.display_board(self.game_model.get_board())
 
     def redo_move(self):
@@ -208,24 +194,26 @@ class GameController:
             self.game_view.display_message("No moves to redo.")
         else:
             self.game_model.redo()
-            self.game_view.display_message("Move redone.")
+            self.game_view.display_message("Move redone."+self.display_current_player())
             self.game_view.display_board(self.game_model.get_board())
 
     def restart_game(self):
-        """"""
+        """
+        Calls the game model's restart to set the game state back to initial state
+        Ensures that it is compatible with both versions of the game model (blitz & vanilla)
+        """
         self.game_model.restart_game()
-        if self.timer != None :
-            self.timer.restart()
-            self.timer.start_timer_thread()
         self.game_view.display_board(self.game_model.get_board())
-        print("Game restarted")
+        self.game_view.display_message("Game restarted."+self.display_current_player())
     
     def get_current_player(self):
         """"""
         return self.game_model.get_current_player()
     
     def display_current_player(self):
-        """"""
+        """
+        Delegates work to the view to display the current player
+        """
         if self.name_view == "HexagonGrid":
             match self.get_current_player():
                 case "X":
