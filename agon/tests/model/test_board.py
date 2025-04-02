@@ -3,7 +3,7 @@ import pytest
 
 from agon_project.model.board import Board
 from agon_project.model.moves.position import Position
-from agon_project.constants import (UNPLAYABLE_CELLS, WHITE_QUEEN, BLACK_QUEEN,
+from agon_project.constants import (UNPLAYABLE_CELLS, PLAYABLE_CELLS, WHITE_QUEEN, BLACK_QUEEN,
                                     WHITE_GUARDS, BLACK_GUARDS, DEFAULT_BOARD_STR)
 from agon_project.model.color import Color
 
@@ -652,3 +652,54 @@ class TestBoardInitializeFromString:
         invalid_string = DEFAULT_BOARD_STR.replace('_', 'f', 5)
         with pytest.raises(ValueError):
             Board.initialise_from_string(invalid_string)
+
+class TestIsWall:
+    """Test class for the is_wall method of the Board class"""
+    def test_is_wall_true(self):
+        """Tests if the is_wall method returns True on every unplayable cell"""
+        b = Board.initialise_from_string(DEFAULT_BOARD_STR)
+        for cell in UNPLAYABLE_CELLS:
+            assert b.is_wall(Position.from_int(cell))
+
+    def test_is_wall_false(self):
+        """Tests if the is_wall method returns False on every playable cell"""
+        b = Board.initialise_from_string(DEFAULT_BOARD_STR)
+        for cell in PLAYABLE_CELLS:
+            assert not b.is_wall(Position.from_int(cell))
+
+class TestGetPieceAt:
+    """Test class for the get_piece_at method of the Board class"""
+    def test_get_piece_at_white_queen(self):
+        """Tests if the get_piece_at method returns the character 'Q' when called
+        on a position with a white queen"""
+        b = Board.initialise_from_string(DEFAULT_BOARD_STR)
+        white_queen_pos = Position.from_int(WHITE_QUEEN)
+        assert b.get_piece_at(white_queen_pos) == 'Q'
+
+    def test_get_piece_at_black_queen(self):
+        """Tests if the get_piece_at method returns the character 'q' when called
+        on a position with a black queen"""
+        b = Board.initialise_from_string(DEFAULT_BOARD_STR)
+        black_queen_pos = Position.from_int(BLACK_QUEEN)
+        assert b.get_piece_at(black_queen_pos) == 'q'
+
+    def test_get_piece_at_white_guard(self):
+        """Tests if the get_piece_at method returns the character 'O' when called
+        on a position with a white guard"""
+        b = Board.initialise_from_string(DEFAULT_BOARD_STR)
+        white_guard_pos = Position.from_int(WHITE_GUARDS[0])
+        assert b.get_piece_at(white_guard_pos) == 'O'
+
+    def test_get_piece_at_black_guard(self):
+        """Tests if the get_piece_at method returns the character 'X' when called
+        on a position with a black guard"""
+        b = Board.initialise_from_string(DEFAULT_BOARD_STR)
+        black_guard_pos = Position.from_int(BLACK_GUARDS[0])
+        assert b.get_piece_at(black_guard_pos) == 'X'
+
+    def test_get_piece_at_empty(self):
+        """Tests if the get_piece_at method returns the character '_' when called
+        on a position with no piece"""
+        b = Board.initialise_from_string(DEFAULT_BOARD_STR)
+        center_pos = Position.from_int(60)
+        assert b.get_piece_at(center_pos) == '_'
