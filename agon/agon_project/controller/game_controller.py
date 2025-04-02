@@ -204,7 +204,7 @@ class GameController:
         """
         self.game_model.restart_game()
         self.game_view.display_board(self.game_model.get_board())
-        print("Game restarted")
+        self.game_view.display_message("Game restarted."+self.display_current_player())
     
     def get_current_player(self):
         """
