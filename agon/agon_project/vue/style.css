@@ -7,7 +7,7 @@
 .left-panel {
     background-color: #2d2d2d;  
     min-width: 700px;
-    min-height: 650px;
+    min-height: 750px;
 
     
     margin-left: 20px;
@@ -25,9 +25,9 @@
     background-color: #2d2d2d; 
     border: none;
     min-width: 500px;
-    min-height: 600px;
+    min-height: 100px;
     margin-top: 20px;
-    margin-bottom: 20px;
+    margin-bottom: 5px;
 }
 
 /* Style pour l'en-tête du notebook */
@@ -82,11 +82,21 @@
     background-color: #2d2d2d;  
     color: rgb(255, 255, 255); 
     font-weight : bold;
-    min-width: 400px;
-    min-height: 150px;
+    min-width: 500px;
 
    
-    margin-top: 20px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.right-panel3 {
+    background-color: #2d2d2d;  
+    color: rgb(255, 255, 255); 
+    font-weight : bold;
+    min-width: 500px;
+
+   
+    margin-top: 5px;
     margin-bottom: 20px;
 }
 
