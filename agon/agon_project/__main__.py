@@ -10,6 +10,7 @@ from agon_project.vue.view_cli import AgonCLI
 from agon_project.vue.view_gui import MainWindow
 from agon_project.controller.game_controller import GameController
 from agon_project.model.game_model import GameModel
+from agon_project.model.game_model_blitz import GameModelBlitz
 
 gettext.bindtextdomain('agon', '/agon_project/locales')
 gettext.textdomain('agon')
@@ -73,9 +74,7 @@ class Agon:
             print(_("Blitz mode enabled"))
             if args.time:
                 print(_("Blitz mode duration: {time} minutes").format(time=args.time))
-                test_game_blitz( args.time)
-            else:
-                test_game_blitz()
+            test_game_blitz(args.time)
         save_file = ""
         if args.contest:
             print(_("Loading game from {contest}...").format(contest=args.contest))
@@ -109,7 +108,7 @@ def game_cli(save_file: str):
         model = GameModel.make_default_model()
     view = AgonCLI()
     controller = GameController(model, view)
-    controller.start_game_vanilla()
+    controller.start_game()
 
 def game_gui(save_file: str):
     model: GameModel
@@ -125,8 +124,8 @@ def game_gui(save_file: str):
     win.show_all()
     Gtk.main()
 
-def test_game_blitz(time_constraint_minutes : int):
-    model = GameModel.make_default_model()
+def test_game_blitz(time_constraint_minutes : int = 10):
+    model = GameModelBlitz.make_model(time_constraint_minutes * 60)
     view = AgonCLI()
     controller = GameController(model, view)
-    controller.start_game_blitz(time_constraint_minutes)
+    controller.start_game()
