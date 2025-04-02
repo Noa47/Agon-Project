@@ -207,10 +207,8 @@ class GameController:
         self.game_view.display_message("Game restarted."+self.display_current_player())
     
     def get_current_player(self):
-        """
-        Delegates the method call to the model
-        """
-        return self.game_model.get_current_player().to_string()
+        """"""
+        return self.game_model.get_current_player()
     
     def display_current_player(self):
         """

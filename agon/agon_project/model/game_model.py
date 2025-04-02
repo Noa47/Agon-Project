@@ -33,11 +33,11 @@ class GameModel:
         """
         self.current_player = self.current_player.opposite()
 
-    def get_current_player(self) -> Color:
+    def get_current_player(self) -> str:
         """
         Returns the current player object
         """
-        return self.current_player
+        return str(self.current_player)
 
     def get_move_history(self) -> list[str]:
         """Returns the move history as a string list.
@@ -49,10 +49,10 @@ class GameModel:
         for i in range(0, move_nb):
             move = self.move_history[i]
             if i%2 == 0:
-                move_str = "O " + move.to_string()
+                move_str = "O " + str(move)
                 res.append(move_str)
             else:
-                move_str = " X " + move.to_string()
+                move_str = " X " + str(move)
                 res[i//2] = res[i//2] + move_str
 
         return res
@@ -154,7 +154,8 @@ class GameModel:
             # Guards can't access the center cell
             center_distance = 0
             if move.get_src() in self.board.get_guards_positions(self.current_player):
-                forward_move = forward_move and self.board.distance_from_center(move.get_dst()) != center_distance
+                forward_move = (forward_move
+                    and self.board.distance_from_center(move.get_dst()) != center_distance)
             # Distance check: we check that the moves is only 1 cell long
             valid_directions = set(item.value for item in Direction)
             move_direction = move.get_src().to_int() - move.get_dst().to_int()
@@ -202,14 +203,20 @@ class GameModel:
         """
         Returns a hint for the current player.
         The hint is the first valid move found for the current player.
+        Returns no move after 100 tries to avoid getting stuck for 5 seconds in a placeholder
+        function.
         """
+        iteration = 0
         for src in PLAYABLE_CELLS:
             for dst in PLAYABLE_CELLS:
                 move = Move(Position.from_int(src), Position.from_int(dst))
                 if self.validate_move(move):
-                    return move.to_string()
+                    return str(move)
+                iteration += 1
+                if iteration > 100:
+                    break
         return "No valid moves available"
-    
+
     @staticmethod
     def make_default_model() -> 'GameModel':
         """Creates the default setup for agon."""
@@ -257,7 +264,7 @@ class GameModel:
 
         move_history = []
         # Manoury notation
-        move_regex = re.compile(r"([a-k]\d+-[a-k]\d+)")
+        move_regex = re.compile(r"( [a-k]\d+-[a-k]\d+)")
         for _, value in enumerate(history):
             move_list: List[str] = move_regex.findall(value)
             if move_list:
@@ -273,10 +280,9 @@ class GameModel:
             player_color = Color.WHITE if current_player == "O" else Color.BLACK
 
             # Initialize the board from the board string
-            board = Board.initialise_from_string(board_string)
-
             # Create the GameModel instance
-            model = GameModel(board, player_color, move_history)
+            model = GameModel(Board.initialise_from_string(board_string),
+                              player_color, move_history)
             return model
         except ValueError as e:
             sys.stderr.write(f"Error: An unexpected error occurred"

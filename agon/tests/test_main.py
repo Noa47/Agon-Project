@@ -13,7 +13,7 @@ class TestMainScript:
         result = subprocess.run(
             ["agon"] + args,  # Exécute main.py
             capture_output=True,
-            text=True, check=False
+            text=True, check=False, timeout=1
         )
         return result
 
@@ -48,14 +48,43 @@ class TestMainScript:
         assert "Blitz mode enabled" in result.stdout
 
     def test_main_blitz_timer_started(self):
-        """Test que --blitz lance bien un timer dans le jeu"""
+        """Test que --blitz --time lance bien un timer dans le jeu"""
         result = self.run_main(["--blitz"] + ["--time"] + ["0.1"])
         assert "Blitz mode enabled" in result.stdout
         assert "Blitz mode duration:" in result.stdout
         assert "Black: 0.0m 6.0s" in result.stdout
+
+    def test_main_blitz_no_time_option_timer_started(self):
+        """Test que --blitz sans l'option --time ou bien avec --time 0
+        lance le timer par défaut dans le jeu"""
+        result = self.run_main(["--blitz"] + ["--time"] + ["0"])
+        assert "Blitz mode enabled" in result.stdout
+        assert "Default blitz mode duration:" in result.stdout
+        assert "Black: 30m 0s" in result.stdout
+
+    def test_main_timer_no_blitz_warning(self):
+        """Test que l'option --time affiche un warning si utilisée sans l'option --blitz"""
+        result = self.run_main(["--time"] + ["10"])
+        assert not "Blitz mode enabled" in result.stdout
+        assert "Warning:" in result.stdout
 
     def test_main_contest_flag(self):
         """Test que --contest lance le mode contest"""
         result = self.run_main(["-c tests/test_save.txt"])
         assert result.returncode == 0
         assert "Loading game from " in result.stdout
+
+    def test_main_ai_flag(self):
+        """Test que --ai lance le mode contest"""
+        result = self.run_main(["--ai"])
+        assert result.returncode == 1
+        assert "AI mode enabled" in result.stdout
+
+    def test_main_load(self):
+        """Test que mettre un fichier en fin de chaine le charge"""
+        result = self.run_main(["tests/test_save.txt"])
+        assert result.returncode == 1
+        assert "Loading game from tests/test_save.txt" in result.stdout
+
+    def test_main_gui(self):
+        """Test GUI"""
