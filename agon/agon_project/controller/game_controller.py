@@ -6,14 +6,23 @@ from agon_project.vue.view_cli import AgonCLI
 SECONDS = 60
 
 class GameController:
-    """The controller of our MVC architecture."""
+    """
+    The controller of our MVC architecture
+    """
     def __init__(self, model: GameModel, view: AgonCLI):
+        """
+        To create the controller, we can give it either the default GameModel object of GameModelBlitz object
+        double check if we can give a guiview ? 
+        """
         self.game_model = model
         self.game_view = view
         self.name_view = self.game_view.__class__.__name__
         self.move_str = None
 
-    def start_game(self):
+    def start_game(self) -> None:
+        """
+        The game loop for our CLI version
+        """
         self.game_view.display_message("White (O) starts the game")
         self.game_view.display_board(self.game_model.get_board())
         while not self.game_model.is_game_over():
@@ -27,8 +36,13 @@ class GameController:
         winner = self.game_model.get_winner()
         self.game_view.display_end_game_msg(winner[0] + " by " + winner[1])
 
-    def handle_move(self):
-        """"""
+    def handle_move(self) -> None:
+        """
+        Receives the move from the view, checks if it is a legal move, then applies to the model
+        Requires a syntaxically correct move from the view
+        Checks for legality of the move, depending on the state of the board
+        If move is illegal, calls the view to display invalid move message
+        """
         board_state = ""
         if self.name_view == "HexagonGrid":
             self.move_str = self.game_view.get_user_move()
@@ -48,10 +62,12 @@ class GameController:
                 winner = self.game_model.get_winner()
                 self.game_view.display_message("GAME OVER ! Winner is "+ winner[0] + " by " + winner[1])
 
-    def handle_command(self, command: str):
+    def handle_command(self, command: str) -> None:
         """
         This method calls the appropriate method to handle the given command
         We cannot chain commands yet, only one single command per input
+
+        If the command is invalid (only in the case of CLI view) display an error message to stdout
         """
         special_commands = {
             "-s": self.save_game,
@@ -73,7 +89,7 @@ class GameController:
         The first line is the current player ('O' for white, 'X' for black)
         The second is the board's ascii representation
         
-        Files are saved in 'agon/agon_project/saves '
+        Files are saved in 'agon/agon_project/saves'
         """
 
         # Ensure the folder exists
@@ -152,6 +168,7 @@ class GameController:
     def display_hint(self):
         """
         Displays a notification message with the current player's hint.
+        Not implemeted yet because no heuristic 
         """
         hint = self.game_model.get_hint()
         self.game_view.display_message(f"Hint: {hint}")
@@ -181,17 +198,24 @@ class GameController:
             self.game_view.display_board(self.game_model.get_board())
 
     def restart_game(self):
-        """"""
+        """
+        Calls the game model's restart to set the game state back to initial state
+        Ensures that it is compatible with both versions of the game model (blitz & vanilla)
+        """
         self.game_model.restart_game()
         self.game_view.display_board(self.game_model.get_board())
         print("Game restarted")
     
     def get_current_player(self):
-        """"""
+        """
+        Delegates the method call to the model
+        """
         return self.game_model.get_current_player().to_string()
     
     def display_current_player(self):
-        """"""
+        """
+        Delegates work to the view to display the current player
+        """
         if self.name_view == "HexagonGrid":
             match self.get_current_player():
                 case "X":

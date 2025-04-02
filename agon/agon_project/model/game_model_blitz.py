@@ -13,6 +13,10 @@ class GameModelBlitz(GameModel):
     """
     This class inherits the default model, adds a clock in its attribute.
     Instanciate this model in the main in order to run a blitz game.
+
+    Version notes, 2nd March :
+        - Saving a blitz game does not save the time taken to make a move 
+        - Undo and redo doesn't affect the timer, look to disable this in the blitz game ?
     """
     def __init__(self, board, time_in_seconds : int = 600, current_player=Color.WHITE, move_history = None ):
         super().__init__(board, current_player, move_history)

@@ -1,17 +1,17 @@
 import time
 import threading
-SECONDS = 60
 class Timer:
     """
     This class serves as as a countdown mechanism for the blitz mode of our Agon game.
     Call start_timer_thread to begin the default countdown (starting with white first)
     Calling change_turn will pause the current player's clock and the other's player clock will start
     The clock ticks until it reaches 0
-    The countdown is run on a separate thread. 
+    The countdown is run on a separate thread
     """
     def __init__(self, time_per_player_seconds=600, current_turn = 'white'):
         """
         Constructor takes the amount of seconds as an argument for the coundown of both players clocks
+        Using seconds in the timer class instead of minutes allow for faster testing
         """
         self.time_limit = time_per_player_seconds
         self.time_remaining = {
@@ -19,7 +19,7 @@ class Timer:
             'black': time_per_player_seconds
         }
         self.current_turn = current_turn
-        self.game_over = False
+        self._game_over = False
         self.lock = threading.Lock()  # Add a lock for thread safety
         self.timer_thread = None  # Track the timer thread
 
@@ -27,18 +27,18 @@ class Timer:
         """
         Returns true if one of the two players time has reached 0
         """
-        return self.game_over
+        return self._game_over
 
     def __start_timer(self):
         """
         When called, it will start the timer's countdown of the current player until it reaches 0.
         Every second the remaining time of the current player is reduced.
         """
-        while not self.game_over and self.time_remaining[self.current_turn] > 0:
+        while not self._game_over and self.time_remaining[self.current_turn] > 0:
             with self.lock:
                 self.time_remaining[self.current_turn] -= 1
             time.sleep(1)
-        self.game_over = True
+        self._game_over = True
         self.timer_thread = None  # Reset the thread reference when done
         return
 
@@ -56,7 +56,7 @@ class Timer:
 
     def switch_turn(self):
         """
-        Switches the turn to the other player.
+        Pauses the timer that is currently running, starts the other timer
         """
         with self.lock:
             self.current_turn = 'black' if self.current_turn == 'white' else 'white'
@@ -85,7 +85,7 @@ class Timer:
         After calling restart, call thread_start again because it resets the thread reference
         """
         with self.lock:
-            self.game_over = True  # Stop any running timer
+            self._game_over = True  # Stop any running timer
             if self.timer_thread is not None and self.timer_thread.is_alive():
                 self.timer_thread.join()  # Wait for the thread to finish
             self.time_remaining = {
@@ -93,6 +93,6 @@ class Timer:
                 'black': self.time_limit
             }
             self.current_turn = 'white'
-            self.game_over = False
+            self._game_over = False
             self.timer_thread = None  # Reset the thread reference
 
