@@ -74,7 +74,7 @@ class Agon:
             print(_("Blitz mode enabled"))
             if args.time:
                 print(_("Blitz mode duration: {time} minutes").format(time=args.time))
-            test_game_blitz()
+            test_game_blitz(args.time)
         save_file = ""
         if args.contest:
             print(_("Loading game from {contest}...").format(contest=args.contest))

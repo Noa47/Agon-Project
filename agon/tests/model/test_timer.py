@@ -63,7 +63,7 @@ def test_return_winner(timer):
     assert timer.return_winner() == 'white'
     timer.time_remaining['white'] = 5
     timer.time_remaining['black'] = 5
-    assert timer.return_winner() is None
+    assert timer.return_winner() is ''
 
 def test_get_time(timer):
     """

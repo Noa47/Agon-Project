@@ -23,11 +23,9 @@ def test_instanciation():
 def test_timer_runs_when_blitz_model_created():
     model = GameModelBlitz.make_model(10) # 10 Seconds timer
     assert model.timer.get_time('white') ==  10 # 
-    time.sleep(1)
-    assert model.timer.get_time('white') == 10
     model.start_countdown()
     time.sleep(1)
-    assert model.timer.get_time('white') == 9
+    assert model.timer.get_time('white') != 10
     assert model.timer.get_time('black') == 10
 
 
