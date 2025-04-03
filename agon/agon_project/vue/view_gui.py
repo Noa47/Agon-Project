@@ -432,9 +432,9 @@ class MainWindow(Gtk.Window):
         """Afficher l'état du jeu et qui joue"""
 
         # Ajouter un label pour afficher le joueur actuel
-        self.game_state_label = Gtk.Label(label="")
+        self.game_state_label = Gtk.Label(label="In progress")
         self.right_panel3.pack_start(self.game_state_label, True, True, 10)
-        self.current_player_label = Gtk.Label(label="")
+        self.current_player_label = Gtk.Label(label="WHITE Player Turn")
         self.right_panel3.pack_start(self.current_player_label, True, True, 10)
 
     def add_buttons_to_container(self, container, buttons):

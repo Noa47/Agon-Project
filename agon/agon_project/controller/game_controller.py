@@ -49,6 +49,8 @@ class GameController:
         move = self.game_model.convert_move(self.move_str)
         if self.game_model.validate_move(move):
             self.game_model.apply_move(move)
+            if hasattr(self.game_view, 'win') and hasattr(self.game_view.win, 'game_state_label'):
+                self.game_view.win.game_state_label.set_text("In progress")
         else:
             self.game_view.display_message("Invalid move. Please try again.")
         move_history = self.game_model.get_move_history()
@@ -185,6 +187,7 @@ class GameController:
             self.game_view.display_board(self.game_model.get_board())
             if hasattr(self.game_view, 'win') and hasattr(self.game_view.win, 'game_state_label'):
                 self.game_view.win.game_state_label.set_text("Move undone.")
+            self.game_view.display_message(self.display_current_player())
 
     def redo_move(self):
         """
@@ -198,6 +201,7 @@ class GameController:
             self.game_view.display_board(self.game_model.get_board())
             if hasattr(self.game_view, 'win') and hasattr(self.game_view.win, 'game_state_label'):
                 self.game_view.win.game_state_label.set_text("Move redone.")
+            self.game_view.display_message(self.display_current_player())
 
     def restart_game(self):
         """
