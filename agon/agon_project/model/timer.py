@@ -1,5 +1,4 @@
 import time
-import threading
 from agon_project.model.game_status import EndgameCondition, Winner
 class Timer:
     """
@@ -9,7 +8,7 @@ class Timer:
     The clock ticks until it reaches 0
     The countdown is run on a separate thread
     """
-    def __init__(self, seconds=600, turn = 'white'):
+    def __init__(self, seconds : float = 600, turn = 'white'):
         """
         Constructor takes the amount of seconds as an argument for the coundown of both players clocks
         Using seconds in the timer class instead of minutes allow for faster testing
@@ -23,9 +22,13 @@ class Timer:
             'black': seconds
         }
         self.current_turn = turn
-        self._game_over = False
-        self.lock = threading.Lock()  # Add a lock for thread safety
-        self.timer_thread = None  # Track the timer thread
+        self.last_action_time = None
+
+    def start_timer(self):
+        """
+        Updates the current time to the current time
+        """
+        self.last_action_time = time.time()
 
     def is_game_over(self):
         """
@@ -35,38 +38,13 @@ class Timer:
             return True
         return False
 
-    def start_timer(self) -> None:
-        """
-        When called, it will start the timer's countdown of the current player until it reaches 0.
-        Every second the remaining time of the current player is reduced.
-        """
-        self.timer_thread = threading.current_thread()  # Store the current thread reference
-        while not self._game_over and self.time_remaining[self.current_turn] > 0:
-            with self.lock:
-                self.time_remaining[self.current_turn] -= 1
-            time.sleep(1)
-        self._game_over = True
-        self.timer_thread = None  # Reset the thread reference when done
-        return
-
-    def start_timer_thread(self) -> None:
-        """
-        Starts the timer in a separate thread
-        """
-        with self.lock:
-            if self.timer_thread is None or not self.timer_thread.is_alive():
-                self.timer_thread = threading.Thread(target=self.start_timer)
-                self.timer_thread.daemon = True  # Allows the thread to exit when the program exits
-                self.timer_thread.start()
-            else:
-                print("Timer is already running.")
-
     def switch_turn(self) -> None:
         """
-        Pauses the timer that is currently running, starts the other player's timer
+        Subtract the time that was spent for to make the move, then Change the player
         """
-        with self.lock:
-            self.current_turn = 'black' if self.current_turn == 'white' else 'white'
+        self.time_remaining[self.current_turn] -= round(time.time() - self.last_action_time, 1)
+        self.current_turn = 'black' if self.current_turn == 'white' else 'white'
+        self.last_action_time = time.time()
 
     def get_winner(self) -> list[str]:
         """
@@ -95,14 +73,10 @@ class Timer:
         Resets the timer to the default settings and ensures no existing thread is running.
         After calling restart, call thread_start again because it resets the thread reference
         """
-        with self.lock:
-            self._game_over = True  # Stop any running timer
-            self.timer_thread.join()  # Wait for the thread to finish
-            self.time_remaining = {
-                'white': self.time_limit,
-                'black': self.time_limit
-            }
-            self.current_turn = 'white'
-            self._game_over = False
-            self.timer_thread = None  # Reset the thread reference
+        self.time_remaining = {
+            'white': self.time_limit,
+            'black': self.time_limit
+        }
+        self.current_turn = 'white'
+        self.last_action_time = time.time()
 

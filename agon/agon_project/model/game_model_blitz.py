@@ -4,8 +4,8 @@ from agon_project.model.timer import Timer
 from agon_project.model.moves.position import Position
 from agon_project.model.board import Board
 
-from agon_project.constants import (COLS, MIN, WHITE_QUEEN, BLACK_QUEEN,
-                                    WHITE_GUARDS, BLACK_GUARDS, PLAYABLE_CELLS)
+from agon_project.constants import ( WHITE_QUEEN, BLACK_QUEEN,
+                                    WHITE_GUARDS, BLACK_GUARDS)
 
 SECONDS = 60
 
@@ -30,9 +30,9 @@ class GameModelBlitz(GameModel):
 
     def start_countdown(self):
         """
-        When called, creates a separate thread where the clock starts to run
+        When called, initialise the last_action_called attribute of the clock
         """
-        self.timer.start_timer_thread()
+        self.timer.start_timer()
 
     def change_player(self):
         """
@@ -70,8 +70,6 @@ class GameModelBlitz(GameModel):
         super().restart_game()
         # Resets the clock
         self.timer.restart()
-        # restart doesn't 
-        self.timer.start_timer_thread()
 
     def display_time(self):
         """
