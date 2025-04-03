@@ -52,6 +52,7 @@ class GameController:
             self.game_model.apply_move(move)
             if hasattr(self.game_view, 'win') and hasattr(self.game_view.win, 'game_state_label'):
                 self.game_view.win.game_state_label.set_text("In progress")
+            self.game_view.display_message(self.display_current_player())
         else:
             self.game_view.display_message("Invalid move. Please try again.")
         move_history = self.game_model.get_move_history()
