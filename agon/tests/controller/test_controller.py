@@ -26,7 +26,7 @@ class TestGameController:
         self.model.get_current_player.return_value = "X"
         self.controller.handle_move()
         self.model.apply_move.assert_not_called()
-        self.view.display_message.assert_any_call("Invalid move. Please try again.")
+        self.view.update_game_state.assert_any_call("Invalid move. Please try again.")
 
     def test_handle_move_valid(self):
         """Ensure a valid move is processed and updates are reflected in the view."""
@@ -38,7 +38,7 @@ class TestGameController:
         self.controller.handle_move()
         self.model.apply_move.assert_called_once()
         self.view.display_board.assert_called_once()
-        self.view.display_message.assert_called()
+        self.view.update_game_state.assert_called()
 
     def test_display_current_player(self):
         """Check correct player turn message formatting depending on the view."""
@@ -65,7 +65,7 @@ class TestGameController:
         self.controller.restart_game()
         self.model.restart_game.assert_called_once()
         self.view.display_board.assert_called_once()
-        self.view.display_message.assert_called_once()
+        self.view.update_game_state.assert_called_once()
 
     def test_undo_move_with_history(self):
         """Verify undo functionality when at least one move exists in history."""
@@ -81,7 +81,7 @@ class TestGameController:
         self.model.move_history = []
         self.controller.undo_move()
         self.model.undo.assert_not_called()
-        self.view.display_message.assert_called_with("No moves to undo.")
+        self.view.update_game_state.assert_called_with("No moves to undo.")
         self.view.display_board.assert_not_called()
 
     def test_redo_move_with_stack(self):
@@ -98,7 +98,7 @@ class TestGameController:
         self.model.redo_stack = []
         self.controller.redo_move()
         self.model.redo.assert_not_called()
-        self.view.display_message.assert_called_with("No moves to redo.")
+        self.view.update_game_state.assert_called_with("No moves to redo.")
         self.view.display_board.assert_not_called()
 
     @patch("builtins.exit")

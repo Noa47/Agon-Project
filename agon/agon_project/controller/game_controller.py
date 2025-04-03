@@ -54,7 +54,7 @@ class GameController:
                 self.game_view.update_game_state("In progress")
             self.game_view.display_message(self.display_current_player())
         else:
-            self.game_view.display_message("Invalid move. Please try again.")
+            self.game_view.update_game_state("Invalid move. Please try again.")
         move_history = self.game_model.get_move_history()
         if move_history:
             board_state = str(len(move_history)) + ". " + move_history[len(move_history)-1]
@@ -183,7 +183,7 @@ class GameController:
         Displays the updated board or an error message if no move can be undone.
         """
         if len(self.game_model.move_history) == 0:
-            self.game_view.win.game_state_label.set_text("No moves to undo.")
+            self.game_view.update_game_state("No moves to undo.")
         else:
             self.game_model.undo()
             self.game_view.display_board(self.game_model.get_board())
@@ -198,7 +198,7 @@ class GameController:
         Displays the updated board or an error message if no move can be redone.
         """
         if len(self.game_model.redo_stack) == 0:
-            self.game_view.win.game_state_label.set_text("No moves to redo.")
+            self.game_view.update_game_state("No moves to redo.")
         else:
             self.game_model.redo()
             self.game_view.display_board(self.game_model.get_board())
