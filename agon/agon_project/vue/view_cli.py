@@ -195,3 +195,12 @@ class AgonCLI:
         print(_("Move history:"))
         for move in history:
             print(move)
+
+    def update_game_state(self, state: str) -> None:
+        """
+        Update the game state.
+
+        :param state: The game state to update.
+        :type state: str
+        """
+        print(_("Game state: {state}").format(state=state))

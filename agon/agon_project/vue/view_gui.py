@@ -339,15 +339,22 @@ class HexagonGrid(Gtk.DrawingArea):
 
     def display_history(self, history):
         """
-        Utilisez le paramètre 'history' reçu au lieu de le récupérer via le contrôleur.
+        Uses the history of moves to update the message in the main window.
+        :param history: List of moves played
+        :type history: list[str]
+        :return: None
         """
-        if history:  # Utilisation directe du paramètre
+        if history:
             history_text = "\n".join(f"Turn {i + 1}: {move}" for i, move in enumerate(history))
         else:
             history_text = "No moves played yet."
         
         if self.win:
-            self.win.update_message(history_text)  # Affiche dans right_panel2
+            self.win.update_message(history_text)
+
+    def update_game_state(self, message):
+        if self.win:
+            self.win.update_game_state(message)
 
     def display_board(self, new_board_string):
         """
@@ -441,7 +448,7 @@ class MainWindow(Gtk.Window):
         self.right_panel2.pack_start(scroll_window, True, True, 10) 
         
     def setup_right_panel3(self):
-        """Afficher l'état du jeu et qui joue"""
+        """Defines the right panel for displaying game state and player turn."""
 
         # Ajouter un label pour afficher le joueur actuel
         self.game_state_label = Gtk.Label(label="In progress")
@@ -510,6 +517,9 @@ class MainWindow(Gtk.Window):
         label_text = self.message_label.get_buffer()
         label_text.set_text(message)
 
+    def update_game_state(self, message):
+        self.game_state_label.set_text(message)
+
     def update_turn_display(self, message):
         """
         Updates the message label on the right panel to display player turn information.
@@ -520,20 +530,39 @@ class MainWindow(Gtk.Window):
         self.current_player_label.set_text(message)
 
     def on_new_game(self, widget):
+        """
+        Starts a new game by calling the controller's new_game method.
+        :param widget: The button that triggered the event.
+        :type widget: Gtk.Button
+        """
         if self.controller:
             self.controller.restart_game()
 
     def on_load_game(self, widget):
+        """
+        Loads a game by calling the controller's load_game method.
+        :param widget: The button that triggered the event.
+        :type widget: Gtk.Button
+        """
         if self.controller:
             self.controller.load_game()
 
     def on_save_game(self, widget):
+        """
+        Saves the current game state by calling the controller's save_game method.
+        :param widget: The button that triggered the event.
+        :type widget: Gtk.Button
+        """
         if self.controller:
             self.controller.save_game()
 
     def on_quit_game(self, widget):
         """
-        Affiche une boîte de dialogue pour confirmer si l'utilisateur veut quitter le jeu.
+        Displays a confirmation dialog before quitting the game.
+        If the user chooses to save, it calls the save_game method.
+        If the user chooses not to save, it quits the application without saving.
+        :param widget: The button that triggered the event.
+        :type widget: Gtk.Button
         """
         dialog = Gtk.MessageDialog(
             parent=self,
@@ -554,7 +583,10 @@ class MainWindow(Gtk.Window):
 
     def on_display_help(self, widget):
         """
-        Affiche une boîte de dialogue avec des instructions pour jouer au jeu.
+        Displays a dialog with game instructions.
+        :param widget: The button that triggered the event.
+        :type widget: Gtk.Button
+        :return: None
         """
         dialog = Gtk.MessageDialog(
             parent=self,
@@ -574,7 +606,9 @@ class MainWindow(Gtk.Window):
 
     def on_display_settings(self, widget):
         """
-        Affiche une boîte de dialogue pour configurer les paramètres du jeu.
+        Displays a dialog with game settings.
+        :param widget: The button that triggered the event.
+        :type widget: Gtk.Button
         """
         # Lire les paramètres depuis .checkersrc
         dialog = Gtk.MessageDialog(
@@ -601,7 +635,9 @@ class MainWindow(Gtk.Window):
 
     def on_display_version(self, widget):
         """
-        Affiche une boîte de dialogue avec la version du projet.
+        Displays a dialog with the project version.
+        :param widget: The button that triggered the event.
+        :type widget: Gtk.Button
         """
         dialog = Gtk.MessageDialog(
             parent=self,
@@ -615,7 +651,9 @@ class MainWindow(Gtk.Window):
 
     def on_display_authors(self, widget):
         """
-        Affiche une boîte de dialogue avec les noms des auteurs du projet.
+        Displays a dialog with the project authors.
+        :param widget: The button that triggered the event.
+        :type widget: Gtk.Button
         """
         authors = [
             "PARIS Noa",

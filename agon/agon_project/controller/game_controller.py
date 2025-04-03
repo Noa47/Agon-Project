@@ -51,7 +51,7 @@ class GameController:
         if self.game_model.validate_move(move):
             self.game_model.apply_move(move)
             if hasattr(self.game_view, 'win') and hasattr(self.game_view.win, 'game_state_label'):
-                self.game_view.win.game_state_label.set_text("In progress")
+                self.game_view.update_game_state("In progress")
             self.game_view.display_message(self.display_current_player())
         else:
             self.game_view.display_message("Invalid move. Please try again.")
@@ -188,7 +188,7 @@ class GameController:
             self.game_model.undo()
             self.game_view.display_board(self.game_model.get_board())
             if hasattr(self.game_view, 'win') and hasattr(self.game_view.win, 'game_state_label'):
-                self.game_view.win.game_state_label.set_text("Move undone.")
+                self.game_view.update_game_state("Move undone.")
             self.game_view.display_message(self.display_current_player())
             self.game_view.display_history(self.game_model.get_move_history())
 
@@ -203,7 +203,7 @@ class GameController:
             self.game_model.redo()
             self.game_view.display_board(self.game_model.get_board())
             if hasattr(self.game_view, 'win') and hasattr(self.game_view.win, 'game_state_label'):
-                self.game_view.win.game_state_label.set_text("Move redone.")
+                self.game_view.update_game_state("Move redone.")
             self.game_view.display_message(self.display_current_player())
             self.game_view.display_history(self.game_model.get_move_history())
 
@@ -215,7 +215,7 @@ class GameController:
         self.game_model.restart_game()
         self.game_view.display_board(self.game_model.get_board())
         self.game_view.display_history(self.game_model.get_move_history())
-        self.game_view.win.game_state_label.set_text("Game restarted.")
+        self.game_view.update_game_state("Game restarted.")
     
     def get_current_player(self):
         """"""
