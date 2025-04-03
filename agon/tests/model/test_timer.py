@@ -2,31 +2,34 @@ import pytest
 import time
 from agon_project.model.timer import Timer
 
+AMOUNT_OF_SECONDS = 10
+
 @pytest.fixture
 def timer():
     """
     Fixture to create a Timer instance for testing.
     """
-    return Timer(time_per_player_seconds=5)  # Use a short timer for testing
+    return Timer(time_per_player_seconds=AMOUNT_OF_SECONDS)  # Use a short timer for testing
 
 def test_initial_state(timer):
     """
     Test the initial state of the Timer.
     """
-    assert timer.time_remaining['white'] == 5
-    assert timer.time_remaining['black'] == 5
+    assert timer.time_remaining['white'] == AMOUNT_OF_SECONDS
+    assert timer.time_remaining['black'] == AMOUNT_OF_SECONDS
     assert timer.current_turn == 'white'
     assert not timer._game_over
+    assert timer.timer_thread is None  # No thread should be running initially
 
 def test_start_timer_thread(timer):
     """
     Test that the timer starts and counts down correctly.
     """
-    assert timer.timer_thread is None  # No thread should be running initially
-    assert timer.time_remaining['white'] == 5
+    assert timer.time_remaining['white'] == AMOUNT_OF_SECONDS
     timer.start_timer_thread()
+    assert timer.timer_thread is not None  # A thread should be running
     time.sleep(2)  # Wait for 2 seconds
-    assert timer.time_remaining['white'] < 5
+    assert timer.time_remaining['white'] < AMOUNT_OF_SECONDS
     timer._game_over = True  # Stop the timer
 
 def test_switch_turn(timer):
@@ -47,10 +50,12 @@ def test_restart(timer):
     time.sleep(2)  # Let the timer run for 2 seconds
     timer.switch_turn()
     assert timer.current_turn == 'black'
+    assert timer.timer_thread is not None
     timer.restart()
-    assert timer.time_remaining['white'] == 5
-    assert timer.time_remaining['black'] == 5
+    assert timer.time_remaining['white'] == AMOUNT_OF_SECONDS
+    assert timer.time_remaining['black'] == AMOUNT_OF_SECONDS
     assert timer.current_turn == 'white'
+    assert timer.timer_thread is None
     assert not timer._game_over
 
 def test_get_winner(timer):
@@ -59,19 +64,19 @@ def test_get_winner(timer):
     """
     timer.time_remaining['white'] = 0
     assert timer.get_winner() == ['BLACK', 'TIMEOUT']
-    timer.time_remaining['white'] = 5
+    timer.time_remaining['white'] = AMOUNT_OF_SECONDS
     timer.time_remaining['black'] = 0
     assert timer.get_winner() == [ 'WHITE', 'TIMEOUT']
-    timer.time_remaining['white'] = 5
-    timer.time_remaining['black'] = 5
+    timer.time_remaining['white'] = AMOUNT_OF_SECONDS
+    timer.time_remaining['black'] = AMOUNT_OF_SECONDS
     assert timer.get_winner() == ['NONE', 'GAME_STILL_IN_PROGRESS']
 
 def test_get_time(timer):
     """
     Test that the correct time is returned for each player.
     """
-    assert timer.get_time('white') == 5
-    assert timer.get_time('black') == 5
+    assert timer.get_time('white') == AMOUNT_OF_SECONDS
+    assert timer.get_time('black') == AMOUNT_OF_SECONDS
     assert timer.get_time('invalid_player') is None
 
 def test_single_thread(timer):

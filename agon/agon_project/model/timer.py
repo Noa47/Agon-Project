@@ -37,6 +37,7 @@ class Timer:
         When called, it will start the timer's countdown of the current player until it reaches 0.
         Every second the remaining time of the current player is reduced.
         """
+        self.timer_thread = threading.current_thread()  # Store the current thread reference
         while not self._game_over and self.time_remaining[self.current_turn] > 0:
             with self.lock:
                 self.time_remaining[self.current_turn] -= 1
@@ -89,7 +90,7 @@ class Timer:
         """
         with self.lock:
             self._game_over = True  # Stop any running timer
-            if self.timer_thread is not None and self.timer_thread.is_alive():
+            if self.timer_thread is not None:
                 self.timer_thread.join()  # Wait for the thread to finish
             self.time_remaining = {
                 'white': self.time_limit,
