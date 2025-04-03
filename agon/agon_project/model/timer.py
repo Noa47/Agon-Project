@@ -90,8 +90,7 @@ class Timer:
         """
         with self.lock:
             self._game_over = True  # Stop any running timer
-            if self.timer_thread is not None:
-                self.timer_thread.join()  # Wait for the thread to finish
+            self.timer_thread.join()  # Wait for the thread to finish
             self.time_remaining = {
                 'white': self.time_limit,
                 'black': self.time_limit
