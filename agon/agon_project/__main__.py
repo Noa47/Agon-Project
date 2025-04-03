@@ -40,6 +40,8 @@ class Agon:
             action='help', help="Display this help message and exit")
         options_group.add_argument('-g', '--gui',
             action='store_true', help="Display the GUI version of the game")
+        options_group.add_argument('-g_test', '--gui_test',
+            action='store_true', help="Display the GUI with auto close in 1s")
         options_group.add_argument('-V', '--version',
             action='store_true', help="Display the version of the game")
         options_group.add_argument('-v', '--verbose',
@@ -90,7 +92,9 @@ class Agon:
             save_file = args.FILENAME
 
         if args.gui:
-            game_gui(save_file)
+            game_gui()
+        if args.gui_test:
+            game_gui(True)
         else :
             game_cli(save_file)
 
@@ -112,18 +116,17 @@ def game_cli(save_file: str):
     controller = GameController(model, view)
     controller.start_game()
 
-def game_gui(save_file: str):
+def game_gui(auto_close=False):
     model: GameModel
-    if save_file:
-        model = GameModel.load_game_from_file(save_file)
-    else:
-        model = GameModel.make_default_model()
+    model = GameModel.make_default_model()
     win = MainWindow()
     view = win.hex_grid
     controller = GameController(model, view)
     win.controller = controller
     win.connect("destroy", Gtk.main_quit)
     win.show_all()
+    if auto_close:
+        GLib.timeout_add(1000, win.destroy)
     Gtk.main()
 
 def test_game_blitz(time_constraint_minutes : int = 10):

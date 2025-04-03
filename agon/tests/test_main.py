@@ -4,8 +4,7 @@ import sys
 import os
 from agon_project import __version__
 from unittest.mock import patch
-
-EXECUTABLE = sys.executable  # Utilise le bon interpréteur Python
+EXECUTABLE = sys.executable
 
 class TestMainScript:
     """Tests pour le fichier main.py exécuté comme script"""
@@ -89,6 +88,7 @@ class TestMainScript:
         assert result.returncode == 1
         assert "Loading game from tests/test_save.txt" in result.stdout
 
+
     def test_main_help_flag(self):
         result = self.run_main(["--help"])
         assert result.returncode == 0
@@ -111,5 +111,9 @@ class TestMainScript:
     def test_main_exit_code_success(self):
         result = self.run_main(["--version"])
         assert result.returncode == 0
-
-    
+        
+    def test_main_gui(self):
+        """Test GUI"""
+        result = self.run_main(["--gui_test"])
+        assert result.returncode == 1
+        assert "Starting the game..." in result.stdout

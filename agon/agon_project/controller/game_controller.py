@@ -25,6 +25,7 @@ class GameController:
         """
         self.game_view.display_message("White (O) starts the game")
         self.game_view.display_board(self.game_model.get_board())
+        self.game_view.display_history(self.game_model.get_move_history())
         while not self.game_model.is_game_over():
             while self.move_str is None:
                 self.move_str = self.game_view.get_user_move()
@@ -49,6 +50,9 @@ class GameController:
         move = self.game_model.convert_move(self.move_str)
         if self.game_model.validate_move(move):
             self.game_model.apply_move(move)
+            if hasattr(self.game_view, 'win') and hasattr(self.game_view.win, 'game_state_label'):
+                self.game_view.update_game_state("In progress")
+            self.game_view.display_message(self.display_current_player())
         else:
             self.game_view.display_message("Invalid move. Please try again.")
         move_history = self.game_model.get_move_history()
@@ -56,7 +60,7 @@ class GameController:
             board_state = str(len(move_history)) + ". " + move_history[len(move_history)-1]
         self.move_str = None
         self.game_view.display_board(self.game_model.get_board())
-        self.game_view.display_message(board_state+self.display_current_player())
+        self.game_view.display_history(self.game_model.get_move_history())
         if self.name_view == "HexagonGrid":
             if self.game_model.is_game_over():
                 winner = self.game_model.get_winner()
@@ -179,11 +183,14 @@ class GameController:
         Displays the updated board or an error message if no move can be undone.
         """
         if len(self.game_model.move_history) == 0:
-            self.game_view.display_message("No moves to undo.")
+            self.game_view.win.game_state_label.set_text("No moves to undo.")
         else:
             self.game_model.undo()
-            self.game_view.display_message("Move undone."+self.display_current_player())
             self.game_view.display_board(self.game_model.get_board())
+            if hasattr(self.game_view, 'win') and hasattr(self.game_view.win, 'game_state_label'):
+                self.game_view.update_game_state("Move undone.")
+            self.game_view.display_message(self.display_current_player())
+            self.game_view.display_history(self.game_model.get_move_history())
 
     def redo_move(self):
         """
@@ -191,11 +198,14 @@ class GameController:
         Displays the updated board or an error message if no move can be redone.
         """
         if len(self.game_model.redo_stack) == 0:
-            self.game_view.display_message("No moves to redo.")
+            self.game_view.win.game_state_label.set_text("No moves to redo.")
         else:
             self.game_model.redo()
-            self.game_view.display_message("Move redone."+self.display_current_player())
             self.game_view.display_board(self.game_model.get_board())
+            if hasattr(self.game_view, 'win') and hasattr(self.game_view.win, 'game_state_label'):
+                self.game_view.update_game_state("Move redone.")
+            self.game_view.display_message(self.display_current_player())
+            self.game_view.display_history(self.game_model.get_move_history())
 
     def restart_game(self):
         """
@@ -204,7 +214,8 @@ class GameController:
         """
         self.game_model.restart_game()
         self.game_view.display_board(self.game_model.get_board())
-        self.game_view.display_message("Game restarted."+self.display_current_player())
+        self.game_view.display_history(self.game_model.get_move_history())
+        self.game_view.update_game_state("Game restarted.")
     
     def get_current_player(self):
         """"""
