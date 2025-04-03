@@ -101,8 +101,8 @@ class TestGameController:
         self.view.display_message.assert_called_with("No moves to redo.")
         self.view.display_board.assert_not_called()
 
-    @patch("builtins.input", return_value="n")
     @patch("builtins.exit")
+    @patch("builtins.input", return_value="n")
     def test_quit_game_cli_no_save(self, mock_exit, mock_input):
         """Verify CLI quit without saving when user declines save prompt."""
         self.controller.quit_game()

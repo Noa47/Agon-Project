@@ -1,7 +1,9 @@
 """"""
 import subprocess
 import sys
+import os
 from agon_project import __version__
+from unittest.mock import patch
 
 EXECUTABLE = sys.executable  # Utilise le bon interpréteur Python
 
@@ -72,6 +74,8 @@ class TestMainScript:
         result = self.run_main(["-c tests/test_save.txt"])
         assert result.returncode == 0
         assert "Loading game from " in result.stdout
+        assert "tests/test_save.txt" in result.stdout
+
 
     def test_main_ai_flag(self):
         """Test que --ai lance le mode contest"""
@@ -85,5 +89,27 @@ class TestMainScript:
         assert result.returncode == 1
         assert "Loading game from tests/test_save.txt" in result.stdout
 
-    def test_main_gui(self):
-        """Test GUI"""
+    def test_main_help_flag(self):
+        result = self.run_main(["--help"])
+        assert result.returncode == 0
+        assert "usage:" in result.stdout
+        assert "-h" in result.stdout
+        assert "-V" in result.stdout
+        assert "-v" in result.stdout
+        assert "-d" in result.stdout
+        assert "-b" in result.stdout
+        assert "-t" in result.stdout
+        assert "-c" in result.stdout
+        assert "-a" in result.stdout
+
+
+    def test_main_invalid_option(self):
+        result = self.run_main(["--unknown"])
+        assert result.returncode != 0
+        assert "usage:" in result.stderr.lower() or "invalid" in result.stderr.lower()
+
+    def test_main_exit_code_success(self):
+        result = self.run_main(["--version"])
+        assert result.returncode == 0
+
+    
