@@ -5,6 +5,7 @@ import cairo
 from pathlib import Path
 gi.require_version('Gtk', '3.0')
 from gi.repository import Gtk, Gdk
+from agon_project import __version__
 
 BOARD_SIZE = 11  # Defines the size of the board matrix (should not be changed)
 HEX_SIZE_RATIO = 1.8
@@ -288,26 +289,27 @@ class HexagonGrid(Gtk.DrawingArea):
         :param event: The event containing the mouse click data.
         :type event: Gdk.EventButton
         """
-        if event.button == 1 and self.hovered_hexagon:
-            row, col = self.hovered_hexagon
-            hexagon = self.game_matrix[row][col]
+        if not self.win.controller.game_model.is_game_over():
+            if event.button == 1 and self.hovered_hexagon:
+                row, col = self.hovered_hexagon
+                hexagon = self.game_matrix[row][col]
 
-            if self.first_click_position is None:
-                if hexagon.value in ["O", "Q", "X", "q"]:
-                    self.first_click_position = (row, col)
-                    print(f"Premier clic sur : {hexagon.coordinate()}")
-                    print(hexagon.__information__())
-            else:
-                if hexagon.value in ["O", "Q", "X", "q"]:
-                    self.first_click_position = (row, col)
-                    print(f"Premier clic sur : {hexagon.coordinate()}")
-                    print(hexagon.__information__())
+                if self.first_click_position is None:
+                    if hexagon.value in ["O", "Q", "X", "q"]:
+                        self.first_click_position = (row, col)
+                        print(f"Premier clic sur : {hexagon.coordinate()}")
+                        print(hexagon.__information__())
                 else:
-                    start_hex = self.game_matrix[self.first_click_position[0]][self.first_click_position[1]]
-                    end_hex = hexagon
-                    self.move_str = f"{start_hex.coordinate()} {end_hex.coordinate()}"
-                    self.win.controller.handle_move()
-                    self.first_click_position = None
+                    if hexagon.value in ["O", "Q", "X", "q"]:
+                        self.first_click_position = (row, col)
+                        print(f"Premier clic sur : {hexagon.coordinate()}")
+                        print(hexagon.__information__())
+                    else:
+                        start_hex = self.game_matrix[self.first_click_position[0]][self.first_click_position[1]]
+                        end_hex = hexagon
+                        self.move_str = f"{start_hex.coordinate()} {end_hex.coordinate()}"
+                        self.win.controller.handle_move()
+                        self.first_click_position = None
 
     def get_user_move(self):
         """
@@ -327,9 +329,32 @@ class HexagonGrid(Gtk.DrawingArea):
         :param message: The message to display
         :type message: str
         """
+        message_splitted = [p.strip() for p in message.split('\n')]
         if self.win:
-            self.win.update_message(message)
+            if len(message_splitted)==2:
+                self.win.update_message(message_splitted[0])
+                self.win.update_turn_display(message_splitted[1])
+            else: self.win.update_message(message)
         print(message)
+
+    def display_history(self, history):
+        """
+        Uses the history of moves to update the message in the main window.
+        :param history: List of moves played
+        :type history: list[str]
+        :return: None
+        """
+        if history:
+            history_text = "\n".join(f"Turn {i + 1}: {move}" for i, move in enumerate(history))
+        else:
+            history_text = "No moves played yet."
+        
+        if self.win:
+            self.win.update_message(history_text)
+
+    def update_game_state(self, message):
+        if self.win:
+            self.win.update_game_state(message)
 
     def display_board(self, new_board_string):
         """
@@ -360,24 +385,11 @@ class MainWindow(Gtk.Window):
         self.left_panel = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         self.right_panel1 = Gtk.Notebook()
         self.right_panel2 = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        self.right_panel3 = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
 
         self.add_tabs_to_right_panel1()
-
-        self.message_label = Gtk.TextView(
-            editable=False,
-            wrap_mode=Gtk.WrapMode.WORD,
-            justification=Gtk.Justification.CENTER
-        )
-        
-        label_text = self.message_label.get_buffer()
-        label_text.set_text("\n\nBienvenue dans Agone !")
-
-        scroll_window = Gtk.ScrolledWindow()
-        scroll_window.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.AUTOMATIC)
-        scroll_window.set_size_request(300, 100)
-        scroll_window.add(self.message_label)
-
-        self.right_panel2.pack_start(scroll_window, True, True, 10)
+        self.setup_right_panel2()
+        self.setup_right_panel3()
 
         self.hex_grid = HexagonGrid(self)
         self.left_panel.pack_start(self.hex_grid, True, True, 0)
@@ -395,10 +407,12 @@ class MainWindow(Gtk.Window):
         self.left_panel.get_style_context().add_class("left-panel")
         self.right_panel1.get_style_context().add_class("right-panel1")
         self.right_panel2.get_style_context().add_class("right-panel2")
+        self.right_panel3.get_style_context().add_class("right-panel3")
 
-        main_grid.attach(self.left_panel, 0, 0, 1, 2)
+        main_grid.attach(self.left_panel, 0, 0, 1, 3)
         main_grid.attach(self.right_panel1, 1, 0, 1, 1)
         main_grid.attach(self.right_panel2, 1, 1, 1, 1)
+        main_grid.attach(self.right_panel3, 1, 2, 1, 1)
 
     def add_tabs_to_right_panel1(self):
         """
@@ -415,6 +429,32 @@ class MainWindow(Gtk.Window):
             tab_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
             tab["content_adder"](tab_box)
             self.right_panel1.append_page(tab_box, tab_label)
+
+    def setup_right_panel2(self):
+        self.message_label = Gtk.TextView(
+            editable=False,
+            wrap_mode=Gtk.WrapMode.WORD,
+            justification=Gtk.Justification.CENTER
+        )
+        
+        label_text = self.message_label.get_buffer()
+        label_text.set_text("\n\nBienvenue dans Agone !")
+
+        scroll_window = Gtk.ScrolledWindow()
+        scroll_window.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.AUTOMATIC)
+        scroll_window.set_size_request(300, 100)
+        scroll_window.add(self.message_label)
+
+        self.right_panel2.pack_start(scroll_window, True, True, 10) 
+        
+    def setup_right_panel3(self):
+        """Defines the right panel for displaying game state and player turn."""
+
+        # Ajouter un label pour afficher le joueur actuel
+        self.game_state_label = Gtk.Label(label="In progress")
+        self.right_panel3.pack_start(self.game_state_label, True, True, 10)
+        self.current_player_label = Gtk.Label(label="WHITE Player Turn")
+        self.right_panel3.pack_start(self.current_player_label, True, True, 10)
 
     def add_buttons_to_container(self, container, buttons):
         """
@@ -477,31 +517,113 @@ class MainWindow(Gtk.Window):
         label_text = self.message_label.get_buffer()
         label_text.set_text(message)
 
+    def update_game_state(self, message):
+        self.game_state_label.set_text(message)
+
+    def update_turn_display(self, message):
+        """
+        Updates the message label on the right panel to display player turn information.
+
+        :param message: The text message to display.
+        :type message: str
+        """
+        self.current_player_label.set_text(message)
+
     def on_new_game(self, widget):
+        """
+        Starts a new game by calling the controller's new_game method.
+        :param widget: The button that triggered the event.
+        :type widget: Gtk.Button
+        """
         if self.controller:
             self.controller.restart_game()
 
     def on_load_game(self, widget):
+        """
+        Loads a game by calling the controller's load_game method.
+        :param widget: The button that triggered the event.
+        :type widget: Gtk.Button
+        """
         if self.controller:
             self.controller.load_game()
 
     def on_save_game(self, widget):
+        """
+        Saves the current game state by calling the controller's save_game method.
+        :param widget: The button that triggered the event.
+        :type widget: Gtk.Button
+        """
         if self.controller:
             self.controller.save_game()
 
     def on_quit_game(self, widget):
-        if self.controller:
-            self.controller.quit_game()
+        """
+        Displays a confirmation dialog before quitting the game.
+        If the user chooses to save, it calls the save_game method.
+        If the user chooses not to save, it quits the application without saving.
+        :param widget: The button that triggered the event.
+        :type widget: Gtk.Button
+        """
+        dialog = Gtk.MessageDialog(
+            parent=self,
+            flags=Gtk.DialogFlags.MODAL,
+            type=Gtk.MessageType.QUESTION,
+            buttons=Gtk.ButtonsType.YES_NO,
+            message_format="Voulez-vous sauvegarder avant de quitter ?"
+        )
+        response = dialog.run()
+
+        if response == Gtk.ResponseType.YES:
+            self.controller.save_game()  # Sauvegarde le jeu
+            Gtk.main_quit()
+        elif response == Gtk.ResponseType.NO:
+            Gtk.main_quit()
+
+        dialog.destroy()
 
     def on_display_help(self, widget):
-        self.update_message("Help: How to play Agone\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt\nt")
+        """
+        Displays a dialog with game instructions.
+        :param widget: The button that triggered the event.
+        :type widget: Gtk.Button
+        :return: None
+        """
+        dialog = Gtk.MessageDialog(
+            parent=self,
+            flags=Gtk.DialogFlags.MODAL,
+            type=Gtk.MessageType.INFO,
+            buttons=Gtk.ButtonsType.OK,
+            message_format="Instructions pour jouer à Agone :\n\n"
+                        "- Cliquez sur une pièce pour la sélectionner.\n"
+                        "- Cliquez sur une case vide pour déplacer la pièce sélectionnée.\n"
+                        "- Utilisez les commandes Undo et Redo pour annuler ou refaire des mouvements.\n"
+                        "- Le but est de contrôler le centre du plateau.\n"
+                        "- Le joueur qui contrôle le centre en premier gagne la partie.\n\n"
+                        "Bon jeu !"
+        )
+        dialog.run()
+        dialog.destroy()
 
     def on_display_settings(self, widget):
-        self.update_message("Settings: Game settings")
+        """
+        Displays a dialog with game settings.
+        :param widget: The button that triggered the event.
+        :type widget: Gtk.Button
+        """
+        # Lire les paramètres depuis .checkersrc
+        dialog = Gtk.MessageDialog(
+            parent=self,
+            flags=Gtk.DialogFlags.MODAL,
+            type=Gtk.MessageType.INFO,
+            buttons=Gtk.ButtonsType.OK,
+            message_format="Settings will be implemented here.\n\n"
+        )
+        dialog.run()
+        dialog.destroy()
 
     def on_display_hint(self, widget):
         if self.controller:
-            self.controller.display_hint()
+            hint = self.controller.display_hint()
 
     def on_undo_move(self, widget):
         if self.controller:
@@ -512,10 +634,45 @@ class MainWindow(Gtk.Window):
             self.controller.redo_move()
 
     def on_display_version(self, widget):
-        self.update_message("Version: 1.0")
+        """
+        Displays a dialog with the project version.
+        :param widget: The button that triggered the event.
+        :type widget: Gtk.Button
+        """
+        dialog = Gtk.MessageDialog(
+            parent=self,
+            flags=Gtk.DialogFlags.MODAL,
+            type=Gtk.MessageType.INFO,
+            buttons=Gtk.ButtonsType.OK,
+            message_format=f"Version du projet : {__version__}"
+        )
+        dialog.run()
+        dialog.destroy()
 
     def on_display_authors(self, widget):
-        self.update_message("Authors: Team Agone")
+        """
+        Displays a dialog with the project authors.
+        :param widget: The button that triggered the event.
+        :type widget: Gtk.Button
+        """
+        authors = [
+            "PARIS Noa",
+            "MOLZA Jeremy",
+            "LY Duc Huy",
+            "CAPEL Maxime",
+            "KADIONIK Sacha"
+        ]
+        authors_text = "\n".join(authors)
+
+        dialog = Gtk.MessageDialog(
+            parent=self,
+            flags=Gtk.DialogFlags.MODAL,
+            type=Gtk.MessageType.INFO,
+            buttons=Gtk.ButtonsType.OK,
+            message_format=f"Auteurs du projet :\n\n{authors_text}"
+        )
+        dialog.run()
+        dialog.destroy()
 
     def found_file(self,path):
         base_dir = Path(__file__).parent.resolve()
@@ -544,3 +701,50 @@ class MainWindow(Gtk.Window):
             print("File selection canceled.")  # Optionnel : log pour débogage
         dialog.destroy()
         return file_path
+    
+    def get_file_name(self, default=None):
+        """
+        Opens a file chooser dialog and returns the selected file name.
+        If the dialog is closed or canceled, returns None.
+        """
+        dialog = Gtk.FileChooserDialog(
+            title="Select a File",
+            parent=self,
+            action=Gtk.FileChooserAction.SAVE,
+        )
+        dialog.add_buttons(
+            Gtk.STOCK_CANCEL, Gtk.ResponseType.CANCEL,
+            Gtk.STOCK_SAVE, Gtk.ResponseType.OK
+        )
+
+        if default:
+            dialog.set_current_name(default)
+
+        response = dialog.run()
+        file_name = None
+        if response == Gtk.ResponseType.OK:
+            file_name = dialog.get_filename()
+        elif response == Gtk.ResponseType.CANCEL:
+            print("File selection canceled.")
+        dialog.destroy()
+        return file_name
+    
+    def confirm_overwrite(self, file_name):
+        """
+        Opens a confirmation dialog to ask if the user wants to overwrite an existing file.
+        
+        :param file_name: The name of the file to be overwritten.
+        :type file_name: str
+        :return: True if the user confirms, False otherwise.
+        :rtype: bool
+        """
+        dialog = Gtk.MessageDialog(
+            parent=self,
+            flags=Gtk.DialogFlags.MODAL,
+            type=Gtk.MessageType.QUESTION,
+            buttons=Gtk.ButtonsType.YES_NO,
+            message_format=f"The file '{file_name}' already exists. Do you want to overwrite it?"
+        )
+        response = dialog.run()
+        dialog.destroy()
+        return response == Gtk.ResponseType.YES

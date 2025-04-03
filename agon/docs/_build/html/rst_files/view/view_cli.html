@@ -65,6 +65,17 @@
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="agon_project.vue.view_cli.AgonCLI.display_history">
+<span class="sig-name descname"><span class="pre">display_history</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">history</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#agon_project.vue.view_cli.AgonCLI.display_history" title="Link to this definition"></a></dt>
+<dd><p>Display the history of the game.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>history</strong> (<em>list</em><em>[</em><em>str</em><em>]</em>) – The history of the game.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="agon_project.vue.view_cli.AgonCLI.display_message">
 <span class="sig-name descname"><span class="pre">display_message</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#agon_project.vue.view_cli.AgonCLI.display_message" title="Link to this definition"></a></dt>
 <dd><p>Display a message to the user.</p>
@@ -90,6 +101,17 @@ Example :   c4 d5 ; b4 b5</p>
 </dd>
 </dl>
 <p>The legality of the move will be checked in the model</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.vue.view_cli.AgonCLI.update_game_state">
+<span class="sig-name descname"><span class="pre">update_game_state</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#agon_project.vue.view_cli.AgonCLI.update_game_state" title="Link to this definition"></a></dt>
+<dd><p>Update the game state.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>state</strong> (<em>str</em>) – The game state to update.</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -122,8 +144,10 @@ Example :   c4 d5 ; b4 b5</p>
 <li><a class="reference internal" href="#agon_project.vue.view_cli.AgonCLI"><code class="docutils literal notranslate"><span class="pre">AgonCLI</span></code></a><ul>
 <li><a class="reference internal" href="#agon_project.vue.view_cli.AgonCLI.display_board"><code class="docutils literal notranslate"><span class="pre">AgonCLI.display_board()</span></code></a></li>
 <li><a class="reference internal" href="#agon_project.vue.view_cli.AgonCLI.display_end_game_msg"><code class="docutils literal notranslate"><span class="pre">AgonCLI.display_end_game_msg()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.vue.view_cli.AgonCLI.display_history"><code class="docutils literal notranslate"><span class="pre">AgonCLI.display_history()</span></code></a></li>
 <li><a class="reference internal" href="#agon_project.vue.view_cli.AgonCLI.display_message"><code class="docutils literal notranslate"><span class="pre">AgonCLI.display_message()</span></code></a></li>
 <li><a class="reference internal" href="#agon_project.vue.view_cli.AgonCLI.get_user_move"><code class="docutils literal notranslate"><span class="pre">AgonCLI.get_user_move()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.vue.view_cli.AgonCLI.update_game_state"><code class="docutils literal notranslate"><span class="pre">AgonCLI.update_game_state()</span></code></a></li>
 <li><a class="reference internal" href="#agon_project.vue.view_cli.AgonCLI.validate_command"><code class="docutils literal notranslate"><span class="pre">AgonCLI.validate_command()</span></code></a></li>
 <li><a class="reference internal" href="#agon_project.vue.view_cli.AgonCLI.validate_move"><code class="docutils literal notranslate"><span class="pre">AgonCLI.validate_move()</span></code></a></li>
 </ul>

@@ -27,9 +27,9 @@ def test_change_player(game_model):
     assert game_model.current_player == Color.WHITE
 
 def test_get_current_player(game_model):
-    assert game_model.get_current_player() == Color.WHITE
+    assert game_model.get_current_player() == str(Color.WHITE)
     game_model.change_player()
-    assert game_model.get_current_player() == Color.BLACK
+    assert game_model.get_current_player() == str(Color.BLACK)
 
 def test_is_game_over(game_model):
     assert game_model.is_game_over()

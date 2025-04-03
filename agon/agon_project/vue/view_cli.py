@@ -1,4 +1,11 @@
-import argparse
+import gettext
+
+gettext.bindtextdomain('agon', '/agon_project/locales')
+gettext.textdomain('agon')
+# el = gettext.translation('cli', localedir='agon_project/locales', languages=['fr'])
+# el.install()
+# _ = el.gettext
+_ = gettext.gettext
 
 BOARD_SIZE = 6 # Defines the size of the board (6 by default, should not be changed)
 BOARD_LENGHT = (BOARD_SIZE*2 - 1)  # Defines the lenght of the board (should not be changed)
@@ -12,7 +19,7 @@ class AgonCLI:
             raise TypeError("The board size must be an integer")
         if _board_size < 3:
             raise ValueError("The board size must be at least 3")
-        print("Lancement de la partie")
+        print(_("Starting the game"))
         BOARD_SIZE = _board_size
 
     def get_board_size(self) -> int:
@@ -35,16 +42,16 @@ class AgonCLI:
         The legality of the move will be checked in the model
         """
         while True:
-            move = input("enter a valid move (e.g., 'a2 b3') or a command (-s, -q, -u, -r, -rs): ").strip().lower()
+            move = input(_("enter a valid move (e.g., 'a2 b3') or a command (-s, -q, -u, -r): ")).strip().lower()
             if move.startswith('-'):
                 if self.validate_command(move):
                     return move
                 else:
-                    print("Invalid command. Please try again.")
+                    print(_("Invalid command. Please try again."))
             elif self.validate_move(move):
                 return move
             else:
-                print("Syntax error. Please try again.")
+                print(_("Syntax error. Please try again."))
 
     def validate_move(self, move: str) -> bool:
         """Validates the move string format"""
@@ -167,7 +174,7 @@ class AgonCLI:
     # Display the end of the game
     def display_end_game_msg(self, winner: str) -> None:
         """Display the end of the game message with the winner"""
-        print(f"Game over! The winner is {winner}")
+        print(_("Game over! The winner is {winner}").format(winner=winner))
 
     def display_message(self, msg: str) -> None:
         """
@@ -177,3 +184,23 @@ class AgonCLI:
         :type msg: str
         """
         print(msg)
+
+    def display_history(self, history: list[str]) -> None:
+        """
+        Display the history of the game.
+
+        :param history: The history of the game.
+        :type history: list[str]
+        """
+        print(_("Move history:"))
+        for move in history:
+            print(move)
+
+    def update_game_state(self, state: str) -> None:
+        """
+        Update the game state.
+
+        :param state: The game state to update.
+        :type state: str
+        """
+        print(_("Game state: {state}").format(state=state))

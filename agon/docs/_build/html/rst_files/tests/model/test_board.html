@@ -17,8 +17,8 @@
     
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="View" href="../../view/view.html" />
-    <link rel="prev" title="Board" href="../../model/board.html" /> 
+    <link rel="next" title="Tests for GameModel" href="test_model.html" />
+    <link rel="prev" title="Tests for Bitboard" href="test_bitboard.html" /> 
   </head><body>
     <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
@@ -30,14 +30,13 @@
           <a href="../../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="../../view/view.html" title="View"
+          <a href="test_model.html" title="Tests for GameModel"
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="../../model/board.html" title="Board"
+          <a href="test_bitboard.html" title="Tests for Bitboard"
              accesskey="P">previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../../../index.html">agon-1  documentation</a> &#187;</li>
-          <li class="nav-item nav-item-1"><a href="../../model/model.html" >Model</a> &#187;</li>
-          <li class="nav-item nav-item-2"><a href="../../model/board.html" accesskey="U">Board</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../tests.html" accesskey="U">Tests</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">Tests for Bitboard</a></li> 
       </ul>
     </div>  
@@ -299,6 +298,67 @@ default agon board setup.</p>
 </dd></dl>
 
 <dl class="py class">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardInitializeFromString">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_board.</span></span><span class="sig-name descname"><span class="pre">TestBoardInitializeFromString</span></span><a class="headerlink" href="#tests.model.test_board.TestBoardInitializeFromString" title="Link to this definition"></a></dt>
+<dd><p>Test class for the initialize_from_string method of the Board class</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardInitializeFromString.test_initialize_from_string_default_board">
+<span class="sig-name descname"><span class="pre">test_initialize_from_string_default_board</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardInitializeFromString.test_initialize_from_string_default_board" title="Link to this definition"></a></dt>
+<dd><p>Tests the initialize_from_string method on the default board string</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardInitializeFromString.test_initialize_from_string_invalid_character">
+<span class="sig-name descname"><span class="pre">test_initialize_from_string_invalid_character</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardInitializeFromString.test_initialize_from_string_invalid_character" title="Link to this definition"></a></dt>
+<dd><p>Tests if the initialize_from_string method throws an exception if the string
+used has an invalid character</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardInitializeFromString.test_initialize_from_string_invalid_missplaced_oob_cell">
+<span class="sig-name descname"><span class="pre">test_initialize_from_string_invalid_missplaced_oob_cell</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardInitializeFromString.test_initialize_from_string_invalid_missplaced_oob_cell" title="Link to this definition"></a></dt>
+<dd><p>Tests if the initialize_from_string method throws an exception if the string
+used has an OOB cell character (‘#’) on an on-board cell</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardInitializeFromString.test_initialize_from_string_invalid_multiple_queens">
+<span class="sig-name descname"><span class="pre">test_initialize_from_string_invalid_multiple_queens</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardInitializeFromString.test_initialize_from_string_invalid_multiple_queens" title="Link to this definition"></a></dt>
+<dd><p>Tests if the initialize_from_string method throws an exception if the string
+used has multiple queens</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardInitializeFromString.test_initialize_from_string_invalid_no_queen">
+<span class="sig-name descname"><span class="pre">test_initialize_from_string_invalid_no_queen</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardInitializeFromString.test_initialize_from_string_invalid_no_queen" title="Link to this definition"></a></dt>
+<dd><p>Tests if the initialize_from_string method throws an exception if the string
+used doesn’t have any queen</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardInitializeFromString.test_initialize_from_string_invalid_oob_character">
+<span class="sig-name descname"><span class="pre">test_initialize_from_string_invalid_oob_character</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardInitializeFromString.test_initialize_from_string_invalid_oob_character" title="Link to this definition"></a></dt>
+<dd><p>Tests if the initialize_from_string method throws an exception if the string
+used has an empty cell character (‘_’) or a piece character outside of the board</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardInitializeFromString.test_initialize_from_string_invalid_too_long">
+<span class="sig-name descname"><span class="pre">test_initialize_from_string_invalid_too_long</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardInitializeFromString.test_initialize_from_string_invalid_too_long" title="Link to this definition"></a></dt>
+<dd><p>Tests if the initialize_from_string method throws an exception if the string
+used is too short</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardInitializeFromString.test_initialize_from_string_invalid_too_short">
+<span class="sig-name descname"><span class="pre">test_initialize_from_string_invalid_too_short</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardInitializeFromString.test_initialize_from_string_invalid_too_short" title="Link to this definition"></a></dt>
+<dd><p>Tests if the initialize_from_string method throws an exception if the string
+used is too short</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
 <dt class="sig sig-object py" id="tests.model.test_board.TestBoardIsCellEmpty">
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_board.</span></span><span class="sig-name descname"><span class="pre">TestBoardIsCellEmpty</span></span><a class="headerlink" href="#tests.model.test_board.TestBoardIsCellEmpty" title="Link to this definition"></a></dt>
 <dd><p>Test class for the is_cell_empty method of the Board class.</p>
@@ -326,6 +386,52 @@ default agon board setup.</p>
 <dt class="sig sig-object py" id="tests.model.test_board.TestBoardIsFinalPosition">
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_board.</span></span><span class="sig-name descname"><span class="pre">TestBoardIsFinalPosition</span></span><a class="headerlink" href="#tests.model.test_board.TestBoardIsFinalPosition" title="Link to this definition"></a></dt>
 <dd><p>Test class for the is_final_position method of the Board class.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardIsFinalPosition.test_black_loss">
+<span class="sig-name descname"><span class="pre">test_black_loss</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardIsFinalPosition.test_black_loss" title="Link to this definition"></a></dt>
+<dd><p>Tests if the method gives the correct result if black surrounded the center square
+with their guards, but without their queen in the center</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardIsFinalPosition.test_black_queen_center_draw">
+<span class="sig-name descname"><span class="pre">test_black_queen_center_draw</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardIsFinalPosition.test_black_queen_center_draw" title="Link to this definition"></a></dt>
+<dd><p>Tests if the method gives the correct result if the game is a draw,
+with white’s queen in the center of the board.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardIsFinalPosition.test_black_win">
+<span class="sig-name descname"><span class="pre">test_black_win</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardIsFinalPosition.test_black_win" title="Link to this definition"></a></dt>
+<dd><p>Tests if the method gives the correct result if black is in a winning position</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardIsFinalPosition.test_not_final">
+<span class="sig-name descname"><span class="pre">test_not_final</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardIsFinalPosition.test_not_final" title="Link to this definition"></a></dt>
+<dd><p>Tests if the method gives the correct result if the game is not over</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardIsFinalPosition.test_white_loss">
+<span class="sig-name descname"><span class="pre">test_white_loss</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardIsFinalPosition.test_white_loss" title="Link to this definition"></a></dt>
+<dd><p>Tests if the method gives the correct result if white surrounded the center square
+with their guards, but without their queen in the center</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardIsFinalPosition.test_white_queen_center_draw">
+<span class="sig-name descname"><span class="pre">test_white_queen_center_draw</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardIsFinalPosition.test_white_queen_center_draw" title="Link to this definition"></a></dt>
+<dd><p>Tests if the method gives the correct result if the game is a draw,
+with black’s queen in the center of the board.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestBoardIsFinalPosition.test_white_win">
+<span class="sig-name descname"><span class="pre">test_white_win</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardIsFinalPosition.test_white_win" title="Link to this definition"></a></dt>
+<dd><p>Tests if the method gives the correct result if white is in a winning position</p>
+</dd></dl>
+
 </dd></dl>
 
 <dl class="py class">
@@ -362,6 +468,65 @@ and false if asked if the piece is black</p>
 <dt class="sig sig-object py" id="tests.model.test_board.TestBoardMovePiece.test_move_piece_white_queen">
 <span class="sig-name descname"><span class="pre">test_move_piece_white_queen</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestBoardMovePiece.test_move_piece_white_queen" title="Link to this definition"></a></dt>
 <dd><p>Tests if using the method on the white queen yields the expected result.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="tests.model.test_board.TestGetPieceAt">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_board.</span></span><span class="sig-name descname"><span class="pre">TestGetPieceAt</span></span><a class="headerlink" href="#tests.model.test_board.TestGetPieceAt" title="Link to this definition"></a></dt>
+<dd><p>Test class for the get_piece_at method of the Board class</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestGetPieceAt.test_get_piece_at_black_guard">
+<span class="sig-name descname"><span class="pre">test_get_piece_at_black_guard</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestGetPieceAt.test_get_piece_at_black_guard" title="Link to this definition"></a></dt>
+<dd><p>Tests if the get_piece_at method returns the character ‘X’ when called
+on a position with a black guard</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestGetPieceAt.test_get_piece_at_black_queen">
+<span class="sig-name descname"><span class="pre">test_get_piece_at_black_queen</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestGetPieceAt.test_get_piece_at_black_queen" title="Link to this definition"></a></dt>
+<dd><p>Tests if the get_piece_at method returns the character ‘q’ when called
+on a position with a black queen</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestGetPieceAt.test_get_piece_at_empty">
+<span class="sig-name descname"><span class="pre">test_get_piece_at_empty</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestGetPieceAt.test_get_piece_at_empty" title="Link to this definition"></a></dt>
+<dd><p>Tests if the get_piece_at method returns the character ‘_’ when called
+on a position with no piece</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestGetPieceAt.test_get_piece_at_white_guard">
+<span class="sig-name descname"><span class="pre">test_get_piece_at_white_guard</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestGetPieceAt.test_get_piece_at_white_guard" title="Link to this definition"></a></dt>
+<dd><p>Tests if the get_piece_at method returns the character ‘O’ when called
+on a position with a white guard</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestGetPieceAt.test_get_piece_at_white_queen">
+<span class="sig-name descname"><span class="pre">test_get_piece_at_white_queen</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestGetPieceAt.test_get_piece_at_white_queen" title="Link to this definition"></a></dt>
+<dd><p>Tests if the get_piece_at method returns the character ‘Q’ when called
+on a position with a white queen</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="tests.model.test_board.TestIsWall">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_board.</span></span><span class="sig-name descname"><span class="pre">TestIsWall</span></span><a class="headerlink" href="#tests.model.test_board.TestIsWall" title="Link to this definition"></a></dt>
+<dd><p>Test class for the is_wall method of the Board class</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestIsWall.test_is_wall_false">
+<span class="sig-name descname"><span class="pre">test_is_wall_false</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestIsWall.test_is_wall_false" title="Link to this definition"></a></dt>
+<dd><p>Tests if the is_wall method returns False on every playable cell</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_board.TestIsWall.test_is_wall_true">
+<span class="sig-name descname"><span class="pre">test_is_wall_true</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_board.TestIsWall.test_is_wall_true" title="Link to this definition"></a></dt>
+<dd><p>Tests if the is_wall method returns True on every unplayable cell</p>
 </dd></dl>
 
 </dd></dl>
@@ -428,13 +593,33 @@ and false if asked if the piece is black</p>
 <li><a class="reference internal" href="#tests.model.test_board.TestBoardGetQueenPosition.test_get_queen_position_white"><code class="docutils literal notranslate"><span class="pre">TestBoardGetQueenPosition.test_get_queen_position_white()</span></code></a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardInitializeFromString"><code class="docutils literal notranslate"><span class="pre">TestBoardInitializeFromString</span></code></a><ul>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardInitializeFromString.test_initialize_from_string_default_board"><code class="docutils literal notranslate"><span class="pre">TestBoardInitializeFromString.test_initialize_from_string_default_board()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardInitializeFromString.test_initialize_from_string_invalid_character"><code class="docutils literal notranslate"><span class="pre">TestBoardInitializeFromString.test_initialize_from_string_invalid_character()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardInitializeFromString.test_initialize_from_string_invalid_missplaced_oob_cell"><code class="docutils literal notranslate"><span class="pre">TestBoardInitializeFromString.test_initialize_from_string_invalid_missplaced_oob_cell()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardInitializeFromString.test_initialize_from_string_invalid_multiple_queens"><code class="docutils literal notranslate"><span class="pre">TestBoardInitializeFromString.test_initialize_from_string_invalid_multiple_queens()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardInitializeFromString.test_initialize_from_string_invalid_no_queen"><code class="docutils literal notranslate"><span class="pre">TestBoardInitializeFromString.test_initialize_from_string_invalid_no_queen()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardInitializeFromString.test_initialize_from_string_invalid_oob_character"><code class="docutils literal notranslate"><span class="pre">TestBoardInitializeFromString.test_initialize_from_string_invalid_oob_character()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardInitializeFromString.test_initialize_from_string_invalid_too_long"><code class="docutils literal notranslate"><span class="pre">TestBoardInitializeFromString.test_initialize_from_string_invalid_too_long()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardInitializeFromString.test_initialize_from_string_invalid_too_short"><code class="docutils literal notranslate"><span class="pre">TestBoardInitializeFromString.test_initialize_from_string_invalid_too_short()</span></code></a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#tests.model.test_board.TestBoardIsCellEmpty"><code class="docutils literal notranslate"><span class="pre">TestBoardIsCellEmpty</span></code></a><ul>
 <li><a class="reference internal" href="#tests.model.test_board.TestBoardIsCellEmpty.test_empty_cell_on_wall"><code class="docutils literal notranslate"><span class="pre">TestBoardIsCellEmpty.test_empty_cell_on_wall()</span></code></a></li>
 <li><a class="reference internal" href="#tests.model.test_board.TestBoardIsCellEmpty.test_is_cell_empty_no_piece"><code class="docutils literal notranslate"><span class="pre">TestBoardIsCellEmpty.test_is_cell_empty_no_piece()</span></code></a></li>
 <li><a class="reference internal" href="#tests.model.test_board.TestBoardIsCellEmpty.test_is_cell_empty_queens"><code class="docutils literal notranslate"><span class="pre">TestBoardIsCellEmpty.test_is_cell_empty_queens()</span></code></a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#tests.model.test_board.TestBoardIsFinalPosition"><code class="docutils literal notranslate"><span class="pre">TestBoardIsFinalPosition</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardIsFinalPosition"><code class="docutils literal notranslate"><span class="pre">TestBoardIsFinalPosition</span></code></a><ul>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardIsFinalPosition.test_black_loss"><code class="docutils literal notranslate"><span class="pre">TestBoardIsFinalPosition.test_black_loss()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardIsFinalPosition.test_black_queen_center_draw"><code class="docutils literal notranslate"><span class="pre">TestBoardIsFinalPosition.test_black_queen_center_draw()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardIsFinalPosition.test_black_win"><code class="docutils literal notranslate"><span class="pre">TestBoardIsFinalPosition.test_black_win()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardIsFinalPosition.test_not_final"><code class="docutils literal notranslate"><span class="pre">TestBoardIsFinalPosition.test_not_final()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardIsFinalPosition.test_white_loss"><code class="docutils literal notranslate"><span class="pre">TestBoardIsFinalPosition.test_white_loss()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardIsFinalPosition.test_white_queen_center_draw"><code class="docutils literal notranslate"><span class="pre">TestBoardIsFinalPosition.test_white_queen_center_draw()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestBoardIsFinalPosition.test_white_win"><code class="docutils literal notranslate"><span class="pre">TestBoardIsFinalPosition.test_white_win()</span></code></a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#tests.model.test_board.TestBoardIsPieceOfCorrectColor"><code class="docutils literal notranslate"><span class="pre">TestBoardIsPieceOfCorrectColor</span></code></a><ul>
 <li><a class="reference internal" href="#tests.model.test_board.TestBoardIsPieceOfCorrectColor.test_piece_of_correct_color_black_queen"><code class="docutils literal notranslate"><span class="pre">TestBoardIsPieceOfCorrectColor.test_piece_of_correct_color_black_queen()</span></code></a></li>
 <li><a class="reference internal" href="#tests.model.test_board.TestBoardIsPieceOfCorrectColor.test_piece_of_correct_color_white_queen"><code class="docutils literal notranslate"><span class="pre">TestBoardIsPieceOfCorrectColor.test_piece_of_correct_color_white_queen()</span></code></a></li>
@@ -445,6 +630,19 @@ and false if asked if the piece is black</p>
 <li><a class="reference internal" href="#tests.model.test_board.TestBoardMovePiece.test_move_piece_white_queen"><code class="docutils literal notranslate"><span class="pre">TestBoardMovePiece.test_move_piece_white_queen()</span></code></a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#tests.model.test_board.TestGetPieceAt"><code class="docutils literal notranslate"><span class="pre">TestGetPieceAt</span></code></a><ul>
+<li><a class="reference internal" href="#tests.model.test_board.TestGetPieceAt.test_get_piece_at_black_guard"><code class="docutils literal notranslate"><span class="pre">TestGetPieceAt.test_get_piece_at_black_guard()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestGetPieceAt.test_get_piece_at_black_queen"><code class="docutils literal notranslate"><span class="pre">TestGetPieceAt.test_get_piece_at_black_queen()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestGetPieceAt.test_get_piece_at_empty"><code class="docutils literal notranslate"><span class="pre">TestGetPieceAt.test_get_piece_at_empty()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestGetPieceAt.test_get_piece_at_white_guard"><code class="docutils literal notranslate"><span class="pre">TestGetPieceAt.test_get_piece_at_white_guard()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestGetPieceAt.test_get_piece_at_white_queen"><code class="docutils literal notranslate"><span class="pre">TestGetPieceAt.test_get_piece_at_white_queen()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#tests.model.test_board.TestIsWall"><code class="docutils literal notranslate"><span class="pre">TestIsWall</span></code></a><ul>
+<li><a class="reference internal" href="#tests.model.test_board.TestIsWall.test_is_wall_false"><code class="docutils literal notranslate"><span class="pre">TestIsWall.test_is_wall_false()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_board.TestIsWall.test_is_wall_true"><code class="docutils literal notranslate"><span class="pre">TestIsWall.test_is_wall_true()</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -452,13 +650,13 @@ and false if asked if the piece is black</p>
   </div>
   <div>
     <h4>Previous topic</h4>
-    <p class="topless"><a href="../../model/board.html"
-                          title="previous chapter">Board</a></p>
+    <p class="topless"><a href="test_bitboard.html"
+                          title="previous chapter">Tests for Bitboard</a></p>
   </div>
   <div>
     <h4>Next topic</h4>
-    <p class="topless"><a href="../../view/view.html"
-                          title="next chapter">View</a></p>
+    <p class="topless"><a href="test_model.html"
+                          title="next chapter">Tests for GameModel</a></p>
   </div>
   <div role="note" aria-label="source link">
     <h3>This Page</h3>
@@ -491,14 +689,13 @@ and false if asked if the piece is black</p>
           <a href="../../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="../../view/view.html" title="View"
+          <a href="test_model.html" title="Tests for GameModel"
              >next</a> |</li>
         <li class="right" >
-          <a href="../../model/board.html" title="Board"
+          <a href="test_bitboard.html" title="Tests for Bitboard"
              >previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../../../index.html">agon-1  documentation</a> &#187;</li>
-          <li class="nav-item nav-item-1"><a href="../../model/model.html" >Model</a> &#187;</li>
-          <li class="nav-item nav-item-2"><a href="../../model/board.html" >Board</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../tests.html" >Tests</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">Tests for Bitboard</a></li> 
       </ul>
     </div>

@@ -17,6 +17,7 @@
     
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Tests" href="../tests/tests.html" />
     <link rel="prev" title="CLI" href="view_cli.html" /> 
   </head><body>
     <div class="related" role="navigation" aria-label="Related">
@@ -28,6 +29,9 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
+        <li class="right" >
+          <a href="../tests/tests.html" title="Tests"
+             accesskey="N">next</a> |</li>
         <li class="right" >
           <a href="view_cli.html" title="CLI"
              accesskey="P">previous</a> |</li>
@@ -45,21 +49,21 @@
   <section id="module-agon_project.vue.view_gui">
 <span id="gui"></span><h1>GUI<a class="headerlink" href="#module-agon_project.vue.view_gui" title="Link to this heading"></a></h1>
 <dl class="py class">
-<dt class="sig sig-object py" id="agon_project.vue.view_gui.HexagonGrid">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">agon_project.vue.view_gui.</span></span><span class="sig-name descname"><span class="pre">HexagonGrid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">win</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">controller</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.vue.view_gui.HexagonGrid" title="Link to this definition"></a></dt>
-<dd><p>This class represents the hexagonal grid for the game board.
-It handles the drawing of the board, mouse events, and interaction logic.</p>
+<dt class="sig sig-object py" id="agon_project.vue.view_gui.Hexagon">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">agon_project.vue.view_gui.</span></span><span class="sig-name descname"><span class="pre">Hexagon</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">row</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.vue.view_gui.Hexagon" title="Link to this definition"></a></dt>
+<dd><p>Represents an hexagon on the game board.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>win</strong> (<a class="reference internal" href="#agon_project.vue.view_gui.MainWindow" title="agon_project.vue.view_gui.MainWindow"><em>MainWindow</em></a>) – Reference to the main window</p></li>
-<li><p><strong>controller</strong> (<em>game_controller</em>) – Reference to the game controller</p></li>
+<li><p><strong>row</strong> (<em>int</em>) – Row in the board matrix.</p></li>
+<li><p><strong>col</strong> (<em>int</em>) – Column in the board matrix.</p></li>
+<li><p><strong>value</strong> (<em>str</em>) – Value of the cell (‘#’, ‘X’, ‘O’, ‘Q’, ‘q’).</p></li>
 </ul>
 </dd>
 </dl>
 <dl class="py method">
-<dt class="sig sig-object py" id="agon_project.vue.view_gui.HexagonGrid.CoordinatesConverter">
-<span class="sig-name descname"><span class="pre">CoordinatesConverter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.vue.view_gui.HexagonGrid.CoordinatesConverter" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="agon_project.vue.view_gui.Hexagon.coordinate">
+<span class="sig-name descname"><span class="pre">coordinate</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.vue.view_gui.Hexagon.coordinate" title="Link to this definition"></a></dt>
 <dd><p>Converts board coordinates to notation expected by the game_controller like “a1”, “b2”, etc.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -74,16 +78,28 @@ It handles the drawing of the board, mouse events, and interaction logic.</p>
 </dl>
 </dd></dl>
 
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="agon_project.vue.view_gui.HexagonGrid">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">agon_project.vue.view_gui.</span></span><span class="sig-name descname"><span class="pre">HexagonGrid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">win</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.vue.view_gui.HexagonGrid" title="Link to this definition"></a></dt>
+<dd><p>This class represents the hexagonal grid for the game board.
+It handles the drawing of the board, mouse events, and interaction logic.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>win</strong> (<a class="reference internal" href="#agon_project.vue.view_gui.MainWindow" title="agon_project.vue.view_gui.MainWindow"><em>MainWindow</em></a>) – Reference to the main window</p>
+</dd>
+</dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="agon_project.vue.view_gui.HexagonGrid.create_game_matrix">
 <span class="sig-name descname"><span class="pre">create_game_matrix</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.vue.view_gui.HexagonGrid.create_game_matrix" title="Link to this definition"></a></dt>
-<dd><p>Creates a dynamic game matrix from the board string.</p>
+<dd><p>Creates a matrix of Hexagon objects from the board string.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>A 2D list representing the game board</p>
+<dd class="field-odd"><p>2D list of Hexagon objects.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>list</p>
+<dd class="field-even"><p>list[list[<a class="reference internal" href="#agon_project.vue.view_gui.Hexagon" title="agon_project.vue.view_gui.Hexagon">Hexagon</a>]]</p>
 </dd>
 </dl>
 </dd></dl>
@@ -100,6 +116,15 @@ It handles the drawing of the board, mouse events, and interaction logic.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="agon_project.vue.view_gui.HexagonGrid.display_history">
+<span class="sig-name descname"><span class="pre">display_history</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">history</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.vue.view_gui.HexagonGrid.display_history" title="Link to this definition"></a></dt>
+<dd><p>Uses the history of moves to update the message in the main window.
+:param history: List of moves played
+:type history: list[str]
+:return: None</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="agon_project.vue.view_gui.HexagonGrid.display_message">
 <span class="sig-name descname"><span class="pre">display_message</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.vue.view_gui.HexagonGrid.display_message" title="Link to this definition"></a></dt>
 <dd><p>Displays a message in the main window.</p>
@@ -112,7 +137,7 @@ It handles the drawing of the board, mouse events, and interaction logic.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="agon_project.vue.view_gui.HexagonGrid.draw_circle">
-<span class="sig-name descname"><span class="pre">draw_circle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cr</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">special</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.vue.view_gui.HexagonGrid.draw_circle" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">draw_circle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cr</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.vue.view_gui.HexagonGrid.draw_circle" title="Link to this definition"></a></dt>
 <dd><p>Draws a circle representing a game piece.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -122,7 +147,6 @@ It handles the drawing of the board, mouse events, and interaction logic.</p>
 <li><p><strong>y</strong> (<em>float</em>) – Y-coordinate of the circle center</p></li>
 <li><p><strong>radius</strong> (<em>float</em>) – Radius of the circle</p></li>
 <li><p><strong>color</strong> (<em>tuple</em><em>(</em><em>float</em><em>, </em><em>float</em><em>, </em><em>float</em><em>)</em>) – RGB color tuple of the circle</p></li>
-<li><p><strong>special</strong> (<em>int</em>) – Indicates if the piece is a “queen” (1 for queen, 0 for a guard)</p></li>
 </ul>
 </dd>
 </dl>
@@ -141,6 +165,23 @@ It handles the drawing of the board, mouse events, and interaction logic.</p>
 <li><p><strong>size</strong> (<em>float</em>) – Size of the hexagon</p></li>
 <li><p><strong>angle</strong> (<em>float</em>) – Rotation angle of the hexagon</p></li>
 <li><p><strong>fill_color</strong> (<em>tuple</em><em>(</em><em>float</em><em>, </em><em>float</em><em>, </em><em>float</em><em>)</em>) – RGB color tuple for filling the hexagon</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.vue.view_gui.HexagonGrid.draw_image">
+<span class="sig-name descname"><span class="pre">draw_image</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cr</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">special</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.vue.view_gui.HexagonGrid.draw_image" title="Link to this definition"></a></dt>
+<dd><p>Draws an image representing a piece state or the middle of the board.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cr</strong> (<em>cairo.Context</em>) – Cairo context for drawing</p></li>
+<li><p><strong>x</strong> (<em>float</em>) – X-coordinate of the circle center</p></li>
+<li><p><strong>y</strong> (<em>float</em>) – Y-coordinate of the circle center</p></li>
+<li><p><strong>radius</strong> (<em>float</em>) – Radius of the circle</p></li>
+<li><p><strong>special</strong> (<em>int</em>) – Indicates if the image is for a queen (1) or the middle of the board (0)</p></li>
 </ul>
 </dd>
 </dl>
@@ -215,9 +256,162 @@ It handles the drawing of the board, mouse events, and interaction logic.</p>
 <dd><p>Main application window for the game. It sets up the graphical interface.
 This class initializes the window, creates the layout, and integrates the HexagonGrid component.</p>
 <dl class="py method">
+<dt class="sig sig-object py" id="agon_project.vue.view_gui.MainWindow.add_about_menu">
+<span class="sig-name descname"><span class="pre">add_about_menu</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">container</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.vue.view_gui.MainWindow.add_about_menu" title="Link to this definition"></a></dt>
+<dd><p>Adds the About menu content to the given container.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.vue.view_gui.MainWindow.add_buttons_to_container">
+<span class="sig-name descname"><span class="pre">add_buttons_to_container</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">container</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">buttons</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.vue.view_gui.MainWindow.add_buttons_to_container" title="Link to this definition"></a></dt>
+<dd><p>Adds a list of buttons to a given container.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>container</strong> (<em>Gtk.Box</em>) – The container to which buttons will be added.</p></li>
+<li><p><strong>buttons</strong> (<em>list</em><em>[</em><em>str</em><em>]</em>) – A list of button labels.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.vue.view_gui.MainWindow.add_file_menu">
+<span class="sig-name descname"><span class="pre">add_file_menu</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">container</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.vue.view_gui.MainWindow.add_file_menu" title="Link to this definition"></a></dt>
+<dd><p>Adds the File menu content to the given container.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.vue.view_gui.MainWindow.add_game_menu">
+<span class="sig-name descname"><span class="pre">add_game_menu</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">container</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.vue.view_gui.MainWindow.add_game_menu" title="Link to this definition"></a></dt>
+<dd><p>Adds the Game menu content to the given container.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.vue.view_gui.MainWindow.add_tabs_to_right_panel1">
+<span class="sig-name descname"><span class="pre">add_tabs_to_right_panel1</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.vue.view_gui.MainWindow.add_tabs_to_right_panel1" title="Link to this definition"></a></dt>
+<dd><p>Adds tabs to right_panel1 dynamically based on predefined tab configurations.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.vue.view_gui.MainWindow.confirm_overwrite">
+<span class="sig-name descname"><span class="pre">confirm_overwrite</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file_name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.vue.view_gui.MainWindow.confirm_overwrite" title="Link to this definition"></a></dt>
+<dd><p>Opens a confirmation dialog to ask if the user wants to overwrite an existing file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>file_name</strong> (<em>str</em>) – The name of the file to be overwritten.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True if the user confirms, False otherwise.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.vue.view_gui.MainWindow.get_file_name">
+<span class="sig-name descname"><span class="pre">get_file_name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">default</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.vue.view_gui.MainWindow.get_file_name" title="Link to this definition"></a></dt>
+<dd><p>Opens a file chooser dialog and returns the selected file name.
+If the dialog is closed or canceled, returns None.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.vue.view_gui.MainWindow.get_file_path">
+<span class="sig-name descname"><span class="pre">get_file_path</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.vue.view_gui.MainWindow.get_file_path" title="Link to this definition"></a></dt>
+<dd><p>Opens a file chooser dialog and returns the selected file path.
+If the dialog is closed or canceled, returns None.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.vue.view_gui.MainWindow.on_display_authors">
+<span class="sig-name descname"><span class="pre">on_display_authors</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">widget</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.vue.view_gui.MainWindow.on_display_authors" title="Link to this definition"></a></dt>
+<dd><p>Displays a dialog with the project authors.
+:param widget: The button that triggered the event.
+:type widget: Gtk.Button</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.vue.view_gui.MainWindow.on_display_help">
+<span class="sig-name descname"><span class="pre">on_display_help</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">widget</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.vue.view_gui.MainWindow.on_display_help" title="Link to this definition"></a></dt>
+<dd><p>Displays a dialog with game instructions.
+:param widget: The button that triggered the event.
+:type widget: Gtk.Button
+:return: None</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.vue.view_gui.MainWindow.on_display_settings">
+<span class="sig-name descname"><span class="pre">on_display_settings</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">widget</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.vue.view_gui.MainWindow.on_display_settings" title="Link to this definition"></a></dt>
+<dd><p>Displays a dialog with game settings.
+:param widget: The button that triggered the event.
+:type widget: Gtk.Button</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.vue.view_gui.MainWindow.on_display_version">
+<span class="sig-name descname"><span class="pre">on_display_version</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">widget</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.vue.view_gui.MainWindow.on_display_version" title="Link to this definition"></a></dt>
+<dd><p>Displays a dialog with the project version.
+:param widget: The button that triggered the event.
+:type widget: Gtk.Button</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.vue.view_gui.MainWindow.on_load_game">
+<span class="sig-name descname"><span class="pre">on_load_game</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">widget</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.vue.view_gui.MainWindow.on_load_game" title="Link to this definition"></a></dt>
+<dd><p>Loads a game by calling the controller’s load_game method.
+:param widget: The button that triggered the event.
+:type widget: Gtk.Button</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.vue.view_gui.MainWindow.on_new_game">
+<span class="sig-name descname"><span class="pre">on_new_game</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">widget</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.vue.view_gui.MainWindow.on_new_game" title="Link to this definition"></a></dt>
+<dd><p>Starts a new game by calling the controller’s new_game method.
+:param widget: The button that triggered the event.
+:type widget: Gtk.Button</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.vue.view_gui.MainWindow.on_quit_game">
+<span class="sig-name descname"><span class="pre">on_quit_game</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">widget</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.vue.view_gui.MainWindow.on_quit_game" title="Link to this definition"></a></dt>
+<dd><p>Displays a confirmation dialog before quitting the game.
+If the user chooses to save, it calls the save_game method.
+If the user chooses not to save, it quits the application without saving.
+:param widget: The button that triggered the event.
+:type widget: Gtk.Button</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.vue.view_gui.MainWindow.on_save_game">
+<span class="sig-name descname"><span class="pre">on_save_game</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">widget</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.vue.view_gui.MainWindow.on_save_game" title="Link to this definition"></a></dt>
+<dd><p>Saves the current game state by calling the controller’s save_game method.
+:param widget: The button that triggered the event.
+:type widget: Gtk.Button</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.vue.view_gui.MainWindow.setup_right_panel3">
+<span class="sig-name descname"><span class="pre">setup_right_panel3</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.vue.view_gui.MainWindow.setup_right_panel3" title="Link to this definition"></a></dt>
+<dd><p>Defines the right panel for displaying game state and player turn.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="agon_project.vue.view_gui.MainWindow.update_message">
 <span class="sig-name descname"><span class="pre">update_message</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.vue.view_gui.MainWindow.update_message" title="Link to this definition"></a></dt>
 <dd><p>Updates the message label on the right panel to display game-related information.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>message</strong> (<em>str</em>) – The text message to display.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.vue.view_gui.MainWindow.update_turn_display">
+<span class="sig-name descname"><span class="pre">update_turn_display</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.vue.view_gui.MainWindow.update_turn_display" title="Link to this definition"></a></dt>
+<dd><p>Updates the message label on the right panel to display player turn information.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>message</strong> (<em>str</em>) – The text message to display.</p>
@@ -240,13 +434,18 @@ This class initializes the window, creates the layout, and integrates the Hexago
     <h3><a href="../../index.html">Table of Contents</a></h3>
     <ul>
 <li><a class="reference internal" href="#">GUI</a><ul>
+<li><a class="reference internal" href="#agon_project.vue.view_gui.Hexagon"><code class="docutils literal notranslate"><span class="pre">Hexagon</span></code></a><ul>
+<li><a class="reference internal" href="#agon_project.vue.view_gui.Hexagon.coordinate"><code class="docutils literal notranslate"><span class="pre">Hexagon.coordinate()</span></code></a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#agon_project.vue.view_gui.HexagonGrid"><code class="docutils literal notranslate"><span class="pre">HexagonGrid</span></code></a><ul>
-<li><a class="reference internal" href="#agon_project.vue.view_gui.HexagonGrid.CoordinatesConverter"><code class="docutils literal notranslate"><span class="pre">HexagonGrid.CoordinatesConverter()</span></code></a></li>
 <li><a class="reference internal" href="#agon_project.vue.view_gui.HexagonGrid.create_game_matrix"><code class="docutils literal notranslate"><span class="pre">HexagonGrid.create_game_matrix()</span></code></a></li>
 <li><a class="reference internal" href="#agon_project.vue.view_gui.HexagonGrid.display_board"><code class="docutils literal notranslate"><span class="pre">HexagonGrid.display_board()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.vue.view_gui.HexagonGrid.display_history"><code class="docutils literal notranslate"><span class="pre">HexagonGrid.display_history()</span></code></a></li>
 <li><a class="reference internal" href="#agon_project.vue.view_gui.HexagonGrid.display_message"><code class="docutils literal notranslate"><span class="pre">HexagonGrid.display_message()</span></code></a></li>
 <li><a class="reference internal" href="#agon_project.vue.view_gui.HexagonGrid.draw_circle"><code class="docutils literal notranslate"><span class="pre">HexagonGrid.draw_circle()</span></code></a></li>
 <li><a class="reference internal" href="#agon_project.vue.view_gui.HexagonGrid.draw_hexagon"><code class="docutils literal notranslate"><span class="pre">HexagonGrid.draw_hexagon()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.vue.view_gui.HexagonGrid.draw_image"><code class="docutils literal notranslate"><span class="pre">HexagonGrid.draw_image()</span></code></a></li>
 <li><a class="reference internal" href="#agon_project.vue.view_gui.HexagonGrid.get_user_move"><code class="docutils literal notranslate"><span class="pre">HexagonGrid.get_user_move()</span></code></a></li>
 <li><a class="reference internal" href="#agon_project.vue.view_gui.HexagonGrid.on_draw"><code class="docutils literal notranslate"><span class="pre">HexagonGrid.on_draw()</span></code></a></li>
 <li><a class="reference internal" href="#agon_project.vue.view_gui.HexagonGrid.on_mouse_click"><code class="docutils literal notranslate"><span class="pre">HexagonGrid.on_mouse_click()</span></code></a></li>
@@ -254,7 +453,25 @@ This class initializes the window, creates the layout, and integrates the Hexago
 </ul>
 </li>
 <li><a class="reference internal" href="#agon_project.vue.view_gui.MainWindow"><code class="docutils literal notranslate"><span class="pre">MainWindow</span></code></a><ul>
+<li><a class="reference internal" href="#agon_project.vue.view_gui.MainWindow.add_about_menu"><code class="docutils literal notranslate"><span class="pre">MainWindow.add_about_menu()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.vue.view_gui.MainWindow.add_buttons_to_container"><code class="docutils literal notranslate"><span class="pre">MainWindow.add_buttons_to_container()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.vue.view_gui.MainWindow.add_file_menu"><code class="docutils literal notranslate"><span class="pre">MainWindow.add_file_menu()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.vue.view_gui.MainWindow.add_game_menu"><code class="docutils literal notranslate"><span class="pre">MainWindow.add_game_menu()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.vue.view_gui.MainWindow.add_tabs_to_right_panel1"><code class="docutils literal notranslate"><span class="pre">MainWindow.add_tabs_to_right_panel1()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.vue.view_gui.MainWindow.confirm_overwrite"><code class="docutils literal notranslate"><span class="pre">MainWindow.confirm_overwrite()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.vue.view_gui.MainWindow.get_file_name"><code class="docutils literal notranslate"><span class="pre">MainWindow.get_file_name()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.vue.view_gui.MainWindow.get_file_path"><code class="docutils literal notranslate"><span class="pre">MainWindow.get_file_path()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.vue.view_gui.MainWindow.on_display_authors"><code class="docutils literal notranslate"><span class="pre">MainWindow.on_display_authors()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.vue.view_gui.MainWindow.on_display_help"><code class="docutils literal notranslate"><span class="pre">MainWindow.on_display_help()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.vue.view_gui.MainWindow.on_display_settings"><code class="docutils literal notranslate"><span class="pre">MainWindow.on_display_settings()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.vue.view_gui.MainWindow.on_display_version"><code class="docutils literal notranslate"><span class="pre">MainWindow.on_display_version()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.vue.view_gui.MainWindow.on_load_game"><code class="docutils literal notranslate"><span class="pre">MainWindow.on_load_game()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.vue.view_gui.MainWindow.on_new_game"><code class="docutils literal notranslate"><span class="pre">MainWindow.on_new_game()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.vue.view_gui.MainWindow.on_quit_game"><code class="docutils literal notranslate"><span class="pre">MainWindow.on_quit_game()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.vue.view_gui.MainWindow.on_save_game"><code class="docutils literal notranslate"><span class="pre">MainWindow.on_save_game()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.vue.view_gui.MainWindow.setup_right_panel3"><code class="docutils literal notranslate"><span class="pre">MainWindow.setup_right_panel3()</span></code></a></li>
 <li><a class="reference internal" href="#agon_project.vue.view_gui.MainWindow.update_message"><code class="docutils literal notranslate"><span class="pre">MainWindow.update_message()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.vue.view_gui.MainWindow.update_turn_display"><code class="docutils literal notranslate"><span class="pre">MainWindow.update_turn_display()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -266,6 +483,11 @@ This class initializes the window, creates the layout, and integrates the Hexago
     <h4>Previous topic</h4>
     <p class="topless"><a href="view_cli.html"
                           title="previous chapter">CLI</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="../tests/tests.html"
+                          title="next chapter">Tests</a></p>
   </div>
   <div role="note" aria-label="source link">
     <h3>This Page</h3>
@@ -297,6 +519,9 @@ This class initializes the window, creates the layout, and integrates the Hexago
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
+        <li class="right" >
+          <a href="../tests/tests.html" title="Tests"
+             >next</a> |</li>
         <li class="right" >
           <a href="view_cli.html" title="CLI"
              >previous</a> |</li>

@@ -3,7 +3,8 @@ import pytest
 
 from agon_project.model.board import Board
 from agon_project.model.moves.position import Position
-from agon_project.constants import UNPLAYABLE_CELLS
+from agon_project.constants import (UNPLAYABLE_CELLS, PLAYABLE_CELLS, WHITE_QUEEN, BLACK_QUEEN,
+                                    WHITE_GUARDS, BLACK_GUARDS, DEFAULT_BOARD_STR)
 from agon_project.model.color import Color
 
 class TestBoardConstructor:
@@ -584,3 +585,121 @@ class TestBoardIsFinalPosition:
 
         assert not b.is_final_position(Color.WHITE).is_over()
         assert not b.is_final_position(Color.BLACK).is_over()
+
+class TestBoardInitializeFromString:
+    """Test class for the initialize_from_string method of the Board class"""
+    def test_initialize_from_string_default_board(self):
+        """Tests the initialize_from_string method on the default board string"""
+        board = Board.initialise_from_string(DEFAULT_BOARD_STR)
+        assert board.get_queen_position(Color.WHITE).to_int() == WHITE_QUEEN
+        assert board.get_queen_position(Color.BLACK).to_int() == BLACK_QUEEN
+        assert list(map(Position.to_int, board.get_guards_positions(Color.WHITE))) == WHITE_GUARDS
+        assert list(map(Position.to_int, board.get_guards_positions(Color.BLACK))) == BLACK_GUARDS
+
+    def test_initialize_from_string_invalid_too_short(self):
+        """Tests if the initialize_from_string method throws an exception if the string
+        used is too short"""
+        with pytest.raises(ValueError):
+            Board.initialise_from_string("#####_X__O_####O_____X###________##X")
+
+    def test_initialize_from_string_invalid_too_long(self):
+        """Tests if the initialize_from_string method throws an exception if the string
+        used is too short"""
+        long_string = DEFAULT_BOARD_STR + "___O_######"
+        with pytest.raises(ValueError):
+            Board.initialise_from_string(long_string)
+
+    def test_initialize_from_string_invalid_no_queen(self):
+        """Tests if the initialize_from_string method throws an exception if the string
+        used doesn't have any queen"""
+        no_white_queen_string = DEFAULT_BOARD_STR.replace("Q", "_")
+        no_black_queen_string = DEFAULT_BOARD_STR.replace("q", "_")
+        with pytest.raises(ValueError):
+            Board.initialise_from_string(no_white_queen_string)
+        with pytest.raises(ValueError):
+            Board.initialise_from_string(no_black_queen_string)
+
+    def test_initialize_from_string_invalid_missplaced_oob_cell(self):
+        """Tests if the initialize_from_string method throws an exception if the string
+        used has an OOB cell character ('#') on an on-board cell"""
+        missplaced_oob_string = DEFAULT_BOARD_STR.replace('_', '#', 1)
+        with pytest.raises(ValueError):
+            Board.initialise_from_string(missplaced_oob_string)
+
+    def test_initialize_from_string_invalid_oob_character(self):
+        """Tests if the initialize_from_string method throws an exception if the string
+        used has an empty cell character ('_') or a piece character outside of the board"""
+        empty_cell_oob_string = DEFAULT_BOARD_STR.replace('#', '_', 1)
+        guard_oob_string = DEFAULT_BOARD_STR.replace('#', 'X', 1)
+        with pytest.raises(ValueError):
+            Board.initialise_from_string(empty_cell_oob_string)
+        with pytest.raises(ValueError):
+            Board.initialise_from_string(guard_oob_string)
+
+    def test_initialize_from_string_invalid_multiple_queens(self):
+        """Tests if the initialize_from_string method throws an exception if the string
+        used has multiple queens"""
+        double_white_queen = DEFAULT_BOARD_STR.replace('O', 'Q', 1)
+        double_black_queen = DEFAULT_BOARD_STR.replace('_', 'q', 1)
+        with pytest.raises(ValueError):
+            Board.initialise_from_string(double_white_queen)
+        with pytest.raises(ValueError):
+            Board.initialise_from_string(double_black_queen)
+
+    def test_initialize_from_string_invalid_character(self):
+        """Tests if the initialize_from_string method throws an exception if the string
+        used has an invalid character"""
+        invalid_string = DEFAULT_BOARD_STR.replace('_', 'f', 5)
+        with pytest.raises(ValueError):
+            Board.initialise_from_string(invalid_string)
+
+class TestIsWall:
+    """Test class for the is_wall method of the Board class"""
+    def test_is_wall_true(self):
+        """Tests if the is_wall method returns True on every unplayable cell"""
+        b = Board.initialise_from_string(DEFAULT_BOARD_STR)
+        for cell in UNPLAYABLE_CELLS:
+            assert b.is_wall(Position.from_int(cell))
+
+    def test_is_wall_false(self):
+        """Tests if the is_wall method returns False on every playable cell"""
+        b = Board.initialise_from_string(DEFAULT_BOARD_STR)
+        for cell in PLAYABLE_CELLS:
+            assert not b.is_wall(Position.from_int(cell))
+
+class TestGetPieceAt:
+    """Test class for the get_piece_at method of the Board class"""
+    def test_get_piece_at_white_queen(self):
+        """Tests if the get_piece_at method returns the character 'Q' when called
+        on a position with a white queen"""
+        b = Board.initialise_from_string(DEFAULT_BOARD_STR)
+        white_queen_pos = Position.from_int(WHITE_QUEEN)
+        assert b.get_piece_at(white_queen_pos) == 'Q'
+
+    def test_get_piece_at_black_queen(self):
+        """Tests if the get_piece_at method returns the character 'q' when called
+        on a position with a black queen"""
+        b = Board.initialise_from_string(DEFAULT_BOARD_STR)
+        black_queen_pos = Position.from_int(BLACK_QUEEN)
+        assert b.get_piece_at(black_queen_pos) == 'q'
+
+    def test_get_piece_at_white_guard(self):
+        """Tests if the get_piece_at method returns the character 'O' when called
+        on a position with a white guard"""
+        b = Board.initialise_from_string(DEFAULT_BOARD_STR)
+        white_guard_pos = Position.from_int(WHITE_GUARDS[0])
+        assert b.get_piece_at(white_guard_pos) == 'O'
+
+    def test_get_piece_at_black_guard(self):
+        """Tests if the get_piece_at method returns the character 'X' when called
+        on a position with a black guard"""
+        b = Board.initialise_from_string(DEFAULT_BOARD_STR)
+        black_guard_pos = Position.from_int(BLACK_GUARDS[0])
+        assert b.get_piece_at(black_guard_pos) == 'X'
+
+    def test_get_piece_at_empty(self):
+        """Tests if the get_piece_at method returns the character '_' when called
+        on a position with no piece"""
+        b = Board.initialise_from_string(DEFAULT_BOARD_STR)
+        center_pos = Position.from_int(60)
+        assert b.get_piece_at(center_pos) == '_'

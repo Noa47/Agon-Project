@@ -17,7 +17,7 @@
     
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Tests for Bitboard" href="../tests/model/test_bitboard.html" />
+    <link rel="next" title="Board" href="board.html" />
     <link rel="prev" title="Model" href="model.html" /> 
   </head><body>
     <div class="related" role="navigation" aria-label="Related">
@@ -30,7 +30,7 @@
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="../tests/model/test_bitboard.html" title="Tests for Bitboard"
+          <a href="board.html" title="Board"
              accesskey="N">next</a> |</li>
         <li class="right" >
           <a href="model.html" title="Model"
@@ -48,10 +48,14 @@
             
   <section id="module-agon_project.model.bitboard">
 <span id="bitboard"></span><h1>Bitboard<a class="headerlink" href="#module-agon_project.model.bitboard" title="Link to this heading"></a></h1>
+<p>This module provides a compact and efficient storage of a square game board,
+as well as an enumeration of directions to manipulate it as if it was hexagonal.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="agon_project.model.bitboard.Bitboard">
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">agon_project.model.bitboard.</span></span><span class="sig-name descname"><span class="pre">Bitboard</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.model.bitboard.Bitboard" title="Link to this definition"></a></dt>
-<dd><p>A bitboard representing a game board.</p>
+<dd><p>A bitboard representing a game board. The value of the bit at each index is either 0 or 1.
+A value of 0 represents an empty board cell.
+A value of 1 represents a non-empty board cell (occupied by a piece, for example).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -69,74 +73,226 @@
 <dl class="py method">
 <dt class="sig sig-object py" id="agon_project.model.bitboard.Bitboard.and_op">
 <span class="sig-name descname"><span class="pre">and_op</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#agon_project.model.bitboard.Bitboard" title="agon_project.model.bitboard.Bitboard"><span class="pre">Bitboard</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#agon_project.model.bitboard.Bitboard" title="agon_project.model.bitboard.Bitboard"><span class="pre">Bitboard</span></a></span></span><a class="headerlink" href="#agon_project.model.bitboard.Bitboard.and_op" title="Link to this definition"></a></dt>
-<dd><p>Perform the AND operation between two bitboards.</p>
+<dd><p>Performs an intersection between this bitboard and the bitboard passed as argument.
+The intersection of two bitboards is the bitwise AND between each bit of both bitboards,
+that is the bits that are in both bitboards.
+Neither the original bitboard or the one passed as argument are modified.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>other</strong> (<a class="reference internal" href="#agon_project.model.bitboard.Bitboard" title="agon_project.model.bitboard.Bitboard"><code class="xref py py-class docutils literal notranslate"><span class="pre">agon_project.model.bitboard.Bitboard</span></code></a>) – The bitboard to perform the intersection with</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The bitboard containing the intersection</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#agon_project.model.bitboard.Bitboard" title="agon_project.model.bitboard.Bitboard"><code class="xref py py-class docutils literal notranslate"><span class="pre">agon_project.model.bitboard.Bitboard</span></code></a></p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="agon_project.model.bitboard.Bitboard.clear_bit">
 <span class="sig-name descname"><span class="pre">clear_bit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#agon_project.model.bitboard.Bitboard.clear_bit" title="Link to this definition"></a></dt>
-<dd><p>Sets the bit at given index to 0</p>
+<dd><p>Sets the bit at given index to 0.
+The index must be positive and less than 121.
+Doesn’t change the bitboard if the bit is already 0.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>index</strong> (<em>int</em>) – The index of the bitboard cell to set to 1</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – The index is out of the bounds of the bitboard</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="agon_project.model.bitboard.Bitboard.dilation_all_directions">
 <span class="sig-name descname"><span class="pre">dilation_all_directions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#agon_project.model.bitboard.Bitboard" title="agon_project.model.bitboard.Bitboard"><span class="pre">Bitboard</span></a></span></span><a class="headerlink" href="#agon_project.model.bitboard.Bitboard.dilation_all_directions" title="Link to this definition"></a></dt>
-<dd><p>Returns the result of bit expansion to all 6 directions of a hexagonal square</p>
+<dd><p>Returns the result of bit expansion of the bitboard to all 6 hexagonal directions.
+The dilation is the union of the current bitboard, and the current bitboard shifted in
+each direction.
+On-bits that would be outside of the bitboard after this operation
+are lost.
+This bitboard is not modified by the operation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The bitboard containing the dilation</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#agon_project.model.bitboard.Bitboard" title="agon_project.model.bitboard.Bitboard"><code class="xref py py-class docutils literal notranslate"><span class="pre">agon_project.model.bitboard.Bitboard</span></code></a></p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="agon_project.model.bitboard.Bitboard.get_bit">
 <span class="sig-name descname"><span class="pre">get_bit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#agon_project.model.bitboard.Bitboard.get_bit" title="Link to this definition"></a></dt>
 <dd><p>Returns the value of the bit at given index. 
-Assumes given value is in bounds of the board ( 0 - 121)</p>
+The index must be positive and less than 121.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>index</strong> (<em>int</em>) – The index of a bitboard cell</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – The index is out of the bounds of the bitboard</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The value of the bitboard at the index.
+This value is either 0 or 1</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="agon_project.model.bitboard.Bitboard.lshift_op">
-<span class="sig-name descname"><span class="pre">lshift_op</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#agon_project.model.bitboard.Bitboard" title="agon_project.model.bitboard.Bitboard"><span class="pre">Bitboard</span></a></span></span><a class="headerlink" href="#agon_project.model.bitboard.Bitboard.lshift_op" title="Link to this definition"></a></dt>
-<dd><p>Perform the LEFTSHIFT operation on the current bitboard</p>
+<span class="sig-name descname"><span class="pre">lshift_op</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">shifts</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#agon_project.model.bitboard.Bitboard" title="agon_project.model.bitboard.Bitboard"><span class="pre">Bitboard</span></a></span></span><a class="headerlink" href="#agon_project.model.bitboard.Bitboard.lshift_op" title="Link to this definition"></a></dt>
+<dd><p>Shifts every bit of this bitboard to the left by ‘shifts’.
+On-bits that would be outside of the bitboard after this operation
+are lost.
+This bitboard is not modified by the operation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>shifts</strong> (<em>int</em>) – The number of shifts to the left</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The bitboard containing the leftshift result</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#agon_project.model.bitboard.Bitboard" title="agon_project.model.bitboard.Bitboard"><code class="xref py py-class docutils literal notranslate"><span class="pre">agon_project.model.bitboard.Bitboard</span></code></a></p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="agon_project.model.bitboard.Bitboard.not_op">
 <span class="sig-name descname"><span class="pre">not_op</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#agon_project.model.bitboard.Bitboard" title="agon_project.model.bitboard.Bitboard"><span class="pre">Bitboard</span></a></span></span><a class="headerlink" href="#agon_project.model.bitboard.Bitboard.not_op" title="Link to this definition"></a></dt>
-<dd><p>Perform the NOT operation on the current bitboard.</p>
+<dd><p>Performs the complement of this bitboard.
+The complement of a bitboard is defined as flipping every bit of this bitboard.
+This bitboard is not modified by the operation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The bitboard containing the complement</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#agon_project.model.bitboard.Bitboard" title="agon_project.model.bitboard.Bitboard"><code class="xref py py-class docutils literal notranslate"><span class="pre">agon_project.model.bitboard.Bitboard</span></code></a></p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="agon_project.model.bitboard.Bitboard.or_op">
 <span class="sig-name descname"><span class="pre">or_op</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#agon_project.model.bitboard.Bitboard" title="agon_project.model.bitboard.Bitboard"><span class="pre">Bitboard</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#agon_project.model.bitboard.Bitboard" title="agon_project.model.bitboard.Bitboard"><span class="pre">Bitboard</span></a></span></span><a class="headerlink" href="#agon_project.model.bitboard.Bitboard.or_op" title="Link to this definition"></a></dt>
-<dd><p>Perform the OR operation between two bitboards.</p>
+<dd><p>Performs an union between this bitboard and the bitboard passed as argument.
+The union of two bitboards is the bitwise OR between each bit of both bitboards,
+that is the bits that are in either bitboards.
+Neither the original bitboard or the one passed as argument are modified.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>other</strong> (<a class="reference internal" href="#agon_project.model.bitboard.Bitboard" title="agon_project.model.bitboard.Bitboard"><code class="xref py py-class docutils literal notranslate"><span class="pre">agon_project.model.bitboard.Bitboard</span></code></a>) – The bitboard to perform the union with</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The bitboard containing the union</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#agon_project.model.bitboard.Bitboard" title="agon_project.model.bitboard.Bitboard"><code class="xref py py-class docutils literal notranslate"><span class="pre">agon_project.model.bitboard.Bitboard</span></code></a></p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="agon_project.model.bitboard.Bitboard.rshift_op">
-<span class="sig-name descname"><span class="pre">rshift_op</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#agon_project.model.bitboard.Bitboard" title="agon_project.model.bitboard.Bitboard"><span class="pre">Bitboard</span></a></span></span><a class="headerlink" href="#agon_project.model.bitboard.Bitboard.rshift_op" title="Link to this definition"></a></dt>
-<dd><p>Rright shift bin op</p>
+<span class="sig-name descname"><span class="pre">rshift_op</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">shifts</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#agon_project.model.bitboard.Bitboard" title="agon_project.model.bitboard.Bitboard"><span class="pre">Bitboard</span></a></span></span><a class="headerlink" href="#agon_project.model.bitboard.Bitboard.rshift_op" title="Link to this definition"></a></dt>
+<dd><p>Shifts every bit of this bitboard to the right by ‘shifts’.
+On-bits that would be outside of the bitboard after this operation
+are lost.
+This bitboard is not modified by the operation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>shifts</strong> (<em>int</em>) – The number of shifts to the right</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The bitboard containing the rightshift result</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#agon_project.model.bitboard.Bitboard" title="agon_project.model.bitboard.Bitboard"><code class="xref py py-class docutils literal notranslate"><span class="pre">agon_project.model.bitboard.Bitboard</span></code></a></p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="agon_project.model.bitboard.Bitboard.set_bit">
 <span class="sig-name descname"><span class="pre">set_bit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#agon_project.model.bitboard.Bitboard.set_bit" title="Link to this definition"></a></dt>
-<dd><p>Sets the bit at index to 1. Index must be positive and &lt; 121</p>
+<dd><p>Sets the bit at index to 1.
+The index must be positive and less than 121.
+Doesn’t change the bitboard if the bit is already 1.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>index</strong> (<em>int</em>) – The index of the bitboard cell to set to 1</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – The index is out of the bounds of the bitboard</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="agon_project.model.bitboard.Bitboard.shift_direction">
 <span class="sig-name descname"><span class="pre">shift_direction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">direction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#agon_project.model.bitboard.Direction" title="agon_project.model.bitboard.Direction"><span class="pre">Direction</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#agon_project.model.bitboard.Bitboard" title="agon_project.model.bitboard.Bitboard"><span class="pre">Bitboard</span></a></span></span><a class="headerlink" href="#agon_project.model.bitboard.Bitboard.shift_direction" title="Link to this definition"></a></dt>
-<dd><p>Returns the result of shifting in one direction</p>
+<dd><p>Shifts every bit of this bitboard in the given direction.
+If the direction is negative, a righshift is applied. Otherwise, a leftshift
+is applied.
+On-bits that would be outside of the bitboard after this operation
+are lost.
+This bitboard is not modified by the operation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>shifts</strong> (<a class="reference internal" href="#agon_project.model.bitboard.Direction" title="agon_project.model.bitboard.Direction"><code class="xref py py-class docutils literal notranslate"><span class="pre">agon_project.model.bitboard.Direction</span></code></a>) – The hexagonal direction to shift</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The bitboard containing the rightshift result</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#agon_project.model.bitboard.Bitboard" title="agon_project.model.bitboard.Bitboard"><code class="xref py py-class docutils literal notranslate"><span class="pre">agon_project.model.bitboard.Bitboard</span></code></a></p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="agon_project.model.bitboard.Bitboard.to_int_list">
 <span class="sig-name descname"><span class="pre">to_int_list</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#agon_project.model.bitboard.Bitboard.to_int_list" title="Link to this definition"></a></dt>
-<dd><p>Returns a list of indices of set bits of the current binary number</p>
+<dd><p>Returns a list of every index of set bits inside the bitboard.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The list of every on-bit</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[int]</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="agon_project.model.bitboard.Bitboard.xor_op">
 <span class="sig-name descname"><span class="pre">xor_op</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#agon_project.model.bitboard.Bitboard" title="agon_project.model.bitboard.Bitboard"><span class="pre">Bitboard</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#agon_project.model.bitboard.Bitboard" title="agon_project.model.bitboard.Bitboard"><span class="pre">Bitboard</span></a></span></span><a class="headerlink" href="#agon_project.model.bitboard.Bitboard.xor_op" title="Link to this definition"></a></dt>
-<dd><p>Perform the XOR operation between two bitboards.</p>
+<dd><p>Performs an XOR operation between this bitboard and the bitboard passed as argument.
+The XOR operation of two bitboards is the bitwise XOR between each bit of both bitboards,
+that is the bits that are in either bitboards, but not both at the same time.
+Neither the original bitboard or the one passed as argument are modified.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>other</strong> (<a class="reference internal" href="#agon_project.model.bitboard.Bitboard" title="agon_project.model.bitboard.Bitboard"><code class="xref py py-class docutils literal notranslate"><span class="pre">agon_project.model.bitboard.Bitboard</span></code></a>) – The bitboard to perform the union with</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The bitboard containing the XOR operation</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#agon_project.model.bitboard.Bitboard" title="agon_project.model.bitboard.Bitboard"><code class="xref py py-class docutils literal notranslate"><span class="pre">agon_project.model.bitboard.Bitboard</span></code></a></p>
+</dd>
+</dl>
 </dd></dl>
 
 </dd></dl>
@@ -146,33 +302,10 @@ Assumes given value is in bounds of the board ( 0 - 121)</p>
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">agon_project.model.bitboard.</span></span><span class="sig-name descname"><span class="pre">Direction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">names=&lt;not</span> <span class="pre">given&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">*values</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">module=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">qualname=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start=1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">boundary=None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.model.bitboard.Direction" title="Link to this definition"></a></dt>
 <dd><p>An enum representing all 6 direction axis of the hexagonal board.
 The board smallest value is in the Southwest-most corner, and the highest value
-is in the Northeast-most corner. This means that the North direction increases the index
-of the bitboard, and the South direction decreases the index.</p>
+is in the Northeast-most corner. This means that the North and East directions increase
+a given index of the bitboard, and the South and West directions decrease the index.</p>
 </dd></dl>
 
-</section>
-<section id="tests-for-bitboard">
-<h1>Tests for Bitboard<a class="headerlink" href="#tests-for-bitboard" title="Link to this heading"></a></h1>
-<div class="toctree-wrapper compound">
-<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="../tests/model/test_bitboard.html">Tests for Bitboard</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../tests/model/test_bitboard.html#tests.model.test_bitboard.TestBitboardAndOp"><code class="docutils literal notranslate"><span class="pre">TestBitboardAndOp</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tests/model/test_bitboard.html#tests.model.test_bitboard.TestBitboardClearBit"><code class="docutils literal notranslate"><span class="pre">TestBitboardClearBit</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tests/model/test_bitboard.html#tests.model.test_bitboard.TestBitboardConstructor"><code class="docutils literal notranslate"><span class="pre">TestBitboardConstructor</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tests/model/test_bitboard.html#tests.model.test_bitboard.TestBitboardDilationAllDirections"><code class="docutils literal notranslate"><span class="pre">TestBitboardDilationAllDirections</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tests/model/test_bitboard.html#tests.model.test_bitboard.TestBitboardGetBit"><code class="docutils literal notranslate"><span class="pre">TestBitboardGetBit</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tests/model/test_bitboard.html#tests.model.test_bitboard.TestBitboardLshiftOp"><code class="docutils literal notranslate"><span class="pre">TestBitboardLshiftOp</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tests/model/test_bitboard.html#tests.model.test_bitboard.TestBitboardNotOp"><code class="docutils literal notranslate"><span class="pre">TestBitboardNotOp</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tests/model/test_bitboard.html#tests.model.test_bitboard.TestBitboardOrOp"><code class="docutils literal notranslate"><span class="pre">TestBitboardOrOp</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tests/model/test_bitboard.html#tests.model.test_bitboard.TestBitboardRshiftOp"><code class="docutils literal notranslate"><span class="pre">TestBitboardRshiftOp</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tests/model/test_bitboard.html#tests.model.test_bitboard.TestBitboardSetBit"><code class="docutils literal notranslate"><span class="pre">TestBitboardSetBit</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tests/model/test_bitboard.html#tests.model.test_bitboard.TestBitboardToIntList"><code class="docutils literal notranslate"><span class="pre">TestBitboardToIntList</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tests/model/test_bitboard.html#tests.model.test_bitboard.TestBitboardXorOp"><code class="docutils literal notranslate"><span class="pre">TestBitboardXorOp</span></code></a></li>
-</ul>
-</li>
-</ul>
-</div>
 </section>
 
 
@@ -204,7 +337,6 @@ of the bitboard, and the South direction decreases the index.</p>
 <li><a class="reference internal" href="#agon_project.model.bitboard.Direction"><code class="docutils literal notranslate"><span class="pre">Direction</span></code></a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#tests-for-bitboard">Tests for Bitboard</a></li>
 </ul>
 
   </div>
@@ -215,8 +347,8 @@ of the bitboard, and the South direction decreases the index.</p>
   </div>
   <div>
     <h4>Next topic</h4>
-    <p class="topless"><a href="../tests/model/test_bitboard.html"
-                          title="next chapter">Tests for Bitboard</a></p>
+    <p class="topless"><a href="board.html"
+                          title="next chapter">Board</a></p>
   </div>
   <div role="note" aria-label="source link">
     <h3>This Page</h3>
@@ -249,7 +381,7 @@ of the bitboard, and the South direction decreases the index.</p>
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="../tests/model/test_bitboard.html" title="Tests for Bitboard"
+          <a href="board.html" title="Board"
              >next</a> |</li>
         <li class="right" >
           <a href="model.html" title="Model"

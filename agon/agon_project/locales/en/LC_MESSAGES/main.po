@@ -1,0 +1,53 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR ORGANIZATION
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"POT-Creation-Date: 2025-03-29 13:19+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: pygettext.py 1.5\n"
+
+
+#: agon_project/__main__.py:44
+msgid "Starting the game..."
+msgstr ""
+
+#: agon_project/__main__.py:48
+msgid "Agon version:"
+msgstr ""
+
+#: agon_project/__main__.py:50
+msgid "Debug mode enabled"
+msgstr ""
+
+#: agon_project/__main__.py:52
+msgid "Blitz mode enabled"
+msgstr ""
+
+#: agon_project/__main__.py:54
+msgid "Blitz mode duration: {time} minutes"
+msgstr ""
+
+#: agon_project/__main__.py:56
+msgid "Loading game from {contest}..."
+msgstr ""
+
+#: agon_project/__main__.py:59
+msgid "AI mode enabled"
+msgstr ""
+
+#: agon_project/__main__.py:61
+msgid "Save file: {save_file}"
+msgstr ""
+
+#: agon_project/__main__.py:63
+msgid "Verbose mode enabled"
+msgstr ""
+

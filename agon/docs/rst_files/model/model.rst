@@ -9,3 +9,4 @@ Model of the MVC architecture of our project.
 
    ./bitboard.rst
    ./board.rst
+   ./game_model.rst

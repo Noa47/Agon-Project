@@ -37,7 +37,14 @@ Agon est un jeu de stratégie au tour par tour pour deux joueurs, où chaque jou
 ### Prérequis
 
 - Python 3.12+
-- pip
+- pip ou pip3
+- Dépendances externes pour assurer que `pip` puisse intaller PyGObject: lancer la commande suivante :
+
+```
+sudo apt install libgirepository-2.0-dev gcc libcairo2-dev pkg-config python3-dev gir1.2-gtk-4.0 
+```
+
+Si besoin, se référer au [guide d'installation de PyGObject](https://pygobject.gnome.org/getting_started.html).
 
 ### Instructions
 
@@ -59,9 +66,10 @@ cd agon/
 pip install -e .
 ```
 
+
 ## Documentation 📖
 
-Pour générer la documentation, exécutez la commande suivante :
+Pour générer la documentation, exécutez la commande suivante à partir du répertoire `agon` :
 ```bash
 cd docs/
 make html
@@ -73,13 +81,18 @@ La documentation sera générée dans le répertoire `_build/html/`.
 
 Lancer le projet : 
 ```bash
-agon
+agon -[options] # faites -h ou --help pour afficher les options de lancements
 ```
 
+Options de lancement du jeu 
+
 Options de ligne de commande pendant la boucle de jeu
-```bash
--s : sauvegarder le jeu dans un fichier situé dans agon/agon_project/saves
--q : quitter le programme
+``` 
+-s  : sauvegarder le jeu dans un fichier situé dans agon/agon_project/saves
+-q  : quitter le programme
+-rs : recommencer la partie
+-u  : undo, retourner au coup précédent
+-r  : redo, dépiler les coups des commandes undo
 ```
 
 ## Tests 🧪
