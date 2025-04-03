@@ -47,7 +47,7 @@
 <p>Test module for the agon_project.model.board module</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="tests.model.test_game_model_real.TestGetMoveHistory">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_game_model_real.</span></span><span class="sig-name descname"><span class="pre">TestGetMoveHistory</span></span><a class="headerlink" href="#tests.model.test_game_model_real.TestGetMoveHistory" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_game_model_real.</span></span><span class="sig-name descname"><span class="pre">TestGetMoveHistory</span></span><a class="headerlink" href="#tests.model.test_game_model_real.TestGetMoveHistory" title="Link to this definition"></a></dt>
 <dd><p>Tests the get_move_history method of the GameModel class</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="tests.model.test_game_model_real.TestGetMoveHistory.test_get_move_history">
@@ -80,7 +80,7 @@ but black didn’t yet) gives the correct result.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="tests.model.test_game_model_real.TestGetWinner">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_game_model_real.</span></span><span class="sig-name descname"><span class="pre">TestGetWinner</span></span><a class="headerlink" href="#tests.model.test_game_model_real.TestGetWinner" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_game_model_real.</span></span><span class="sig-name descname"><span class="pre">TestGetWinner</span></span><a class="headerlink" href="#tests.model.test_game_model_real.TestGetWinner" title="Link to this definition"></a></dt>
 <dd><p>Tests the get_winner method of the GameModel class</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="tests.model.test_game_model_real.TestGetWinner.test_get_winner_black_losing_move">
@@ -134,8 +134,76 @@ surrounded by pieces of different colors, but without a queen on the center hex.
 </dd></dl>
 
 <dl class="py class">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestLoadGame">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_game_model_real.</span></span><span class="sig-name descname"><span class="pre">TestLoadGame</span></span><a class="headerlink" href="#tests.model.test_game_model_real.TestLoadGame" title="Link to this definition"></a></dt>
+<dd><p>Test class for the load_game_from_file method of the GameModel class</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestLoadGame.test_load_game_default">
+<span class="sig-name descname"><span class="pre">test_load_game_default</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestLoadGame.test_load_game_default" title="Link to this definition"></a></dt>
+<dd><p>Test if method load_game_from_file creates a game model equal to the default game model
+if used on a save from the default game model</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestLoadGame.test_load_game_different">
+<span class="sig-name descname"><span class="pre">test_load_game_different</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestLoadGame.test_load_game_different" title="Link to this definition"></a></dt>
+<dd><p>Tests if method load_game_from_file creates the correct game model if used on
+a save different from the default model</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestLoadGame.test_load_game_history">
+<span class="sig-name descname"><span class="pre">test_load_game_history</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestLoadGame.test_load_game_history" title="Link to this definition"></a></dt>
+<dd><p>Tests if method load_game_from_file also load the game history when used on a save
+with a history</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestLoadGame.test_load_game_history_invalid">
+<span class="sig-name descname"><span class="pre">test_load_game_history_invalid</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestLoadGame.test_load_game_history_invalid" title="Link to this definition"></a></dt>
+<dd><p>Tests if method load_game_from_file also load the game history correctly when
+used on a save with a history containing bad inputs</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestLoadGame.test_load_game_invalid">
+<span class="sig-name descname"><span class="pre">test_load_game_invalid</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestLoadGame.test_load_game_invalid" title="Link to this definition"></a></dt>
+<dd><p>Tests if method load_game_from_file raises an exception when used
+on a save with no reading privilege</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestLoadGame.test_load_game_no_file">
+<span class="sig-name descname"><span class="pre">test_load_game_no_file</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestLoadGame.test_load_game_no_file" title="Link to this definition"></a></dt>
+<dd><p>Tests if method load_game_from_file raises an exception when used on a
+save file that doesn’t exist</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestRestartGame">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_game_model_real.</span></span><span class="sig-name descname"><span class="pre">TestRestartGame</span></span><a class="headerlink" href="#tests.model.test_game_model_real.TestRestartGame" title="Link to this definition"></a></dt>
+<dd><p>Test class for the restart_game method of the GameModel class</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestRestartGame.test_restart_game_multiple_moves">
+<span class="sig-name descname"><span class="pre">test_restart_game_multiple_moves</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestRestartGame.test_restart_game_multiple_moves" title="Link to this definition"></a></dt>
+<dd><p>Tests if method restart_game resets all part of the GameModel when called
+on a GameModel that was modified</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.TestRestartGame.test_restart_game_no_move">
+<span class="sig-name descname"><span class="pre">test_restart_game_no_move</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.TestRestartGame.test_restart_game_no_move" title="Link to this definition"></a></dt>
+<dd><p>Tests if method restart_game doesn’t change a GameModel that hasn’t been changed
+up until the method call</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
 <dt class="sig sig-object py" id="tests.model.test_game_model_real.TestUndoRedo">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_game_model_real.</span></span><span class="sig-name descname"><span class="pre">TestUndoRedo</span></span><a class="headerlink" href="#tests.model.test_game_model_real.TestUndoRedo" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_game_model_real.</span></span><span class="sig-name descname"><span class="pre">TestUndoRedo</span></span><a class="headerlink" href="#tests.model.test_game_model_real.TestUndoRedo" title="Link to this definition"></a></dt>
 <dd><p>Test class for the undo and redo methods of the GameModel class</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="tests.model.test_game_model_real.TestUndoRedo.test_redo_move_played_after_undo">
@@ -207,7 +275,7 @@ if used once after playing multiple moves</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="tests.model.test_game_model_real.TestValidateMove">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_game_model_real.</span></span><span class="sig-name descname"><span class="pre">TestValidateMove</span></span><a class="headerlink" href="#tests.model.test_game_model_real.TestValidateMove" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.model.test_game_model_real.</span></span><span class="sig-name descname"><span class="pre">TestValidateMove</span></span><a class="headerlink" href="#tests.model.test_game_model_real.TestValidateMove" title="Link to this definition"></a></dt>
 <dd><p>Tests the validate_move method of the GameModel class</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="tests.model.test_game_model_real.TestValidateMove.test_validate_move_invalid_backward_move">
@@ -343,6 +411,19 @@ if there are multiple captured guards.</p>
 
 </dd></dl>
 
+<dl class="py function">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.test_get_hint">
+<span class="sig-prename descclassname"><span class="pre">tests.model.test_game_model_real.</span></span><span class="sig-name descname"><span class="pre">test_get_hint</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.test_get_hint" title="Link to this definition"></a></dt>
+<dd><p>Tests if get_hint returns something when used on the default GameModel</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tests.model.test_game_model_real.test_get_hint_no_move">
+<span class="sig-prename descclassname"><span class="pre">tests.model.test_game_model_real.</span></span><span class="sig-name descname"><span class="pre">test_get_hint_no_move</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.model.test_game_model_real.test_get_hint_no_move" title="Link to this definition"></a></dt>
+<dd><p>Tests if get_hint returns the correct string when used on a GameModel with no
+move for the current player</p>
+</dd></dl>
+
 <span class="target" id="module-tests.model.test_load_game"></span></section>
 
 
@@ -372,6 +453,20 @@ if there are multiple captured guards.</p>
 <li><a class="reference internal" href="#tests.model.test_game_model_real.TestGetWinner.test_get_winner_false_center_surrounded_no_queen"><code class="docutils literal notranslate"><span class="pre">TestGetWinner.test_get_winner_false_center_surrounded_no_queen()</span></code></a></li>
 <li><a class="reference internal" href="#tests.model.test_game_model_real.TestGetWinner.test_get_winner_white_losing_move"><code class="docutils literal notranslate"><span class="pre">TestGetWinner.test_get_winner_white_losing_move()</span></code></a></li>
 <li><a class="reference internal" href="#tests.model.test_game_model_real.TestGetWinner.test_get_winner_white_win"><code class="docutils literal notranslate"><span class="pre">TestGetWinner.test_get_winner_white_win()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestLoadGame"><code class="docutils literal notranslate"><span class="pre">TestLoadGame</span></code></a><ul>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestLoadGame.test_load_game_default"><code class="docutils literal notranslate"><span class="pre">TestLoadGame.test_load_game_default()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestLoadGame.test_load_game_different"><code class="docutils literal notranslate"><span class="pre">TestLoadGame.test_load_game_different()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestLoadGame.test_load_game_history"><code class="docutils literal notranslate"><span class="pre">TestLoadGame.test_load_game_history()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestLoadGame.test_load_game_history_invalid"><code class="docutils literal notranslate"><span class="pre">TestLoadGame.test_load_game_history_invalid()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestLoadGame.test_load_game_invalid"><code class="docutils literal notranslate"><span class="pre">TestLoadGame.test_load_game_invalid()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestLoadGame.test_load_game_no_file"><code class="docutils literal notranslate"><span class="pre">TestLoadGame.test_load_game_no_file()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestRestartGame"><code class="docutils literal notranslate"><span class="pre">TestRestartGame</span></code></a><ul>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestRestartGame.test_restart_game_multiple_moves"><code class="docutils literal notranslate"><span class="pre">TestRestartGame.test_restart_game_multiple_moves()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.TestRestartGame.test_restart_game_no_move"><code class="docutils literal notranslate"><span class="pre">TestRestartGame.test_restart_game_no_move()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#tests.model.test_game_model_real.TestUndoRedo"><code class="docutils literal notranslate"><span class="pre">TestUndoRedo</span></code></a><ul>
@@ -411,6 +506,8 @@ if there are multiple captured guards.</p>
 <li><a class="reference internal" href="#tests.model.test_game_model_real.TestValidateMove.test_validate_move_valid_sideways_move"><code class="docutils literal notranslate"><span class="pre">TestValidateMove.test_validate_move_valid_sideways_move()</span></code></a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.test_get_hint"><code class="docutils literal notranslate"><span class="pre">test_get_hint()</span></code></a></li>
+<li><a class="reference internal" href="#tests.model.test_game_model_real.test_get_hint_no_move"><code class="docutils literal notranslate"><span class="pre">test_get_hint_no_move()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -461,7 +558,7 @@ if there are multiple captured guards.</p>
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2025, PARIS Noa, MOLZA Jeremy, LY Duc Huy, CAPEL Maxime, KADIONIK Sacha.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
     </div>
   </body>
 </html>
