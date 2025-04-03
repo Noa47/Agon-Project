@@ -9,7 +9,7 @@ def timer():
     """
     Fixture to create a Timer instance for testing.
     """
-    return Timer(time_per_player_seconds=AMOUNT_OF_SECONDS)  # Use a short timer for testing
+    return Timer(seconds=AMOUNT_OF_SECONDS)  # Use a short timer for testing
 
 def test_initial_state(timer):
     """
@@ -77,7 +77,8 @@ def test_get_time(timer):
     """
     assert timer.get_time('white') == AMOUNT_OF_SECONDS
     assert timer.get_time('black') == AMOUNT_OF_SECONDS
-    assert timer.get_time('invalid_player') is None
+    with pytest.raises(ValueError):
+        timer.get_time('invalid_player')
 
 def test_single_thread(timer):
     """
