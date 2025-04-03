@@ -76,7 +76,9 @@ class GameModelBlitz(GameModel):
         Displays the remaining time for both players in minutes and seconds.
         """
         white_minutes, white_seconds = divmod(self.timer.time_remaining['white'], 60)
+        white_seconds = round(white_seconds, 1)
         black_minutes, black_seconds = divmod(self.timer.time_remaining['black'], 60)
+        black_seconds = round(black_seconds, 1)
         print(f"White: {white_minutes}m {white_seconds}s | Black: {black_minutes}m {black_seconds}s")
 
 
