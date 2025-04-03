@@ -184,3 +184,14 @@ class AgonCLI:
         :type msg: str
         """
         print(msg)
+
+    def display_history(self, history: list[str]) -> None:
+        """
+        Display the history of the game.
+
+        :param history: The history of the game.
+        :type history: list[str]
+        """
+        print(_("Move history:"))
+        for move in history:
+            print(move)

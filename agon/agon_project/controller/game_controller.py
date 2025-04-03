@@ -25,6 +25,7 @@ class GameController:
         """
         self.game_view.display_message("White (O) starts the game")
         self.game_view.display_board(self.game_model.get_board())
+        self.game_view.display_history(self.game_model.get_move_history())
         while not self.game_model.is_game_over():
             while self.move_str is None:
                 self.move_str = self.game_view.get_user_move()
@@ -58,7 +59,7 @@ class GameController:
             board_state = str(len(move_history)) + ". " + move_history[len(move_history)-1]
         self.move_str = None
         self.game_view.display_board(self.game_model.get_board())
-        self.game_view.display_message(board_state+self.display_current_player())
+        self.game_view.display_history(self.game_model.get_move_history())
         if self.name_view == "HexagonGrid":
             if self.game_model.is_game_over():
                 winner = self.game_model.get_winner()
@@ -188,6 +189,7 @@ class GameController:
             if hasattr(self.game_view, 'win') and hasattr(self.game_view.win, 'game_state_label'):
                 self.game_view.win.game_state_label.set_text("Move undone.")
             self.game_view.display_message(self.display_current_player())
+            self.game_view.display_history(self.game_model.get_move_history())
 
     def redo_move(self):
         """
@@ -202,6 +204,7 @@ class GameController:
             if hasattr(self.game_view, 'win') and hasattr(self.game_view.win, 'game_state_label'):
                 self.game_view.win.game_state_label.set_text("Move redone.")
             self.game_view.display_message(self.display_current_player())
+            self.game_view.display_history(self.game_model.get_move_history())
 
     def restart_game(self):
         """
@@ -210,7 +213,8 @@ class GameController:
         """
         self.game_model.restart_game()
         self.game_view.display_board(self.game_model.get_board())
-        self.game_view.display_message("Game restarted."+self.display_current_player())
+        self.game_view.display_history(self.game_model.get_move_history())
+        self.game_view.win.game_state_label.set_text("Game restarted.")
     
     def get_current_player(self):
         """"""

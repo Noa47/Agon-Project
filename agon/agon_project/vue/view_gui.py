@@ -337,6 +337,18 @@ class HexagonGrid(Gtk.DrawingArea):
             else: self.win.update_message(message)
         print(message)
 
+    def display_history(self, history):
+        """
+        Utilisez le paramètre 'history' reçu au lieu de le récupérer via le contrôleur.
+        """
+        if history:  # Utilisation directe du paramètre
+            history_text = "\n".join(f"Turn {i + 1}: {move}" for i, move in enumerate(history))
+        else:
+            history_text = "No moves played yet."
+        
+        if self.win:
+            self.win.update_message(history_text)  # Affiche dans right_panel2
+
     def display_board(self, new_board_string):
         """
         Updates the board display with a new board string.
@@ -588,7 +600,18 @@ class MainWindow(Gtk.Window):
             self.controller.redo_move()
 
     def on_display_version(self, widget):
-        self.update_message(f"Version: {__version__}")
+        """
+        Affiche une boîte de dialogue avec la version du projet.
+        """
+        dialog = Gtk.MessageDialog(
+            parent=self,
+            flags=Gtk.DialogFlags.MODAL,
+            type=Gtk.MessageType.INFO,
+            buttons=Gtk.ButtonsType.OK,
+            message_format=f"Version du projet : {__version__}"
+        )
+        dialog.run()
+        dialog.destroy()
 
     def on_display_authors(self, widget):
         """
