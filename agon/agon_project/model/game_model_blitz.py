@@ -42,23 +42,25 @@ class GameModelBlitz(GameModel):
         self.timer.switch_turn()
         self.display_time()
 
-    def is_game_over(self):
+    def is_game_over(self) -> bool:
         """
         Override : also takes into consideration the remaining time of each player
         If the clock hits 0, the game is already over
         """
         return super().is_game_over() or self.timer.is_game_over()
     
-    def get_winner(self):
+    def get_winner(self) -> list[str]:
         """
         The winner for blitz is the person who reached the board winning condition first or the person who still has time while the other has ran out.
         """
         # Check if there is still time on the clock
-        if self.timer.return_winner == None :
+        if self.timer.is_game_over() is False:
             # Call the parent implementation
             return super().get_winner()
-        # No more time on the clock, the winner is determined from timout
-        return self.timer.return_winner()
+        # No more time on the clock, the winner is determined from timout conditions
+        else :
+            # Delegate to the timer to determine the winner
+            return self.timer.get_winner()
     
     def restart_game(self):
         """

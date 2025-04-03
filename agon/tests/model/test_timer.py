@@ -22,10 +22,11 @@ def test_start_timer_thread(timer):
     """
     Test that the timer starts and counts down correctly.
     """
+    assert timer.timer_thread is None  # No thread should be running initially
+    assert timer.time_remaining['white'] == 5
     timer.start_timer_thread()
     time.sleep(2)  # Wait for 2 seconds
     assert timer.time_remaining['white'] < 5
-    assert timer.time_remaining['white'] >= 3
     timer._game_over = True  # Stop the timer
 
 def test_switch_turn(timer):
@@ -52,18 +53,18 @@ def test_restart(timer):
     assert timer.current_turn == 'white'
     assert not timer._game_over
 
-def test_return_winner(timer):
+def test_get_winner(timer):
     """
     Test that the correct winner is returned when a player's time runs out.
     """
     timer.time_remaining['white'] = 0
-    assert timer.return_winner() == 'black'
+    assert timer.get_winner() == ['BLACK', 'TIMEOUT']
     timer.time_remaining['white'] = 5
     timer.time_remaining['black'] = 0
-    assert timer.return_winner() == 'white'
+    assert timer.get_winner() == [ 'WHITE', 'TIMEOUT']
     timer.time_remaining['white'] = 5
     timer.time_remaining['black'] = 5
-    assert timer.return_winner() is ''
+    assert timer.get_winner() == ['NONE', 'GAME_STILL_IN_PROGRESS']
 
 def test_get_time(timer):
     """

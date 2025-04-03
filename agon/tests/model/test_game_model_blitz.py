@@ -65,3 +65,23 @@ def test_restart_game():
     m.restart_game()
     assert m.is_game_over() is False
     assert m.timer.current_turn == "white"
+
+
+def test_get_winner():
+    # Controlled throne reached while there is still time
+    board = Board.initialise_from_string(GAME_WINNING_STR)
+    model = GameModelBlitz(board, 100, Color.BLACK)
+    assert model.is_game_over() is True
+    expected_result = [Winner.WHITE.name, EndgameCondition.CONTROLLED_THRONE.name]
+    assert model.get_winner() == expected_result
+
+    # There is still time and controlled throne not reached
+    model.restart_game()
+    assert model.get_winner() == []
+
+    # Out of time and controlled throne not reached
+    model.timer.time_remaining['white'] = 0
+    assert model.timer.is_game_over() is True
+    assert model.is_game_over() is True
+    expected_result = [Winner.BLACK.name, EndgameCondition.TIMEOUT.name]
+    assert model.get_winner() == expected_result

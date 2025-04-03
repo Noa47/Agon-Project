@@ -1,5 +1,6 @@
 import time
 import threading
+from agon_project.model.game_status import EndgameCondition, Winner
 class Timer:
     """
     This class serves as as a countdown mechanism for the blitz mode of our Agon game.
@@ -27,7 +28,9 @@ class Timer:
         """
         Returns true if one of the two players time has reached 0
         """
-        return self._game_over
+        if self.time_remaining['white'] <= 0 or self.time_remaining['black'] <= 0:
+            return True
+        return False
 
     def __start_timer(self):
         """
@@ -61,16 +64,16 @@ class Timer:
         with self.lock:
             self.current_turn = 'black' if self.current_turn == 'white' else 'white'
 
-    def return_winner(self) -> str:
+    def get_winner(self) -> list[str]:
         """
-        Returns the string of the players who won because opponent ran out of time
-        If no timer has ran out yet, returns empty string
+        Follwing the format of the GameStatus class, returns the winner of the game
+        and the endgame condition that was reached.
         """
         if self.time_remaining['white'] == 0 :
-            return 'black'
+            return [Winner.BLACK.name, EndgameCondition.TIMEOUT.name]
         elif self.time_remaining['black'] == 0 :
-            return 'white'
-        return ''
+            return [Winner.WHITE.name, EndgameCondition.TIMEOUT.name]
+        return [Winner.NONE.name, EndgameCondition.GAME_STILL_IN_PROGRESS.name]
 
     def get_time(self, player):
         """
