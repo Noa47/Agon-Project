@@ -28,7 +28,7 @@ def test_start_timer_thread(timer):
     assert timer.time_remaining['white'] == AMOUNT_OF_SECONDS
     timer.start_timer_thread()
     assert timer.timer_thread is not None  # A thread should be running
-    time.sleep(2)  # Wait for 2 seconds
+    time.sleep(1)  # Wait for 1 seconds
     assert timer.time_remaining['white'] < AMOUNT_OF_SECONDS
     timer._game_over = True  # Stop the timer
 
@@ -47,7 +47,7 @@ def test_restart(timer):
     Test that the timer restarts correctly.
     """
     timer.start_timer_thread()
-    time.sleep(2)  # Let the timer run for 2 seconds
+    time.sleep(1)  
     timer.switch_turn()
     assert timer.current_turn == 'black'
     assert timer.timer_thread is not None
