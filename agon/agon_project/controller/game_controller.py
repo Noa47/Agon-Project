@@ -179,11 +179,12 @@ class GameController:
         Displays the updated board or an error message if no move can be undone.
         """
         if len(self.game_model.move_history) == 0:
-            self.game_view.display_message("No moves to undo.")
+            self.game_view.win.game_state_label.set_text("No moves to undo.")
         else:
             self.game_model.undo()
-            self.game_view.display_message("Move undone."+self.display_current_player())
             self.game_view.display_board(self.game_model.get_board())
+            if hasattr(self.game_view, 'win') and hasattr(self.game_view.win, 'game_state_label'):
+                self.game_view.win.game_state_label.set_text("Move undone.")
 
     def redo_move(self):
         """
@@ -191,11 +192,12 @@ class GameController:
         Displays the updated board or an error message if no move can be redone.
         """
         if len(self.game_model.redo_stack) == 0:
-            self.game_view.display_message("No moves to redo.")
+            self.game_view.win.game_state_label.set_text("No moves to redo.")
         else:
             self.game_model.redo()
-            self.game_view.display_message("Move redone."+self.display_current_player())
             self.game_view.display_board(self.game_model.get_board())
+            if hasattr(self.game_view, 'win') and hasattr(self.game_view.win, 'game_state_label'):
+                self.game_view.win.game_state_label.set_text("Move redone.")
 
     def restart_game(self):
         """
