@@ -2,7 +2,6 @@
 import subprocess
 import sys
 from agon_project import __version__
-
 EXECUTABLE = sys.executable  # Utilise le bon interpréteur Python
 
 class TestMainScript:
@@ -85,5 +84,9 @@ class TestMainScript:
         assert result.returncode == 1
         assert "Loading game from tests/test_save.txt" in result.stdout
 
+
     def test_main_gui(self):
         """Test GUI"""
+        result = self.run_main(["--gui_test"])
+        assert result.returncode == 1
+        assert "Starting the game..." in result.stdout
