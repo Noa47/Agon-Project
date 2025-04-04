@@ -28,5 +28,3 @@ class Color(Enum):
         if self == Color.WHITE :
             return "O"
         return "X"
-    
-print(str(Color.WHITE))
