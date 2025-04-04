@@ -86,4 +86,11 @@ def test_edge_case_get_winner():
     expected_result = [Winner.BLACK.name, EndgameCondition.TIMEOUT.name]
     assert winning_game.get_winner() == expected_result
 
-    # same thing for black ?
+    # same thing for black ? 
+    board2 = Board.initialise_from_string('#####O_____####_______###________##______O__#_O__XX_OO_Q___XqX________XX____#_________##______O_###_______####______#####')
+    game_black_wins = GameModelBlitz(board2, 1, Color.WHITE)
+    game_black_wins.timer.time_remaining['black'] = -6
+    assert game_black_wins.is_game_over() is True
+    expected_result = [Winner.WHITE.name, EndgameCondition.TIMEOUT.name]
+    assert game_black_wins.get_winner() == expected_result
+    
