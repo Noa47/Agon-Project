@@ -322,6 +322,18 @@ class HexagonGrid(Gtk.DrawingArea):
         self.move_str = None
         return result
 
+    def get_file_name(self, default : str = None) -> str:
+        """
+        Delegates the user input to the window.
+        """
+        return self.win.get_file_name(default)
+
+    def confirm_overwrite(self, file_name : str = None) -> bool:
+        """
+        Delegates the confirmation of file overwrite to the window.
+        """
+        return self.win.confirm_overwrite(file_name)
+
     def display_message(self, message):
         """
         Displays a message in the main window.

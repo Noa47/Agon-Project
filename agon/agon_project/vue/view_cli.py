@@ -52,7 +52,7 @@ class AgonCLI:
             if move.startswith('-'):
                 if self.validate_command(move):
                     return move
-                elif move == '-h':
+                if move == '-h':
                     self.display_help()
                 else:
                     print(_("Invalid command. Please try again."))
@@ -60,6 +60,25 @@ class AgonCLI:
                 return move
             else:
                 print(_("Syntax error. Please try again."))
+
+    def get_file_name(self, default : str = None) -> str:
+        """
+        Asks the player a file name and returns it if it's not empty.
+        If no file name is provided, returns the default name passed as argument.
+        """
+        file_name = input("Enter the name of the file: ")
+        if file_name:
+            return file_name
+        return default
+
+    def confirm_overwrite(self, file_name : str) -> bool:
+        """
+        Asks the user if they want to overwrite an existing file.
+        """
+        overwrite = input(
+                    _(f"The file '{file_name}.txt' already exists.\n")
+                    + _("Do you want to overwrite it? (Y/n): "))
+        return overwrite.lower() in ["y", "yes", ""]
 
     def validate_move(self, move: str) -> bool:
         """Validates the move string format"""

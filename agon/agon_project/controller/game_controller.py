@@ -46,8 +46,6 @@ class GameController:
                     move_str = None
             self.handle_move(move_str)
             move_str = None
-        winner = self.game_model.get_winner()
-        self.game_view.display_end_game_msg(winner[0] + " by " + winner[1])
 
     def handle_move(self, move_str : str) -> None:
         """
@@ -65,11 +63,10 @@ class GameController:
             self.game_view.update_game_state("Invalid move. Please try again.")
         self.game_view.display_board(self.game_model.get_board())
         self.game_view.display_history(self.game_model.get_move_history())
-        if isinstance(self.game_view, HexagonGrid):
-            if self.game_model.is_game_over():
-                winner = self.game_model.get_winner()
-                self.game_view.display_message(
-                    "GAME OVER ! Winner is "+ winner[0] + " by " + winner[1])
+        if self.game_model.is_game_over():
+            winner = self.game_model.get_winner()
+            self.game_view.display_message(
+                "GAME OVER ! Winner is "+ winner[0] + " by " + winner[1])
 
     def handle_command(self, command: str) -> None:
         """
@@ -104,39 +101,25 @@ class GameController:
         # Ensure the folder exists
         os.makedirs(folder_path, exist_ok=True)
 
+        # Generate the file name from the current date and time
+
+        file_name = self.game_view.get_file_name(
+            default=datetime.now().strftime("%Y-%m-%d_%H-%M-%S"))
+        if not file_name:
+            print("No file name provided. Save operation cancelled.")
+            return
+
+        file_path = os.path.join(folder_path, file_name + ".txt")
+        if os.path.exists(file_path):
+            if not self.game_view.confirm_overwrite(file_name):
+                print("Save operation cancelled.")
+                return
+
         # Get the ASCII representation of the board from the model
         board = self.game_model.get_board()
         current_player = self.game_model.get_current_player()
         history = self.game_model.get_move_history()
         history_str = "\n".join(history)
-
-        # Generate the file name from the current date and time
-
-        if isinstance(self.game_view, AgonCLI):
-            file_name = input("Enter the name of the file: ")
-            if not file_name:
-                file_name = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
-        else:
-            file_name = self.game_view.win.get_file_name(
-                default=datetime.now().strftime("%Y-%m-%d_%H-%M-%S"))
-            if not file_name:
-                print("No file name provided. Save operation cancelled.")
-                return
-
-        file_path = os.path.join(folder_path, file_name + ".txt")
-        if os.path.exists(file_path):
-            if isinstance(self.game_view, AgonCLI):
-                overwrite = input(
-                    _(f"The file '{file_name}.txt' already exists.\n")
-                    + _("Do you want to overwrite it? (Y/n): "))
-                if overwrite.lower() not in ["y", "yes", ""]:
-                    print("Save operation cancelled.")
-                    return
-            else:  # GUI
-                overwrite = self.game_view.win.confirm_overwrite(file_name)
-                if not overwrite:
-                    print("Save operation cancelled.")
-                    return
 
         with open(file_path, "w", encoding="utf-8") as file:
             file.write(current_player + "\n")
