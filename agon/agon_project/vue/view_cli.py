@@ -52,6 +52,8 @@ class AgonCLI:
             if move.startswith('-'):
                 if self.validate_command(move):
                     return move
+                elif move == '-h':
+                    self.display_help()
                 else:
                     print(_("Invalid command. Please try again."))
             elif self.validate_move(move):
@@ -209,6 +211,38 @@ class AgonCLI:
         print(_("Move history:"))
         for move in history:
             print(move)
+
+    def display_help(self) -> None:
+        """
+        Display the rules of the game and the available commands.
+        """
+        print(_("HOW TO PLAY AGON:\n" \
+        "The goal of the game is to place your queen in the center of the board and to " \
+        "surround it with the 6 guards of your color.\n" \
+        "You may move one piece per turn by one hex.\n" \
+        "Your pieces can only move toward the center or on the same hexagonal ring.\n" \
+        "\n" \
+        "A piece is captured if it is surrounded in two opposite directions by pieces " \
+        "of the opposite color.\nOn your next turn, you must move any of your captured pieces, " \
+        "moving your queen first if it is among the captured pieces.\n" \
+        "A captured queen may be repositioned anywhere on the board.\n" \
+        "A captured guard may only be repositioned on the outer hexagonal ring.\n" \
+        "At any point, you may not move a piece on a cell that would cause your piece " \
+        "to be captured by enemy pieces,\n" \
+        "unless this move captures one of those enemy piece first.\n" \
+        "\n" \
+        "MOVE FORMAT:\n" \
+        "To play a move, write the start position of a move (the letter of the row followed " \
+        "by the number of the column) and the end position of a move,\n" \
+        "separated by a space.\n" \
+        "Example: 'b1 b2'\n" \
+        "\n" \
+        "COMMANDS:\n" \
+        "'-s' : Saves the game.\n" \
+        "'-q' : Asks if the game should be saved, then quit the game.\n" \
+        "'-u' : Undoes the last played move.\n" \
+        "'-r' : Redoes the last undone move.\n" \
+        "'-rs' : Restarts the game."))
 
     def update_game_state(self, state: str) -> None:
         """
