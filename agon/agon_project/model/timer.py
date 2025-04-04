@@ -51,11 +51,12 @@ class Timer:
         :return: A list containing the winner and the endgame condition
         :rtype: list[str]
         """
-        if self.time_remaining['white'] == 0 :
+        if self.time_remaining['white'] <= 0 :
             return [Winner.BLACK.name, EndgameCondition.TIMEOUT.name]
-        elif self.time_remaining['black'] == 0 :
+        elif self.time_remaining['black'] <= 0 :
             return [Winner.WHITE.name, EndgameCondition.TIMEOUT.name]
-        return [Winner.NONE.name, EndgameCondition.GAME_STILL_IN_PROGRESS.name]
+        else:
+            return [Winner.NONE.name, EndgameCondition.GAME_STILL_IN_PROGRESS.name]
 
     def get_time(self, player : str) -> int:
         """

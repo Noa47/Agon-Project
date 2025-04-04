@@ -1,16 +1,12 @@
 from agon_project.model.color import Color
 from agon_project.model.board import Board
-
 from agon_project.model.game_model_blitz import GameModelBlitz
-
 from agon_project.model.game_status import EndgameCondition, Winner
-
-from agon_project.model.timer import Timer
-import pytest
 import time
+import pytest
 
-
-GAME_WINNING_STR = "#####______####__XX_q_###________##_X_______#____OO________OQO________OO____#__X__X___##___X____###_______####______#####"
+# Following is a game state where white reached victory after making a move. Current turn has to be set to black
+GAME_WHITE_WON = "#####______####__XX_q_###________##_X_______#____OO________OQO________OO____#__X__X___##___X____###_______####______#####" 
 
 def test_instanciation():
     # Am we making an object of the correct class?
@@ -19,9 +15,8 @@ def test_instanciation():
 
 def test_timer_runs_when_blitz_model_created():
     model = GameModelBlitz.make_model(10) # 10 Seconds timer
-    assert model.timer.get_time('white') ==  10 # 
-    assert model.timer.last_action_time is not None
-
+    assert model.timer.get_time('white') ==  10 
+    assert model.timer.last_action_time is not None # Check that last action time is instanciated
 
 def test_change_player_positive():
     # Does calling the model's change player method also changes the clock?
@@ -42,14 +37,14 @@ def test_is_game_over_time():
     assert model.is_game_over() is True
 
 def test_is_game_over_from_piece_position():
-    board = Board.initialise_from_string(GAME_WINNING_STR)
+    board = Board.initialise_from_string(GAME_WHITE_WON)
     # is game over works when we specify correctly the turn of the current player in the constructor
     model = GameModelBlitz(board, time_in_seconds=100, current_player=Color.BLACK)
     assert model.is_game_over() is True
     assert model.timer.is_game_over() is False
 
 def test_restart_game():
-    b = Board.initialise_from_string(GAME_WINNING_STR)
+    b = Board.initialise_from_string(GAME_WHITE_WON)
     m = GameModelBlitz(b, 100, Color.BLACK)
     assert m.is_game_over() is True
     assert m.timer.current_turn == 'black'
@@ -62,7 +57,7 @@ def test_restart_game():
 
 def test_get_winner():
     # Controlled throne reached while there is still time
-    board = Board.initialise_from_string(GAME_WINNING_STR)
+    board = Board.initialise_from_string(GAME_WHITE_WON)
     model = GameModelBlitz(board, 100, Color.BLACK)
     assert model.is_game_over() is True
     expected_result = [Winner.WHITE.name, EndgameCondition.CONTROLLED_THRONE.name]
@@ -78,3 +73,17 @@ def test_get_winner():
     assert model.is_game_over() is True
     expected_result = [Winner.BLACK.name, EndgameCondition.TIMEOUT.name]
     assert model.get_winner() == expected_result
+
+    # Out of time and player reached controlled throne
+    model.timer.time_remaining['white'] = -5
+
+def test_edge_case_get_winner():
+    # white reached victory but too late, no more time, so black should win by timeout
+    board = Board.initialise_from_string(GAME_WHITE_WON)
+    winning_game = GameModelBlitz(board, 100, Color.BLACK)
+    winning_game.timer.time_remaining['white'] = -5
+    assert winning_game.is_game_over() is True
+    expected_result = [Winner.BLACK.name, EndgameCondition.TIMEOUT.name]
+    assert winning_game.get_winner() == expected_result
+
+    # same thing for black ?

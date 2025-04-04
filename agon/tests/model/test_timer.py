@@ -16,6 +16,7 @@ def test_initial_state(timer):
     """
     Test the initial state of the Timer.
     """
+    assert timer.time_limit == DELTA 
     assert timer.time_remaining['white'] == DELTA
     assert timer.time_remaining['black'] == DELTA
     assert timer.current_turn == 'white'
@@ -28,8 +29,7 @@ def test_start_timer(timer):
     """
     timer.start_timer()
     start = time.time()
-    time.sleep(SLEEP_DURATION
-    )  # Wait for a bit
+    time.sleep(SLEEP_DURATION)  # Wait for a bit
     timer.switch_turn()
     end = time.time()
     # White should have decremented
@@ -45,8 +45,7 @@ def test_switch_turn(timer):
     assert timer.current_turn == 'white'
     timer.switch_turn()
     assert timer.current_turn == 'black'
-    time.sleep(SLEEP_DURATION
-    )
+    time.sleep(SLEEP_DURATION)
     timer.switch_turn()
     assert timer.current_turn == 'white'
 
@@ -58,8 +57,7 @@ def test_restart(timer):
     assert timer.current_turn == 'white'
     assert timer.time_remaining['white'] == DELTA
     assert timer.time_remaining['black'] == DELTA
-    time.sleep(SLEEP_DURATION
-    )  
+    time.sleep(SLEEP_DURATION)  
     timer.switch_turn()
     assert timer.current_turn == 'black'
     assert timer.time_remaining['white'] != DELTA
@@ -93,10 +91,8 @@ def test_get_time(timer):
     assert timer.get_time('black') == DELTA
     with pytest.raises(ValueError):
         timer.get_time('invalid_player')
-
     timer.start_timer()
-    time.sleep(SLEEP_DURATION
-    )
+    time.sleep(SLEEP_DURATION)
     timer.switch_turn()
     assert timer.get_time('white') == DELTA - SLEEP_DURATION
 
