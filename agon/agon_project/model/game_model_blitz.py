@@ -1,3 +1,6 @@
+"""The blitz version of our GameModel. This version updates the relevant GameModel
+methods to include a Timer for each player.
+Refer to GameModel and Timer documentation for more informations."""
 from agon_project.model.game_model import GameModel
 from agon_project.model.color import Color
 from agon_project.model.timer import Timer
@@ -18,7 +21,8 @@ class GameModelBlitz(GameModel):
         - Saving a blitz game does not save the time taken to make a move 
         - Undo and redo doesn't affect the timer, look to disable this in the blitz game ?
     """
-    def __init__(self, board, time_in_seconds : int = 600, current_player=Color.WHITE, move_history = None ):
+    def __init__(self, board, time_in_seconds : int = 600,
+                 current_player=Color.WHITE, move_history = None ):
         super().__init__(board, current_player, move_history)
         if current_player == Color.WHITE :
             timer_cur_player = 'white'
@@ -36,8 +40,9 @@ class GameModelBlitz(GameModel):
 
     def change_player(self):
         """
-        Override : calls the parent class's method, but also changes the clock's current turn, as in pause the current player's clock and switch to decrement to opponent's clock
-        """        
+        Override : calls the parent class's method, but also changes the clock's current turn,
+        as in pause the current player's clock and switch to decrement to opponent's clock
+        """
         super().change_player()
         self.timer.switch_turn()
         self.display_time()
@@ -48,10 +53,11 @@ class GameModelBlitz(GameModel):
         If the clock hits 0, the game is already over
         """
         return super().is_game_over() or self.timer.is_game_over()
-    
+
     def get_winner(self) -> list[str]:
         """
-        The winner for blitz is the person who reached the board winning condition first or the person who still has time while the other has ran out.
+        The winner for blitz is the person who reached the board winning condition first
+        or the person who still has time while the other has ran out.
         """
         # Check if there is still time on the clock
         if self.timer.is_game_over() is False:
@@ -61,7 +67,7 @@ class GameModelBlitz(GameModel):
         else :
             # Delegate to the timer to determine the winner
             return self.timer.get_winner()
-    
+
     def restart_game(self):
         """
         Override : restarting the game also restarts both the players clock
@@ -79,7 +85,8 @@ class GameModelBlitz(GameModel):
         white_seconds = round(white_seconds, 1)
         black_minutes, black_seconds = divmod(self.timer.time_remaining['black'], 60)
         black_seconds = round(black_seconds, 1)
-        print(f"White: {white_minutes}m {white_seconds}s | Black: {black_minutes}m {black_seconds}s")
+        print(f"White: {white_minutes}m {white_seconds}s "
+              + f"| Black: {black_minutes}m {black_seconds}s")
 
 
     @staticmethod

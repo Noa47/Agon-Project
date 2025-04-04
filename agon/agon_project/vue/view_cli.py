@@ -1,3 +1,5 @@
+"""This module provides the command line based implementation of the game view
+for the MVC architecture of the Agon game"""
 import gettext
 
 gettext.bindtextdomain('agon', '/agon_project/locales')
@@ -7,26 +9,29 @@ gettext.textdomain('agon')
 # _ = el.gettext
 _ = gettext.gettext
 
-BOARD_SIZE = 6 # Defines the size of the board (6 by default, should not be changed)
-BOARD_LENGHT = (BOARD_SIZE*2 - 1)  # Defines the lenght of the board (should not be changed)
-
 class AgonCLI:
     """
     The command-line interface (CLI) view of the Agon game.
     """
-    def __init__(self, _board_size=BOARD_SIZE) -> None:
-        if not(isinstance(_board_size, int)):
+    board_size = 6 # Defines the size of the board (6 by default, should not be changed)
+    board_length = board_size*2 - 1  # Defines the lenght of the board (should not be changed)
+
+    def __init__(self, _board_size=board_size) -> None:
+        if not isinstance(_board_size, int):
             raise TypeError("The board size must be an integer")
         if _board_size < 3:
             raise ValueError("The board size must be at least 3")
         print(_("Starting the game"))
-        BOARD_SIZE = _board_size
+        self.board_size = _board_size
+
 
     def get_board_size(self) -> int:
-        return BOARD_SIZE
-    
+        """Returns the size of the board (i.e.: the length of an edge of the hexagon board)"""
+        return self.board_size
+
     def get_board_lenght(self) -> int:
-        return BOARD_LENGHT
+        """Returns the length (i.e.: the length of a diagonal of the hexagon board)"""
+        return self.board_length
 
     def get_user_move(self) -> str:
         """
@@ -42,7 +47,8 @@ class AgonCLI:
         The legality of the move will be checked in the model
         """
         while True:
-            move = input(_("enter a valid move (e.g., 'a2 b3') or a command (-s, -q, -u, -r): ")).strip().lower()
+            move = (input(_("enter a valid move (e.g., 'b1 b2') or a command (-s, -q, -u, -r): "))
+                .strip().lower())
             if move.startswith('-'):
                 if self.validate_command(move):
                     return move
@@ -88,7 +94,7 @@ class AgonCLI:
         :return: The matrix of the board
         :rtype: list[list[str]]
         """
-        if not(isinstance(string, str)):
+        if not isinstance(string, str):
             raise TypeError("The string must be a string")
         if len(string) != size*size:
             raise ValueError("The string is not in the correct size format")
@@ -106,7 +112,8 @@ class AgonCLI:
         """
         Print the border of the hexagon board based on the position pos
 
-        :param index: The row index of the matrix (used to know if we are in the upper or lower side of the board).
+        :param index: The row index of the matrix
+            (used to know if we are in the upper or lower side of the board).
         :type index: int 
         :param size: The the size of the board.
         :type size: int
@@ -184,6 +191,13 @@ class AgonCLI:
         :type msg: str
         """
         print(msg)
+
+    def display_current_player(self, msg: str) -> None:
+        """
+        Display the current player to the user.
+        
+        """
+        self.display_message(msg + " player turn")
 
     def display_history(self, history: list[str]) -> None:
         """

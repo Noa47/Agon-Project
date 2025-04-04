@@ -4,13 +4,14 @@ class Timer:
     """
     This class serves as as a countdown mechanism for the blitz mode of our Agon game.
     Call start_timer_thread to begin the default countdown (starting with white first)
-    Calling change_turn will pause the current player's clock and the other's player clock will start
+    Calling change_turn will pause the current player's clock and
+    the other's player clock will start
     The clock ticks until it reaches 0
-    The countdown is run on a separate thread
     """
     def __init__(self, seconds : float = 600, turn = 'white'):
         """
-        Constructor takes the amount of seconds as an argument for the coundown of both players clocks
+        Constructor takes the amount of seconds as an argument for
+        the coundown of both players clocks
         Using seconds in the timer class instead of minutes allow for faster testing
 
         :param seconds: amount of seconds for the countdown
@@ -68,7 +69,7 @@ class Timer:
         if player not in ['white', 'black']:
             raise ValueError("Player must be 'white' or 'black'")
         return self.time_remaining.get(player, None)
-    
+
     def restart(self) -> None:
         """
         Resets the timer to the default settings and ensures no existing thread is running.
@@ -80,4 +81,3 @@ class Timer:
         }
         self.current_turn = 'white'
         self.last_action_time = time.time()
-

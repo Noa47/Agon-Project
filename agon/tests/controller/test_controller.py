@@ -40,19 +40,6 @@ class TestGameController:
         self.view.display_board.assert_called_once()
         self.view.update_game_state.assert_called()
 
-    def test_display_current_player(self):
-        """Check correct player turn message formatting depending on the view."""
-        self.model.get_current_player.return_value = "X"
-        result = self.controller.display_current_player()
-        assert result == "\nX Player Turn"
-        self.controller.name_view = "HexagonGrid"
-        self.model.get_current_player.return_value = "X"
-        result = self.controller.display_current_player()
-        assert result == "\nBLACK Player Turn"
-        self.model.get_current_player.return_value = "O"
-        result = self.controller.display_current_player()
-        assert result == "\nWHITE Player Turn"
-
     def test_display_hint(self):
         """Check if the hint message from the model is shown by the view."""
         self.model.get_hint.return_value = "Try moving f1 to f2"
@@ -73,7 +60,7 @@ class TestGameController:
         self.model.get_current_player.return_value = "X"
         self.controller.undo_move()
         self.model.undo.assert_called_once()
-        self.view.display_message.assert_called_once()
+        self.view.display_current_player.assert_called_once()
         self.view.display_board.assert_called_once()
 
     def test_undo_move_empty(self):
@@ -90,7 +77,7 @@ class TestGameController:
         self.model.get_current_player.return_value = "O"
         self.controller.redo_move()
         self.model.redo.assert_called_once()
-        self.view.display_message.assert_called_once()
+        self.view.display_current_player.assert_called_once()
         self.view.display_board.assert_called_once()
 
     def test_redo_move_empty(self):
@@ -105,18 +92,20 @@ class TestGameController:
     @patch("builtins.input", return_value="n")
     def test_quit_game_cli_no_save(self, mock_exit, mock_input):
         """Verify CLI quit without saving when user declines save prompt."""
-        self.controller.quit_game()
-        self.view.display_message.assert_not_called()
-        mock_exit.assert_called_once()
+        with patch("agon_project.controller.game_controller.sys.exit") as mock_exit:
+            self.controller.quit_game()
+            self.view.display_message.assert_not_called()
+            mock_exit.assert_called_once()
 
     @patch("builtins.input", return_value="y")
     @patch("builtins.exit")
     def test_quit_game_cli_save(self, mock_exit, mock_input):
         """Verify CLI quit with saving when user accepts save prompt."""
-        self.controller.save_game = Mock()
-        self.controller.quit_game()
-        self.controller.save_game.assert_called_once()
-        mock_exit.assert_called_once()
+        with patch("agon_project.controller.game_controller.sys.exit") as mock_exit:
+            self.controller.save_game = Mock()
+            self.controller.quit_game()
+            self.controller.save_game.assert_called_once()
+            mock_exit.assert_called_once()
 
     @patch("builtins.exit")
     def test_quit_game_gui(self, mock_exit):
@@ -158,7 +147,7 @@ class TestGameController:
     def test_load_game_gui_error(self):
         """Ensure proper error handling during game load failure."""
         self.view.win.get_file_path.return_value = "game.txt"
-        with patch("agon_project.model.game_model.GameModel.load_game_from_file", side_effect=Exception("error")):
+        with patch("agon_project.model.game_model.GameModel.load_game_from_file", side_effect=OSError("error")):
             self.controller.load_game()
         self.view.display_message.assert_called_with("Failed to load game: error")
 
@@ -203,7 +192,7 @@ class TestGameController:
         self.name_view = "AgonCLI"
         self.controller.name_view = "AgonCLI"
         self.model.get_board.return_value = "board_ascii"
-        self.controller.get_current_player = Mock(return_value="X")
+        self.model.get_current_player = Mock(return_value="X")
         self.model.get_move_history.return_value = ["O f1-f2", "X e1-e2"]
         with patch("builtins.input", side_effect=["test_save"]):
             with patch("os.makedirs") as mock_makedirs:
@@ -221,7 +210,7 @@ class TestGameController:
         """Test that a file is overwritten in CLI when the user confirms overwrite."""
         self.controller.name_view = "AgonCLI"
         self.model.get_board.return_value = "board_ascii"
-        self.controller.get_current_player = Mock(return_value="O")
+        self.model.get_current_player = Mock(return_value="O")
         self.model.get_move_history.return_value = ["O f1-f2"]
         with patch("builtins.input", side_effect=["existing_file", "y"]):
             with patch("os.makedirs"):
@@ -238,7 +227,7 @@ class TestGameController:
         """Ensure save is aborted when user denies overwrite confirmation in CLI."""
         self.controller.name_view = "AgonCLI"
         self.model.get_board.return_value = "board_ascii"
-        self.controller.get_current_player = Mock(return_value="O")
+        self.model.get_current_player = Mock(return_value="O")
         self.model.get_move_history.return_value = ["O f1-f2"]
         with patch("builtins.input", side_effect=["existing_file", "n"]):
             with patch("os.makedirs"):

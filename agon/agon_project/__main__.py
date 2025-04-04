@@ -93,7 +93,7 @@ class Agon:
 
         if args.gui:
             game_gui()
-        if args.gui_test:
+        elif args.gui_test:
             game_gui(True)
         else :
             game_cli(save_file)

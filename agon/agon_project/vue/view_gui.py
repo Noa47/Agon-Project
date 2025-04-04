@@ -337,6 +337,18 @@ class HexagonGrid(Gtk.DrawingArea):
             else: self.win.update_message(message)
         print(message)
 
+    def display_current_player(self, message):
+        """
+        Displays the current player in the main window."""
+        match message:
+            case "X":
+                player = "BLACK"
+            case "O":
+                player = "WHITE"
+            case _:
+                player = "INVALID_PLAYER"
+        self.display_message("\n" + player + " player turn")
+
     def display_history(self, history):
         """
         Uses the history of moves to update the message in the main window.

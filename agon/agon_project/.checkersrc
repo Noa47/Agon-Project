@@ -1,6 +1,5 @@
 [Default]
 blitz = FALSE
-time = 10
 ai = None
 ai-mode = minimax
 ai-depth = 3
