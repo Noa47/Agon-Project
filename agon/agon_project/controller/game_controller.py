@@ -27,7 +27,6 @@ class GameController:
         """
         self.game_model = model
         self.game_view = view
-        self.move_str = None
         self.save_path = ""
 
     def start_game(self) -> None:
@@ -37,27 +36,27 @@ class GameController:
         self.game_view.display_message("White (O) starts the game")
         self.game_view.display_board(self.game_model.get_board())
         self.game_view.display_history(self.game_model.get_move_history())
+        move_str : str = None
         while not self.game_model.is_game_over():
-            while self.move_str is None:
-                self.move_str = self.game_view.get_user_move()
+            while move_str is None:
+                move_str = self.game_view.get_user_move()
                 #handling commands here
-                if self.move_str.startswith('-'):
-                    self.handle_command(self.move_str)
-                    self.move_str = None
-            self.handle_move()
+                if move_str.startswith('-'):
+                    self.handle_command(move_str)
+                    move_str = None
+            self.handle_move(move_str)
+            move_str = None
         winner = self.game_model.get_winner()
         self.game_view.display_end_game_msg(winner[0] + " by " + winner[1])
 
-    def handle_move(self) -> None:
+    def handle_move(self, move_str : str) -> None:
         """
         Receives the move from the view, checks if it is a legal move, then applies to the model
         Requires a syntaxically correct move from the view
         Checks for legality of the move, depending on the state of the board
         If move is illegal, calls the view to display invalid move message
         """
-        if isinstance(self.game_view, HexagonGrid):
-            self.move_str = self.game_view.get_user_move()
-        move = self.game_model.convert_move(self.move_str)
+        move = self.game_model.convert_move(move_str)
         if self.game_model.validate_move(move):
             self.game_model.apply_move(move)
             if hasattr(self.game_view, 'win') and hasattr(self.game_view.win, 'game_state_label'):
@@ -65,7 +64,6 @@ class GameController:
             self.game_view.display_current_player(self.game_model.get_current_player())
         else:
             self.game_view.update_game_state("Invalid move. Please try again.")
-        self.move_str = None
         self.game_view.display_board(self.game_model.get_board())
         self.game_view.display_history(self.game_model.get_move_history())
         if isinstance(self.game_view, HexagonGrid):
@@ -199,8 +197,7 @@ class GameController:
         else:
             self.game_model.undo()
             self.game_view.display_board(self.game_model.get_board())
-            if hasattr(self.game_view, 'win') and hasattr(self.game_view.win, 'game_state_label'):
-                self.game_view.update_game_state("Move undone.")
+            self.game_view.update_game_state("Move undone.")
             self.game_view.display_current_player(self.game_model.get_current_player())
             self.game_view.display_history(self.game_model.get_move_history())
 
@@ -214,8 +211,7 @@ class GameController:
         else:
             self.game_model.redo()
             self.game_view.display_board(self.game_model.get_board())
-            if hasattr(self.game_view, 'win') and hasattr(self.game_view.win, 'game_state_label'):
-                self.game_view.update_game_state("Move redone.")
+            self.game_view.update_game_state("Move redone.")
             self.game_view.display_current_player(self.game_model.get_current_player())
             self.game_view.display_history(self.game_model.get_move_history())
 

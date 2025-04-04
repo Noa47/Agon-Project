@@ -54,7 +54,7 @@ class HexagonGrid(Gtk.DrawingArea):
     :param win: Reference to the main window
     :type win: MainWindow
     """
-    def __init__(self, win):
+    def __init__(self, win : 'MainWindow'):
         super().__init__()
         self.win = win
         self.board_string = "#####_X__O_####O_____X###________##X_______O#__________Q_________q__________#X_______O##________###O_____X####_X__O_#####"
@@ -308,7 +308,7 @@ class HexagonGrid(Gtk.DrawingArea):
                         start_hex = self.game_matrix[self.first_click_position[0]][self.first_click_position[1]]
                         end_hex = hexagon
                         self.move_str = f"{start_hex.coordinate()} {end_hex.coordinate()}"
-                        self.win.controller.handle_move()
+                        self.win.controller.handle_move(self.move_str)
                         self.first_click_position = None
 
     def get_user_move(self):
@@ -365,7 +365,7 @@ class HexagonGrid(Gtk.DrawingArea):
             self.win.update_message(history_text)
 
     def update_game_state(self, message):
-        if self.win:
+        if self.win and self.win.game_state_label:
             self.win.update_game_state(message)
 
     def display_board(self, new_board_string):

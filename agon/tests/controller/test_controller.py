@@ -19,23 +19,23 @@ class TestGameController:
 
     def test_handle_move_invalid(self):
         """Verify that an invalid move does not trigger the apply method and displays an error."""
-        self.controller.move_str = "f1 f2"
+        move_str = "f1 f2"
         self.model.convert_move.return_value = Mock(spec=Move)
         self.model.validate_move.return_value = False
         self.model.get_move_history.return_value = []
         self.model.get_current_player.return_value = "X"
-        self.controller.handle_move()
+        self.controller.handle_move(move_str)
         self.model.apply_move.assert_not_called()
         self.view.update_game_state.assert_any_call("Invalid move. Please try again.")
 
     def test_handle_move_valid(self):
         """Ensure a valid move is processed and updates are reflected in the view."""
-        self.controller.move_str = "f1 f2"
+        move_str = "f1 f2"
         self.model.convert_move.return_value = Mock(spec=Move)
         self.model.validate_move.return_value = True
         self.model.get_move_history.return_value = ["O f1-f2"]
         self.model.get_current_player.return_value = "X"
-        self.controller.handle_move()
+        self.controller.handle_move(move_str)
         self.model.apply_move.assert_called_once()
         self.view.display_board.assert_called_once()
         self.view.update_game_state.assert_called()

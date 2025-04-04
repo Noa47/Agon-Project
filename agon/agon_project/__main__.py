@@ -52,8 +52,7 @@ class Agon:
             action='store_true', help="Enable blitz mode",
             default=defaults.get('blitz',False).lower() == 'true')
         options_group.add_argument('-t', '--time',
-            type=float, help="Duration for blitz mode in minutes",
-            default=int(defaults.get('time',30)))
+            type=float, help="Duration for blitz mode in minutes")
         options_group.add_argument('-c', '--contest',
             type=str, help="Load game from contest")
         options_group.add_argument('-a', '--ai',
