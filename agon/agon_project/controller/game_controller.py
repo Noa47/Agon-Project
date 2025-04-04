@@ -167,7 +167,7 @@ class GameController:
         Not implemeted yet because no heuristic 
         """
         hint = self.game_model.get_hint()
-        self.game_view.display_message(f"Hint: {hint}")
+        self.game_view.update_game_state(f"Hint: {hint}")
 
     def undo_move(self):
         """
