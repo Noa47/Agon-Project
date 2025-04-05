@@ -111,7 +111,8 @@ class GameController:
 
         file_path = os.path.join(folder_path, file_name + ".txt")
         if os.path.exists(file_path):
-            if not self.game_view.confirm_overwrite(file_name):
+            if not self.game_view.get_confirmation(
+                f"The file '{file_name}' already exists. Do you want to overwrite it?"):
                 print("Save operation cancelled.")
                 return
 
@@ -152,12 +153,8 @@ class GameController:
         """
         Exits the game, but checks if user wants to save first
         """
-        if isinstance(self.game_view, HexagonGrid):
+        if self.game_view.get_confirmation("Do you want to save the game?"):
             self.save_game()
-        else:
-            answer = input("Do you want to save the game? Y/n\n")
-            if answer in ["", "Y", "y"]:
-                self.save_game()
         print("Game quit")
         sys.exit(0)
 

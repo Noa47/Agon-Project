@@ -47,7 +47,7 @@ class TestGameController:
         """Check if the hint message from the model is shown by the view."""
         self.model.get_hint.return_value = "Try moving f1 to f2"
         self.controller.display_hint()
-        self.view.display_message.assert_called_with("Hint: Try moving f1 to f2")
+        self.view.update_game_state.assert_called_with("Hint: Try moving f1 to f2")
 
     def test_restart_game(self):
         """Test if restarting the game resets the model and updates the board in the view."""
@@ -92,9 +92,10 @@ class TestGameController:
         self.view.display_board.assert_not_called()
 
     @patch("builtins.exit")
-    @patch("builtins.input", return_value="n")
+    @patch("agon_project.vue.view_cli.AgonCLI.get_confirmation", return_value=False)
     def test_quit_game_cli_no_save(self, mock_exit, mock_input):
         """Verify CLI quit without saving when user declines save prompt."""
+        self.controller.game_view = AgonCLI()
         with patch("agon_project.controller.game_controller.sys.exit") as mock_exit:
             self.controller.quit_game()
             self.view.display_message.assert_not_called()
@@ -217,7 +218,7 @@ class TestGameController:
         self.model.get_current_player = Mock(return_value="O")
         self.model.get_move_history.return_value = ["O f1-f2"]
         with patch("agon_project.vue.view_cli.AgonCLI.get_file_name", return_value="existing_file"):
-            with patch("agon_project.vue.view_cli.AgonCLI.confirm_overwrite", return_value=True):
+            with patch("agon_project.vue.view_cli.AgonCLI.get_confirmation", return_value=True):
                 with patch("os.makedirs"):
                     with patch("os.path.exists", return_value=True):
                         with patch("builtins.open", create=True) as mock_open:
@@ -235,7 +236,7 @@ class TestGameController:
         self.model.get_current_player = Mock(return_value="O")
         self.model.get_move_history.return_value = ["O f1-f2"]
         with patch("agon_project.vue.view_cli.AgonCLI.get_file_name", return_value="existing_file"):
-            with patch("agon_project.vue.view_cli.AgonCLI.confirm_overwrite", return_value=False):
+            with patch("agon_project.vue.view_cli.AgonCLI.get_confirmation", return_value=False):
                 with patch("os.makedirs"):
                     with patch("os.path.exists", return_value=True):
                         with patch("builtins.open", create=True) as mock_open:

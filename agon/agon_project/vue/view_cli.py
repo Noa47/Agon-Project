@@ -71,13 +71,11 @@ class AgonCLI:
             return file_name
         return default
 
-    def confirm_overwrite(self, file_name : str) -> bool:
+    def get_confirmation(self, message : str) -> bool:
         """
         Asks the user if they want to overwrite an existing file.
         """
-        overwrite = input(
-                    _(f"The file '{file_name}.txt' already exists.\n")
-                    + _("Do you want to overwrite it? (Y/n): "))
+        overwrite = input(message + " (Y/n): ")
         return overwrite.lower() in ["y", "yes", ""]
 
     def validate_move(self, move: str) -> bool:

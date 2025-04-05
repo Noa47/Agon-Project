@@ -328,11 +328,11 @@ class HexagonGrid(Gtk.DrawingArea):
         """
         return self.win.get_file_name(default)
 
-    def confirm_overwrite(self, file_name : str = None) -> bool:
+    def get_confirmation(self, message : str = None) -> bool:
         """
         Delegates the confirmation of file overwrite to the window.
         """
-        return self.win.confirm_overwrite(file_name)
+        return self.win.get_confirmation(message)
 
     def display_message(self, message):
         """
@@ -588,20 +588,8 @@ class MainWindow(Gtk.Window):
         :param widget: The button that triggered the event.
         :type widget: Gtk.Button
         """
-        dialog = Gtk.MessageDialog(
-            parent=self,
-            flags=Gtk.DialogFlags.MODAL,
-            type=Gtk.MessageType.QUESTION,
-            buttons=Gtk.ButtonsType.YES_NO,
-            message_format="Voulez-vous sauvegarder avant de quitter ?"
-        )
-        response = dialog.run()
-
-        if response == Gtk.ResponseType.YES:
-            self.controller.save_game()  # Sauvegarde le jeu
-            Gtk.main_quit()
-        elif response == Gtk.ResponseType.NO:
-            Gtk.main_quit()
+        self.controller.quit_game()
+        Gtk.main_quit()
 
         dialog.destroy()
 
@@ -753,7 +741,7 @@ class MainWindow(Gtk.Window):
         dialog.destroy()
         return file_name
     
-    def confirm_overwrite(self, file_name):
+    def get_confirmation(self, message):
         """
         Opens a confirmation dialog to ask if the user wants to overwrite an existing file.
         
@@ -767,7 +755,7 @@ class MainWindow(Gtk.Window):
             flags=Gtk.DialogFlags.MODAL,
             type=Gtk.MessageType.QUESTION,
             buttons=Gtk.ButtonsType.YES_NO,
-            message_format=f"The file '{file_name}' already exists. Do you want to overwrite it?"
+            message_format=message
         )
         response = dialog.run()
         dialog.destroy()
