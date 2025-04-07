@@ -64,9 +64,8 @@ class GameModelBlitz(GameModel):
             # Call the parent implementation
             return super().get_winner()
         # No more time on the clock, the winner is determined from timout conditions
-        else :
-            # Delegate to the timer to determine the winner
-            return self.timer.get_winner()
+        # Else, delegate to the timer to determine the winner
+        return self.timer.get_winner()
 
     def restart_game(self):
         """
@@ -90,7 +89,7 @@ class GameModelBlitz(GameModel):
 
 
     @staticmethod
-    def make_model(time_limit_seconds : int = 600) -> 'GameModelBlitz':
+    def make_default_model(time_limit_seconds : int = 600) -> 'GameModelBlitz':
         """Creates the blitz setup for agon"""
         list_white_guards = []
         list_black_guards = []

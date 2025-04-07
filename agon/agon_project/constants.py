@@ -1,3 +1,4 @@
+""""""
 # Description: This file contains the masks for the game board.
 
 MAX = 121
@@ -24,7 +25,17 @@ PLAYABLE_CELLS = [
 
 UNPLAYABLE_CELLS = [i for i in range(MAX) if i not in PLAYABLE_CELLS]
 
-DEFAULT_BOARD_STR = "#####_X__O_####O_____X###________##X_______O#__________Q_________q__________#X_______O##________###O_____X####_X__O_#####"
+DEFAULT_BOARD_STR = "#####_X__O_" \
+                    "####O_____X" \
+                    "###________" \
+                    "##X_______O" \
+                    "#__________" \
+                    "Q_________q" \
+                    "__________#" \
+                    "X_______O##" \
+                    "________###" \
+                    "O_____X####" \
+                    "_X__O_#####"
 
 # indices of the guards and queens on the board
 WHITE_QUEEN = 55

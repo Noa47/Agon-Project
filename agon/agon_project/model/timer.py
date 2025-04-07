@@ -1,3 +1,5 @@
+"""This module provides a simple timer for the blitz (timed) version of the
+GameModel of the Agon game"""
 import time
 from agon_project.model.game_status import EndgameCondition, Winner
 class Timer:
@@ -54,10 +56,10 @@ class Timer:
         """
         if self.time_remaining['white'] <= 0 :
             return [Winner.BLACK.name, EndgameCondition.TIMEOUT.name]
-        elif self.time_remaining['black'] <= 0 :
+        if self.time_remaining['black'] <= 0 :
             return [Winner.WHITE.name, EndgameCondition.TIMEOUT.name]
-        else:
-            return [Winner.NONE.name, EndgameCondition.GAME_STILL_IN_PROGRESS.name]
+
+        return [Winner.NONE.name, EndgameCondition.GAME_STILL_IN_PROGRESS.name]
 
     def get_time(self, player : str) -> int:
         """

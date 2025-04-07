@@ -263,9 +263,9 @@ class AgonCLI:
 
     def update_game_state(self, state: str) -> None:
         """
-        Update the game state.
+        Display the game state message.
 
-        :param state: The game state to update.
+        :param state: The game state to display.
         :type state: str
         """
         print(_("Game state: {state}").format(state=state))

@@ -1,10 +1,12 @@
+""""""
+#pylint: disable=wrong-import-position
 import argparse
 import configparser
 import gettext
 import os
 import gi
 gi.require_version('Gtk', '3.0')
-from gi.repository import Gtk
+from gi.repository import Gtk, GLib
 from agon_project import __version__
 from agon_project.vue.view_cli import AgonCLI
 from agon_project.vue.view_gui import MainWindow
@@ -20,6 +22,7 @@ gettext.textdomain('agon')
 _ = gettext.gettext
 
 def load_config(filename=".checkersrc"):
+    """Reads the default config from the .checkersrc file if it exists"""
     config = configparser.ConfigParser()
     config_path = os.path.join(os.path.dirname(__file__), filename)
     if os.path.exists(config_path):
@@ -27,11 +30,10 @@ def load_config(filename=".checkersrc"):
     return config['Default'] if 'Default' in config else {}
 
 class Agon:
-
+    """
+    Starting point of the program.
+    """
     def __init__(self):
-        """
-        Starting point of the program.
-        """
         defaults = load_config()
         self.parser = argparse.ArgumentParser(description="Agon     Game CLI", add_help=False)
 
@@ -63,6 +65,7 @@ class Agon:
             nargs='?', default=None, type=str, help="Save file to load the game from")
 
     def start_game(self, args):
+        """Sets up the game according to the arguments"""
         print(_("Starting the game..."))
         if args.version:
             print(_("Agon version:"), __version__)
@@ -98,14 +101,17 @@ class Agon:
             game_cli(save_file)
 
     def run(self):
+        """Parse arguments and starts the game."""
         args = self.parser.parse_args()
         self.start_game(args)
 
 def main():
+    """"""
     agon = Agon()
     agon.run()
 
 def game_cli(save_file: str):
+    """Starts the game on the terminal"""
     model: GameModel
     if save_file:
         model = GameModel.load_game_from_file(save_file)
@@ -116,6 +122,7 @@ def game_cli(save_file: str):
     controller.start_game()
 
 def game_gui(auto_close=False):
+    """Starts the game and setups the graphic user interface"""
     model: GameModel
     model = GameModel.make_default_model()
     win = MainWindow()
@@ -129,7 +136,8 @@ def game_gui(auto_close=False):
     Gtk.main()
 
 def test_game_blitz(time_constraint_minutes : int = 10):
-    model = GameModelBlitz.make_model(time_constraint_minutes * 60)
+    """EXPERIMENTAL: Starts the game in blitz mode."""
+    model = GameModelBlitz.make_default_model(time_constraint_minutes * 60)
     view = AgonCLI()
     controller = GameController(model, view)
     controller.start_game()

@@ -1,16 +1,19 @@
-import gi
+"""This module provides the graphic application based implementation of the game view
+for the MVC architecture of the Agon game"""
+#pylint: disable=wrong-import-position
 import math
 import os
-import cairo
 from pathlib import Path
+import gi
+import cairo
 gi.require_version('Gtk', '3.0')
 from gi.repository import Gtk, Gdk
 from agon_project import __version__
 
 BOARD_SIZE = 11  # Defines the size of the board matrix (should not be changed)
 HEX_SIZE_RATIO = 1.8
-HEX_HEIGHT_FACTOR = math.sqrt(3) 
-HEX_ROW_OFFSET = 0.9 
+HEX_HEIGHT_FACTOR = math.sqrt(3)
+HEX_ROW_OFFSET = 0.9
 
 class Hexagon:
     """
@@ -42,7 +45,7 @@ class Hexagon:
             letter = chr(75 - self.row).lower()  # 75 correspond à 'K' en ASCII
             return f"{letter}{self.col + 1}"
         raise ValueError("Must be a playable hexagon")
-    
+
     def __information__(self):
         return f"Hexagon(row={self.row}, col={self.col}, value='{self.value}')"
 
@@ -128,22 +131,22 @@ class HexagonGrid(Gtk.DrawingArea):
         :type special: int
         """
         if special == 1:
-                image_path = self.win.found_file("assets/crown.png")
-                target_width = radius * 2  
+            image_path = self.win.found_file("assets/crown.png")
+            target_width = radius * 2
         if special == 0:
-                image_path = self.win.found_file("assets/star.png")
-                target_width = radius * 2.5  
+            image_path = self.win.found_file("assets/star.png")
+            target_width = radius * 2.5
 
         original_surface = cairo.ImageSurface.create_from_png(image_path)
-                
+
         scale_factor = target_width / original_surface.get_width()
         target_height = original_surface.get_height() * scale_factor
-       
+
         scaled_surface = cairo.ImageSurface(
             cairo.FORMAT_ARGB32,
             int(target_width),
-            int(target_height) ) 
-      
+            int(target_height) )
+
         cr_scale = cairo.Context(scaled_surface)
         cr_scale.scale(scale_factor, scale_factor)
         cr_scale.set_source_surface(original_surface, 0, 0)
@@ -198,7 +201,7 @@ class HexagonGrid(Gtk.DrawingArea):
 
         center_row = BOARD_SIZE // 2
         center_col = BOARD_SIZE // 2
-        
+
         for row_idx, row in enumerate(self.game_matrix):
             playable_hexagons = [h for h in row if h.is_playable]
             if not playable_hexagons:
@@ -372,11 +375,17 @@ class HexagonGrid(Gtk.DrawingArea):
             history_text = "\n".join(f"Turn {i + 1}: {move}" for i, move in enumerate(history))
         else:
             history_text = "No moves played yet."
-        
+
         if self.win:
             self.win.update_message(history_text)
 
     def update_game_state(self, message):
+        """
+        Updates the game state message area with a new message.
+        
+        :param new_board_string: The new message to display
+        :type new_board_string: str
+        """
         if self.win and self.win.game_state_label:
             self.win.update_game_state(message)
 
@@ -460,7 +469,7 @@ class MainWindow(Gtk.Window):
             wrap_mode=Gtk.WrapMode.WORD,
             justification=Gtk.Justification.CENTER
         )
-        
+
         label_text = self.message_label.get_buffer()
         label_text.set_text("\n\nBienvenue dans Agone !")
 
@@ -469,8 +478,8 @@ class MainWindow(Gtk.Window):
         scroll_window.set_size_request(300, 100)
         scroll_window.add(self.message_label)
 
-        self.right_panel2.pack_start(scroll_window, True, True, 10) 
-        
+        self.right_panel2.pack_start(scroll_window, True, True, 10)
+
     def setup_right_panel3(self):
         """Defines the right panel for displaying game state and player turn."""
 
@@ -542,6 +551,13 @@ class MainWindow(Gtk.Window):
         label_text.set_text(message)
 
     def update_game_state(self, message):
+        """
+        Updates the message label on the right panel to display information 
+        about the state of the game.
+
+        :param message: The text message to display.
+        :type message: str
+        """
         self.game_state_label.set_text(message)
 
     def update_turn_display(self, message):
@@ -689,7 +705,7 @@ class MainWindow(Gtk.Window):
     def found_file(self,path):
         base_dir = Path(__file__).parent.resolve()
         return os.path.join(base_dir, path)
-    
+
     def get_file_path(self):
         """
         Opens a file chooser dialog and returns the selected file path.
@@ -713,7 +729,7 @@ class MainWindow(Gtk.Window):
             print("File selection canceled.")  # Optionnel : log pour débogage
         dialog.destroy()
         return file_path
-    
+
     def get_file_name(self, default=None):
         """
         Opens a file chooser dialog and returns the selected file name.
@@ -740,12 +756,12 @@ class MainWindow(Gtk.Window):
             print("File selection canceled.")
         dialog.destroy()
         return file_name
-    
+
     def get_confirmation(self, message):
         """
-        Opens a confirmation dialog to ask if the user wants to overwrite an existing file.
+        Opens a confirmation dialog to ask if the user wants to proceed with an action.
         
-        :param file_name: The name of the file to be overwritten.
+        :param file_name: The description of the action waiting for confirmation.
         :type file_name: str
         :return: True if the user confirms, False otherwise.
         :rtype: bool

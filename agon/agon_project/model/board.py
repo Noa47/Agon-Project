@@ -325,8 +325,8 @@ class Board:
         loss = (Bitboard([central_square]).dilation_all_directions()
                 .xor_op(Bitboard([central_square])).bits
                 == self.guards[color.value].bits)
-        draw = ((Bitboard([central_square]).bits == self.queens[color.opposite().value].bits
-                 or Bitboard([central_square]).bits == self.queens[color.value].bits)
+        draw = ((Bitboard([central_square]).bits in self.queens[color.opposite().value].bits,
+                    self.queens[color.value].bits)
                 and Bitboard([central_square]).dilation_all_directions()
                     .xor_op(Bitboard([central_square])).bits
                 == self.guards[color.value].or_op(self.guards[color.opposite().value])
