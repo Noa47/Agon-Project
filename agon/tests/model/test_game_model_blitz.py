@@ -10,17 +10,17 @@ GAME_WHITE_WON = "#####______####__XX_q_###________##_X_______#____OO________OQO
 
 def test_instanciation():
     # Am we making an object of the correct class?
-    model = GameModelBlitz.make_model(1)
+    model = GameModelBlitz.make_default_model(1)
     assert isinstance(model, GameModelBlitz)
 
 def test_timer_runs_when_blitz_model_created():
-    model = GameModelBlitz.make_model(10) # 10 Seconds timer
+    model = GameModelBlitz.make_default_model(10) # 10 Seconds timer
     assert model.timer.get_time('white') ==  10 
     assert model.timer.last_action_time is not None # Check that last action time is instanciated
 
 def test_change_player_positive():
     # Does calling the model's change player method also changes the clock?
-    model = GameModelBlitz.make_model()
+    model = GameModelBlitz.make_default_model()
     assert model.current_player == Color.WHITE
     assert model.timer.current_turn == "white"
     model.change_player()
@@ -29,7 +29,7 @@ def test_change_player_positive():
 
 def test_is_game_over_time():
     # Does the game end when the time runs out?
-    model = GameModelBlitz.make_model(1) # 1 seconds timer
+    model = GameModelBlitz.make_default_model(1) # 1 seconds timer
     assert model.timer.get_time('white') == 1
     time.sleep(1.1) # Wait for the timer to run out
     model.change_player()

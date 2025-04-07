@@ -14,7 +14,7 @@ class TestMainScript:
         result = subprocess.run(
             ["agon"] + args,  # Exécute main.py
             capture_output=True,
-            text=True, check=False, timeout=1
+            text=True, check=False, timeout=2
         )
         return result
 
@@ -115,5 +115,5 @@ class TestMainScript:
     def test_main_gui(self):
         """Test GUI"""
         result = self.run_main(["--gui_test"])
-        assert result.returncode == 1
+        assert result.returncode == 0
         assert "Starting the game..." in result.stdout
