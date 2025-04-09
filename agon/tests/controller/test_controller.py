@@ -43,10 +43,10 @@ class TestGameController:
         self.view.display_board.assert_called_once()
         self.view.update_game_state.assert_called()
 
-    def test_display_hint(self):
+    def test_get_hint(self):
         """Check if the hint message from the model is shown by the view."""
         self.model.get_hint.return_value = "Try moving f1 to f2"
-        self.controller.display_hint()
+        self.controller.get_hint()
         self.view.update_game_state.assert_called_with("Hint: Try moving f1 to f2")
 
     def test_restart_game(self):

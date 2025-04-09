@@ -24,10 +24,7 @@ class GameModelBlitz(GameModel):
     def __init__(self, board, time_in_seconds : int = 600,
                  current_player=Color.WHITE, move_history = None ):
         super().__init__(board, current_player, move_history)
-        if current_player == Color.WHITE :
-            timer_cur_player = 'white'
-        else :
-            timer_cur_player = 'black'
+        timer_cur_player = 'white' if current_player == Color.WHITE else 'black'
         self.timer = Timer(time_in_seconds, timer_cur_player)
         self.display_time()
         self.start_countdown()

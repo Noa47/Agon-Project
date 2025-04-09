@@ -1,6 +1,6 @@
 """This module provides the graphic application based implementation of the game view
 for the MVC architecture of the Agon game"""
-#pylint: disable=wrong-import-position
+#pylint: disable=wrong-import-position, no-member
 import math
 import os
 from pathlib import Path
@@ -9,6 +9,7 @@ import cairo
 gi.require_version('Gtk', '3.0')
 from gi.repository import Gtk, Gdk
 from agon_project import __version__
+from agon_project.constants import DEFAULT_BOARD_STR, WALL
 
 BOARD_SIZE = 11  # Defines the size of the board matrix (should not be changed)
 HEX_SIZE_RATIO = 1.8
@@ -30,14 +31,13 @@ class Hexagon:
         self.row = row
         self.col = col
         self.value = value
-        self.is_playable = value != '#'
+        self.is_playable = value != WALL
 
     def coordinate(self):
         """
         Converts board coordinates to notation expected by the game_controller like "a1", "b2", etc. 
-
-        :param n: Tuple of board coordinates (row, col)
-        :type n: tuple(int, int)
+        GUI board coordinates is a tuple of integer (row, col)
+  
         :return: Notation string
         :rtype: str
         """
@@ -60,7 +60,7 @@ class HexagonGrid(Gtk.DrawingArea):
     def __init__(self, win : 'MainWindow'):
         super().__init__()
         self.win = win
-        self.board_string = "#####_X__O_####O_____X###________##X_______O#__________Q_________q__________#X_______O##________###O_____X####_X__O_#####"
+        self.board_string = DEFAULT_BOARD_STR
         self.game_matrix = self.create_game_matrix()
         self.hovered_hexagon = None
         self.first_click_position = None
@@ -79,11 +79,13 @@ class HexagonGrid(Gtk.DrawingArea):
         :rtype: list[list[Hexagon]]
         """
         return [
-            [Hexagon(row, col, self.board_string[row * BOARD_SIZE + col]) for col in range(BOARD_SIZE)]
+            [Hexagon(row, col,
+                     self.board_string[row * BOARD_SIZE + col]) for col in range(BOARD_SIZE)]
             for row in range(BOARD_SIZE)
         ]
 
-    def draw_hexagon(self, cr, x, y, size, angle, fill_color):
+    @staticmethod
+    def draw_hexagon(cr, x, y, size, angle, fill_color):
         """
         Model to draw one hexagon on the board.
 
@@ -133,7 +135,7 @@ class HexagonGrid(Gtk.DrawingArea):
         if special == 1:
             image_path = self.win.found_file("assets/crown.png")
             target_width = radius * 2
-        if special == 0:
+        else:
             image_path = self.win.found_file("assets/star.png")
             target_width = radius * 2.5
 
@@ -157,7 +159,8 @@ class HexagonGrid(Gtk.DrawingArea):
         cr.set_source_surface(scaled_surface, image_x, image_y)
         cr.paint()
 
-    def draw_circle(self, cr, x, y, radius, color):
+    @staticmethod
+    def draw_circle(cr, x, y, radius, color):
         """
         Draws a circle representing a game piece.
 
@@ -181,15 +184,17 @@ class HexagonGrid(Gtk.DrawingArea):
         cr.stroke()
         cr.restore()
 
-    def hex_distance(self,q1, r1, q2, r2):
+    @staticmethod
+    def hex_distance(q1, r1, q2, r2):
+        """
+        Computes the distance between two hexes
+        """
         return (abs(q1 - q2) + abs(r1 - r2) + abs((q1 + r1) - (q2 + r2))) // 2
 
-    def on_draw(self, widget, cr):
+    def on_draw(self, _, cr):
         """
         Handles the drawing of the game board.
 
-        :param widget: The drawing widget
-        :type widget: Gtk.Widget
         :param cr: Cairo context for drawing
         :type cr: cairo.Context
         """
@@ -203,8 +208,7 @@ class HexagonGrid(Gtk.DrawingArea):
         center_col = BOARD_SIZE // 2
 
         for row_idx, row in enumerate(self.game_matrix):
-            playable_hexagons = [h for h in row if h.is_playable]
-            if not playable_hexagons:
+            if not (playable_hexagons := [h for h in row if h.is_playable]):
                 continue
 
             y_offset = (height / 8) + row_idx * hex_height * HEX_ROW_OFFSET
@@ -219,9 +223,9 @@ class HexagonGrid(Gtk.DrawingArea):
                 if distance == 0:
                     fill_color = (204/255, 102/255, 0/255)
                 elif distance%2 == 0:
-                    fill_color = (255/255, 165/255, 0/255) 
+                    fill_color = (255/255, 165/255, 0/255)
                 else:
-                    fill_color = (241/255, 220/255, 130/255) 
+                    fill_color = (241/255, 220/255, 130/255)
 
                 if self.hovered_hexagon == (hexagon.row, hexagon.col):
                     fill_color = tuple(min(c + 0.3, 1.0) for c in fill_color)
@@ -241,12 +245,10 @@ class HexagonGrid(Gtk.DrawingArea):
                     self.draw_circle(cr, x, y, hex_size * 0.4, (0, 0, 0))
                     self.draw_image(cr, x, y, hex_size * 0.4, 1)
 
-    def on_mouse_move(self, widget, event):
+    def on_mouse_move(self, _, event):
         """
         Handles mouse movement over the hexagonal grid and detects which hexagon is being hovered.
 
-        :param widget: The widget that received the event (HexagonGrid).
-        :type widget: Gtk.Widget
         :param event: The event containing the mouse position.
         :type event: Gdk.EventMotion
         """
@@ -258,8 +260,7 @@ class HexagonGrid(Gtk.DrawingArea):
 
         hovered_hexagon = None
         for row_idx, row in enumerate(self.game_matrix):
-            playable_hexagons = [hexagon for hexagon in row if hexagon.is_playable]
-            if not playable_hexagons:
+            if not (playable_hexagons := [hexagon for hexagon in row if hexagon.is_playable]):
                 continue
             y_offset = (height / 8) + row_idx * hex_height * HEX_ROW_OFFSET
             x_offset = (width / 1.85) - (len(playable_hexagons) * hex_width / 2)
@@ -270,8 +271,7 @@ class HexagonGrid(Gtk.DrawingArea):
 
                 dx = event.x - x
                 dy = event.y - y
-                distance = math.hypot(dx, dy)
-                if distance <= hex_size:
+                if math.hypot(dx, dy) <= hex_size:
                     hovered_hexagon = (hexagon.row, hexagon.col)
                     break
 
@@ -279,16 +279,16 @@ class HexagonGrid(Gtk.DrawingArea):
             self.hovered_hexagon = hovered_hexagon
             self.queue_draw()
 
-    def on_mouse_click(self, widget, event):
+    def on_mouse_click(self, _, event):
         """
-        Handles mouse click events on the hexagonal grid. Detects the clicked hexagon and manages piece selection and movement.
+        Handles mouse click events on the hexagonal grid.
+        Detects the clicked hexagon and manages piece selection and movement.
 
         - First click selects a piece (if it's a valid piece).
         - Second click attempts to move the selected piece to a new position.
-        - If a different piece is clicked instead of an empty space, selection updates to the new piece.
+        - If a different piece is clicked instead of an empty space,
+            selection updates to the new piece.
 
-        :param widget: The widget that received the event (HexagonGrid).
-        :type widget: Gtk.Widget
         :param event: The event containing the mouse click data.
         :type event: Gdk.EventButton
         """
@@ -298,21 +298,21 @@ class HexagonGrid(Gtk.DrawingArea):
                 hexagon = self.game_matrix[row][col]
 
                 if self.first_click_position is None:
-                    if hexagon.value in ["O", "Q", "X", "q"]:
+                    if hexagon.value in set(["O", "Q", "X", "q"]):
                         self.first_click_position = (row, col)
                         print(f"Premier clic sur : {hexagon.coordinate()}")
                         print(hexagon.__information__())
+                elif hexagon.value in set(["O", "Q", "X", "q"]):
+                    self.first_click_position = (row, col)
+                    print(f"Premier clic sur : {hexagon.coordinate()}")
+                    print(hexagon.__information__())
                 else:
-                    if hexagon.value in ["O", "Q", "X", "q"]:
-                        self.first_click_position = (row, col)
-                        print(f"Premier clic sur : {hexagon.coordinate()}")
-                        print(hexagon.__information__())
-                    else:
-                        start_hex = self.game_matrix[self.first_click_position[0]][self.first_click_position[1]]
-                        end_hex = hexagon
-                        self.move_str = f"{start_hex.coordinate()} {end_hex.coordinate()}"
-                        self.win.controller.handle_move(self.move_str)
-                        self.first_click_position = None
+                    start_hex = (self.game_matrix[self.first_click_position[0]]
+                        [self.first_click_position[1]])
+                    end_hex = hexagon
+                    self.move_str = f"{start_hex.coordinate()} {end_hex.coordinate()}"
+                    self.win.controller.handle_move(self.move_str)
+                    self.first_click_position = None
 
     def get_user_move(self):
         """
@@ -345,8 +345,9 @@ class HexagonGrid(Gtk.DrawingArea):
         :type message: str
         """
         message_splitted = [p.strip() for p in message.split('\n')]
+        msg_turn_length = 2
         if self.win:
-            if len(message_splitted)==2:
+            if len(message_splitted) == msg_turn_length:
                 self.win.update_message(message_splitted[0])
                 self.win.update_turn_display(message_splitted[1])
             else: self.win.update_message(message)
@@ -369,12 +370,10 @@ class HexagonGrid(Gtk.DrawingArea):
         Uses the history of moves to update the message in the main window.
         :param history: List of moves played
         :type history: list[str]
-        :return: None
         """
-        if history:
-            history_text = "\n".join(f"Turn {i + 1}: {move}" for i, move in enumerate(history))
-        else:
-            history_text = "No moves played yet."
+        history_text = ("\n".join(f"Turn {i + 1}: {move}" for i, move in enumerate(history))
+                        if history
+                        else "No moves played yet.")
 
         if self.win:
             self.win.update_message(history_text)
@@ -383,8 +382,8 @@ class HexagonGrid(Gtk.DrawingArea):
         """
         Updates the game state message area with a new message.
         
-        :param new_board_string: The new message to display
-        :type new_board_string: str
+        :param message: The game_state to display
+        :type message: str
         """
         if self.win and self.win.game_state_label:
             self.win.update_game_state(message)
@@ -464,6 +463,9 @@ class MainWindow(Gtk.Window):
             self.right_panel1.append_page(tab_box, tab_label)
 
     def setup_right_panel2(self):
+        """
+        Sets up the scrollable panel for move history
+        """
         self.message_label = Gtk.TextView(
             editable=False,
             wrap_mode=Gtk.WrapMode.WORD,
@@ -569,52 +571,41 @@ class MainWindow(Gtk.Window):
         """
         self.current_player_label.set_text(message)
 
-    def on_new_game(self, widget):
+    def on_new_game(self, _):
         """
         Starts a new game by calling the controller's new_game method.
-        :param widget: The button that triggered the event.
-        :type widget: Gtk.Button
         """
         if self.controller:
             self.controller.restart_game()
 
-    def on_load_game(self, widget):
+    def on_load_game(self, _):
         """
         Loads a game by calling the controller's load_game method.
-        :param widget: The button that triggered the event.
-        :type widget: Gtk.Button
         """
         if self.controller:
             self.controller.load_game()
 
-    def on_save_game(self, widget):
+    def on_save_game(self, _):
         """
         Saves the current game state by calling the controller's save_game method.
-        :param widget: The button that triggered the event.
-        :type widget: Gtk.Button
         """
         if self.controller:
             self.controller.save_game()
 
-    def on_quit_game(self, widget):
+    def on_quit_game(self, _):
         """
         Displays a confirmation dialog before quitting the game.
         If the user chooses to save, it calls the save_game method.
         If the user chooses not to save, it quits the application without saving.
-        :param widget: The button that triggered the event.
-        :type widget: Gtk.Button
         """
         self.controller.quit_game()
         Gtk.main_quit()
 
         dialog.destroy()
 
-    def on_display_help(self, widget):
+    def on_display_help(self, _):
         """
         Displays a dialog with game instructions.
-        :param widget: The button that triggered the event.
-        :type widget: Gtk.Button
-        :return: None
         """
         dialog = Gtk.MessageDialog(
             parent=self,
@@ -622,21 +613,19 @@ class MainWindow(Gtk.Window):
             type=Gtk.MessageType.INFO,
             buttons=Gtk.ButtonsType.OK,
             message_format="Instructions pour jouer à Agone :\n\n"
-                        "- Cliquez sur une pièce pour la sélectionner.\n"
-                        "- Cliquez sur une case vide pour déplacer la pièce sélectionnée.\n"
-                        "- Utilisez les commandes Undo et Redo pour annuler ou refaire des mouvements.\n"
-                        "- Le but est de contrôler le centre du plateau.\n"
-                        "- Le joueur qui contrôle le centre en premier gagne la partie.\n\n"
-                        "Bon jeu !"
+                "- Cliquez sur une pièce pour la sélectionner.\n"
+                "- Cliquez sur une case vide pour déplacer la pièce sélectionnée.\n"
+                "- Utilisez les commandes Undo et Redo pour annuler ou refaire des mouvements.\n"
+                "- Le but est de contrôler le centre du plateau.\n"
+                "- Le joueur qui contrôle le centre en premier gagne la partie.\n\n"
+                "Bon jeu !"
         )
         dialog.run()
         dialog.destroy()
 
-    def on_display_settings(self, widget):
+    def on_display_settings(self, _):
         """
         Displays a dialog with game settings.
-        :param widget: The button that triggered the event.
-        :type widget: Gtk.Button
         """
         # Lire les paramètres depuis .checkersrc
         dialog = Gtk.MessageDialog(
@@ -649,23 +638,30 @@ class MainWindow(Gtk.Window):
         dialog.run()
         dialog.destroy()
 
-    def on_display_hint(self, widget):
+    def on_display_hint(self, _):
+        """
+        Asks the controller to fetch a hint from the model
+        """
         if self.controller:
-            hint = self.controller.display_hint()
+            self.controller.get_hint()
 
-    def on_undo_move(self, widget):
+    def on_undo_move(self, _):
+        """
+        Asks the controller to undo the last move
+        """
         if self.controller:
             self.controller.undo_move()
 
-    def on_redo_move(self, widget):
+    def on_redo_move(self, _):
+        """
+        Asks the controller to redo the last undone move
+        """
         if self.controller:
             self.controller.redo_move()
 
-    def on_display_version(self, widget):
+    def on_display_version(self, _):
         """
         Displays a dialog with the project version.
-        :param widget: The button that triggered the event.
-        :type widget: Gtk.Button
         """
         dialog = Gtk.MessageDialog(
             parent=self,
@@ -677,11 +673,9 @@ class MainWindow(Gtk.Window):
         dialog.run()
         dialog.destroy()
 
-    def on_display_authors(self, widget):
+    def on_display_authors(self, _):
         """
         Displays a dialog with the project authors.
-        :param widget: The button that triggered the event.
-        :type widget: Gtk.Button
         """
         authors = [
             "PARIS Noa",
@@ -702,7 +696,11 @@ class MainWindow(Gtk.Window):
         dialog.run()
         dialog.destroy()
 
-    def found_file(self,path):
+    @staticmethod
+    def found_file(path):
+        """
+        Returns the absolute filepath from the file passed as parameter
+        """
         base_dir = Path(__file__).parent.resolve()
         return os.path.join(base_dir, path)
 
@@ -761,8 +759,8 @@ class MainWindow(Gtk.Window):
         """
         Opens a confirmation dialog to ask if the user wants to proceed with an action.
         
-        :param file_name: The description of the action waiting for confirmation.
-        :type file_name: str
+        :param message: The description of the action waiting for confirmation.
+        :type message: str
         :return: True if the user confirms, False otherwise.
         :rtype: bool
         """

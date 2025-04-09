@@ -72,7 +72,8 @@ class GameModel:
             return []
         return [endgame_status.get_winner().name, endgame_status.get_endgame_condition().name]
 
-    def convert_move(self, move_str: str) -> Move:
+    @staticmethod
+    def convert_move(move_str: str) -> Move:
         """
         Converts the move string to a Move object.
 
@@ -131,10 +132,8 @@ class GameModel:
         uncontrolled_dst = (move.get_dst() not in
                         self.board.get_controlled_cells_positions(self.current_player.opposite()))
 
-        captured_pieces = self.board.get_captured_pieces_positions(self.current_player)
-
         # Captured piece move rules
-        if captured_pieces:
+        if (captured_pieces:= self.board.get_captured_pieces_positions(self.current_player)):
             # Queen is captured
             if self.board.get_queen_position(self.current_player) in captured_pieces:
                 queen_reposition = (move.get_src()
@@ -204,13 +203,14 @@ class GameModel:
         function.
         """
         iteration = 0
+        max_iter = 100
         for src in PLAYABLE_CELLS:
             for dst in PLAYABLE_CELLS:
                 move = Move(Position.from_int(src), Position.from_int(dst))
                 if self.validate_move(move):
                     return str(move)
                 iteration += 1
-                if iteration > 100:
+                if iteration > max_iter:
                     break
         return "No valid moves available"
 
@@ -251,7 +251,8 @@ class GameModel:
             sys.exit(0)
 
         lines = content.strip().split("\n")
-        if len(lines) < 2:
+        minimum_lines = 2
+        if len(lines) < minimum_lines:
             sys.stderr.write("Error: File must contain at least two lines "
             "(current player and board string).\n")
             sys.exit(0)
@@ -263,8 +264,8 @@ class GameModel:
         # Manoury notation
         move_regex = re.compile(r"( [a-k]\d+-[a-k]\d+)")
         for _, value in enumerate(history):
-            move_list: list[str] = move_regex.findall(value)
-            if move_list:
+            move_list : list[str]
+            if (move_list := move_regex.findall(value)):
                 for move in move_list:
                     move_history.append(Move.from_string(move.replace("-", " ")))
 
@@ -272,16 +273,14 @@ class GameModel:
             sys.stderr.write("Error: Invalid current player in the file. Must be 'O' or 'X'.\n")
             sys.exit(0)
 
-        try:
-            # Determine the current player
-            player_color = Color.WHITE if current_player == "O" else Color.BLACK
 
-            # Initialize the board from the board string
+        try:
             # Create the GameModel instance
             model = GameModel(Board.initialise_from_string(board_string),
-                              player_color, move_history)
-            return model
+                    Color.WHITE if current_player == str(Color.WHITE) else Color.BLACK,
+                    move_history)
         except ValueError as e:
             sys.stderr.write(f"Error: An unexpected error occurred"
                              f"while initializing the game: {e}\n")
             sys.exit(0)
+        return model

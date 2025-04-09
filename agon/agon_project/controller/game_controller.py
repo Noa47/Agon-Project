@@ -1,6 +1,9 @@
 """The GameController module for our MVC architecture of the Agon game"""
+#pylint: disable=consider-alternative-union-syntax
+# '|' syntax for type hint union was added in python 3.10, project is targetted at python 3.7+
 import os
 import sys
+from typing import Union
 from datetime import datetime
 import gettext
 from agon_project.model.game_model import GameModel
@@ -19,7 +22,7 @@ class GameController:
     """
     The controller of our MVC architecture
     """
-    def __init__(self, model: GameModel, view: AgonCLI | HexagonGrid):
+    def __init__(self, model: GameModel, view: Union[AgonCLI, HexagonGrid]):
         """
         To create the controller, we can give it either the default GameModel
         object of GameModelBlitz object
@@ -27,7 +30,6 @@ class GameController:
         """
         self.game_model = model
         self.game_view = view
-        self.save_path = ""
 
     def start_game(self) -> None:
         """
@@ -133,21 +135,19 @@ class GameController:
         """
         Loads a saved game from a file and updates the model and view accordingly.
         """
-        file_path = self.game_view.win.get_file_path()
-        if not file_path:
+        if not (file_path:= self.game_view.win.get_file_path()):
             print("Aucun fichier sélectionné. Chargement annulé.")
             return
 
         try:
             new_model = GameModel.load_game_from_file(file_path)
-            self.game_model = new_model
-
-            self.game_view.display_board(self.game_model.get_board())
-            self.save_path = file_path
-            self.game_view.display_message("Game successfully loaded")
-            self.game_view.display_current_player(self.game_model.get_current_player())
-        except (FileNotFoundError, OSError) as e:
+        except OSError as e:
             self.game_view.display_message(f"Failed to load game: {e}")
+            return
+        self.game_model = new_model
+        self.game_view.display_board(self.game_model.get_board())
+        self.game_view.display_message("Game successfully loaded")
+        self.game_view.display_current_player(self.game_model.get_current_player())
 
     def quit_game(self):
         """
@@ -158,7 +158,7 @@ class GameController:
         print("Game quit")
         sys.exit(0)
 
-    def display_hint(self):
+    def get_hint(self):
         """
         Displays a notification message with the current player's hint.
         Not implemeted yet because no heuristic 

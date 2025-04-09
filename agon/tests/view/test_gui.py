@@ -96,7 +96,3 @@ def test_display_message():
     end_iter = buffer.get_end_iter()
     text = buffer.get_text(start_iter, end_iter, True)
     assert text == "test !"
-
-"""
-def test_label_update():
-"""

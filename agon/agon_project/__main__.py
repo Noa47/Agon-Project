@@ -1,5 +1,6 @@
-""""""
-#pylint: disable=wrong-import-position
+"""Main module of the Agon program. This module parses the command line arguments, and sets up
+the game accordingly."""
+#pylint: disable=wrong-import-position, magic-value-comparison, no-member
 import argparse
 import configparser
 import gettext
@@ -64,7 +65,8 @@ class Agon:
         self.parser.add_argument('FILENAME',
             nargs='?', default=None, type=str, help="Save file to load the game from")
 
-    def start_game(self, args):
+    @staticmethod
+    def start_game(args):
         """Sets up the game according to the arguments"""
         print(_("Starting the game..."))
         if args.version:
@@ -106,17 +108,14 @@ class Agon:
         self.start_game(args)
 
 def main():
-    """"""
+    """Strating point of the program."""
     agon = Agon()
     agon.run()
 
 def game_cli(save_file: str):
     """Starts the game on the terminal"""
     model: GameModel
-    if save_file:
-        model = GameModel.load_game_from_file(save_file)
-    else:
-        model = GameModel.make_default_model()
+    model= GameModel.load_game_from_file(save_file) if save_file else GameModel.make_default_model()
     view = AgonCLI()
     controller = GameController(model, view)
     controller.start_game()
