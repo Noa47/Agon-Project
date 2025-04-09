@@ -7,8 +7,8 @@ from typing import Union
 from datetime import datetime
 import gettext
 from agon_project.model.game_model import GameModel
-from agon_project.vue.view_cli import AgonCLI
-from agon_project.vue.view_gui import HexagonGrid
+from agon_project.vue.view_cli import ViewCLI
+from agon_project.vue.view_gui import ViewGUI
 SECONDS = 60
 
 gettext.bindtextdomain('agon', '/agon_project/locales')
@@ -22,7 +22,7 @@ class GameController:
     """
     The controller of our MVC architecture
     """
-    def __init__(self, model: GameModel, view: Union[AgonCLI, HexagonGrid]):
+    def __init__(self, model: GameModel, view: Union[ViewCLI, ViewGUI]):
         """
         To create the controller, we can give it either the default GameModel
         object of GameModelBlitz object
@@ -59,7 +59,7 @@ class GameController:
         move = self.game_model.convert_move(move_str)
         if self.game_model.validate_move(move):
             self.game_model.apply_move(move)
-            self.game_view.update_game_state("In progress")
+            self.game_view.update_game_state("Game Active")
             self.game_view.display_current_player(self.game_model.get_current_player())
         else:
             self.game_view.update_game_state("Invalid move. Please try again.")

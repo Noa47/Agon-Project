@@ -9,7 +9,7 @@ import gi
 gi.require_version('Gtk', '3.0')
 from gi.repository import Gtk, GLib
 from agon_project import __version__
-from agon_project.vue.view_cli import AgonCLI
+from agon_project.vue.view_cli import ViewCLI
 from agon_project.vue.view_gui import MainWindow
 from agon_project.controller.game_controller import GameController
 from agon_project.model.game_model import GameModel
@@ -116,7 +116,7 @@ def game_cli(save_file: str):
     """Starts the game on the terminal"""
     model: GameModel
     model= GameModel.load_game_from_file(save_file) if save_file else GameModel.make_default_model()
-    view = AgonCLI()
+    view = ViewCLI()
     controller = GameController(model, view)
     controller.start_game()
 
@@ -137,6 +137,6 @@ def game_gui(auto_close=False):
 def test_game_blitz(time_constraint_minutes : int = 10):
     """EXPERIMENTAL: Starts the game in blitz mode."""
     model = GameModelBlitz.make_default_model(time_constraint_minutes * 60)
-    view = AgonCLI()
+    view = ViewCLI()
     controller = GameController(model, view)
     controller.start_game()

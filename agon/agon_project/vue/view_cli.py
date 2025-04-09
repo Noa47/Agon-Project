@@ -10,7 +10,7 @@ gettext.textdomain('agon')
 # _ = el.gettext
 _ = gettext.gettext
 
-class AgonCLI:
+class ViewCLI:
     """
     The command-line interface (CLI) view of the Agon game.
     """
@@ -30,7 +30,7 @@ class AgonCLI:
         """Returns the size of the board (i.e.: the length of an edge of the hexagon board)"""
         return self.board_size
 
-    def get_board_lenght(self) -> int:
+    def get_board_length(self) -> int:
         """Returns the length (i.e.: the length of a diagonal of the hexagon board)"""
         return self.board_length
 
@@ -92,7 +92,7 @@ class AgonCLI:
         start, end = parts
         if len(start) < minimum_pos_length or len(end) < minimum_pos_length:
             return False
-        if start[0] not in valid_rows or end[0] not in valid_rows:
+        if start[0].lower() not in valid_rows or end[0].lower() not in valid_rows:
             return False
         if not start[1:].isdigit() or not end[1:].isdigit():
             return False
@@ -167,10 +167,10 @@ class AgonCLI:
         Print the board of the game from the matrix
         """
         letters = "KJIHGFEDCBA"
-        lenght = self.get_board_lenght()
+        length = self.get_board_length()
         center_index = 5
         empty_cell = "_"
-        for i in range(0, lenght):
+        for i in range(0, length):
             spaces = abs(size - 1 - i)
             print(" " * (spaces), end="")
 
@@ -178,10 +178,10 @@ class AgonCLI:
 
             self.__print_border_hex(i, size, 0)
 
-            for j in range(0, lenght):
+            for j in range(0, length):
                 if board[i][j] != WALL:
                     endline=" "
-                    if j==lenght-1 or i>=size and j==lenght-spaces-1:
+                    if j==length-1 or i>=size and j==length-spaces-1:
                         endline=""
                     if board[i][j] == empty_cell:
                         if(i==center_index and j==center_index):
@@ -192,7 +192,7 @@ class AgonCLI:
                         print(board[i][j], end=endline)
             self.__print_border_hex(i, size, 1)
             if i >= size:
-                print("",(size+lenght)-i, end="")
+                print("",(size+length)-i, end="")
             print()
 
         print(" " * (spaces+3), end="")
@@ -201,7 +201,7 @@ class AgonCLI:
     def display_board(self, board: str) -> None:
         """ Print the board of the game from the board string format (Used by the controller)"""
         size = self.get_board_size()
-        board_len = self.get_board_lenght()
+        board_len = self.get_board_length()
         board = self.__string_to_matrix(board, board_len)
         self.__print_agon_board(board, size)
 

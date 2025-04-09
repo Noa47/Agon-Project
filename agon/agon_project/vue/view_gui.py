@@ -49,7 +49,7 @@ class Hexagon:
     def __information__(self):
         return f"Hexagon(row={self.row}, col={self.col}, value='{self.value}')"
 
-class HexagonGrid(Gtk.DrawingArea):
+class ViewGUI(Gtk.DrawingArea):
     """
     This class represents the hexagonal grid for the game board.
     It handles the drawing of the board, mouse events, and interaction logic.
@@ -402,7 +402,7 @@ class HexagonGrid(Gtk.DrawingArea):
 class MainWindow(Gtk.Window):
     """
     Main application window for the game. It sets up the graphical interface.
-    This class initializes the window, creates the layout, and integrates the HexagonGrid component.
+    This class initializes the window, creates the layout, and integrates the ViewGUI component.
     """
     def __init__(self):
         super().__init__(title="Agone")
@@ -423,7 +423,7 @@ class MainWindow(Gtk.Window):
         self.setup_right_panel2()
         self.setup_right_panel3()
 
-        self.hex_grid = HexagonGrid(self)
+        self.hex_grid = ViewGUI(self)
         self.left_panel.pack_start(self.hex_grid, True, True, 0)
 
         css_path = self.found_file("style.css")
@@ -486,7 +486,7 @@ class MainWindow(Gtk.Window):
         """Defines the right panel for displaying game state and player turn."""
 
         # Ajouter un label pour afficher le joueur actuel
-        self.game_state_label = Gtk.Label(label="In progress")
+        self.game_state_label = Gtk.Label(label="Game Active")
         self.right_panel3.pack_start(self.game_state_label, True, True, 10)
         self.current_player_label = Gtk.Label(label="WHITE Player Turn")
         self.right_panel3.pack_start(self.current_player_label, True, True, 10)
