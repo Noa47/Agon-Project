@@ -1,5 +1,5 @@
 import pytest
-from agon_project.vue.view_gui import HexagonGrid, view_gui, Hexagon
+from agon_project.vue.view_gui import ViewGUI, Hexagon, MainWindow
 from agon_project.model.game_model import GameModel
 from agon_project.controller.game_controller import GameController
 import gi
@@ -9,8 +9,8 @@ from unittest.mock import Mock
 BOARD_SIZE = 11
 
 def test_main_window_initialization():
-    win = view_gui()
-    assert isinstance(win.hex_grid, HexagonGrid)
+    win = MainWindow()
+    assert isinstance(win.hex_grid, ViewGUI)
     assert isinstance(win.left_panel, Gtk.Box)
     assert isinstance(win.right_panel1, Gtk.Notebook)
     assert isinstance(win.right_panel2, Gtk.Box)
@@ -33,7 +33,7 @@ def test_coordinates_converter():
         hexagon3.coordinate()
 
 def test_display_board():
-    win = view_gui()
+    win = MainWindow()
     grid = win.hex_grid
 
     new_board = "#####_X__O_####O_____X###________##X_______O#__________Q_________q__________#X_______O##________###O_____X####_X__O_#####"
@@ -53,7 +53,7 @@ def test_display_board():
             assert grid.game_matrix[row][col].value == expected_values[row * BOARD_SIZE + col]
 
 def test_distance_from_center():
-    win = view_gui()
+    win = MainWindow()
     grid = win.hex_grid
     assert grid.hex_distance(1,1,1,1) == 0 #Centre
 
@@ -69,7 +69,7 @@ def test_distance_from_center():
 
 def test_clic_on_board():
     model = GameModel.make_default_model()
-    win = view_gui()
+    win = MainWindow()
     controller = GameController(model, win)
     win.controller = controller
     grid = win.hex_grid
@@ -88,7 +88,7 @@ def test_clic_on_board():
     assert grid.game_matrix[0][9].value == 'O'
 
 def test_display_message():
-    win = view_gui()
+    win = MainWindow()
     grid = win.hex_grid
     grid.display_message("test !")
     buffer = win.message_label.get_buffer()

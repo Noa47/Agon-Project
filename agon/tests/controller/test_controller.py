@@ -5,16 +5,15 @@ from io import StringIO
 from agon_project.controller.game_controller import GameController
 from agon_project.model.game_model import GameModel
 from agon_project.model.moves.move import Move
-from agon_project.vue.view_cli import view_cli
-from agon_project.vue.view_gui import HexagonGrid
+from agon_project.vue.view_cli import ViewCLI
+from agon_project.vue.view_gui import ViewGUI
 
 
 class TestGameController:
     def setup_method(self):
         """Initialize a GameController with mocked model and view before each test."""
         self.model = Mock(spec=GameModel)
-        self.view = Mock(spec=view_cli)
-        self.view.__class__.__name__ = "AgonCLI"
+        self.view = Mock(spec=ViewCLI)
         self.view.win = Mock()
         self.controller = GameController(self.model, self.view)
 
@@ -92,10 +91,10 @@ class TestGameController:
         self.view.display_board.assert_not_called()
 
     @patch("builtins.exit")
-    @patch("agon_project.vue.view_cli.AgonCLI.get_confirmation", return_value=False)
+    @patch("agon_project.vue.view_cli.ViewCLI.get_confirmation", return_value=False)
     def test_quit_game_cli_no_save(self, mock_exit, mock_input):
         """Verify CLI quit without saving when user declines save prompt."""
-        self.controller.game_view = view_cli()
+        self.controller.game_view = ViewCLI()
         with patch("agon_project.controller.game_controller.sys.exit") as mock_exit:
             self.controller.quit_game()
             self.view.display_message.assert_not_called()
@@ -114,7 +113,7 @@ class TestGameController:
     @patch("builtins.exit")
     def test_quit_game_gui(self, mock_exit):
         """Check quit behavior in GUI mode where save is automatic."""
-        self.controller.game_view = Mock(HexagonGrid)
+        self.controller.game_view = Mock(ViewGUI)
         with patch("agon_project.controller.game_controller.sys.exit") as mock_exit:
             self.controller.save_game = Mock()
             self.controller.quit_game()
@@ -123,11 +122,11 @@ class TestGameController:
 
     def test_save_game_gui_cancel(self):
         """Test save cancellation flow in GUI when no filename is returned."""
-        self.controller.game_view = HexagonGrid(None)
+        self.controller.game_view = ViewGUI(None)
         self.view.win.get_file_name.return_value = None
         self.model.get_move_history.return_value = []
         with patch("builtins.print") as mock_print:
-            with patch("agon_project.vue.view_gui.HexagonGrid.get_file_name", return_value=""):
+            with patch("agon_project.vue.view_gui.ViewGUI.get_file_name", return_value=""):
                 self.controller.save_game()
         mock_print.assert_called_with("No file name provided. Save operation cancelled.")
 
@@ -183,7 +182,7 @@ class TestGameController:
 
     def test_load_game(self):
         """Ensure the game model is correctly updated after loading a saved file in GUI mode."""
-        self.controller.name_view = "HexagonGrid"
+        self.controller.name_view = "ViewGUI"
         self.view.win.get_file_path.return_value = "test_save.txt"
         fake_model = Mock(spec=GameModel)
         with patch("agon_project.model.game_model.GameModel.load_game_from_file", return_value=fake_model) as mock_loader:
@@ -195,11 +194,11 @@ class TestGameController:
 
     def test_save_game_cli_with_filename(self):
         """Test saving game in CLI with a new filename and check that file is created and written."""
-        self.controller.game_view = view_cli()
+        self.controller.game_view = ViewCLI()
         self.model.get_board.return_value = "board_ascii"
         self.model.get_current_player = Mock(return_value="X")
         self.model.get_move_history.return_value = ["O f1-f2", "X e1-e2"]
-        with patch("agon_project.vue.view_cli.AgonCLI.get_file_name", return_value="test_save"):
+        with patch("agon_project.vue.view_cli.ViewCLI.get_file_name", return_value="test_save"):
             with patch("os.makedirs") as mock_makedirs:
                 with patch("builtins.open", create=True) as mock_open:
                     mock_file = StringIO()
@@ -213,12 +212,12 @@ class TestGameController:
 
     def test_save_game_cli_overwrite_yes(self):
         """Test that a file is overwritten in CLI when the user confirms overwrite."""
-        self.controller.game_view = view_cli()
+        self.controller.game_view = ViewCLI()
         self.model.get_board.return_value = "board_ascii"
         self.model.get_current_player = Mock(return_value="O")
         self.model.get_move_history.return_value = ["O f1-f2"]
-        with patch("agon_project.vue.view_cli.AgonCLI.get_file_name", return_value="existing_file"):
-            with patch("agon_project.vue.view_cli.AgonCLI.get_confirmation", return_value=True):
+        with patch("agon_project.vue.view_cli.ViewCLI.get_file_name", return_value="existing_file"):
+            with patch("agon_project.vue.view_cli.ViewCLI.get_confirmation", return_value=True):
                 with patch("os.makedirs"):
                     with patch("os.path.exists", return_value=True):
                         with patch("builtins.open", create=True) as mock_open:
@@ -231,12 +230,12 @@ class TestGameController:
 
     def test_save_game_cli_overwrite_no(self):
         """Ensure save is aborted when user denies overwrite confirmation in CLI."""
-        self.controller.game_view = view_cli()
+        self.controller.game_view = ViewCLI()
         self.model.get_board.return_value = "board_ascii"
         self.model.get_current_player = Mock(return_value="O")
         self.model.get_move_history.return_value = ["O f1-f2"]
-        with patch("agon_project.vue.view_cli.AgonCLI.get_file_name", return_value="existing_file"):
-            with patch("agon_project.vue.view_cli.AgonCLI.get_confirmation", return_value=False):
+        with patch("agon_project.vue.view_cli.ViewCLI.get_file_name", return_value="existing_file"):
+            with patch("agon_project.vue.view_cli.ViewCLI.get_confirmation", return_value=False):
                 with patch("os.makedirs"):
                     with patch("os.path.exists", return_value=True):
                         with patch("builtins.open", create=True) as mock_open:
