@@ -5,7 +5,7 @@ from io import StringIO
 from agon_project.controller.game_controller import GameController
 from agon_project.model.game_model import GameModel
 from agon_project.model.moves.move import Move
-from agon_project.vue.view_cli import AgonCLI
+from agon_project.vue.view_cli import view_cli
 from agon_project.vue.view_gui import HexagonGrid
 
 
@@ -13,7 +13,7 @@ class TestGameController:
     def setup_method(self):
         """Initialize a GameController with mocked model and view before each test."""
         self.model = Mock(spec=GameModel)
-        self.view = Mock(spec=AgonCLI)
+        self.view = Mock(spec=view_cli)
         self.view.__class__.__name__ = "AgonCLI"
         self.view.win = Mock()
         self.controller = GameController(self.model, self.view)
@@ -95,7 +95,7 @@ class TestGameController:
     @patch("agon_project.vue.view_cli.AgonCLI.get_confirmation", return_value=False)
     def test_quit_game_cli_no_save(self, mock_exit, mock_input):
         """Verify CLI quit without saving when user declines save prompt."""
-        self.controller.game_view = AgonCLI()
+        self.controller.game_view = view_cli()
         with patch("agon_project.controller.game_controller.sys.exit") as mock_exit:
             self.controller.quit_game()
             self.view.display_message.assert_not_called()
@@ -195,7 +195,7 @@ class TestGameController:
 
     def test_save_game_cli_with_filename(self):
         """Test saving game in CLI with a new filename and check that file is created and written."""
-        self.controller.game_view = AgonCLI()
+        self.controller.game_view = view_cli()
         self.model.get_board.return_value = "board_ascii"
         self.model.get_current_player = Mock(return_value="X")
         self.model.get_move_history.return_value = ["O f1-f2", "X e1-e2"]
@@ -213,7 +213,7 @@ class TestGameController:
 
     def test_save_game_cli_overwrite_yes(self):
         """Test that a file is overwritten in CLI when the user confirms overwrite."""
-        self.controller.game_view = AgonCLI()
+        self.controller.game_view = view_cli()
         self.model.get_board.return_value = "board_ascii"
         self.model.get_current_player = Mock(return_value="O")
         self.model.get_move_history.return_value = ["O f1-f2"]
@@ -231,7 +231,7 @@ class TestGameController:
 
     def test_save_game_cli_overwrite_no(self):
         """Ensure save is aborted when user denies overwrite confirmation in CLI."""
-        self.controller.game_view = AgonCLI()
+        self.controller.game_view = view_cli()
         self.model.get_board.return_value = "board_ascii"
         self.model.get_current_player = Mock(return_value="O")
         self.model.get_move_history.return_value = ["O f1-f2"]

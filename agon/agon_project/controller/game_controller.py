@@ -4,7 +4,7 @@ import sys
 from datetime import datetime
 import gettext
 from agon_project.model.game_model import GameModel
-from agon_project.vue.view_cli import AgonCLI
+from agon_project.vue.view_cli import view_cli
 from agon_project.vue.view_gui import HexagonGrid
 SECONDS = 60
 
@@ -19,7 +19,7 @@ class GameController:
     """
     The controller of our MVC architecture
     """
-    def __init__(self, model: GameModel, view: AgonCLI | HexagonGrid):
+    def __init__(self, model: GameModel, view: view_cli | HexagonGrid):
         """
         To create the controller, we can give it either the default GameModel
         object of GameModelBlitz object

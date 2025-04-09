@@ -9,7 +9,7 @@ gettext.textdomain('agon')
 # _ = el.gettext
 _ = gettext.gettext
 
-class AgonCLI:
+class view_cli:
     """
     The command-line interface (CLI) view of the Agon game.
     """
@@ -29,7 +29,7 @@ class AgonCLI:
         """Returns the size of the board (i.e.: the length of an edge of the hexagon board)"""
         return self.board_size
 
-    def get_board_lenght(self) -> int:
+    def get_board_length(self) -> int:
         """Returns the length (i.e.: the length of a diagonal of the hexagon board)"""
         return self.board_length
 
@@ -160,7 +160,7 @@ class AgonCLI:
         Print the board of the game from the matrix
         """
         letters = "KJIHGFEDCBA"
-        lenght = self.get_board_lenght()
+        lenght = self.get_board_length()
         for i in range(0, lenght):
             spaces = abs(size - 1 - i)
             print(" " * (spaces), end="")
@@ -193,7 +193,7 @@ class AgonCLI:
     def display_board(self, board: str) -> None:
         """ Print the board of the game from the board string format (Used by the controller)"""
         size = self.get_board_size()
-        board_len = self.get_board_lenght()
+        board_len = self.get_board_length()
         board = self.__string_to_matrix(board, board_len)
         self.__print_agon_board(board, size)
 

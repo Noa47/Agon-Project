@@ -57,7 +57,7 @@ class HexagonGrid(Gtk.DrawingArea):
     :param win: Reference to the main window
     :type win: MainWindow
     """
-    def __init__(self, win : 'MainWindow'):
+    def __init__(self, win : 'view_gui'):
         super().__init__()
         self.win = win
         self.board_string = "#####_X__O_####O_____X###________##X_______O#__________Q_________q__________#X_______O##________###O_____X####_X__O_#####"
@@ -400,7 +400,7 @@ class HexagonGrid(Gtk.DrawingArea):
         self.game_matrix = self.create_game_matrix()
         self.queue_draw()
 
-class MainWindow(Gtk.Window):
+class view_gui(Gtk.Window):
     """
     Main application window for the game. It sets up the graphical interface.
     This class initializes the window, creates the layout, and integrates the HexagonGrid component.
