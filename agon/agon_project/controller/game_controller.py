@@ -57,7 +57,7 @@ class GameController:
         move = self.game_model.convert_move(move_str)
         if self.game_model.validate_move(move):
             self.game_model.apply_move(move)
-            self.game_view.update_game_state("In progress")
+            self.game_view.update_game_state("Game Active")
             self.game_view.display_current_player(self.game_model.get_current_player())
         else:
             self.game_view.update_game_state("Invalid move. Please try again.")

@@ -484,7 +484,7 @@ class MainWindow(Gtk.Window):
         """Defines the right panel for displaying game state and player turn."""
 
         # Ajouter un label pour afficher le joueur actuel
-        self.game_state_label = Gtk.Label(label="In progress")
+        self.game_state_label = Gtk.Label(label="Game Active")
         self.right_panel3.pack_start(self.game_state_label, True, True, 10)
         self.current_player_label = Gtk.Label(label="WHITE Player Turn")
         self.right_panel3.pack_start(self.current_player_label, True, True, 10)
