@@ -55,9 +55,9 @@ class GameBoard(Gtk.DrawingArea):
     It handles the drawing of the board, mouse events, and interaction logic.
     
     :param win: Reference to the main window
-    :type win: GameApplicationWindow
+    :type win: ViewGUI
     """
-    def __init__(self, win : 'GameApplicationWindow'):
+    def __init__(self, win : 'ViewGUI'):
         super().__init__()
         self.win = win
         self.board_string = DEFAULT_BOARD_STR

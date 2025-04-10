@@ -13,8 +13,7 @@ class TestGameController:
     def setup_method(self):
         """Initialize a GameController with mocked model and view before each test."""
         self.model = Mock(spec=GameModel)
-        self.view = Mock(spec=ViewCLI)
-        self.view.win = Mock()
+        self.view = Mock()
         self.controller = GameController(self.model, self.view)
 
     def test_handle_move_invalid(self):
@@ -122,8 +121,8 @@ class TestGameController:
 
     def test_save_game_gui_cancel(self):
         """Test save cancellation flow in GUI when no filename is returned."""
-        self.controller.game_view = ViewGUI(None)
-        self.view.win.get_file_name.return_value = None
+        self.controller.game_view = ViewGUI()
+        self.view.get_file_name.return_value = None
         self.model.get_move_history.return_value = []
         with patch("builtins.print") as mock_print:
             with patch("agon_project.vue.view_gui.ViewGUI.get_file_name", return_value=""):
@@ -132,7 +131,7 @@ class TestGameController:
 
     def test_load_game_gui_success(self):
         """Confirm loading of a game file in GUI mode and view refresh."""
-        self.view.win.get_file_path.return_value = "test.txt"
+        self.view.get_file_path.return_value = "test.txt"
         new_model = Mock()
         self.model.get_move_history.return_value = []
         with patch("agon_project.model.game_model.GameModel.load_game_from_file", return_value=new_model):
@@ -143,7 +142,7 @@ class TestGameController:
 
     def test_load_game_gui_cancel(self):
         """Check that no action is taken when game load is canceled in GUI."""
-        self.view.win.get_file_path.return_value = None
+        self.view.get_file_path.return_value = None
         with patch("builtins.print") as mock_print:
             self.controller.load_game()
         mock_print.assert_called_with("Aucun fichier sélectionné. Chargement annulé.")
@@ -151,7 +150,7 @@ class TestGameController:
 
     def test_load_game_gui_error(self):
         """Ensure proper error handling during game load failure."""
-        self.view.win.get_file_path.return_value = "game.txt"
+        self.view.get_file_path.return_value = "game.txt"
         with patch("agon_project.model.game_model.GameModel.load_game_from_file", side_effect=OSError("error")):
             self.controller.load_game()
         self.view.display_message.assert_called_with("Failed to load game: error")
@@ -183,7 +182,7 @@ class TestGameController:
     def test_load_game(self):
         """Ensure the game model is correctly updated after loading a saved file in GUI mode."""
         self.controller.name_view = "ViewGUI"
-        self.view.win.get_file_path.return_value = "test_save.txt"
+        self.view.get_file_path.return_value = "test_save.txt"
         fake_model = Mock(spec=GameModel)
         with patch("agon_project.model.game_model.GameModel.load_game_from_file", return_value=fake_model) as mock_loader:
             self.controller.load_game()
