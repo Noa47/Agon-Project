@@ -18,7 +18,7 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="View" href="../view/view.html" />
-    <link rel="prev" title="Game Model" href="../model/game_model.html" /> 
+    <link rel="prev" title="Game Model Blitz" href="../model/game_model_blitz.html" /> 
   </head><body>
     <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
@@ -33,7 +33,7 @@
           <a href="../view/view.html" title="View"
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="../model/game_model.html" title="Game Model"
+          <a href="../model/game_model_blitz.html" title="Game Model Blitz"
              accesskey="P">previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../../index.html">agon-1  documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">Controller</a></li> 
@@ -47,19 +47,14 @@
             
   <section id="module-agon_project.controller.game_controller">
 <span id="controller"></span><h1>Controller<a class="headerlink" href="#module-agon_project.controller.game_controller" title="Link to this heading"></a></h1>
+<p>The GameController module for our MVC architecture of the Agon game</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="agon_project.controller.game_controller.GameController">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">agon_project.controller.game_controller.</span></span><span class="sig-name descname"><span class="pre">GameController</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../model/game_model.html#agon_project.model.game_model.GameModel" title="agon_project.model.game_model.GameModel"><span class="pre">GameModel</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">view</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../view/view_cli.html#agon_project.vue.view_cli.AgonCLI" title="agon_project.vue.view_cli.AgonCLI"><span class="pre">AgonCLI</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.controller.game_controller.GameController" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">agon_project.controller.game_controller.</span></span><span class="sig-name descname"><span class="pre">GameController</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../model/game_model.html#agon_project.model.game_model.GameModel" title="agon_project.model.game_model.GameModel"><span class="pre">GameModel</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">view</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../view/view_cli.html#agon_project.vue.view_cli.ViewCLI" title="agon_project.vue.view_cli.ViewCLI"><span class="pre">ViewCLI</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="../view/view_gui.html#agon_project.vue.view_gui.ViewGUI" title="agon_project.vue.view_gui.ViewGUI"><span class="pre">ViewGUI</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.controller.game_controller.GameController" title="Link to this definition"></a></dt>
 <dd><p>The controller of our MVC architecture</p>
 <dl class="py method">
-<dt class="sig sig-object py" id="agon_project.controller.game_controller.GameController.display_current_player">
-<span class="sig-name descname"><span class="pre">display_current_player</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.controller.game_controller.GameController.display_current_player" title="Link to this definition"></a></dt>
-<dd><p>Delegates work to the view to display the current player</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="agon_project.controller.game_controller.GameController.display_hint">
-<span class="sig-name descname"><span class="pre">display_hint</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.controller.game_controller.GameController.display_hint" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="agon_project.controller.game_controller.GameController.get_hint">
+<span class="sig-name descname"><span class="pre">get_hint</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.controller.game_controller.GameController.get_hint" title="Link to this definition"></a></dt>
 <dd><p>Displays a notification message with the current player’s hint.
 Not implemeted yet because no heuristic</p>
 </dd></dl>
@@ -74,7 +69,7 @@ We cannot chain commands yet, only one single command per input</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="agon_project.controller.game_controller.GameController.handle_move">
-<span class="sig-name descname"><span class="pre">handle_move</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#agon_project.controller.game_controller.GameController.handle_move" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">handle_move</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">move_str</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#agon_project.controller.game_controller.GameController.handle_move" title="Link to this definition"></a></dt>
 <dd><p>Receives the move from the view, checks if it is a legal move, then applies to the model
 Requires a syntaxically correct move from the view
 Checks for legality of the move, depending on the state of the board
@@ -145,8 +140,7 @@ Displays the updated board or an error message if no move can be undone.</p>
     <ul>
 <li><a class="reference internal" href="#">Controller</a><ul>
 <li><a class="reference internal" href="#agon_project.controller.game_controller.GameController"><code class="docutils literal notranslate"><span class="pre">GameController</span></code></a><ul>
-<li><a class="reference internal" href="#agon_project.controller.game_controller.GameController.display_current_player"><code class="docutils literal notranslate"><span class="pre">GameController.display_current_player()</span></code></a></li>
-<li><a class="reference internal" href="#agon_project.controller.game_controller.GameController.display_hint"><code class="docutils literal notranslate"><span class="pre">GameController.display_hint()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.controller.game_controller.GameController.get_hint"><code class="docutils literal notranslate"><span class="pre">GameController.get_hint()</span></code></a></li>
 <li><a class="reference internal" href="#agon_project.controller.game_controller.GameController.handle_command"><code class="docutils literal notranslate"><span class="pre">GameController.handle_command()</span></code></a></li>
 <li><a class="reference internal" href="#agon_project.controller.game_controller.GameController.handle_move"><code class="docutils literal notranslate"><span class="pre">GameController.handle_move()</span></code></a></li>
 <li><a class="reference internal" href="#agon_project.controller.game_controller.GameController.load_game"><code class="docutils literal notranslate"><span class="pre">GameController.load_game()</span></code></a></li>
@@ -165,8 +159,8 @@ Displays the updated board or an error message if no move can be undone.</p>
   </div>
   <div>
     <h4>Previous topic</h4>
-    <p class="topless"><a href="../model/game_model.html"
-                          title="previous chapter">Game Model</a></p>
+    <p class="topless"><a href="../model/game_model_blitz.html"
+                          title="previous chapter">Game Model Blitz</a></p>
   </div>
   <div>
     <h4>Next topic</h4>
@@ -207,7 +201,7 @@ Displays the updated board or an error message if no move can be undone.</p>
           <a href="../view/view.html" title="View"
              >next</a> |</li>
         <li class="right" >
-          <a href="../model/game_model.html" title="Game Model"
+          <a href="../model/game_model_blitz.html" title="Game Model Blitz"
              >previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../../index.html">agon-1  documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">Controller</a></li> 

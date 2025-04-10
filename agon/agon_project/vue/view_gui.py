@@ -1,6 +1,6 @@
 """This module provides the graphic application based implementation of the game view
 for the MVC architecture of the Agon game"""
-#pylint: disable=wrong-import-position, no-member
+#pylint: disable=wrong-import-position, no-member, c-extension-no-member
 import math
 import os
 from pathlib import Path
@@ -49,15 +49,15 @@ class Hexagon:
     def __information__(self):
         return f"Hexagon(row={self.row}, col={self.col}, value='{self.value}')"
 
-class ViewGUI(Gtk.DrawingArea):
+class GameBoard(Gtk.DrawingArea):
     """
     This class represents the hexagonal grid for the game board.
     It handles the drawing of the board, mouse events, and interaction logic.
     
     :param win: Reference to the main window
-    :type win: MainWindow
+    :type win: ViewGUI
     """
-    def __init__(self, win : 'MainWindow'):
+    def __init__(self, win : 'ViewGUI'):
         super().__init__()
         self.win = win
         self.board_string = DEFAULT_BOARD_STR
@@ -200,24 +200,37 @@ class ViewGUI(Gtk.DrawingArea):
         """
         width = self.get_allocated_width()
         height = self.get_allocated_height()
-        hex_size = width / (BOARD_SIZE * HEX_SIZE_RATIO)
+        hex_size = width / (BOARD_SIZE * HEX_SIZE_RATIO * 1.1)
         hex_width = hex_size * HEX_SIZE_RATIO
         hex_height = hex_size * HEX_HEIGHT_FACTOR
 
         center_row = BOARD_SIZE // 2
         center_col = BOARD_SIZE // 2
 
+        # Stockage des positions pour les coordonnées
+        row_positions = {}
+        col_positions = {}
+
+        # Dessin des hexagones (code existant)
         for row_idx, row in enumerate(self.game_matrix):
             if not (playable_hexagons := [h for h in row if h.is_playable]):
                 continue
 
             y_offset = (height / 8) + row_idx * hex_height * HEX_ROW_OFFSET
             x_offset = (width / 1.85) - (len(playable_hexagons) * hex_width / 2)
+            
+            # Stockage des positions pour cette rangée
+            row_positions[row_idx] = (x_offset, y_offset, len(playable_hexagons))
 
             for hexagon in playable_hexagons:
                 x = x_offset + playable_hexagons.index(hexagon) * hex_width
                 y = y_offset
+                
+                # Stockage des positions des colonnes (pour la première rangée)
+                if row_idx == 0:
+                    col_positions[hexagon.col] = x
 
+                # Code existant pour dessiner les hexagones
                 distance = self.hex_distance(center_col, center_row, hexagon.col, hexagon.row)
 
                 if distance == 0:
@@ -244,6 +257,42 @@ class ViewGUI(Gtk.DrawingArea):
                 elif hexagon.value == "q":
                     self.draw_circle(cr, x, y, hex_size * 0.4, (0, 0, 0))
                     self.draw_image(cr, x, y, hex_size * 0.4, 1)
+        
+        # Dessin des coordonnées des rangées (lettres)
+        cr.set_source_rgb(1, 1, 1)  # Couleur blanche pour la lisibilité
+        cr.select_font_face("Sans", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+        cr.set_font_size(hex_size * 0.6)  # Taille pour meilleure visibilité
+        
+        for row_idx, (x_offset, y_offset, length) in row_positions.items():
+            letter = chr(75 - row_idx)  # 75 correspond à 'K' en ASCII
+            # Lettre à gauche, plus éloignée du plateau
+            cr.move_to(x_offset - hex_size * 1.8, y_offset + hex_size * 0.4)
+            cr.show_text(letter)
+            
+            # Numéros seulement pour les rangées E à A (indices 6 à 10)
+            if row_idx >= 6:
+                row_num = 11 - (row_idx - 6)  # Numéros de 11 à 7
+                cr.move_to(x_offset + length * hex_width + hex_size * 0, y_offset + hex_size * 0.4)
+                cr.show_text(str(row_num))
+        
+        # Ajout des chiffres 1 à 6 en bas du plateau
+        if row_positions and col_positions:
+            # Trouver la position Y la plus basse + marge
+            bottom_row_idx = max(row_positions.keys())
+            _, bottom_y, _ = row_positions[bottom_row_idx]
+            bottom_y += hex_height * 1.0
+
+            num_shown = 0
+            
+            # Afficher les chiffres 1 à 6 en bas
+            for col_idx, x_pos in sorted(col_positions.items()):
+                # Seulement afficher pour les 6 premières colonnes qui contiennent des hexagones jouables
+                if num_shown < 6 and col_idx < BOARD_SIZE:
+                    playable_in_col = any(hexagon.is_playable for row in self.game_matrix for hexagon in [row[col_idx]])
+                    if playable_in_col:
+                        num_shown += 1
+                        cr.move_to(x_pos, bottom_y)
+                        cr.show_text(str(num_shown))
 
     def on_mouse_move(self, _, event):
         """
@@ -254,7 +303,7 @@ class ViewGUI(Gtk.DrawingArea):
         """
         width = self.get_allocated_width()
         height = self.get_allocated_height()
-        hex_size = width / (BOARD_SIZE * HEX_SIZE_RATIO)
+        hex_size = width / (BOARD_SIZE * HEX_SIZE_RATIO * 1.1)
         hex_width = hex_size * HEX_SIZE_RATIO
         hex_height = hex_size * HEX_HEIGHT_FACTOR
 
@@ -314,80 +363,6 @@ class ViewGUI(Gtk.DrawingArea):
                     self.win.controller.handle_move(self.move_str)
                     self.first_click_position = None
 
-    def get_user_move(self):
-        """
-        Gets the move string and resets it.
-
-        :return: The last move string
-        :rtype: str or None
-        """
-        result = self.move_str
-        self.move_str = None
-        return result
-
-    def get_file_name(self, default : str = None) -> str:
-        """
-        Delegates the user input to the window.
-        """
-        return self.win.get_file_name(default)
-
-    def get_confirmation(self, message : str = None) -> bool:
-        """
-        Delegates the confirmation of file overwrite to the window.
-        """
-        return self.win.get_confirmation(message)
-
-    def display_message(self, message):
-        """
-        Displays a message in the main window.
-
-        :param message: The message to display
-        :type message: str
-        """
-        message_splitted = [p.strip() for p in message.split('\n')]
-        msg_turn_length = 2
-        if self.win:
-            if len(message_splitted) == msg_turn_length:
-                self.win.update_message(message_splitted[0])
-                self.win.update_turn_display(message_splitted[1])
-            else: self.win.update_message(message)
-        print(message)
-
-    def display_current_player(self, message):
-        """
-        Displays the current player in the main window."""
-        match message:
-            case "X":
-                player = "BLACK"
-            case "O":
-                player = "WHITE"
-            case _:
-                player = "INVALID_PLAYER"
-        self.display_message("\n" + player + " player turn")
-
-    def display_history(self, history):
-        """
-        Uses the history of moves to update the message in the main window.
-        :param history: List of moves played
-        :type history: list[str]
-        """
-        history_text = ("\n".join(f"Turn {i + 1}: {move}" for i, move in enumerate(history))
-                        if history
-                        else "No moves played yet.")
-
-        if self.win:
-            self.win.update_message(history_text)
-
-    def update_game_state(self, message):
-        """
-        Updates the game state message area with a new message.
-        
-        :param message: The game_state to display
-        :type message: str
-        """
-        if self.win and self.win.game_state_label:
-            self.win.update_game_state(message)
-
     def display_board(self, new_board_string):
         """
         Updates the board display with a new board string.
@@ -399,7 +374,7 @@ class ViewGUI(Gtk.DrawingArea):
         self.game_matrix = self.create_game_matrix()
         self.queue_draw()
 
-class MainWindow(Gtk.Window):
+class ViewGUI(Gtk.Window):
     """
     Main application window for the game. It sets up the graphical interface.
     This class initializes the window, creates the layout, and integrates the ViewGUI component.
@@ -423,7 +398,7 @@ class MainWindow(Gtk.Window):
         self.setup_right_panel2()
         self.setup_right_panel3()
 
-        self.hex_grid = ViewGUI(self)
+        self.hex_grid = GameBoard(self)
         self.left_panel.pack_start(self.hex_grid, True, True, 0)
 
         css_path = self.found_file("style.css")
@@ -600,8 +575,6 @@ class MainWindow(Gtk.Window):
         self.controller.quit_game()
         Gtk.main_quit()
 
-        dialog.destroy()
-
     def on_display_help(self, _):
         """
         Displays a dialog with game instructions.
@@ -628,10 +601,10 @@ class MainWindow(Gtk.Window):
         It allow the user to change parameters from the .checkersrc file.
         """
         config_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), ".checkersrc")
-        
+
         verbose_value = False
         debug_value = False
-        
+
         try:
             with open(config_path, 'r', encoding='utf-8') as file:
                 for line in file:
@@ -639,9 +612,9 @@ class MainWindow(Gtk.Window):
                         verbose_value = line.split('=')[1].strip().upper() == 'TRUE'
                     elif line.strip().startswith('debug ='):
                         debug_value = line.split('=')[1].strip().upper() == 'TRUE'
-        except Exception as e:
+        except OSError as e:
             print(f"Erreur lors de la lecture du fichier .checkersrc: {e}")
-        
+
         dialog = Gtk.Dialog(
             title="Paramètres",
             parent=self,
@@ -651,41 +624,41 @@ class MainWindow(Gtk.Window):
                 Gtk.STOCK_OK, Gtk.ResponseType.OK
             )
         )
-        
+
         verbose_check = Gtk.CheckButton(label="Verbose")
         verbose_check.set_active(verbose_value)
-        
+
         debug_check = Gtk.CheckButton(label="Debug")
         debug_check.set_active(debug_value)
-        
+
         content_area = dialog.get_content_area()
         content_area.add(verbose_check)
         content_area.add(debug_check)
         content_area.set_spacing(10)
         content_area.set_border_width(10)
         dialog.show_all()
-        
+
         response = dialog.run()
         if response == Gtk.ResponseType.OK:
             new_verbose = verbose_check.get_active()
             new_debug = debug_check.get_active()
-            
+
             try:
                 with open(config_path, 'r', encoding='utf-8') as file:
                     lines = file.readlines()
-                
+
                 for i, line in enumerate(lines):
                     if line.strip().startswith('verbose ='):
                         lines[i] = f"verbose = {str(new_verbose).capitalize()}\n"
                     elif line.strip().startswith('debug ='):
                         lines[i] = f"debug = {str(new_debug).capitalize()}\n"
-                
+
                 with open(config_path, 'w', encoding='utf-8') as file:
                     file.writelines(lines)
-                
+
                 self.update_message("Paramètres mis à jour avec succès!")
-                
-            except Exception as e:
+
+            except OSError as e:
                 error_dialog = Gtk.MessageDialog(
                     parent=self,
                     flags=Gtk.DialogFlags.MODAL,
@@ -695,7 +668,7 @@ class MainWindow(Gtk.Window):
                 )
                 error_dialog.run()
                 error_dialog.destroy()
-        
+
         dialog.destroy()
 
     def on_display_hint(self, _):
@@ -834,3 +807,51 @@ class MainWindow(Gtk.Window):
         response = dialog.run()
         dialog.destroy()
         return response == Gtk.ResponseType.YES
+
+    def display_message(self, message):
+        """
+        Displays a message in the game window.
+
+        :param message: The message to display
+        :type message: str
+        """
+        message_splitted = [p.strip() for p in message.split('\n')]
+        msg_turn_length = 2
+        if len(message_splitted) == msg_turn_length:
+                self.update_message(message_splitted[0])
+                self.update_turn_display(message_splitted[1])
+        else: self.update_message(message)
+        print(message)
+
+    def display_current_player(self, message):
+        """
+        Displays the current player in the game window."""
+        match message:
+            case "X":
+                player = "BLACK"
+            case "O":
+                player = "WHITE"
+            case _:
+                player = "INVALID_PLAYER"
+        self.display_message("\n" + player + " player turn")
+
+    def display_history(self, history):
+        """
+        Uses the history of moves to update the message in the game window.
+        :param history: List of moves played
+        :type history: list[str]
+        """
+        history_text = ("\n".join(f"Turn {i + 1}: {move}" for i, move in enumerate(history))
+                        if history
+                        else "No moves played yet.")
+
+        self.update_message(history_text)
+    
+    def display_board(self, new_board_string):
+        """
+        Updates the board display with a new board string.
+
+        :param new_board_string: The updated board state as a string
+        :type new_board_string: str
+        """
+        self.hex_grid.display_board(new_board_string)

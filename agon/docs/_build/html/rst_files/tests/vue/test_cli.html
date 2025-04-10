@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Tests for CLI View &#8212; agon-1  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/classic.css?v=37ac6e95" />
+    
+    <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="prev" title="Tests for GUI View" href="test_gui.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../../../py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="test_gui.html" title="Tests for GUI View"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../../index.html">agon-1  documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../tests.html" accesskey="U">Tests</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Tests for CLI View</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="module-tests.view.test_view">
+<span id="tests-for-cli-view"></span><h1>Tests for CLI View<a class="headerlink" href="#module-tests.view.test_view" title="Link to this heading"></a></h1>
+<p>A test case to check the agon_project.vue.view_cli module</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="tests.view.test_view.TestBoardSize">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.view.test_view.</span></span><span class="sig-name descname"><span class="pre">TestBoardSize</span></span><a class="headerlink" href="#tests.view.test_view.TestBoardSize" title="Link to this definition"></a></dt>
+<dd><p>Test cases for board size handling in ViewCLI.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.view.test_view.TestBoardSize.test_board_size">
+<span class="sig-name descname"><span class="pre">test_board_size</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.view.test_view.TestBoardSize.test_board_size" title="Link to this definition"></a></dt>
+<dd><p>Test correct board size initialization.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.view.test_view.TestBoardSize.test_board_size_invalid_negative">
+<span class="sig-name descname"><span class="pre">test_board_size_invalid_negative</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.view.test_view.TestBoardSize.test_board_size_invalid_negative" title="Link to this definition"></a></dt>
+<dd><p>Test negative value for board size initialization.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.view.test_view.TestBoardSize.test_board_size_invalid_type">
+<span class="sig-name descname"><span class="pre">test_board_size_invalid_type</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.view.test_view.TestBoardSize.test_board_size_invalid_type" title="Link to this definition"></a></dt>
+<dd><p>Test invalid type for board size initialization.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="tests.view.test_view.TestDisplayBoard">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.view.test_view.</span></span><span class="sig-name descname"><span class="pre">TestDisplayBoard</span></span><a class="headerlink" href="#tests.view.test_view.TestDisplayBoard" title="Link to this definition"></a></dt>
+<dd><p>Test cases for board display functionality in ViewCLI.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.view.test_view.TestDisplayBoard.test_display_board_empty">
+<span class="sig-name descname"><span class="pre">test_display_board_empty</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">capsys</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#tests.view.test_view.TestDisplayBoard.test_display_board_empty" title="Link to this definition"></a></dt>
+<dd><p>Tests the display of an empty board</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.view.test_view.TestDisplayBoard.test_display_board_output">
+<span class="sig-name descname"><span class="pre">test_display_board_output</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">capsys</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#tests.view.test_view.TestDisplayBoard.test_display_board_output" title="Link to this definition"></a></dt>
+<dd><p>Test the output format of board display.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.view.test_view.TestDisplayBoard.test_display_board_wrong_format">
+<span class="sig-name descname"><span class="pre">test_display_board_wrong_format</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">capsys</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#tests.view.test_view.TestDisplayBoard.test_display_board_wrong_format" title="Link to this definition"></a></dt>
+<dd><p>Tests the display of a board with an incorrect format</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.view.test_view.TestDisplayBoard.test_display_board_wrong_size">
+<span class="sig-name descname"><span class="pre">test_display_board_wrong_size</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">capsys</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#tests.view.test_view.TestDisplayBoard.test_display_board_wrong_size" title="Link to this definition"></a></dt>
+<dd><p>Tests the display of a 5x5 board (incorrect size)</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="tests.view.test_view.TestDisplayMethods">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.view.test_view.</span></span><span class="sig-name descname"><span class="pre">TestDisplayMethods</span></span><a class="headerlink" href="#tests.view.test_view.TestDisplayMethods" title="Link to this definition"></a></dt>
+<dd><p>Test cases for display methods in ViewCLI.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.view.test_view.TestDisplayMethods.test_display_end_game_msg">
+<span class="sig-name descname"><span class="pre">test_display_end_game_msg</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">capsys</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#tests.view.test_view.TestDisplayMethods.test_display_end_game_msg" title="Link to this definition"></a></dt>
+<dd><p>Test end game message display.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.view.test_view.TestDisplayMethods.test_display_message">
+<span class="sig-name descname"><span class="pre">test_display_message</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">capsys</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#tests.view.test_view.TestDisplayMethods.test_display_message" title="Link to this definition"></a></dt>
+<dd><p>Test message display functionality.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="tests.view.test_view.TestGetUserMove">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.view.test_view.</span></span><span class="sig-name descname"><span class="pre">TestGetUserMove</span></span><a class="headerlink" href="#tests.view.test_view.TestGetUserMove" title="Link to this definition"></a></dt>
+<dd><p>Test cases for the get_user_move method of ViewCLI.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.view.test_view.TestGetUserMove.test_get_user_command_invalid_then_valid">
+<span class="sig-name descname"><span class="pre">test_get_user_command_invalid_then_valid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock_input</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#tests.view.test_view.TestGetUserMove.test_get_user_command_invalid_then_valid" title="Link to this definition"></a></dt>
+<dd><p>Test invalid command followed by valid command.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.view.test_view.TestGetUserMove.test_get_user_command_valid">
+<span class="sig-name descname"><span class="pre">test_get_user_command_valid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock_input</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#tests.view.test_view.TestGetUserMove.test_get_user_command_valid" title="Link to this definition"></a></dt>
+<dd><p>Test valid command input.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.view.test_view.TestGetUserMove.test_get_user_move_completely_invalid_then_valid">
+<span class="sig-name descname"><span class="pre">test_get_user_move_completely_invalid_then_valid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock_input</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#tests.view.test_view.TestGetUserMove.test_get_user_move_completely_invalid_then_valid" title="Link to this definition"></a></dt>
+<dd><p>Test completely invalid input followed by valid input.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.view.test_view.TestGetUserMove.test_get_user_move_invalid_then_valid">
+<span class="sig-name descname"><span class="pre">test_get_user_move_invalid_then_valid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock_input</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#tests.view.test_view.TestGetUserMove.test_get_user_move_invalid_then_valid" title="Link to this definition"></a></dt>
+<dd><p>Test invalid input followed by valid input.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.view.test_view.TestGetUserMove.test_get_user_move_out_of_bounds_then_valid">
+<span class="sig-name descname"><span class="pre">test_get_user_move_out_of_bounds_then_valid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock_input</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#tests.view.test_view.TestGetUserMove.test_get_user_move_out_of_bounds_then_valid" title="Link to this definition"></a></dt>
+<dd><p>Test out-of-bounds input followed by valid input.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.view.test_view.TestGetUserMove.test_get_user_move_valid">
+<span class="sig-name descname"><span class="pre">test_get_user_move_valid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock_input</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#tests.view.test_view.TestGetUserMove.test_get_user_move_valid" title="Link to this definition"></a></dt>
+<dd><p>Test valid user input.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="tests.view.test_view.TestValidateCommand">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.view.test_view.</span></span><span class="sig-name descname"><span class="pre">TestValidateCommand</span></span><a class="headerlink" href="#tests.view.test_view.TestValidateCommand" title="Link to this definition"></a></dt>
+<dd><p>Test cases for command validation in ViewCLI.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.view.test_view.TestValidateCommand.test_validate_command">
+<span class="sig-name descname"><span class="pre">test_validate_command</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.view.test_view.TestValidateCommand.test_validate_command" title="Link to this definition"></a></dt>
+<dd><p>Test valid and invalid commands.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.view.test_view.TestValidateCommand.test_validate_command_case">
+<span class="sig-name descname"><span class="pre">test_validate_command_case</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.view.test_view.TestValidateCommand.test_validate_command_case" title="Link to this definition"></a></dt>
+<dd><p>Test case sensitivity in command validation.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="tests.view.test_view.TestValidateMove">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tests.view.test_view.</span></span><span class="sig-name descname"><span class="pre">TestValidateMove</span></span><a class="headerlink" href="#tests.view.test_view.TestValidateMove" title="Link to this definition"></a></dt>
+<dd><p>Test cases for the validate_move method of ViewCLI.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.view.test_view.TestValidateMove.test_validate_move">
+<span class="sig-name descname"><span class="pre">test_validate_move</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.view.test_view.TestValidateMove.test_validate_move" title="Link to this definition"></a></dt>
+<dd><p>Test basic valid and invalid move formats.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.view.test_view.TestValidateMove.test_validate_move_case_insensitive">
+<span class="sig-name descname"><span class="pre">test_validate_move_case_insensitive</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.view.test_view.TestValidateMove.test_validate_move_case_insensitive" title="Link to this definition"></a></dt>
+<dd><p>Test case insensitivity and special character handling.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.view.test_view.TestValidateMove.test_validate_move_invalid_format">
+<span class="sig-name descname"><span class="pre">test_validate_move_invalid_format</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.view.test_view.TestValidateMove.test_validate_move_invalid_format" title="Link to this definition"></a></dt>
+<dd><p>Test various invalid move formats.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.view.test_view.TestValidateMove.test_validate_move_out_of_bounds">
+<span class="sig-name descname"><span class="pre">test_validate_move_out_of_bounds</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.view.test_view.TestValidateMove.test_validate_move_out_of_bounds" title="Link to this definition"></a></dt>
+<dd><p>Test moves that are outside the board boundaries.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.view.test_view.TestValidateMove.test_validate_move_same_position">
+<span class="sig-name descname"><span class="pre">test_validate_move_same_position</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.view.test_view.TestValidateMove.test_validate_move_same_position" title="Link to this definition"></a></dt>
+<dd><p>Test moves where source and destination are the same.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+  <div>
+    <h3><a href="../../../index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">Tests for CLI View</a><ul>
+<li><a class="reference internal" href="#tests.view.test_view.TestBoardSize"><code class="docutils literal notranslate"><span class="pre">TestBoardSize</span></code></a><ul>
+<li><a class="reference internal" href="#tests.view.test_view.TestBoardSize.test_board_size"><code class="docutils literal notranslate"><span class="pre">TestBoardSize.test_board_size()</span></code></a></li>
+<li><a class="reference internal" href="#tests.view.test_view.TestBoardSize.test_board_size_invalid_negative"><code class="docutils literal notranslate"><span class="pre">TestBoardSize.test_board_size_invalid_negative()</span></code></a></li>
+<li><a class="reference internal" href="#tests.view.test_view.TestBoardSize.test_board_size_invalid_type"><code class="docutils literal notranslate"><span class="pre">TestBoardSize.test_board_size_invalid_type()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#tests.view.test_view.TestDisplayBoard"><code class="docutils literal notranslate"><span class="pre">TestDisplayBoard</span></code></a><ul>
+<li><a class="reference internal" href="#tests.view.test_view.TestDisplayBoard.test_display_board_empty"><code class="docutils literal notranslate"><span class="pre">TestDisplayBoard.test_display_board_empty()</span></code></a></li>
+<li><a class="reference internal" href="#tests.view.test_view.TestDisplayBoard.test_display_board_output"><code class="docutils literal notranslate"><span class="pre">TestDisplayBoard.test_display_board_output()</span></code></a></li>
+<li><a class="reference internal" href="#tests.view.test_view.TestDisplayBoard.test_display_board_wrong_format"><code class="docutils literal notranslate"><span class="pre">TestDisplayBoard.test_display_board_wrong_format()</span></code></a></li>
+<li><a class="reference internal" href="#tests.view.test_view.TestDisplayBoard.test_display_board_wrong_size"><code class="docutils literal notranslate"><span class="pre">TestDisplayBoard.test_display_board_wrong_size()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#tests.view.test_view.TestDisplayMethods"><code class="docutils literal notranslate"><span class="pre">TestDisplayMethods</span></code></a><ul>
+<li><a class="reference internal" href="#tests.view.test_view.TestDisplayMethods.test_display_end_game_msg"><code class="docutils literal notranslate"><span class="pre">TestDisplayMethods.test_display_end_game_msg()</span></code></a></li>
+<li><a class="reference internal" href="#tests.view.test_view.TestDisplayMethods.test_display_message"><code class="docutils literal notranslate"><span class="pre">TestDisplayMethods.test_display_message()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#tests.view.test_view.TestGetUserMove"><code class="docutils literal notranslate"><span class="pre">TestGetUserMove</span></code></a><ul>
+<li><a class="reference internal" href="#tests.view.test_view.TestGetUserMove.test_get_user_command_invalid_then_valid"><code class="docutils literal notranslate"><span class="pre">TestGetUserMove.test_get_user_command_invalid_then_valid()</span></code></a></li>
+<li><a class="reference internal" href="#tests.view.test_view.TestGetUserMove.test_get_user_command_valid"><code class="docutils literal notranslate"><span class="pre">TestGetUserMove.test_get_user_command_valid()</span></code></a></li>
+<li><a class="reference internal" href="#tests.view.test_view.TestGetUserMove.test_get_user_move_completely_invalid_then_valid"><code class="docutils literal notranslate"><span class="pre">TestGetUserMove.test_get_user_move_completely_invalid_then_valid()</span></code></a></li>
+<li><a class="reference internal" href="#tests.view.test_view.TestGetUserMove.test_get_user_move_invalid_then_valid"><code class="docutils literal notranslate"><span class="pre">TestGetUserMove.test_get_user_move_invalid_then_valid()</span></code></a></li>
+<li><a class="reference internal" href="#tests.view.test_view.TestGetUserMove.test_get_user_move_out_of_bounds_then_valid"><code class="docutils literal notranslate"><span class="pre">TestGetUserMove.test_get_user_move_out_of_bounds_then_valid()</span></code></a></li>
+<li><a class="reference internal" href="#tests.view.test_view.TestGetUserMove.test_get_user_move_valid"><code class="docutils literal notranslate"><span class="pre">TestGetUserMove.test_get_user_move_valid()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#tests.view.test_view.TestValidateCommand"><code class="docutils literal notranslate"><span class="pre">TestValidateCommand</span></code></a><ul>
+<li><a class="reference internal" href="#tests.view.test_view.TestValidateCommand.test_validate_command"><code class="docutils literal notranslate"><span class="pre">TestValidateCommand.test_validate_command()</span></code></a></li>
+<li><a class="reference internal" href="#tests.view.test_view.TestValidateCommand.test_validate_command_case"><code class="docutils literal notranslate"><span class="pre">TestValidateCommand.test_validate_command_case()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#tests.view.test_view.TestValidateMove"><code class="docutils literal notranslate"><span class="pre">TestValidateMove</span></code></a><ul>
+<li><a class="reference internal" href="#tests.view.test_view.TestValidateMove.test_validate_move"><code class="docutils literal notranslate"><span class="pre">TestValidateMove.test_validate_move()</span></code></a></li>
+<li><a class="reference internal" href="#tests.view.test_view.TestValidateMove.test_validate_move_case_insensitive"><code class="docutils literal notranslate"><span class="pre">TestValidateMove.test_validate_move_case_insensitive()</span></code></a></li>
+<li><a class="reference internal" href="#tests.view.test_view.TestValidateMove.test_validate_move_invalid_format"><code class="docutils literal notranslate"><span class="pre">TestValidateMove.test_validate_move_invalid_format()</span></code></a></li>
+<li><a class="reference internal" href="#tests.view.test_view.TestValidateMove.test_validate_move_out_of_bounds"><code class="docutils literal notranslate"><span class="pre">TestValidateMove.test_validate_move_out_of_bounds()</span></code></a></li>
+<li><a class="reference internal" href="#tests.view.test_view.TestValidateMove.test_validate_move_same_position"><code class="docutils literal notranslate"><span class="pre">TestValidateMove.test_validate_move_same_position()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="test_gui.html"
+                          title="previous chapter">Tests for GUI View</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../../../_sources/rst_files/tests/vue/test_cli.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../../../py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="test_gui.html" title="Tests for GUI View"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../../index.html">agon-1  documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../tests.html" >Tests</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Tests for CLI View</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2025, PARIS Noa, MOLZA Jeremy, LY Duc Huy, CAPEL Maxime, KADIONIK Sacha.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
+    </div>
+  </body>
+</html>

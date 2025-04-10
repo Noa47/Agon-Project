@@ -143,7 +143,8 @@ class GameModel:
             guard_reposition = move.get_src() in captured_pieces
             edge_distance = 5
             move_to_edge = self.board.distance_from_center(move.get_dst()) == edge_distance
-            return valid_src and valid_dst and uncontrolled_dst and move_to_edge and guard_reposition
+            return (valid_src and valid_dst and uncontrolled_dst
+                    and move_to_edge and guard_reposition)
 
         # Uncaptured piece move rules
         forward_move = (self.board.distance_from_center(move.get_src())

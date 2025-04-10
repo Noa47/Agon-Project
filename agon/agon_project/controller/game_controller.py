@@ -135,7 +135,7 @@ class GameController:
         """
         Loads a saved game from a file and updates the model and view accordingly.
         """
-        if not (file_path:= self.game_view.win.get_file_path()):
+        if not (file_path:= self.game_view.get_file_path()):
             print("Aucun fichier sélectionné. Chargement annulé.")
             return
 

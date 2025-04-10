@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Tests for GUI View &#8212; agon-1  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/classic.css?v=37ac6e95" />
+    
+    <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Tests for CLI View" href="test_cli.html" />
+    <link rel="prev" title="Tests for GameModel" href="../model/test_model.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../../../py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="test_cli.html" title="Tests for CLI View"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="../model/test_model.html" title="Tests for GameModel"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../../index.html">agon-1  documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../tests.html" accesskey="U">Tests</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Tests for GUI View</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="module-tests.view.test_gui">
+<span id="tests-for-gui-view"></span><h1>Tests for GUI View<a class="headerlink" href="#module-tests.view.test_gui" title="Link to this heading"></a></h1>
+<p>A test case to check the agon_project.vue.view_gui module</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="tests.view.test_gui.test_clic_on_board">
+<span class="sig-prename descclassname"><span class="pre">tests.view.test_gui.</span></span><span class="sig-name descname"><span class="pre">test_clic_on_board</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.view.test_gui.test_clic_on_board" title="Link to this definition"></a></dt>
+<dd><p>Test mouse click handling on the game board. Verifies that clicks on cells are properly processed.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tests.view.test_gui.test_coordinates_converter">
+<span class="sig-prename descclassname"><span class="pre">tests.view.test_gui.</span></span><span class="sig-name descname"><span class="pre">test_coordinates_converter</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.view.test_gui.test_coordinates_converter" title="Link to this definition"></a></dt>
+<dd><p>Test the coordinate conversion functionality of Hexagon objects. Verifies correct conversion of grid positions to game coordinates and handles invalid cases.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tests.view.test_gui.test_display_board">
+<span class="sig-prename descclassname"><span class="pre">tests.view.test_gui.</span></span><span class="sig-name descname"><span class="pre">test_display_board</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.view.test_gui.test_display_board" title="Link to this definition"></a></dt>
+<dd><p>Test the board display functionality. Verifies that the game board is correctly parsed and displayed in the grid.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tests.view.test_gui.test_display_message">
+<span class="sig-prename descclassname"><span class="pre">tests.view.test_gui.</span></span><span class="sig-name descname"><span class="pre">test_display_message</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.view.test_gui.test_display_message" title="Link to this definition"></a></dt>
+<dd><p>Test the message display functionality. Verifies that messages are correctly displayed in the message label.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tests.view.test_gui.test_distance_from_center">
+<span class="sig-prename descclassname"><span class="pre">tests.view.test_gui.</span></span><span class="sig-name descname"><span class="pre">test_distance_from_center</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.view.test_gui.test_distance_from_center" title="Link to this definition"></a></dt>
+<dd><p>Test the hex distance calculation from the center. Verifies correct distance calculations from center to various positions on the hex grid.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tests.view.test_gui.test_hexagon_initialization">
+<span class="sig-prename descclassname"><span class="pre">tests.view.test_gui.</span></span><span class="sig-name descname"><span class="pre">test_hexagon_initialization</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.view.test_gui.test_hexagon_initialization" title="Link to this definition"></a></dt>
+<dd><p>Test the initialization of Hexagon objects. Checks that hexagon properties are correctly set.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tests.view.test_gui.test_main_window_initialization">
+<span class="sig-prename descclassname"><span class="pre">tests.view.test_gui.</span></span><span class="sig-name descname"><span class="pre">test_main_window_initialization</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.view.test_gui.test_main_window_initialization" title="Link to this definition"></a></dt>
+<dd><p>Test the initialization of the MainWindow class. Verifies that all components are properly created.</p>
+</dd></dl>
+
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+  <div>
+    <h3><a href="../../../index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">Tests for GUI View</a><ul>
+<li><a class="reference internal" href="#tests.view.test_gui.test_clic_on_board"><code class="docutils literal notranslate"><span class="pre">test_clic_on_board()</span></code></a></li>
+<li><a class="reference internal" href="#tests.view.test_gui.test_coordinates_converter"><code class="docutils literal notranslate"><span class="pre">test_coordinates_converter()</span></code></a></li>
+<li><a class="reference internal" href="#tests.view.test_gui.test_display_board"><code class="docutils literal notranslate"><span class="pre">test_display_board()</span></code></a></li>
+<li><a class="reference internal" href="#tests.view.test_gui.test_display_message"><code class="docutils literal notranslate"><span class="pre">test_display_message()</span></code></a></li>
+<li><a class="reference internal" href="#tests.view.test_gui.test_distance_from_center"><code class="docutils literal notranslate"><span class="pre">test_distance_from_center()</span></code></a></li>
+<li><a class="reference internal" href="#tests.view.test_gui.test_hexagon_initialization"><code class="docutils literal notranslate"><span class="pre">test_hexagon_initialization()</span></code></a></li>
+<li><a class="reference internal" href="#tests.view.test_gui.test_main_window_initialization"><code class="docutils literal notranslate"><span class="pre">test_main_window_initialization()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="../model/test_model.html"
+                          title="previous chapter">Tests for GameModel</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="test_cli.html"
+                          title="next chapter">Tests for CLI View</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../../../_sources/rst_files/tests/vue/test_gui.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../../../py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="test_cli.html" title="Tests for CLI View"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="../model/test_model.html" title="Tests for GameModel"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../../index.html">agon-1  documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../tests.html" >Tests</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Tests for GUI View</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2025, PARIS Noa, MOLZA Jeremy, LY Duc Huy, CAPEL Maxime, KADIONIK Sacha.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
+    </div>
+  </body>
+</html>
