@@ -20,7 +20,7 @@ msgid "Starting the game"
 msgstr ""
 
 #: agon_project/vue/view_cli.py:42
-msgid "enter a valid move (e.g., 'a2 b3') or a command (-s, -q, -u, -r): "
+msgid "enter a valid move (e.g., 'a2 b3') or a command (-s, -q, -u, -r, -rs): "
 msgstr ""
 
 #: agon_project/vue/view_cli.py:47

@@ -7,7 +7,7 @@ class Move:
     """
     An object representing a piece move on a board game.
     A move is defined by its starting position, and its target position.
-    
+
     :param source: The starting position of the move
     :type source: :class:`agon_project.model.moves.position.Position`
     :param destination: The end position of the move
@@ -20,7 +20,7 @@ class Move:
     def get_src(self) -> Position:
         """
         Returns the source position of the Move.
-        
+
         :return: The start position of the piece move
         :rtype: :class:`agon_project.model.moves.position.Position`
         """
@@ -29,7 +29,7 @@ class Move:
     def get_dst(self) -> Position:
         """
         Returns the destination position of the Move.
-        
+
         :return: The end position of the piece move
         :rtype: :class:`agon_project.model.moves.position.Position`
         """
@@ -41,7 +41,7 @@ class Move:
         A Manoury representation of a move is the concatenation of the ABA-Pro
         representations of the starting and end positions of a piece, separated by a '-'.
         Example: "b5-b6"
-        
+
         :return: The Manoury representation of the move
         :rtype: str
         """

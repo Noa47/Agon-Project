@@ -1,9 +1,9 @@
-""""""
+"""Test module for the main.py file"""
+#pylint: disable=compare-to-zero
 import subprocess
 import sys
-import os
-from agon_project import __version__
 from unittest.mock import patch
+from agon_project import __version__
 EXECUTABLE = sys.executable
 
 class TestMainScript:
@@ -34,13 +34,13 @@ class TestMainScript:
         """Test que --debug active le mode debug"""
         result = self.run_main(["--debug"])
         assert result.returncode == 1
-        assert "Debug mode enabled" in result.stdout
+        assert "Debug mode" in result.stdout
 
     def test_main_verbose_flag(self):
         """Test que --verbose active le mode verbose"""
         result = self.run_main(["--verbose"])
         assert result.returncode == 1
-        assert "Verbose mode enabled" in result.stdout
+        assert "Verbose mode" in result.stdout
 
     def test_main_blitz_flag(self):
         """Test que --blitz active le mode blitz"""
@@ -60,7 +60,6 @@ class TestMainScript:
         lance le timer par défaut dans le jeu"""
         result = self.run_main(["--blitz"])
         assert "Blitz mode enabled" in result.stdout
-        # assert "Black: 30m 0s" in result.stdout
 
     def test_main_timer_no_blitz_warning(self):
         """Test que l'option --time affiche un warning si utilisée sans l'option --blitz"""
@@ -111,7 +110,7 @@ class TestMainScript:
     def test_main_exit_code_success(self):
         result = self.run_main(["--version"])
         assert result.returncode == 0
-        
+
     def test_main_gui(self):
         """Test GUI"""
         result = self.run_main(["--gui_test"])

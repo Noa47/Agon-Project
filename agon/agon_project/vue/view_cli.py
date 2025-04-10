@@ -11,9 +11,7 @@ gettext.textdomain('agon')
 _ = gettext.gettext
 
 class ViewCLI:
-    """
-    The command-line interface (CLI) view of the Agon game.
-    """
+    """The command-line interface (CLI) view of the Agon game."""
     board_size = 6 # Defines the size of the board (6 by default, should not be changed)
     board_length = board_size*2 - 1  # Defines the lenght of the board (should not be changed)
 
@@ -35,8 +33,7 @@ class ViewCLI:
         return self.board_length
 
     def get_user_move(self) -> str:
-        """
-        Gets the move in ABA-pro notation and returns the string
+        """Gets the move in ABA-pro notation and returns the string
         Example :   c4 d5 ; b4 b5
 
         Ensures that the string returned is the correct format:
@@ -48,7 +45,7 @@ class ViewCLI:
         The legality of the move will be checked in the model
         """
         while True:
-            move = (input(_("enter a valid move (e.g., 'b1 b2') or a command (-s, -q, -u, -r): "))
+            move = (input(_("enter a valid move (e.g., 'b1 b2') or a command (-s, -q, -u, -r, -rs): "))
                 .strip().lower())
             if move.startswith('-'):
                 if self.validate_command(move):
@@ -115,9 +112,13 @@ class ViewCLI:
         Convert the string string to a matrix of size*size
 
         :param string: The board in string format.
-        :type string: str 
+        :type string: str
         :param size: The the size of the board.
         :type size: int
+
+        :raises TypeError: The string is not a string
+        :raises ValueError: The string is not in the correct size format
+
         :return: The matrix of the board
         :rtype: list[list[str]]
         """
@@ -143,7 +144,7 @@ class ViewCLI:
 
         :param index: The row index of the matrix
             (used to know if we are in the upper or lower side of the board).
-        :type index: int 
+        :type index: int
         :param size: The the size of the board.
         :type size: int
         :param pos: Position (0 = left, 1 = right).
@@ -224,7 +225,6 @@ class ViewCLI:
     def display_current_player(self, msg: str) -> None:
         """
         Display the current player to the user.
-        
         """
         self.display_message(msg + " player turn")
 

@@ -1,6 +1,7 @@
 """Test module for the classes responsible for representing data used
 by our model (positions, piece color, etc...)
 """
+#pylint: disable=no-self-use
 import pytest
 from agon_project.model.moves.position import Position
 from agon_project.model.color import Color

@@ -1,4 +1,5 @@
 """Test module for the agon_project.model.board module"""
+#pylint: disable=no-self-use
 import pytest
 from agon_project.model.moves.move import Move
 from agon_project.model.color import Color
@@ -12,8 +13,8 @@ from agon_project.model.game_status import EndgameCondition, Winner
 def test_get_current_player():
     pos1 = Position(0,0)
     pos2 = Position(0,2)
-    b = Board(pos1, pos2)
-    model = GameModel(b)
+    board = Board(pos1, pos2)
+    model = GameModel(board)
     actual_cur_player = model.get_current_player()
     expected_cur_player = str(Color.WHITE)
     assert actual_cur_player == expected_cur_player
@@ -31,13 +32,13 @@ class TestGetWinner:
                         Position(4, 4),
                         Position(5, 4),
                         Position(6, 5)]
-        b = Board(white_queen, black_queen, white_guards, [])
-        gm = GameModel(b, Color.BLACK)
+        board = Board(white_queen, black_queen, white_guards, [])
+        game_model = GameModel(board, Color.BLACK)
 
-        assert gm.is_game_over()
+        assert game_model.is_game_over()
 
         expected_result = [Winner.WHITE.name, EndgameCondition.CONTROLLED_THRONE.name]
-        assert gm.get_winner() == expected_result
+        assert game_model.get_winner() == expected_result
 
     def test_get_winner_black_win(self):
         """Tests if the game is considered over if black is in a winning position."""
@@ -49,12 +50,12 @@ class TestGetWinner:
                         Position(4, 4),
                         Position(5, 4),
                         Position(6, 5)]
-        b = Board(white_queen, black_queen, [], black_guards)
-        gm = GameModel(b, Color.WHITE)
+        board = Board(white_queen, black_queen, [], black_guards)
+        game_model = GameModel(board, Color.WHITE)
 
-        assert gm.is_game_over()
+        assert game_model.is_game_over()
         expected_result = [Winner.BLACK.name, EndgameCondition.CONTROLLED_THRONE.name]
-        assert gm.get_winner() == expected_result
+        assert game_model.get_winner() == expected_result
 
     def test_get_winner_draw_white_move(self):
         """Tests if the game is considered over after white plays a drawing move."""
@@ -66,12 +67,12 @@ class TestGetWinner:
                         Position(5, 6),
                         Position(5, 4),
                         Position(6, 5)]
-        b = Board(white_queen, black_queen, white_guards, black_guards)
-        gm = GameModel(b, Color.BLACK)
+        board = Board(white_queen, black_queen, white_guards, black_guards)
+        game_model = GameModel(board, Color.BLACK)
 
-        assert gm.is_game_over()
+        assert game_model.is_game_over()
         expected_result = [Winner.DRAW.name, EndgameCondition.DRAWING_POSITION.name]
-        assert gm.get_winner() == expected_result
+        assert game_model.get_winner() == expected_result
 
     def test_get_winner_draw_black_move(self):
         """Tests if the game is considered over after black plays a drawing move."""
@@ -83,12 +84,12 @@ class TestGetWinner:
                         Position(5, 4)]
         black_guards = [Position(6, 5),
                         Position(5, 6)]
-        b = Board(white_queen, black_queen, white_guards, black_guards)
-        gm = GameModel(b, Color.WHITE)
+        board = Board(white_queen, black_queen, white_guards, black_guards)
+        game_model = GameModel(board, Color.WHITE)
 
-        assert gm.is_game_over()
+        assert game_model.is_game_over()
         expected_result = [Winner.DRAW.name, EndgameCondition.DRAWING_POSITION.name]
-        assert gm.get_winner() == expected_result
+        assert game_model.get_winner() == expected_result
 
     def test_get_winner_white_losing_move(self):
         """Tests if the game is considered over if white is in a losing position."""
@@ -100,12 +101,12 @@ class TestGetWinner:
                         Position(4, 4),
                         Position(5, 4),
                         Position(6, 5)]
-        b = Board(white_queen, black_queen, white_guards, [])
-        gm = GameModel(b, Color.BLACK)
+        board = Board(white_queen, black_queen, white_guards, [])
+        game_model = GameModel(board, Color.BLACK)
 
-        assert gm.is_game_over()
+        assert game_model.is_game_over()
         expected_result = [Winner.BLACK.name, EndgameCondition.SURROUNDED_EMPTY_THRONE.name]
-        assert gm.get_winner() == expected_result
+        assert game_model.get_winner() == expected_result
 
     def test_get_winner_black_losing_move(self):
         """Tests if the game is considered over if black is in a losing position."""
@@ -117,12 +118,12 @@ class TestGetWinner:
                         Position(4, 4),
                         Position(5, 4),
                         Position(6, 5)]
-        b = Board(white_queen, black_queen, [], black_guards)
-        gm = GameModel(b, Color.WHITE)
+        board = Board(white_queen, black_queen, [], black_guards)
+        game_model = GameModel(board, Color.WHITE)
 
-        assert gm.is_game_over()
+        assert game_model.is_game_over()
         expected_result = [Winner.WHITE.name, EndgameCondition.SURROUNDED_EMPTY_THRONE.name]
-        assert gm.get_winner() == expected_result
+        assert game_model.get_winner() == expected_result
 
     def test_get_winner_false(self):
         """Tests if the game is not considered over when not in an end position."""
@@ -135,11 +136,11 @@ class TestGetWinner:
                         Position(5, 4),
                         ]
         black_guards = [Position(6, 5)]
-        b = Board(white_queen, black_queen, white_guards, black_guards)
-        gm = GameModel(b, Color.WHITE)
+        board = Board(white_queen, black_queen, white_guards, black_guards)
+        game_model = GameModel(board, Color.WHITE)
 
-        assert not gm.is_game_over()
-        assert not gm.get_winner()
+        assert not game_model.is_game_over()
+        assert not game_model.get_winner()
 
     def test_get_winner_false_center_surrounded_no_queen(self):
         """Tests if the game is not considered over when the center hex is
@@ -152,11 +153,11 @@ class TestGetWinner:
         black_guards = [Position(4, 4),
                         Position(5, 4),
                         Position(6, 5)]
-        b = Board(white_queen, black_queen, white_guards, black_guards)
-        gm = GameModel(b, Color.WHITE)
+        board = Board(white_queen, black_queen, white_guards, black_guards)
+        game_model = GameModel(board, Color.WHITE)
 
-        assert not gm.is_game_over()
-        assert not gm.get_winner()
+        assert not game_model.is_game_over()
+        assert not game_model.get_winner()
 
 class TestValidateMove:
     """Tests the validate_move method of the GameModel class"""
@@ -164,213 +165,213 @@ class TestValidateMove:
     def test_validate_move_valid_from_default_position(self):
         """Tests if the method returns true on a valid move from the default
         board setup of Agon."""
-        gm = GameModel.make_default_model()
-        assert gm.validate_move(Move.from_string("f1 f2"))
+        game_model = GameModel.make_default_model()
+        assert game_model.validate_move(Move.from_string("f1 f2"))
 
     def test_validate_move_invalid_from_default_position(self):
         """Tests if the method returns false on an invalid move from the default
         board setup of Agon."""
-        gm = GameModel.make_default_model()
-        assert not gm.validate_move(Move.from_string("a2 b2"))
+        game_model = GameModel.make_default_model()
+        assert not game_model.validate_move(Move.from_string("a2 b2"))
 
     def test_validate_move_invalid_source_empty(self):
         """Tests if the method returns false on a move from an empty hex."""
-        gm = GameModel.make_default_model()
-        assert not gm.validate_move(Move.from_string("f5 f6"))
+        game_model = GameModel.make_default_model()
+        assert not game_model.validate_move(Move.from_string("f5 f6"))
 
     def test_validate_move_invalid_source_wrong_color(self):
         """Tests if the method returns false if a player tries to move an enemy piece."""
-        gm = GameModel(Board(
+        game_model = GameModel(Board(
                         Position(5, 0),
                         Position(5, 10)), Color.BLACK)
-        assert not gm.validate_move(Move.from_string("f1 e1"))
+        assert not game_model.validate_move(Move.from_string("f1 e1"))
 
     def test_validate_move_invalid_source_oob(self):
         """Tests if the method returns false on a move from an Out Of Board hex."""
-        gm = GameModel(Board(
+        game_model = GameModel(Board(
                         Position(5, 0),
                         Position(5, 10)), Color.WHITE)
-        assert not gm.validate_move(Move.from_string("h2 h3"))
+        assert not game_model.validate_move(Move.from_string("h2 h3"))
 
     def test_validate_move_invalid_dest_occupied(self):
         """Tests if the method returns false on a move to an occupied hex."""
-        gm = GameModel(Board(
+        game_model = GameModel(Board(
                         Position(6, 10),
                         Position(5, 10)), Color.WHITE)
-        assert not gm.validate_move(Move.from_string("g11 f11"))
+        assert not game_model.validate_move(Move.from_string("g11 f11"))
 
     def test_validate_move_invalid_dest_oob(self):
         """Tests if the method returns false on a move to an Out Of Board hex."""
-        gm = gm = GameModel(Board(
+        game_model = game_model = GameModel(Board(
                         Position(5, 0),
                         Position(5, 10)), Color.BLACK)
-        assert not gm.validate_move(Move.from_string("f11 e11"))
+        assert not game_model.validate_move(Move.from_string("f11 e11"))
 
     def test_validate_move_invalid_same_source_and_dest(self):
         """Tests if the method returns false on a move from an hex to itself."""
-        gm = GameModel.make_default_model()
-        assert not gm.validate_move(Move.from_string("d9 d9"))
+        game_model = GameModel.make_default_model()
+        assert not game_model.validate_move(Move.from_string("d9 d9"))
 
     def test_validate_move_valid_sideways_move(self):
         """Tests if the method returns true on a move on the same ring."""
-        gm = GameModel(Board(
+        game_model = GameModel(Board(
                         Position(7, 3),
                         Position(6, 7), [], []), Color.BLACK)
-        assert gm.validate_move(Move.from_string("g8 h8"))
-        gm.change_player()
-        assert gm.validate_move(Move.from_string("h4 i5"))
+        assert game_model.validate_move(Move.from_string("g8 h8"))
+        game_model.change_player()
+        assert game_model.validate_move(Move.from_string("h4 i5"))
 
     def test_validate_move_valid_forward_move(self):
         """Tests if the method returns true on a move toward the center."""
-        gm = GameModel(Board(
+        game_model = GameModel(Board(
                         Position(7, 3),
                         Position(6, 7), [], []), Color.BLACK)
-        assert gm.validate_move(Move.from_string("g8 f7"))
-        gm.change_player()
-        assert gm.validate_move(Move.from_string("h4 h5"))
+        assert game_model.validate_move(Move.from_string("g8 f7"))
+        game_model.change_player()
+        assert game_model.validate_move(Move.from_string("h4 h5"))
 
     def test_validate_move_invalid_backward_move(self):
         """Tests if the method returns false on a move away from the center."""
-        gm = GameModel(Board(
+        game_model = GameModel(Board(
                         Position(3, 2),
                         Position(5, 8), [], []), Color.WHITE)
-        assert not gm.validate_move(Move.from_string("d3 d2"))
-        gm.change_player()
-        assert not gm.validate_move(Move.from_string("f9 g10"))
+        assert not game_model.validate_move(Move.from_string("d3 d2"))
+        game_model.change_player()
+        assert not game_model.validate_move(Move.from_string("f9 g10"))
 
     def test_validate_move_invalid_distance(self):
         """Tests if the method returns false on a move larger than 1 hex."""
-        gm = GameModel.make_default_model()
-        assert not gm.validate_move(Move.from_string("j5 j7"))
-        assert not gm.validate_move(Move.from_string("d9 f3"))
+        game_model = GameModel.make_default_model()
+        assert not game_model.validate_move(Move.from_string("j5 j7"))
+        assert not game_model.validate_move(Move.from_string("d9 f3"))
 
     # Capture rules
     def test_validate_move_valid_captured_guard_reposition(self):
         """Tests if the method returns true on a valid captured guard reposition."""
-        gm = GameModel(Board(
+        game_model = GameModel(Board(
                         Position(5, 0),
                         Position(7, 4),
                         [Position(7, 5)],
                         [Position(7, 6)]), Color.WHITE)
-        assert gm.validate_move(Move.from_string("h6 a1"))
+        assert game_model.validate_move(Move.from_string("h6 a1"))
 
     def test_validate_move_valid_captured_queen_reposition(self):
         """Tests if the method returns true on a valid captured queen reposition."""
-        gm = GameModel(Board(
+        game_model = GameModel(Board(
                         Position(7, 5),
                         Position(7, 4),
                         [],
                         [Position(7, 6)]), Color.WHITE)
-        assert gm.validate_move(Move.from_string("h6 e8"))
+        assert game_model.validate_move(Move.from_string("h6 e8"))
 
     def test_validate_move_valid_multiple_guards_captured(self):
         """Tests if the method returns true on a valid captured guard reposition
         if there are multiple captured guards."""
-        gm = GameModel(Board(
+        game_model = GameModel(Board(
                             Position(4, 2),
                             Position(5, 10),
                             [Position(4, 4), Position(4, 6)],
                             [Position(4, 3), Position(4, 5)]
                         ), Color.BLACK)
-        assert gm.validate_move(Move.from_string("e6 k8"))
-        assert gm.validate_move(Move.from_string("e4 h3"))
+        assert game_model.validate_move(Move.from_string("e6 k8"))
+        assert game_model.validate_move(Move.from_string("e4 h3"))
 
     def test_validate_move_invalid_guard_reposition(self):
         """Tests if the method returns false on an invalid captured guard reposition
         (not on the outer ring of the board)."""
-        gm = GameModel(Board(
+        game_model = GameModel(Board(
                         Position(5, 0),
                         Position(7, 4),
                         [Position(7, 5)],
                         [Position(7, 6)]), Color.WHITE)
-        assert not gm.validate_move(Move.from_string("h6 c2"))
+        assert not game_model.validate_move(Move.from_string("h6 c2"))
 
     def test_validate_move_invalid_not_captured_piece_selected(self):
         """Tests if the method returns false if a player tries to move an uncaptured piece
         while they have captured pieces."""
-        gm = GameModel(Board(
+        game_model = GameModel(Board(
                             Position(4, 2),
                             Position(5, 10),
                             [Position(4, 4), Position(4, 6)],
                             [Position(4, 3), Position(4, 5)]
                         ), Color.BLACK)
-        assert not gm.validate_move(Move.from_string("f11 f10"))
+        assert not game_model.validate_move(Move.from_string("f11 f10"))
 
     def test_validate_move_invalid_guard_move_while_queen_capture(self):
         """Tests if the method returns false if a player tries to move a captured guard
         while they have a captured queen."""
-        gm = GameModel(Board(
+        game_model = GameModel(Board(
                             Position(4, 2),
                             Position(4, 3),
                             [Position(4, 4), Position(4, 6)],
                             [Position(5, 10), Position(4, 5)]
                         ), Color.BLACK)
-        assert not gm.validate_move(Move.from_string("e6 a1"))
-        assert gm.validate_move(Move.from_string("e4 g7"))
+        assert not game_model.validate_move(Move.from_string("e6 a1"))
+        assert game_model.validate_move(Move.from_string("e4 g7"))
 
     # Misc rules
     def test_validate_move_invalid_move_on_controlled_hex(self):
         """Tests if the method returns false on a move to an hex controlled by the enemy player."""
-        gm = GameModel(Board(
+        game_model = GameModel(Board(
                             Position(4, 2),
                             Position(4, 7),
                             [Position(4, 4), Position(4, 6)],
                             [Position(3, 3), Position(3, 4)]
                         ), Color.BLACK)
-        assert not gm.validate_move(Move.from_string("d4 e4"))
-        assert gm.validate_move(Move.from_string("d5 e6"))
+        assert not game_model.validate_move(Move.from_string("d4 e4"))
+        assert game_model.validate_move(Move.from_string("d5 e6"))
 
     def test_validate_move_valid_queen_to_center_move(self):
         """Tests if the method returns true on a queen move to the center hex."""
-        gm = GameModel(Board(
+        game_model = GameModel(Board(
                         Position(5, 4),
                         Position(6, 6)), Color.WHITE)
-        assert gm.validate_move(Move.from_string("f5 f6"))
-        gm.change_player()
-        assert gm.validate_move(Move.from_string("g7 f6"))
+        assert game_model.validate_move(Move.from_string("f5 f6"))
+        game_model.change_player()
+        assert game_model.validate_move(Move.from_string("g7 f6"))
 
     def test_validate_move_invalid_guard_to_center_move(self):
         """Tests if the method returns false on a guard move to the center hex."""
-        gm = GameModel(Board(
+        game_model = GameModel(Board(
                         Position(5, 0),
                         Position(5, 10),
                         [Position(5, 4)],
                         [Position(6, 6)]), Color.WHITE)
-        assert not gm.validate_move(Move.from_string("f5 f6"))
-        gm.change_player()
-        assert not gm.validate_move(Move.from_string("g7 f6"))
+        assert not game_model.validate_move(Move.from_string("f5 f6"))
+        game_model.change_player()
+        assert not game_model.validate_move(Move.from_string("g7 f6"))
 
 class TestGetMoveHistory:
     """Tests the get_move_history method of the GameModel class"""
     # Positive tests
     def test_get_move_history(self):
         """Tests if using the method after playing a few moves gives the correct result."""
-        gm = GameModel.make_default_model()
-        gm.apply_move(Move(Position(5, 0), Position(5, 1)))
-        gm.apply_move(Move(Position(1, 7), Position(0, 6)))
+        game_model = GameModel.make_default_model()
+        game_model.apply_move(Move(Position(5, 0), Position(5, 1)))
+        game_model.apply_move(Move(Position(1, 7), Position(0, 6)))
         expected_result = ["O f1-f2 X b8-a7"]
 
-        assert gm.get_move_history() == expected_result
+        assert game_model.get_move_history() == expected_result
 
     def test_get_move_history_empty(self):
         """Tests if using the method while no move has been played returns an empty dictionary."""
-        gm = GameModel.make_default_model()
-        assert not gm.get_move_history()
+        game_model = GameModel.make_default_model()
+        assert not game_model.get_move_history()
 
     def test_get_move_history_odd_amount_of_moves(self):
-        """Tests if using the method after an odd amount of moves has been played 
+        """Tests if using the method after an odd amount of moves has been played
         (e.g.: both players played a few turns, then the method is called after white played
         but black didn't yet) gives the correct result."""
-        gm = GameModel.make_default_model()
-        gm.apply_move(Move(Position(7, 10), Position(7, 9)))
-        gm.apply_move(Move(Position(10, 6), Position(9, 5)))
+        game_model = GameModel.make_default_model()
+        game_model.apply_move(Move(Position(7, 10), Position(7, 9)))
+        game_model.apply_move(Move(Position(10, 6), Position(9, 5)))
 
-        gm.apply_move(Move(Position(7, 9), Position(6, 8)))
+        game_model.apply_move(Move(Position(7, 9), Position(6, 8)))
         expected_result = [
             "O h11-h10 X k7-j6",
             "O h10-g9"]
 
-        assert gm.get_move_history() == expected_result
+        assert game_model.get_move_history() == expected_result
 
     def test_get_move_history_after_capture_reposition(self):
         """Tests if using the method after a capture piece has been repositioned
@@ -379,20 +380,20 @@ class TestGetMoveHistory:
         black_queen = Position(2, 4)
         white_guards = [Position(2, 5)]
         black_guards = []
-        b = Board(white_queen, black_queen, white_guards, black_guards)
-        gm = GameModel(b)
+        board = Board(white_queen, black_queen, white_guards, black_guards)
+        game_model = GameModel(board)
 
-        gm.apply_move(Move(Position(2, 2), Position(2, 3)))
-        gm.apply_move(Move(Position(2, 4), Position(8, 7)))
+        game_model.apply_move(Move(Position(2, 2), Position(2, 3)))
+        game_model.apply_move(Move(Position(2, 4), Position(8, 7)))
         expected_result = ["O c3-c4 X c5-i8"]
 
-        assert gm.get_move_history() == expected_result
+        assert game_model.get_move_history() == expected_result
 
 def test_change_player():
     pos1 = Position(0,0)
     pos2 = Position(0,2)
-    b = Board(pos1, pos2)
-    model = GameModel(b)
+    board = Board(pos1, pos2)
+    model = GameModel(board)
 
     model.change_player()
     assert model.current_player == Color.BLACK
@@ -428,86 +429,86 @@ class TestUndoRedo:
     # Positive tests
     def test_undo_no_move(self):
         """Tests if the method undo do not change the model if there is no move to cancel"""
-        gm = GameModel.make_default_model()
-        expected_player = gm.get_current_player()
-        expected_board = gm.get_board()
-        expected_history = gm.get_move_history()
+        game_model = GameModel.make_default_model()
+        expected_player = game_model.get_current_player()
+        expected_board = game_model.get_board()
+        expected_history = game_model.get_move_history()
 
-        gm.undo()
-        assert gm.get_current_player() == expected_player
-        assert gm.get_board() == expected_board
-        assert gm.get_move_history() == expected_history
+        game_model.undo()
+        assert game_model.get_current_player() == expected_player
+        assert game_model.get_board() == expected_board
+        assert game_model.get_move_history() == expected_history
 
     def test_redo_no_move(self):
         """Tests if the method redo do not change the model if there is no move to replay"""
-        gm = GameModel.make_default_model()
-        expected_player = gm.get_current_player()
-        expected_board = gm.get_board()
-        expected_history = gm.get_move_history()
+        game_model = GameModel.make_default_model()
+        expected_player = game_model.get_current_player()
+        expected_board = game_model.get_board()
+        expected_history = game_model.get_move_history()
 
-        gm.redo()
-        assert gm.get_current_player() == expected_player
-        assert gm.get_board() == expected_board
-        assert gm.get_move_history() == expected_history
+        game_model.redo()
+        assert game_model.get_current_player() == expected_player
+        assert game_model.get_board() == expected_board
+        assert game_model.get_move_history() == expected_history
 
     def test_undo_one_move(self):
         """Tests if the method undo successfuly cancels a single move that was played"""
-        gm = GameModel.make_default_model()
-        expected_player = gm.get_current_player()
-        expected_board = gm.get_board()
-        expected_history = gm.get_move_history()
+        game_model = GameModel.make_default_model()
+        expected_player = game_model.get_current_player()
+        expected_board = game_model.get_board()
+        expected_history = game_model.get_move_history()
 
-        gm.apply_move(Move.from_string("f1 f2"))
-        gm.undo()
-        assert gm.get_current_player() == expected_player
-        assert gm.get_board() == expected_board
-        assert gm.get_move_history() == expected_history
+        game_model.apply_move(Move.from_string("f1 f2"))
+        game_model.undo()
+        assert game_model.get_current_player() == expected_player
+        assert game_model.get_board() == expected_board
+        assert game_model.get_move_history() == expected_history
 
     def test_redo_one_move(self):
         """Tests if the method redo successfuly replays a single move that was played"""
-        gm = GameModel.make_default_model()
-        gm.apply_move(Move.from_string("f1 f2"))
-        expected_player = gm.get_current_player()
-        expected_board = gm.get_board()
-        expected_history = gm.get_move_history()
+        game_model = GameModel.make_default_model()
+        game_model.apply_move(Move.from_string("f1 f2"))
+        expected_player = game_model.get_current_player()
+        expected_board = game_model.get_board()
+        expected_history = game_model.get_move_history()
 
-        gm.undo()
-        gm.redo()
-        assert gm.get_current_player() == expected_player
-        assert gm.get_board() == expected_board
-        assert gm.get_move_history() == expected_history
+        game_model.undo()
+        game_model.redo()
+        assert game_model.get_current_player() == expected_player
+        assert game_model.get_board() == expected_board
+        assert game_model.get_move_history() == expected_history
 
     def test_undo_once_multiple_moves(self):
         """Tests if the method undo cancels a single move
         if used once after playing multiple moves"""
-        gm = GameModel.make_default_model()
-        gm.apply_move(Move.from_string("f1 f2"))
-        expected_player = gm.get_current_player()
-        expected_board = gm.get_board()
-        expected_history = gm.get_move_history()
-        gm.apply_move(Move.from_string("j11 i10"))
+        game_model = GameModel.make_default_model()
+        game_model.apply_move(Move.from_string("f1 f2"))
+        expected_player = game_model.get_current_player()
+        expected_board = game_model.get_board()
+        expected_history = game_model.get_move_history()
+        game_model.apply_move(Move.from_string("j11 i10"))
 
-        gm.undo()
-        assert gm.get_current_player() == expected_player
-        assert gm.get_board() == expected_board
-        assert gm.get_move_history() == expected_history
+        game_model.undo()
+        assert game_model.get_current_player() == expected_player
+        assert game_model.get_board() == expected_board
+        assert game_model.get_move_history() == expected_history
 
     def test_redo_once_multiple_moves(self):
         """Tests if the method redo replays a single move
         if used once after playing multiple moves"""
-        gm = GameModel.make_default_model()
-        gm.apply_move(Move.from_string("f1 f2"))
-        expected_player = gm.get_current_player()
-        expected_board = gm.get_board()
-        expected_history = gm.get_move_history()
-        gm.apply_move(Move.from_string("j11 i10"))
+        game_model = GameModel.make_default_model()
+        game_model.apply_move(Move.from_string("f1 f2"))
+        expected_player = game_model.get_current_player()
+        expected_board = game_model.get_board()
+        expected_history = game_model.get_move_history()
+        game_model.apply_move(Move.from_string("j11 i10"))
 
-        gm.undo()
-        gm.undo()
-        gm.redo()
-        assert gm.get_current_player() == expected_player
-        assert gm.get_board() == expected_board
-        assert gm.get_move_history() == expected_history
+        game_model.undo()
+        game_model.undo()
+        game_model.redo()
+        assert game_model.get_current_player() == expected_player
+        assert game_model.get_board() == expected_board
+        assert game_model.get_move_history() == expected_history
 
     def test_undo_multiple_moves(self):
         """Tests if the undo method is able to cancel all moves
@@ -520,36 +521,36 @@ class TestUndoRedo:
     def test_undo_after_redo(self):
         """Tests if the undo method is able to cancle a move that was just
         replayed using redo"""
-        gm = GameModel.make_default_model()
-        gm.apply_move(Move.from_string("f1 f2"))
-        expected_player = gm.get_current_player()
-        expected_board = gm.get_board()
-        expected_history = gm.get_move_history()
-        gm.apply_move(Move.from_string("j11 i10"))
+        game_model = GameModel.make_default_model()
+        game_model.apply_move(Move.from_string("f1 f2"))
+        expected_player = game_model.get_current_player()
+        expected_board = game_model.get_board()
+        expected_history = game_model.get_move_history()
+        game_model.apply_move(Move.from_string("j11 i10"))
 
-        gm.undo()
-        gm.redo()
-        gm.undo()
-        assert gm.get_current_player() == expected_player
-        assert gm.get_board() == expected_board
-        assert gm.get_move_history() == expected_history
+        game_model.undo()
+        game_model.redo()
+        game_model.undo()
+        assert game_model.get_current_player() == expected_player
+        assert game_model.get_board() == expected_board
+        assert game_model.get_move_history() == expected_history
 
     def test_redo_move_played_after_undo(self):
         """Tests if the redo method doesn't change the state of the game
         if a move was played since the last call of undo"""
-        gm = GameModel.make_default_model()
-        gm.apply_move(Move.from_string("f1 f2"))
-        gm.apply_move(Move.from_string("j11 i10"))
+        game_model = GameModel.make_default_model()
+        game_model.apply_move(Move.from_string("f1 f2"))
+        game_model.apply_move(Move.from_string("j11 i10"))
 
-        gm.undo()
-        gm.apply_move(Move.from_string("h3 g3"))
-        expected_player = gm.get_current_player()
-        expected_board = gm.get_board()
-        expected_history = gm.get_move_history()
-        gm.redo()
-        assert gm.get_current_player() == expected_player
-        assert gm.get_board() == expected_board
-        assert gm.get_move_history() == expected_history
+        game_model.undo()
+        game_model.apply_move(Move.from_string("h3 g3"))
+        expected_player = game_model.get_current_player()
+        expected_board = game_model.get_board()
+        expected_history = game_model.get_move_history()
+        game_model.redo()
+        assert game_model.get_current_player() == expected_player
+        assert game_model.get_board() == expected_board
+        assert game_model.get_move_history() == expected_history
 
 
 def test_get_board_full():
@@ -649,39 +650,39 @@ class TestRestartGame:
     def test_restart_game_no_move(self):
         """Tests if method restart_game doesn't change a GameModel that hasn't been changed
         up until the method call"""
-        gm = GameModel.make_default_model()
-        expected_board = gm.get_board()
-        expected_history = gm.get_move_history()
-        expected_player = gm.get_current_player()
-        gm.restart_game()
-        assert gm.get_board() == expected_board
-        assert gm.get_move_history() == expected_history
-        assert gm.get_current_player() == expected_player
+        game_model = GameModel.make_default_model()
+        expected_board = game_model.get_board()
+        expected_history = game_model.get_move_history()
+        expected_player = game_model.get_current_player()
+        game_model.restart_game()
+        assert game_model.get_board() == expected_board
+        assert game_model.get_move_history() == expected_history
+        assert game_model.get_current_player() == expected_player
 
     def test_restart_game_multiple_moves(self):
         """Tests if method restart_game resets all part of the GameModel when called
         on a GameModel that was modified"""
-        gm = GameModel.make_default_model()
-        expected_board = gm.get_board()
-        expected_history = gm.get_move_history()
-        expected_player = gm.get_current_player()
+        game_model = GameModel.make_default_model()
+        expected_board = game_model.get_board()
+        expected_history = game_model.get_move_history()
+        expected_player = game_model.get_current_player()
 
-        gm.apply_move(Move.from_string("b1 b2"))
-        gm.apply_move(Move.from_string("h3 g3"))
-        gm.apply_move(Move.from_string("d9 e9"))
+        game_model.apply_move(Move.from_string("b1 b2"))
+        game_model.apply_move(Move.from_string("h3 g3"))
+        game_model.apply_move(Move.from_string("d9 e9"))
 
-        gm.restart_game()
-        assert gm.get_board() == expected_board
-        assert gm.get_move_history() == expected_history
-        assert gm.get_current_player() == expected_player
+        game_model.restart_game()
+        assert game_model.get_board() == expected_board
+        assert game_model.get_move_history() == expected_history
+        assert game_model.get_current_player() == expected_player
 
 def test_get_hint():
     """Tests if get_hint returns something when used on the default GameModel"""
-    gm = GameModel.make_default_model()
-    assert gm.get_hint() != "No valid moves available"
+    game_model = GameModel.make_default_model()
+    assert game_model.get_hint() != "No valid moves available"
 
 def test_get_hint_no_move():
     """Tests if get_hint returns the correct string when used on a GameModel with no
     move for the current player"""
-    gm = GameModel(Board(Position(5, 5), Position(0, 1)))
-    assert gm.get_hint() == "No valid moves available"
+    game_model = GameModel(Board(Position(5, 5), Position(0, 1)))
+    assert game_model.get_hint() == "No valid moves available"

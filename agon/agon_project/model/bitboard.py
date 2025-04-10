@@ -30,7 +30,7 @@ class Bitboard:
     :type deprecated_data: int
     :param data: A list of all indices set to 1, defaults to [].
     :type data: list[int], optional
-    
+
     :raises ValueError: One of the index is out of the bounds of the board.
     :raises TypeError: The argument is neither a list of integers, or an integer.
     """
@@ -66,9 +66,9 @@ class Bitboard:
 
     def get_bit(self, index: int) -> int:
         """
-        Returns the value of the bit at given index. 
+        Returns the value of the bit at given index.
         The index must be positive and less than 121.
-        
+
         :param index: The index of a bitboard cell
         :type index: int
 
@@ -163,7 +163,7 @@ class Bitboard:
 
         :param shifts: The number of shifts to the left
         :type shifts: int
-        
+
         :return: The bitboard containing the leftshift result
         :rtype: :class:`agon_project.model.bitboard.Bitboard`
         """
@@ -178,7 +178,7 @@ class Bitboard:
 
         :param shifts: The number of shifts to the right
         :type shifts: int
-        
+
         :return: The bitboard containing the rightshift result
         :rtype: :class:`agon_project.model.bitboard.Bitboard`
         """
@@ -195,7 +195,7 @@ class Bitboard:
 
         :param direction: The hexagonal direction to shift
         :type direction: :class:`agon_project.model.bitboard.Direction`
-        
+
         :return: The bitboard containing the rightshift result
         :rtype: :class:`agon_project.model.bitboard.Bitboard`
         """

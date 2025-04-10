@@ -18,7 +18,7 @@ class GameModelBlitz(GameModel):
     Instanciate this model in the main in order to run a blitz game.
 
     Version notes, 2nd March :
-        - Saving a blitz game does not save the time taken to make a move 
+        - Saving a blitz game does not save the time taken to make a move
         - Undo and redo doesn't affect the timer, look to disable this in the blitz game ?
     """
     def __init__(self, board, time_in_seconds : int = 600,

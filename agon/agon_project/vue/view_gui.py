@@ -35,9 +35,11 @@ class Hexagon:
 
     def coordinate(self):
         """
-        Converts board coordinates to notation expected by the game_controller like "a1", "b2", etc. 
+        Converts board coordinates to notation expected by the game_controller like "a1", "b2", etc.
         GUI board coordinates is a tuple of integer (row, col)
-  
+
+        :raises ValueError: If the hexagon is not playable
+
         :return: Notation string
         :rtype: str
         """
@@ -53,7 +55,7 @@ class GameBoard(Gtk.DrawingArea):
     """
     This class represents the hexagonal grid for the game board.
     It handles the drawing of the board, mouse events, and interaction logic.
-    
+
     :param win: Reference to the main window
     :type win: ViewGUI
     """
@@ -85,12 +87,12 @@ class GameBoard(Gtk.DrawingArea):
         ]
 
     @staticmethod
-    def draw_hexagon(cr, x, y, size, angle, fill_color):
+    def draw_hexagon(cai, x, y, size, angle, fill_color):
         """
         Model to draw one hexagon on the board.
 
-        :param cr: Cairo context for drawing
-        :type cr: cairo.Context
+        :param cai: Cairo context for drawing
+        :type cai: cairo.Context
         :param x: X-coordinate of the hexagon center
         :type x: float
         :param y: Y-coordinate of the hexagon center
@@ -102,27 +104,27 @@ class GameBoard(Gtk.DrawingArea):
         :param fill_color: RGB color tuple for filling the hexagon
         :type fill_color: tuple(float, float, float)
         """
-        cr.save()
-        cr.translate(x, y)
-        cr.rotate(math.radians(angle))
-        cr.set_source_rgb(*fill_color)
-        cr.move_to(size, 0)
+        cai.save()
+        cai.translate(x, y)
+        cai.rotate(math.radians(angle))
+        cai.set_source_rgb(*fill_color)
+        cai.move_to(size, 0)
         for i in range(1, 7):
             angle_rad = math.radians(i * 60)
-            cr.line_to(size * math.cos(angle_rad), size * math.sin(angle_rad))
-        cr.close_path()
-        cr.fill_preserve()
-        cr.set_source_rgb(0, 0, 0)
-        cr.set_line_width(size * 0.05)
-        cr.stroke()
-        cr.restore()
+            cai.line_to(size * math.cos(angle_rad), size * math.sin(angle_rad))
+        cai.close_path()
+        cai.fill_preserve()
+        cai.set_source_rgb(0, 0, 0)
+        cai.set_line_width(size * 0.05)
+        cai.stroke()
+        cai.restore()
 
-    def draw_image(self, cr, x, y, radius, special):
+    def draw_image(self, cai, x, y, radius, special):
         """
         Draws an image representing a piece state or the middle of the board.
 
-        :param cr: Cairo context for drawing
-        :type cr: cairo.Context
+        :param cai: Cairo context for drawing
+        :type cai: cairo.Context
         :param x: X-coordinate of the circle center
         :type x: float
         :param y: Y-coordinate of the circle center
@@ -156,16 +158,16 @@ class GameBoard(Gtk.DrawingArea):
 
         image_x = x - target_width / 2
         image_y = y - target_height / 2
-        cr.set_source_surface(scaled_surface, image_x, image_y)
-        cr.paint()
+        cai.set_source_surface(scaled_surface, image_x, image_y)
+        cai.paint()
 
     @staticmethod
-    def draw_circle(cr, x, y, radius, color):
+    def draw_circle(cai, x, y, radius, color):
         """
         Draws a circle representing a game piece.
 
-        :param cr: Cairo context for drawing
-        :type cr: cairo.Context
+        :param cai: Cairo context for drawing
+        :type cai: cairo.Context
         :param x: X-coordinate of the circle center
         :type x: float
         :param y: Y-coordinate of the circle center
@@ -175,14 +177,14 @@ class GameBoard(Gtk.DrawingArea):
         :param color: RGB color tuple of the circle
         :type color: tuple(float, float, float)
         """
-        cr.save()
-        cr.set_source_rgb(*color)
-        cr.arc(x, y, radius, 0, 2 * math.pi)
-        cr.fill_preserve()
-        cr.set_source_rgb(0, 0, 0)
-        cr.set_line_width(radius * 0.2)
-        cr.stroke()
-        cr.restore()
+        cai.save()
+        cai.set_source_rgb(*color)
+        cai.arc(x, y, radius, 0, 2 * math.pi)
+        cai.fill_preserve()
+        cai.set_source_rgb(0, 0, 0)
+        cai.set_line_width(radius * 0.2)
+        cai.stroke()
+        cai.restore()
 
     @staticmethod
     def hex_distance(q1, r1, q2, r2):
@@ -191,12 +193,12 @@ class GameBoard(Gtk.DrawingArea):
         """
         return (abs(q1 - q2) + abs(r1 - r2) + abs((q1 + r1) - (q2 + r2))) // 2
 
-    def on_draw(self, _, cr):
+    def on_draw(self, _, cai):
         """
         Handles the drawing of the game board.
 
-        :param cr: Cairo context for drawing
-        :type cr: cairo.Context
+        :param cai: Cairo context for drawing
+        :type cai: cairo.Context
         """
         width = self.get_allocated_width()
         height = self.get_allocated_height()
@@ -218,14 +220,14 @@ class GameBoard(Gtk.DrawingArea):
 
             y_offset = (height / 8) + row_idx * hex_height * HEX_ROW_OFFSET
             x_offset = (width / 1.85) - (len(playable_hexagons) * hex_width / 2)
-            
+
             # Stockage des positions pour cette rangée
             row_positions[row_idx] = (x_offset, y_offset, len(playable_hexagons))
 
             for hexagon in playable_hexagons:
                 x = x_offset + playable_hexagons.index(hexagon) * hex_width
                 y = y_offset
-                
+
                 # Stockage des positions des colonnes (pour la première rangée)
                 if row_idx == 0:
                     col_positions[hexagon.col] = x
@@ -243,38 +245,38 @@ class GameBoard(Gtk.DrawingArea):
                 if self.hovered_hexagon == (hexagon.row, hexagon.col):
                     fill_color = tuple(min(c + 0.3, 1.0) for c in fill_color)
 
-                self.draw_hexagon(cr, x, y, hex_size, 30, fill_color)
+                self.draw_hexagon(cai, x, y, hex_size, 30, fill_color)
                 if distance == 0:
-                    self.draw_image(cr, x, y, hex_size * 0.4, 0)
+                    self.draw_image(cai, x, y, hex_size * 0.4, 0)
 
                 if hexagon.value == "O":
-                    self.draw_circle(cr, x, y, hex_size * 0.4, (1, 1, 1))
+                    self.draw_circle(cai, x, y, hex_size * 0.4, (1, 1, 1))
                 elif hexagon.value == "Q":
-                    self.draw_circle(cr, x, y, hex_size * 0.4, (1, 1, 1))
-                    self.draw_image(cr, x, y, hex_size * 0.4, 1)
+                    self.draw_circle(cai, x, y, hex_size * 0.4, (1, 1, 1))
+                    self.draw_image(cai, x, y, hex_size * 0.4, 1)
                 elif hexagon.value == "X":
-                    self.draw_circle(cr, x, y, hex_size * 0.4, (0, 0, 0))
+                    self.draw_circle(cai, x, y, hex_size * 0.4, (0, 0, 0))
                 elif hexagon.value == "q":
-                    self.draw_circle(cr, x, y, hex_size * 0.4, (0, 0, 0))
-                    self.draw_image(cr, x, y, hex_size * 0.4, 1)
-        
+                    self.draw_circle(cai, x, y, hex_size * 0.4, (0, 0, 0))
+                    self.draw_image(cai, x, y, hex_size * 0.4, 1)
+
         # Dessin des coordonnées des rangées (lettres)
-        cr.set_source_rgb(1, 1, 1)  # Couleur blanche pour la lisibilité
-        cr.select_font_face("Sans", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
-        cr.set_font_size(hex_size * 0.6)  # Taille pour meilleure visibilité
-        
+        cai.set_source_rgb(1, 1, 1)  # Couleur blanche pour la lisibilité
+        cai.select_font_face("Sans", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+        cai.set_font_size(hex_size * 0.6)  # Taille pour meilleure visibilité
+
         for row_idx, (x_offset, y_offset, length) in row_positions.items():
             letter = chr(75 - row_idx)  # 75 correspond à 'K' en ASCII
             # Lettre à gauche, plus éloignée du plateau
-            cr.move_to(x_offset - hex_size * 1.8, y_offset + hex_size * 0.4)
-            cr.show_text(letter)
-            
+            cai.move_to(x_offset - hex_size * 1.8, y_offset + hex_size * 0.4)
+            cai.show_text(letter)
+
             # Numéros seulement pour les rangées E à A (indices 6 à 10)
             if row_idx >= 6:
                 row_num = 11 - (row_idx - 6)  # Numéros de 11 à 7
-                cr.move_to(x_offset + length * hex_width + hex_size * 0, y_offset + hex_size * 0.4)
-                cr.show_text(str(row_num))
-        
+                cai.move_to(x_offset + length * hex_width + hex_size * 0, y_offset + hex_size * 0.4)
+                cai.show_text(str(row_num))
+
         # Ajout des chiffres 1 à 6 en bas du plateau
         if row_positions and col_positions:
             # Trouver la position Y la plus basse + marge
@@ -283,16 +285,16 @@ class GameBoard(Gtk.DrawingArea):
             bottom_y += hex_height * 1.0
 
             num_shown = 0
-            
+
             # Afficher les chiffres 1 à 6 en bas
             for col_idx, x_pos in sorted(col_positions.items()):
-                # Seulement afficher pour les 6 premières colonnes qui contiennent des hexagones jouables
+                # Seulement afficher pour les 6 premières rangées qui contiennent des cases jouables
                 if num_shown < 6 and col_idx < BOARD_SIZE:
                     playable_in_col = any(hexagon.is_playable for row in self.game_matrix for hexagon in [row[col_idx]])
                     if playable_in_col:
                         num_shown += 1
-                        cr.move_to(x_pos, bottom_y)
-                        cr.show_text(str(num_shown))
+                        cai.move_to(x_pos, bottom_y)
+                        cai.show_text(str(num_shown))
 
     def on_mouse_move(self, _, event):
         """
@@ -528,7 +530,7 @@ class ViewGUI(Gtk.Window):
 
     def update_game_state(self, message):
         """
-        Updates the message label on the right panel to display information 
+        Updates the message label on the right panel to display information
         about the state of the game.
 
         :param message: The text message to display.
@@ -791,7 +793,7 @@ class ViewGUI(Gtk.Window):
     def get_confirmation(self, message):
         """
         Opens a confirmation dialog to ask if the user wants to proceed with an action.
-        
+
         :param message: The description of the action waiting for confirmation.
         :type message: str
         :return: True if the user confirms, False otherwise.
@@ -818,8 +820,8 @@ class ViewGUI(Gtk.Window):
         message_splitted = [p.strip() for p in message.split('\n')]
         msg_turn_length = 2
         if len(message_splitted) == msg_turn_length:
-                self.update_message(message_splitted[0])
-                self.update_turn_display(message_splitted[1])
+            self.update_message(message_splitted[0])
+            self.update_turn_display(message_splitted[1])
         else: self.update_message(message)
         print(message)
 
@@ -846,7 +848,7 @@ class ViewGUI(Gtk.Window):
                         else "No moves played yet.")
 
         self.update_message(history_text)
-    
+
     def display_board(self, new_board_string):
         """
         Updates the board display with a new board string.

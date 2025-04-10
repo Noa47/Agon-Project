@@ -113,9 +113,3 @@ Ce projet est sous licence BSD-2-Clause. Voir le fichier [LICENSE](agon/LICENCE.
 - [Jeremy MOLZA]()
 - [Sacha KADIONIK]()
 - [Noa PARIS]()
-
-## Sources 📦
-
-```bash
-# A compléter
-```
