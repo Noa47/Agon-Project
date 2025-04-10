@@ -78,7 +78,7 @@ class ViewCLI:
         Asks the user if they want to overwrite an existing file.
         """
         overwrite = input(message + " (Y/n): ")
-        return overwrite.lower() in set("y", "yes", "")
+        return overwrite.lower() in set(["y", "yes", ""])
 
     @staticmethod
     def validate_move(move: str) -> bool:
