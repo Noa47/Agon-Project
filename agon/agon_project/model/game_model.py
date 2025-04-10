@@ -115,7 +115,7 @@ class GameModel:
     def validate_move(self, move : Move) -> bool:
         """
         Validates the move.
-        First version will only check if 
+        First version will only check if
         - the source cell has a piece
         - the source cell is not the same as the destination cell
         - the source cell's piece corresponds to the current player
@@ -164,7 +164,7 @@ class GameModel:
         """
         Returns the string representation of the board
         A string of length 121 with the following characters:
-        
+
             - 'Q' for the white queen
             - 'q' for the black queen
             - 'O' for the white guards
@@ -188,7 +188,6 @@ class GameModel:
     def restart_game(self):
         """
         Restarts the game by returning all pieces to their original positions
-        
         """
         self.board = Board(Position.from_int(WHITE_QUEEN),
                            Position.from_int(BLACK_QUEEN),
@@ -243,13 +242,13 @@ class GameModel:
             sys.exit(0)
 
         try:
-            with open(file, mode="r", encoding="utf-8") as f:
-                content = f.read()
+            with open(file, mode="r", encoding="utf-8") as buffer:
+                content = buffer.read()
         except FileNotFoundError:
             sys.stderr.write(f"Error: File '{file}' not found.\n")
             sys.exit(0)
-        except OSError as e:    # Generic I/O error
-            sys.stderr.write(f"Error: Unable to read the file: {e}\n")
+        except OSError as err:    # Generic I/O error
+            sys.stderr.write(f"Error: Unable to read the file: {err}\n")
             sys.exit(0)
 
         lines = content.strip().split("\n")
@@ -281,8 +280,8 @@ class GameModel:
             model = GameModel(Board.initialise_from_string(board_string),
                     Color.WHITE if current_player == str(Color.WHITE) else Color.BLACK,
                     move_history)
-        except ValueError as e:
+        except ValueError as err:
             sys.stderr.write(f"Error: An unexpected error occurred"
-                             f"while initializing the game: {e}\n")
+                             f"while initializing the game: {err}\n")
             sys.exit(0)
         return model

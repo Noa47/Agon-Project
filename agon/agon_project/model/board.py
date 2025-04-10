@@ -75,6 +75,8 @@ class Board:
         :param pos: The position of the cell to check
         :type pos: :class:`agon_project.model.moves.position.Position`
 
+        :raises ValueError: The position passed as argument is outside of the board.
+
         :return: True if the cell is empty, False otherwise
         :rtype: bool
         """

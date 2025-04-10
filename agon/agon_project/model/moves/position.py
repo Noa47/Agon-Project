@@ -10,12 +10,12 @@ class Position:
     Both the row and the column index value must be between 0 and COLS (excluded).
     The position on an hexagonal board, like in the game of Agon,
     can be infered from this object.
-    
+
     :param row: The row index of the board position
     :type row: int
     :param col: The column index of the board position
     :type col: int
-    
+
     :raises ValueError: At least one of the index is out of the bounds of the board
     """
     def __init__(self, row : int, col : int):
@@ -54,7 +54,7 @@ class Position:
     def get_row(self) -> int:
         """
         Returns the row index of the position, between 0 and COLS (excluded)
-        
+
         :return: Row index
         :rtype: int
         """
@@ -63,7 +63,7 @@ class Position:
     def get_col(self) -> int:
         """
         Returns the column index of the position, between 0 and COLS (excluded)
-        
+
         :return: Column index
         :rtype: int
         """

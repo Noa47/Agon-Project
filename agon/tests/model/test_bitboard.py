@@ -426,7 +426,7 @@ class TestBitboardDilationAllDirections:
     This method is defined for a valid bitboard."""
     # Positive tests
     def test_bitboard_dilation_all(self):
-        """Tests if using the dilation on a bitboard where the 
+        """Tests if using the dilation on a bitboard where the
         only on-bit is at index 1 works as expected."""
         x = Bitboard(1)
         assert x.dilation_all_directions().bits == Bitboard([0, 1, 11, 12]).bits

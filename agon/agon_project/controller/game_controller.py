@@ -26,7 +26,7 @@ class GameController:
         """
         To create the controller, we can give it either the default GameModel
         object of GameModelBlitz object
-        double check if we can give a guiview ? 
+        double check if we can give a guiview ?
         """
         self.game_model = model
         self.game_view = view
@@ -96,7 +96,7 @@ class GameController:
         Creates a file that can be restored to save a game
         The first line is the current player ('O' for white, 'X' for black)
         The second is the board's ascii representation
-        
+
         Files are saved in 'agon/agon_project/saves'
         """
 
@@ -141,8 +141,8 @@ class GameController:
 
         try:
             new_model = GameModel.load_game_from_file(file_path)
-        except OSError as e:
-            self.game_view.display_message(f"Failed to load game: {e}")
+        except OSError as err:
+            self.game_view.display_message(f"Failed to load game: {err}")
             return
         self.game_model = new_model
         self.game_view.display_board(self.game_model.get_board())
@@ -161,7 +161,7 @@ class GameController:
     def get_hint(self):
         """
         Displays a notification message with the current player's hint.
-        Not implemeted yet because no heuristic 
+        Not implemeted yet because no heuristic
         """
         hint = self.game_model.get_hint()
         self.game_view.update_game_state(f"Hint: {hint}")

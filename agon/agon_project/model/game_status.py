@@ -67,7 +67,7 @@ class GameStatus:
     def get_winner(self) -> Winner:
         """
         Returns the winner of the game status
-        
+
         :return: The current winner of the game
         :rtype: :class:`agon_project.model.game_status.Winner`
         """
@@ -76,7 +76,7 @@ class GameStatus:
     def get_endgame_condition(self) -> EndgameCondition:
         """
         Returns the end of game condition of the game status
-        
+
         :return: The current end of game condition of the game
         :rtype: :class:`agon_project.model.game_status.EndgameCondition`
         """
@@ -88,7 +88,7 @@ class GameStatus:
         or not.
         Returns True if the Winner is not NONE and the EndgameCondition is
         not GAME_STILL_IN_PROGRESS, returns False otherwise.
-        
+
         :return: True if the game is over from this status, False otherwise
         :rtype: bool
         """
