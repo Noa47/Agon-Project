@@ -485,7 +485,6 @@ class MainWindow(Gtk.Window):
     def setup_right_panel3(self):
         """Defines the right panel for displaying game state and player turn."""
 
-        # Ajouter un label pour afficher le joueur actuel
         self.game_state_label = Gtk.Label(label="Game Active")
         self.right_panel3.pack_start(self.game_state_label, True, True, 10)
         self.current_player_label = Gtk.Label(label="WHITE Player Turn")
@@ -625,13 +624,11 @@ class MainWindow(Gtk.Window):
 
     def on_display_settings(self, _):
         """
-        Affiche une boîte de dialogue permettant de modifier les paramètres 
-        verbose et debug dans le fichier .checkersrc.
+        Displays a dialog to modify the settings of the game.
+        It allow the user to change parameters from the .checkersrc file.
         """
-        # Chemin vers le fichier .checkersrc
         config_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), ".checkersrc")
         
-        # Lire les paramètres actuels
         verbose_value = False
         debug_value = False
         
@@ -645,7 +642,6 @@ class MainWindow(Gtk.Window):
         except Exception as e:
             print(f"Erreur lors de la lecture du fichier .checkersrc: {e}")
         
-        # Créer la boîte de dialogue
         dialog = Gtk.Dialog(
             title="Paramètres",
             parent=self,
@@ -656,14 +652,12 @@ class MainWindow(Gtk.Window):
             )
         )
         
-        # Créer les cases à cocher
         verbose_check = Gtk.CheckButton(label="Verbose")
         verbose_check.set_active(verbose_value)
         
         debug_check = Gtk.CheckButton(label="Debug")
         debug_check.set_active(debug_value)
         
-        # Ajouter les cases à cocher à la boîte de dialogue
         content_area = dialog.get_content_area()
         content_area.add(verbose_check)
         content_area.add(debug_check)
@@ -671,29 +665,24 @@ class MainWindow(Gtk.Window):
         content_area.set_border_width(10)
         dialog.show_all()
         
-        # Gérer la réponse
         response = dialog.run()
         if response == Gtk.ResponseType.OK:
             new_verbose = verbose_check.get_active()
             new_debug = debug_check.get_active()
             
-            # Lire tout le fichier
             try:
                 with open(config_path, 'r', encoding='utf-8') as file:
                     lines = file.readlines()
                 
-                # Modifier les lignes concernées
                 for i, line in enumerate(lines):
                     if line.strip().startswith('verbose ='):
                         lines[i] = f"verbose = {str(new_verbose).capitalize()}\n"
                     elif line.strip().startswith('debug ='):
                         lines[i] = f"debug = {str(new_debug).capitalize()}\n"
                 
-                # Réécrire le fichier
                 with open(config_path, 'w', encoding='utf-8') as file:
                     file.writelines(lines)
-                    
-                # Afficher un message de confirmation
+                
                 self.update_message("Paramètres mis à jour avec succès!")
                 
             except Exception as e:
