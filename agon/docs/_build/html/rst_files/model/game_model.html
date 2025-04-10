@@ -17,7 +17,7 @@
     
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Controller" href="../controller/controller.html" />
+    <link rel="next" title="Game Model Blitz" href="game_model_blitz.html" />
     <link rel="prev" title="Board" href="board.html" /> 
   </head><body>
     <div class="related" role="navigation" aria-label="Related">
@@ -30,7 +30,7 @@
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="../controller/controller.html" title="Controller"
+          <a href="game_model_blitz.html" title="Game Model Blitz"
              accesskey="N">next</a> |</li>
         <li class="right" >
           <a href="board.html" title="Board"
@@ -51,14 +51,14 @@
 <p>The GameModel module for our MVC architecture of the Agon game</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="agon_project.model.game_model.GameModel">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">agon_project.model.game_model.</span></span><span class="sig-name descname"><span class="pre">GameModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">board</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="board.html#agon_project.model.board.Board" title="agon_project.model.board.Board"><span class="pre">Board</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">current_player</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">Color.WHITE</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">move_history</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Move</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.model.game_model.GameModel" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">agon_project.model.game_model.</span></span><span class="sig-name descname"><span class="pre">GameModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">board</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="board.html#agon_project.model.board.Board" title="agon_project.model.board.Board"><span class="pre">Board</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">current_player</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">Color.WHITE</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">move_history</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="data_classes.html#agon_project.model.moves.move.Move" title="agon_project.model.moves.move.Move"><span class="pre">Move</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.model.game_model.GameModel" title="Link to this definition"></a></dt>
 <dd><p>Our game engine class.
 This class will be responsible for the game logic.
 Contains the current player enum, the board object, and the move history of a game.
 The game will starts with white player by default.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="agon_project.model.game_model.GameModel.apply_move">
-<span class="sig-name descname"><span class="pre">apply_move</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">move</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Move</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#agon_project.model.game_model.GameModel.apply_move" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">apply_move</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">move</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="data_classes.html#agon_project.model.moves.move.Move" title="agon_project.model.moves.move.Move"><span class="pre">Move</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#agon_project.model.game_model.GameModel.apply_move" title="Link to this definition"></a></dt>
 <dd><p>Calls the move_piece method from the board object</p>
 </dd></dl>
 
@@ -70,7 +70,7 @@ The game will starts with white player by default.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="agon_project.model.game_model.GameModel.convert_move">
-<span class="sig-name descname"><span class="pre">convert_move</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">move_str</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Move</span></span></span><a class="headerlink" href="#agon_project.model.game_model.GameModel.convert_move" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">convert_move</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">move_str</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="data_classes.html#agon_project.model.moves.move.Move" title="agon_project.model.moves.move.Move"><span class="pre">Move</span></a></span></span><a class="headerlink" href="#agon_project.model.game_model.GameModel.convert_move" title="Link to this definition"></a></dt>
 <dd><p>Converts the move string to a Move object.</p>
 <p>Requires that the str already passed syntax checking</p>
 </dd></dl>
@@ -118,8 +118,7 @@ The string element represents the moves played that turn.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="agon_project.model.game_model.GameModel.get_winner">
 <span class="sig-name descname"><span class="pre">get_winner</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#agon_project.model.game_model.GameModel.get_winner" title="Link to this definition"></a></dt>
-<dd><p>Returns a string with the winner (or draw if there isn’t) and the cause of the win.
-Because an empty string is falsey and a non-empty string is truey, maybe we can merge this function with is_game_over?</p>
+<dd><p>Returns a string with the winner (or draw if there isn’t) and the cause of the win.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -166,7 +165,7 @@ Does nothing if no move was played.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="agon_project.model.game_model.GameModel.validate_move">
-<span class="sig-name descname"><span class="pre">validate_move</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">move</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Move</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#agon_project.model.game_model.GameModel.validate_move" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">validate_move</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">move</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="data_classes.html#agon_project.model.moves.move.Move" title="agon_project.model.moves.move.Move"><span class="pre">Move</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#agon_project.model.game_model.GameModel.validate_move" title="Link to this definition"></a></dt>
 <dd><p>Validates the move.
 First version will only check if 
 - the source cell has a piece
@@ -220,8 +219,8 @@ First version will only check if
   </div>
   <div>
     <h4>Next topic</h4>
-    <p class="topless"><a href="../controller/controller.html"
-                          title="next chapter">Controller</a></p>
+    <p class="topless"><a href="game_model_blitz.html"
+                          title="next chapter">Game Model Blitz</a></p>
   </div>
   <div role="note" aria-label="source link">
     <h3>This Page</h3>
@@ -254,7 +253,7 @@ First version will only check if
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="../controller/controller.html" title="Controller"
+          <a href="game_model_blitz.html" title="Game Model Blitz"
              >next</a> |</li>
         <li class="right" >
           <a href="board.html" title="Board"

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Game Model Blitz &#8212; agon-1  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/classic.css?v=37ac6e95" />
+    
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Controller" href="../controller/controller.html" />
+    <link rel="prev" title="Game Model" href="game_model.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../../py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="../controller/controller.html" title="Controller"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="game_model.html" title="Game Model"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">agon-1  documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="model.html" accesskey="U">Model</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Game Model Blitz</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="module-agon_project.model.game_model_blitz">
+<span id="game-model-blitz"></span><h1>Game Model Blitz<a class="headerlink" href="#module-agon_project.model.game_model_blitz" title="Link to this heading"></a></h1>
+<p>The blitz version of our GameModel. This version updates the relevant GameModel
+methods to include a Timer for each player.
+Refer to GameModel and Timer documentation for more informations.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="agon_project.model.game_model_blitz.GameModelBlitz">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">agon_project.model.game_model_blitz.</span></span><span class="sig-name descname"><span class="pre">GameModelBlitz</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">board</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_in_seconds</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">600</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">current_player</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">Color.WHITE</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">move_history</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.model.game_model_blitz.GameModelBlitz" title="Link to this definition"></a></dt>
+<dd><p>This class inherits the default model, adds a clock in its attribute.
+Instanciate this model in the main in order to run a blitz game.</p>
+<dl class="simple">
+<dt>Version notes, 2nd March :</dt><dd><ul class="simple">
+<li><p>Saving a blitz game does not save the time taken to make a move</p></li>
+<li><p>Undo and redo doesn’t affect the timer, look to disable this in the blitz game ?</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.model.game_model_blitz.GameModelBlitz.change_player">
+<span class="sig-name descname"><span class="pre">change_player</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.model.game_model_blitz.GameModelBlitz.change_player" title="Link to this definition"></a></dt>
+<dd><p>Override : calls the parent class’s method, but also changes the clock’s current turn,
+as in pause the current player’s clock and switch to decrement to opponent’s clock</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.model.game_model_blitz.GameModelBlitz.display_time">
+<span class="sig-name descname"><span class="pre">display_time</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.model.game_model_blitz.GameModelBlitz.display_time" title="Link to this definition"></a></dt>
+<dd><p>Displays the remaining time for both players in minutes and seconds.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.model.game_model_blitz.GameModelBlitz.get_winner">
+<span class="sig-name descname"><span class="pre">get_winner</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#agon_project.model.game_model_blitz.GameModelBlitz.get_winner" title="Link to this definition"></a></dt>
+<dd><p>The winner for blitz is the person who reached the board winning condition first
+or the person who still has time while the other has ran out.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.model.game_model_blitz.GameModelBlitz.is_game_over">
+<span class="sig-name descname"><span class="pre">is_game_over</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#agon_project.model.game_model_blitz.GameModelBlitz.is_game_over" title="Link to this definition"></a></dt>
+<dd><p>Override : also takes into consideration the remaining time of each player
+If the clock hits 0, the game is already over</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.model.game_model_blitz.GameModelBlitz.make_default_model">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">make_default_model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time_limit_seconds</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">600</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#agon_project.model.game_model_blitz.GameModelBlitz" title="agon_project.model.game_model_blitz.GameModelBlitz"><span class="pre">GameModelBlitz</span></a></span></span><a class="headerlink" href="#agon_project.model.game_model_blitz.GameModelBlitz.make_default_model" title="Link to this definition"></a></dt>
+<dd><p>Creates the blitz setup for agon</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.model.game_model_blitz.GameModelBlitz.restart_game">
+<span class="sig-name descname"><span class="pre">restart_game</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.model.game_model_blitz.GameModelBlitz.restart_game" title="Link to this definition"></a></dt>
+<dd><p>Override : restarting the game also restarts both the players clock</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.model.game_model_blitz.GameModelBlitz.start_countdown">
+<span class="sig-name descname"><span class="pre">start_countdown</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.model.game_model_blitz.GameModelBlitz.start_countdown" title="Link to this definition"></a></dt>
+<dd><p>When called, initialise the last_action_called attribute of the clock</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-agon_project.model.timer">
+<span id="timer"></span><h1>Timer<a class="headerlink" href="#module-agon_project.model.timer" title="Link to this heading"></a></h1>
+<p>This module provides a simple timer for the blitz (timed) version of the
+GameModel of the Agon game</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="agon_project.model.timer.Timer">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">agon_project.model.timer.</span></span><span class="sig-name descname"><span class="pre">Timer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seconds</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">600</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">turn</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'white'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.model.timer.Timer" title="Link to this definition"></a></dt>
+<dd><p>This class serves as as a countdown mechanism for the blitz mode of our Agon game.
+Call start_timer_thread to begin the default countdown (starting with white first)
+Calling change_turn will pause the current player’s clock and
+the other’s player clock will start
+The clock ticks until it reaches 0</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.model.timer.Timer.get_time">
+<span class="sig-name descname"><span class="pre">get_time</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">player</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#agon_project.model.timer.Timer.get_time" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>player</strong> (<em>str</em>) – The player whose remaining time to return</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If the player is not ‘white’ or ‘black’</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The remaining time in seconds for the specified player</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.model.timer.Timer.get_winner">
+<span class="sig-name descname"><span class="pre">get_winner</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#agon_project.model.timer.Timer.get_winner" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A list containing the winner and the endgame condition</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.model.timer.Timer.is_game_over">
+<span class="sig-name descname"><span class="pre">is_game_over</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.model.timer.Timer.is_game_over" title="Link to this definition"></a></dt>
+<dd><p>Returns true if one of the two players time has reached 0</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.model.timer.Timer.restart">
+<span class="sig-name descname"><span class="pre">restart</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#agon_project.model.timer.Timer.restart" title="Link to this definition"></a></dt>
+<dd><p>Resets the timer to the default settings and ensures no existing thread is running.
+After calling restart, call thread_start again because it resets the thread reference</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.model.timer.Timer.start_timer">
+<span class="sig-name descname"><span class="pre">start_timer</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#agon_project.model.timer.Timer.start_timer" title="Link to this definition"></a></dt>
+<dd><p>Updates the current time to the current time</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="agon_project.model.timer.Timer.switch_turn">
+<span class="sig-name descname"><span class="pre">switch_turn</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#agon_project.model.timer.Timer.switch_turn" title="Link to this definition"></a></dt>
+<dd><p>Subtract the time that was spent for to make the move, then Change the player</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+  <div>
+    <h3><a href="../../index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">Game Model Blitz</a><ul>
+<li><a class="reference internal" href="#agon_project.model.game_model_blitz.GameModelBlitz"><code class="docutils literal notranslate"><span class="pre">GameModelBlitz</span></code></a><ul>
+<li><a class="reference internal" href="#agon_project.model.game_model_blitz.GameModelBlitz.change_player"><code class="docutils literal notranslate"><span class="pre">GameModelBlitz.change_player()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.model.game_model_blitz.GameModelBlitz.display_time"><code class="docutils literal notranslate"><span class="pre">GameModelBlitz.display_time()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.model.game_model_blitz.GameModelBlitz.get_winner"><code class="docutils literal notranslate"><span class="pre">GameModelBlitz.get_winner()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.model.game_model_blitz.GameModelBlitz.is_game_over"><code class="docutils literal notranslate"><span class="pre">GameModelBlitz.is_game_over()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.model.game_model_blitz.GameModelBlitz.make_default_model"><code class="docutils literal notranslate"><span class="pre">GameModelBlitz.make_default_model()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.model.game_model_blitz.GameModelBlitz.restart_game"><code class="docutils literal notranslate"><span class="pre">GameModelBlitz.restart_game()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.model.game_model_blitz.GameModelBlitz.start_countdown"><code class="docutils literal notranslate"><span class="pre">GameModelBlitz.start_countdown()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#module-agon_project.model.timer">Timer</a><ul>
+<li><a class="reference internal" href="#agon_project.model.timer.Timer"><code class="docutils literal notranslate"><span class="pre">Timer</span></code></a><ul>
+<li><a class="reference internal" href="#agon_project.model.timer.Timer.get_time"><code class="docutils literal notranslate"><span class="pre">Timer.get_time()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.model.timer.Timer.get_winner"><code class="docutils literal notranslate"><span class="pre">Timer.get_winner()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.model.timer.Timer.is_game_over"><code class="docutils literal notranslate"><span class="pre">Timer.is_game_over()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.model.timer.Timer.restart"><code class="docutils literal notranslate"><span class="pre">Timer.restart()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.model.timer.Timer.start_timer"><code class="docutils literal notranslate"><span class="pre">Timer.start_timer()</span></code></a></li>
+<li><a class="reference internal" href="#agon_project.model.timer.Timer.switch_turn"><code class="docutils literal notranslate"><span class="pre">Timer.switch_turn()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="game_model.html"
+                          title="previous chapter">Game Model</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="../controller/controller.html"
+                          title="next chapter">Controller</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../../_sources/rst_files/model/game_model_blitz.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../../py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="../controller/controller.html" title="Controller"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="game_model.html" title="Game Model"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">agon-1  documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="model.html" >Model</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Game Model Blitz</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2025, PARIS Noa, MOLZA Jeremy, LY Duc Huy, CAPEL Maxime, KADIONIK Sacha.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
+    </div>
+  </body>
+</html>
