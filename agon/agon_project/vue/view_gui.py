@@ -1,15 +1,15 @@
 """This module provides the graphic application based implementation of the game view
 for the MVC architecture of the Agon game"""
 #pylint: disable=wrong-import-position, no-member, c-extension-no-member
-from gi.repository import Gtk, Gdk
-from agon_project import __version__
-from agon_project.constants import DEFAULT_BOARD_STR, WALL
 import math
 import os
 from pathlib import Path
 import gi
 import cairo
 gi.require_version('Gtk', '3.0')
+from gi.repository import Gtk, Gdk
+from agon_project import __version__
+from agon_project.constants import DEFAULT_BOARD_STR, WALL
 
 BOARD_SIZE = 11  # Defines the size of the board matrix (should not be changed)
 HEX_SIZE_RATIO = 1.8
@@ -55,9 +55,9 @@ class GameBoard(Gtk.DrawingArea):
     It handles the drawing of the board, mouse events, and interaction logic.
     
     :param win: Reference to the main window
-    :type win: ViewGUI
+    :type win: GameApplicationWindow
     """
-    def __init__(self, win : 'ViewGUI'):
+    def __init__(self, win : 'GameApplicationWindow'):
         super().__init__()
         self.win = win
         self.board_string = DEFAULT_BOARD_STR
@@ -771,8 +771,7 @@ class ViewGUI(Gtk.Window):
         if len(message_splitted) == msg_turn_length:
                 self.update_message(message_splitted[0])
                 self.update_turn_display(message_splitted[1])
-        else: 
-            self.update_message(message)
+        else: self.update_message(message)
         print(message)
 
     def display_current_player(self, message):
