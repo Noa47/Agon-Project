@@ -10,7 +10,7 @@ gi.require_version('Gtk', '3.0')
 from gi.repository import Gtk, GLib
 from agon_project import __version__
 from agon_project.vue.view_cli import ViewCLI
-from agon_project.vue.view_gui import MainWindow
+from agon_project.vue.view_gui import GameApplicationWindow
 from agon_project.controller.game_controller import GameController
 from agon_project.model.game_model import GameModel
 from agon_project.model.game_model_blitz import GameModelBlitz
@@ -124,7 +124,7 @@ def game_gui(auto_close=False):
     """Starts the game and setups the graphic user interface"""
     model: GameModel
     model = GameModel.make_default_model()
-    win = MainWindow()
+    win = GameApplicationWindow()
     view = win.hex_grid
     controller = GameController(model, view)
     win.controller = controller

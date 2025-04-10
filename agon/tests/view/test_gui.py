@@ -1,6 +1,6 @@
 """A test case to check the agon_project.vue.view_gui module"""
 import pytest
-from agon_project.vue.view_gui import ViewGUI, Hexagon, MainWindow
+from agon_project.vue.view_gui import ViewGUI, Hexagon, GameApplicationWindow
 from agon_project.model.game_model import GameModel
 from agon_project.controller.game_controller import GameController
 import gi
@@ -11,7 +11,7 @@ BOARD_SIZE = 11
 
 def test_main_window_initialization():
     """Test the initialization of the MainWindow class. Verifies that all components are properly created."""
-    win = MainWindow()
+    win = GameApplicationWindow()
     assert isinstance(win.hex_grid, ViewGUI)
     assert isinstance(win.left_panel, Gtk.Box)
     assert isinstance(win.right_panel1, Gtk.Notebook)
@@ -38,7 +38,7 @@ def test_coordinates_converter():
 
 def test_display_board():
     """Test the board display functionality. Verifies that the game board is correctly parsed and displayed in the grid."""
-    win = MainWindow()
+    win = GameApplicationWindow()
     grid = win.hex_grid
 
     new_board = "#####_X__O_####O_____X###________##X_______O#__________Q_________q__________#X_______O##________###O_____X####_X__O_#####"
@@ -59,7 +59,7 @@ def test_display_board():
 
 def test_distance_from_center():
     """Test the hex distance calculation from the center. Verifies correct distance calculations from center to various positions on the hex grid."""
-    win = MainWindow()
+    win = GameApplicationWindow()
     grid = win.hex_grid
     assert grid.hex_distance(1,1,1,1) == 0 #Center
 
@@ -76,7 +76,7 @@ def test_distance_from_center():
 def test_clic_on_board():
     """Test mouse click handling on the game board. Verifies that clicks on cells are properly processed."""
     model = GameModel.make_default_model()
-    win = MainWindow()
+    win = GameApplicationWindow()
     controller = GameController(model, win)
     win.controller = controller
     grid = win.hex_grid
@@ -96,7 +96,7 @@ def test_clic_on_board():
 
 def test_display_message():
     """Test the message display functionality. Verifies that messages are correctly displayed in the message label."""
-    win = MainWindow()
+    win = GameApplicationWindow()
     grid = win.hex_grid
     grid.display_message("test !")
     buffer = win.message_label.get_buffer()

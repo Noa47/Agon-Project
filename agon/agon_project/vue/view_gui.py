@@ -55,9 +55,9 @@ class ViewGUI(Gtk.DrawingArea):
     It handles the drawing of the board, mouse events, and interaction logic.
     
     :param win: Reference to the main window
-    :type win: MainWindow
+    :type win: GameApplicationWindow
     """
-    def __init__(self, win : 'MainWindow'):
+    def __init__(self, win : 'GameApplicationWindow'):
         super().__init__()
         self.win = win
         self.board_string = DEFAULT_BOARD_STR
@@ -399,7 +399,7 @@ class ViewGUI(Gtk.DrawingArea):
         self.game_matrix = self.create_game_matrix()
         self.queue_draw()
 
-class MainWindow(Gtk.Window):
+class GameApplicationWindow(Gtk.Window):
     """
     Main application window for the game. It sets up the graphical interface.
     This class initializes the window, creates the layout, and integrates the ViewGUI component.
