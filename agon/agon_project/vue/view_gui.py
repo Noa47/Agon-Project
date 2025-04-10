@@ -200,24 +200,37 @@ class GameBoard(Gtk.DrawingArea):
         """
         width = self.get_allocated_width()
         height = self.get_allocated_height()
-        hex_size = width / (BOARD_SIZE * HEX_SIZE_RATIO)
+        hex_size = width / (BOARD_SIZE * HEX_SIZE_RATIO * 1.1)
         hex_width = hex_size * HEX_SIZE_RATIO
         hex_height = hex_size * HEX_HEIGHT_FACTOR
 
         center_row = BOARD_SIZE // 2
         center_col = BOARD_SIZE // 2
 
+        # Stockage des positions pour les coordonnées
+        row_positions = {}
+        col_positions = {}
+
+        # Dessin des hexagones (code existant)
         for row_idx, row in enumerate(self.game_matrix):
             if not (playable_hexagons := [h for h in row if h.is_playable]):
                 continue
 
             y_offset = (height / 8) + row_idx * hex_height * HEX_ROW_OFFSET
             x_offset = (width / 1.85) - (len(playable_hexagons) * hex_width / 2)
+            
+            # Stockage des positions pour cette rangée
+            row_positions[row_idx] = (x_offset, y_offset, len(playable_hexagons))
 
             for hexagon in playable_hexagons:
                 x = x_offset + playable_hexagons.index(hexagon) * hex_width
                 y = y_offset
+                
+                # Stockage des positions des colonnes (pour la première rangée)
+                if row_idx == 0:
+                    col_positions[hexagon.col] = x
 
+                # Code existant pour dessiner les hexagones
                 distance = self.hex_distance(center_col, center_row, hexagon.col, hexagon.row)
 
                 if distance == 0:
@@ -244,6 +257,42 @@ class GameBoard(Gtk.DrawingArea):
                 elif hexagon.value == "q":
                     self.draw_circle(cr, x, y, hex_size * 0.4, (0, 0, 0))
                     self.draw_image(cr, x, y, hex_size * 0.4, 1)
+        
+        # Dessin des coordonnées des rangées (lettres)
+        cr.set_source_rgb(1, 1, 1)  # Couleur blanche pour la lisibilité
+        cr.select_font_face("Sans", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+        cr.set_font_size(hex_size * 0.6)  # Taille pour meilleure visibilité
+        
+        for row_idx, (x_offset, y_offset, length) in row_positions.items():
+            letter = chr(75 - row_idx)  # 75 correspond à 'K' en ASCII
+            # Lettre à gauche, plus éloignée du plateau
+            cr.move_to(x_offset - hex_size * 1.8, y_offset + hex_size * 0.4)
+            cr.show_text(letter)
+            
+            # Numéros seulement pour les rangées E à A (indices 6 à 10)
+            if row_idx >= 6:
+                row_num = 11 - (row_idx - 6)  # Numéros de 11 à 7
+                cr.move_to(x_offset + length * hex_width + hex_size * 0, y_offset + hex_size * 0.4)
+                cr.show_text(str(row_num))
+        
+        # Ajout des chiffres 1 à 6 en bas du plateau
+        if row_positions and col_positions:
+            # Trouver la position Y la plus basse + marge
+            bottom_row_idx = max(row_positions.keys())
+            _, bottom_y, _ = row_positions[bottom_row_idx]
+            bottom_y += hex_height * 1.0
+
+            num_shown = 0
+            
+            # Afficher les chiffres 1 à 6 en bas
+            for col_idx, x_pos in sorted(col_positions.items()):
+                # Seulement afficher pour les 6 premières colonnes qui contiennent des hexagones jouables
+                if num_shown < 6 and col_idx < BOARD_SIZE:
+                    playable_in_col = any(hexagon.is_playable for row in self.game_matrix for hexagon in [row[col_idx]])
+                    if playable_in_col:
+                        num_shown += 1
+                        cr.move_to(x_pos, bottom_y)
+                        cr.show_text(str(num_shown))
 
     def on_mouse_move(self, _, event):
         """
@@ -254,7 +303,7 @@ class GameBoard(Gtk.DrawingArea):
         """
         width = self.get_allocated_width()
         height = self.get_allocated_height()
-        hex_size = width / (BOARD_SIZE * HEX_SIZE_RATIO)
+        hex_size = width / (BOARD_SIZE * HEX_SIZE_RATIO * 1.1)
         hex_width = hex_size * HEX_SIZE_RATIO
         hex_height = hex_size * HEX_HEIGHT_FACTOR
 
