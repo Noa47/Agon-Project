@@ -73,9 +73,9 @@ class Agon:
             print(_("Agon version:"), __version__)
             return
         if args.debug:
-            print(_("Debug mode enabled"))
+            print(_("Debug mode unimplemented"))
         if args.verbose:
-            print(_("Verbose mode enabled"))
+            print(_("Verbose mode unimplemented"))
         if args.blitz:
             print(_("Blitz mode enabled"))
             if args.time:
