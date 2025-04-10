@@ -45,7 +45,7 @@ class ViewCLI:
         The legality of the move will be checked in the model
         """
         while True:
-            move = (input(_("enter a valid move (e.g., 'b1 b2') or a command (-s, -q, -u, -r): "))
+            move = (input(_("enter a valid move (e.g., 'b1 b2') or a command (-s, -q, -u, -r, -rs): "))
                 .strip().lower())
             if move.startswith('-'):
                 if self.validate_command(move):

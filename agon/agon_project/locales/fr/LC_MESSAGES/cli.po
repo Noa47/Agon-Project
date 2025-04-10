@@ -20,8 +20,8 @@ msgid "Starting the game"
 msgstr "Début de la partie"
 
 #: agon_project/vue/view_cli.py:42
-msgid "enter a valid move (e.g., 'a2 b3') or a command (-s, -q, -u, -r): "
-msgstr "entrer un coup valide (exemple: 'a2 b3') ou une commande (-s, -q, -u, -r): "
+msgid "enter a valid move (e.g., 'a2 b3') or a command (-s, -q, -u, -r, -rs): "
+msgstr "entrer un coup valide (exemple: 'a2 b3') ou une commande (-s, -q, -u, -r, -rs): "
 
 #: agon_project/vue/view_cli.py:47
 msgid "Invalid command. Please try again."
