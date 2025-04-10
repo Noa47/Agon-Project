@@ -49,7 +49,7 @@ class Hexagon:
     def __information__(self):
         return f"Hexagon(row={self.row}, col={self.col}, value='{self.value}')"
 
-class ViewGUI(Gtk.DrawingArea):
+class GameBoard(Gtk.DrawingArea):
     """
     This class represents the hexagonal grid for the game board.
     It handles the drawing of the board, mouse events, and interaction logic.
@@ -325,7 +325,7 @@ class ViewGUI(Gtk.DrawingArea):
         self.game_matrix = self.create_game_matrix()
         self.queue_draw()
 
-class GameApplicationWindow(Gtk.Window):
+class ViewGUI(Gtk.Window):
     """
     Main application window for the game. It sets up the graphical interface.
     This class initializes the window, creates the layout, and integrates the ViewGUI component.
@@ -349,7 +349,7 @@ class GameApplicationWindow(Gtk.Window):
         self.setup_right_panel2()
         self.setup_right_panel3()
 
-        self.hex_grid = ViewGUI(self)
+        self.hex_grid = GameBoard(self)
         self.left_panel.pack_start(self.hex_grid, True, True, 0)
 
         css_path = self.found_file("style.css")
