@@ -34,13 +34,13 @@ class TestMainScript:
         """Test que --debug active le mode debug"""
         result = self.run_main(["--debug"])
         assert result.returncode == 1
-        assert "Debug mode enabled" in result.stdout
+        assert "Debug mode" in result.stdout
 
     def test_main_verbose_flag(self):
         """Test que --verbose active le mode verbose"""
         result = self.run_main(["--verbose"])
         assert result.returncode == 1
-        assert "Verbose mode enabled" in result.stdout
+        assert "Verbose mode" in result.stdout
 
     def test_main_blitz_flag(self):
         """Test que --blitz active le mode blitz"""

@@ -48,9 +48,9 @@ class Agon:
         options_group.add_argument('-V', '--version',
             action='store_true', help="Display the version of the game")
         options_group.add_argument('-v', '--verbose',
-            action='store_true', help="Enable verbose mode")
+            action='store_true', help="Enable verbose mode (not implemented)")
         options_group.add_argument('-d', '--debug',
-            action='store_true', help="Enable debug mode")
+            action='store_true', help="Enable debug mode (not implemented)")
         options_group.add_argument('-b', '--blitz',
             action='store_true', help="Enable blitz mode",
             default=defaults.get('blitz',False).lower() == 'true')
@@ -59,7 +59,7 @@ class Agon:
         options_group.add_argument('-c', '--contest',
             type=str, help="Load game from contest")
         options_group.add_argument('-a', '--ai',
-            action='store_true', help="Enable AI mode",
+            action='store_true', help="Enable AI mode (not implemented)",
             default=defaults.get('ai',None).lower() != 'none')
 
         self.parser.add_argument('FILENAME',
@@ -73,9 +73,9 @@ class Agon:
             print(_("Agon version:"), __version__)
             return
         if args.debug:
-            print(_("Debug mode unimplemented"))
+            print(_("Debug mode not implemented yet"))
         if args.verbose:
-            print(_("Verbose mode unimplemented"))
+            print(_("Verbose mode not implemented yet"))
         if args.blitz:
             print(_("Blitz mode enabled"))
             if args.time:
