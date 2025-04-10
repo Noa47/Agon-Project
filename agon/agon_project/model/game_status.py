@@ -18,6 +18,9 @@ class Winner(Enum):
             return self.value == value.value
         return False
 
+    def __hash__(self):
+        return hash(self.value)
+
 class EndgameCondition(Enum):
     """An enumeration representing the win condition of a board game at a given point."""
     CONTROLLED_THRONE = auto()
@@ -31,6 +34,9 @@ class EndgameCondition(Enum):
         if isinstance(value, EndgameCondition):
             return self.value == value.value
         return False
+
+    def __hash__(self):
+        return hash(self.value)
 
 class GameStatus:
     """
@@ -94,3 +100,6 @@ class GameStatus:
             return (self.winner == value.get_winner()
                     and self.condition == value.get_endgame_condition())
         return False
+
+    def __hash__(self):
+        return hash(self.winner, self.condition)

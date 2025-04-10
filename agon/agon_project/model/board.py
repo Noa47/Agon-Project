@@ -65,8 +65,8 @@ class Board:
         if any(white_guard in black_guards for white_guard in white_guards):
             raise ValueError("Duplicate position: A white Guard is superposed with another piece")
 
-        self.queens = [Bitboard(white_queen), Bitboard(black_queen)]
-        self.guards = [Bitboard(white_guards), Bitboard(black_guards)]
+        self.queens : list[Bitboard] = [Bitboard(white_queen), Bitboard(black_queen)]
+        self.guards : list[Bitboard] = [Bitboard(white_guards), Bitboard(black_guards)]
 
     def is_cell_empty(self, pos : Position) -> bool:
         """
@@ -146,9 +146,9 @@ class Board:
                          .or_op(self.guards[color.opposite().value]))
         captured_pieces = []
 
-        for direction, direction_opposite in [(Direction.EAST, Direction.WEST),
+        for direction, direction_opposite in ((Direction.EAST, Direction.WEST),
                                   (Direction.NORTHWEST, Direction.SOUTHEAST),
-                                  (Direction.NORTHEAST, Direction.SOUTHWEST)]:
+                                  (Direction.NORTHEAST, Direction.SOUTHWEST)):
             captured_pieces.extend(
                 # Squares capturable by opponent
                 bits_opponent.shift_direction(direction)
@@ -181,17 +181,17 @@ class Board:
         bits_player = self.queens[color.value].or_op(self.guards[color.value])
         bits_opponent = (self.queens[color.opposite().value]
                          .or_op(self.guards[color.opposite().value]))
-        player_captured_pieces = list(map(Position.to_int,
-                                          self.get_captured_pieces_positions(color)))
-        opponent_captured_pieces = list(map(Position.to_int,
-                                            self.get_captured_pieces_positions(color.opposite())))
+        player_captured_pieces = [x.to_int() for x in
+                                        self.get_captured_pieces_positions(color)]
+        opponent_captured_pieces = [x.to_int() for x in
+                                        self.get_captured_pieces_positions(color)]
         bits_player_uncaptured = bits_player.xor_op(Bitboard(player_captured_pieces))
         bits_opponent_uncaptured = bits_opponent.xor_op(Bitboard(opponent_captured_pieces))
         controlled_squares = []
 
-        for direction, direction_opposite in [(Direction.EAST, Direction.WEST),
+        for direction, direction_opposite in ((Direction.EAST, Direction.WEST),
                                   (Direction.NORTHWEST, Direction.SOUTHEAST),
-                                  (Direction.NORTHEAST, Direction.SOUTHWEST)]:
+                                  (Direction.NORTHEAST, Direction.SOUTHWEST)):
             # Player pieces without enemy piece that threaten capture in direction
             bits_player_can_control_direction = bits_player_uncaptured.xor_op(
                 bits_player_uncaptured.and_op(bits_opponent_uncaptured.shift_direction(direction))
@@ -235,16 +235,12 @@ class Board:
         center_row = 5
         center_col = 5
 
-        # Source is on the upper-left or bottom-right quadrant of the board
-        if ((source_row < center_row and source_col < center_col)
-            or (source_row > center_row and source_col > center_col)):
-            # The distance is Chebychev distance
-            distance = max(abs(source_row - center_row),
-                           abs(source_col - center_col))
-        else:
-            # The distance is Manhattan distance
-            distance = abs(source_row - center_row) + abs(source_col - center_col)
-
+        # If source is on the upper-left or bottom-right quadrant of the board,
+        # The distance is Chebychev distance, else it's Manhattan distance
+        distance = (max(abs(source_row - center_row),abs(source_col - center_col))
+            if ((source_row < center_row and source_col < center_col)
+            or (source_row > center_row and source_col > center_col))
+            else abs(source_row - center_row) + abs(source_col - center_col))
         return distance
 
     def move_piece(self, start : Position, end : Position, player : Color) -> None:
@@ -257,8 +253,8 @@ class Board:
         :type start: :class:`agon_project.model.moves.position.Position`
         :param end: The end position of the move.
         :type end: :class:`agon_project.model.moves.position.Position`
-        :param color: The color of the player making the move.
-        :type color: :class:`agon_project.model.color.Color`
+        :param player: The color of the player making the move.
+        :type player: :class:`agon_project.model.color.Color`
         """
         start_index = start.to_int()
         end_index = end.to_int()
@@ -271,7 +267,8 @@ class Board:
             self.guards[player.value].clear_bit(start_index)
             self.guards[player.value].set_bit(end_index)
 
-    def is_wall(self, pos : Position) -> bool:
+    @staticmethod
+    def is_wall(pos : Position) -> bool:
         """
         Returns True if the coordinate at the given position is not on a playable cell.
 
@@ -409,8 +406,9 @@ class Board:
                 case _:
                     raise ValueError(f"Invalid character '{char}' in board string")
 
+        expected_guards = 6
         if white_queen_pos is None or black_queen_pos is None:
             raise ValueError("Missing queen positions in board string")
-        if len(white_guards_pos) != 6 or len(black_guards_pos) != 6:
+        if len(white_guards_pos) != expected_guards or len(black_guards_pos) != expected_guards:
             raise ValueError("Invalid number of guards in board string")
         return Board(white_queen_pos, black_queen_pos, white_guards_pos, black_guards_pos)

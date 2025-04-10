@@ -193,8 +193,8 @@ class Bitboard:
         are lost.
         This bitboard is not modified by the operation.
 
-        :param shifts: The hexagonal direction to shift
-        :type shifts: :class:`agon_project.model.bitboard.Direction`
+        :param direction: The hexagonal direction to shift
+        :type direction: :class:`agon_project.model.bitboard.Direction`
         
         :return: The bitboard containing the rightshift result
         :rtype: :class:`agon_project.model.bitboard.Bitboard`

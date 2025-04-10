@@ -1,7 +1,6 @@
 """The GameModel module for our MVC architecture of the Agon game"""
 import sys
 import re
-from typing import List
 
 from agon_project.model.moves.move import Move
 from agon_project.model.color import Color
@@ -19,13 +18,13 @@ class GameModel:
     Contains the current player enum, the board object, and the move history of a game.
     The game will starts with white player by default.
     """
-    def __init__(self, board: Board, current_player=Color.WHITE, move_history: List[Move] = None):
+    def __init__(self, board: Board, current_player=Color.WHITE, move_history: list[Move] = None):
         if move_history is None:
             move_history = []
         self.current_player = current_player
         self.board = board
         self.move_history = move_history
-        self.redo_stack: List[Move] = []
+        self.redo_stack: list[Move] = []
 
     def change_player(self) -> None:
         """
@@ -44,7 +43,7 @@ class GameModel:
         The turn number is the index of an element +1.
         The string element represents the moves played that turn."""
         move_nb = len(self.move_history)
-        res: List[str] = []
+        res: list[str] = []
 
         for i in range(0, move_nb):
             move = self.move_history[i]
@@ -67,13 +66,14 @@ class GameModel:
 
     def get_winner(self) -> list[str]:
         """Returns a string with the winner (or draw if there isn't) and the cause of the win.
-        Because an empty string is falsey and a non-empty string is truey, maybe we can merge this function with is_game_over?"""
+        """
         endgame_status = self.board.is_final_position(self.current_player.opposite())
         if not endgame_status.is_over():
             return []
         return [endgame_status.get_winner().name, endgame_status.get_endgame_condition().name]
 
-    def convert_move(self, move_str: str) -> Move:
+    @staticmethod
+    def convert_move(move_str: str) -> Move:
         """
         Converts the move string to a Move object.
 
@@ -132,35 +132,32 @@ class GameModel:
         uncontrolled_dst = (move.get_dst() not in
                         self.board.get_controlled_cells_positions(self.current_player.opposite()))
 
-        captured_pieces = self.board.get_captured_pieces_positions(self.current_player)
-
         # Captured piece move rules
-        if captured_pieces:
+        if (captured_pieces:= self.board.get_captured_pieces_positions(self.current_player)):
             # Queen is captured
             if self.board.get_queen_position(self.current_player) in captured_pieces:
                 queen_reposition = (move.get_src()
                                     == self.board.get_queen_position(self.current_player))
                 return valid_src and valid_dst and uncontrolled_dst and queen_reposition
             # Queen isn't captured
-            else:
-                edge_distance = 5
-                move_to_edge = self.board.distance_from_center(move.get_dst()) == edge_distance
-                return valid_src and valid_dst and uncontrolled_dst and move_to_edge
+            guard_reposition = move.get_src() in captured_pieces
+            edge_distance = 5
+            move_to_edge = self.board.distance_from_center(move.get_dst()) == edge_distance
+            return valid_src and valid_dst and uncontrolled_dst and move_to_edge and guard_reposition
 
         # Uncaptured piece move rules
-        else:
-            forward_move = (self.board.distance_from_center(move.get_src())
-                            >= self.board.distance_from_center(move.get_dst()))
-            # Guards can't access the center cell
-            center_distance = 0
-            if move.get_src() in self.board.get_guards_positions(self.current_player):
-                forward_move = (forward_move
-                    and self.board.distance_from_center(move.get_dst()) != center_distance)
-            # Distance check: we check that the moves is only 1 cell long
-            valid_directions = set(item.value for item in Direction)
-            move_direction = move.get_src().to_int() - move.get_dst().to_int()
-            one_cell_move = move_direction in valid_directions
-            return valid_src and valid_dst and uncontrolled_dst and forward_move and one_cell_move
+        forward_move = (self.board.distance_from_center(move.get_src())
+                        >= self.board.distance_from_center(move.get_dst()))
+        # Guards can't access the center cell
+        center_distance = 0
+        if move.get_src() in self.board.get_guards_positions(self.current_player):
+            forward_move = (forward_move
+                and self.board.distance_from_center(move.get_dst()) != center_distance)
+        # Distance check: we check that the moves is only 1 cell long
+        valid_directions = set(item.value for item in Direction)
+        move_direction = move.get_src().to_int() - move.get_dst().to_int()
+        one_cell_move = move_direction in valid_directions
+        return valid_src and valid_dst and uncontrolled_dst and forward_move and one_cell_move
 
     def get_board(self) -> str:
         """
@@ -207,13 +204,14 @@ class GameModel:
         function.
         """
         iteration = 0
+        max_iter = 100
         for src in PLAYABLE_CELLS:
             for dst in PLAYABLE_CELLS:
                 move = Move(Position.from_int(src), Position.from_int(dst))
                 if self.validate_move(move):
                     return str(move)
                 iteration += 1
-                if iteration > 100:
+                if iteration > max_iter:
                     break
         return "No valid moves available"
 
@@ -230,7 +228,7 @@ class GameModel:
                       list_white_guards, list_black_guards)
         model = GameModel(board)
         return model
-    
+
     @staticmethod
     def load_game_from_file(file: str) -> 'GameModel':
         """
@@ -254,7 +252,8 @@ class GameModel:
             sys.exit(0)
 
         lines = content.strip().split("\n")
-        if len(lines) < 2:
+        minimum_lines = 2
+        if len(lines) < minimum_lines:
             sys.stderr.write("Error: File must contain at least two lines "
             "(current player and board string).\n")
             sys.exit(0)
@@ -266,25 +265,23 @@ class GameModel:
         # Manoury notation
         move_regex = re.compile(r"( [a-k]\d+-[a-k]\d+)")
         for _, value in enumerate(history):
-            move_list: List[str] = move_regex.findall(value)
-            if move_list:
+            move_list : list[str]
+            if (move_list := move_regex.findall(value)):
                 for move in move_list:
                     move_history.append(Move.from_string(move.replace("-", " ")))
 
-        if current_player not in "XO":
+        if current_player not in (str(Color.BLACK), str(Color.WHITE)):
             sys.stderr.write("Error: Invalid current player in the file. Must be 'O' or 'X'.\n")
             sys.exit(0)
 
-        try:
-            # Determine the current player
-            player_color = Color.WHITE if current_player == "O" else Color.BLACK
 
-            # Initialize the board from the board string
+        try:
             # Create the GameModel instance
             model = GameModel(Board.initialise_from_string(board_string),
-                              player_color, move_history)
-            return model
+                    Color.WHITE if current_player == str(Color.WHITE) else Color.BLACK,
+                    move_history)
         except ValueError as e:
             sys.stderr.write(f"Error: An unexpected error occurred"
                              f"while initializing the game: {e}\n")
             sys.exit(0)
+        return model

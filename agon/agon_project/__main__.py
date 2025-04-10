@@ -1,12 +1,15 @@
+"""Main module of the Agon program. This module parses the command line arguments, and sets up
+the game accordingly."""
+#pylint: disable=wrong-import-position, magic-value-comparison, no-member
 import argparse
 import configparser
 import gettext
 import os
 import gi
 gi.require_version('Gtk', '3.0')
-from gi.repository import Gtk
+from gi.repository import Gtk, GLib
 from agon_project import __version__
-from agon_project.vue.view_cli import AgonCLI
+from agon_project.vue.view_cli import ViewCLI
 from agon_project.vue.view_gui import MainWindow
 from agon_project.controller.game_controller import GameController
 from agon_project.model.game_model import GameModel
@@ -20,6 +23,7 @@ gettext.textdomain('agon')
 _ = gettext.gettext
 
 def load_config(filename=".checkersrc"):
+    """Reads the default config from the .checkersrc file if it exists"""
     config = configparser.ConfigParser()
     config_path = os.path.join(os.path.dirname(__file__), filename)
     if os.path.exists(config_path):
@@ -27,11 +31,10 @@ def load_config(filename=".checkersrc"):
     return config['Default'] if 'Default' in config else {}
 
 class Agon:
-
+    """
+    Starting point of the program.
+    """
     def __init__(self):
-        """
-        Starting point of the program.
-        """
         defaults = load_config()
         self.parser = argparse.ArgumentParser(description="Agon     Game CLI", add_help=False)
 
@@ -52,8 +55,7 @@ class Agon:
             action='store_true', help="Enable blitz mode",
             default=defaults.get('blitz',False).lower() == 'true')
         options_group.add_argument('-t', '--time',
-            type=float, help="Duration for blitz mode in minutes",
-            default=int(defaults.get('time',30)))
+            type=float, help="Duration for blitz mode in minutes")
         options_group.add_argument('-c', '--contest',
             type=str, help="Load game from contest")
         options_group.add_argument('-a', '--ai',
@@ -63,7 +65,9 @@ class Agon:
         self.parser.add_argument('FILENAME',
             nargs='?', default=None, type=str, help="Save file to load the game from")
 
-    def start_game(self, args):
+    @staticmethod
+    def start_game(args):
+        """Sets up the game according to the arguments"""
         print(_("Starting the game..."))
         if args.version:
             print(_("Agon version:"), __version__)
@@ -93,30 +97,31 @@ class Agon:
 
         if args.gui:
             game_gui()
-        if args.gui_test:
+        elif args.gui_test:
             game_gui(True)
         else :
             game_cli(save_file)
 
     def run(self):
+        """Parse arguments and starts the game."""
         args = self.parser.parse_args()
         self.start_game(args)
 
 def main():
+    """Strating point of the program."""
     agon = Agon()
     agon.run()
 
 def game_cli(save_file: str):
+    """Starts the game on the terminal"""
     model: GameModel
-    if save_file:
-        model = GameModel.load_game_from_file(save_file)
-    else:
-        model = GameModel.make_default_model()
-    view = AgonCLI()
+    model= GameModel.load_game_from_file(save_file) if save_file else GameModel.make_default_model()
+    view = ViewCLI()
     controller = GameController(model, view)
     controller.start_game()
 
 def game_gui(auto_close=False):
+    """Starts the game and setups the graphic user interface"""
     model: GameModel
     model = GameModel.make_default_model()
     win = MainWindow()
@@ -130,7 +135,8 @@ def game_gui(auto_close=False):
     Gtk.main()
 
 def test_game_blitz(time_constraint_minutes : int = 10):
-    model = GameModelBlitz.make_model(time_constraint_minutes * 60)
-    view = AgonCLI()
+    """EXPERIMENTAL: Starts the game in blitz mode."""
+    model = GameModelBlitz.make_default_model(time_constraint_minutes * 60)
+    view = ViewCLI()
     controller = GameController(model, view)
     controller.start_game()

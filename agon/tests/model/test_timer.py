@@ -2,43 +2,50 @@ import pytest
 import time
 from agon_project.model.timer import Timer
 
-AMOUNT_OF_SECONDS = 10
+DELTA = 10
+SLEEP_DURATION = 0.2
 
 @pytest.fixture
 def timer():
     """
     Fixture to create a Timer instance for testing.
     """
-    return Timer(seconds=AMOUNT_OF_SECONDS)  # Use a short timer for testing
+    return Timer(seconds=DELTA)  # Use a short timer for testing
 
 def test_initial_state(timer):
     """
     Test the initial state of the Timer.
     """
-    assert timer.time_remaining['white'] == AMOUNT_OF_SECONDS
-    assert timer.time_remaining['black'] == AMOUNT_OF_SECONDS
+    assert timer.time_limit == DELTA 
+    assert timer.time_remaining['white'] == DELTA
+    assert timer.time_remaining['black'] == DELTA
     assert timer.current_turn == 'white'
-    assert not timer._game_over
-    assert timer.timer_thread is None  # No thread should be running initially
+    assert timer.last_action_time is None
+    
 
-def test_start_timer_thread(timer):
+def test_start_timer(timer):
     """
     Test that the timer starts and counts down correctly.
     """
-    assert timer.time_remaining['white'] == AMOUNT_OF_SECONDS
-    timer.start_timer_thread()
-    assert timer.timer_thread is not None  # A thread should be running
-    time.sleep(1)  # Wait for 1 seconds
-    assert timer.time_remaining['white'] < AMOUNT_OF_SECONDS
-    timer._game_over = True  # Stop the timer
+    timer.start_timer()
+    start = time.time()
+    time.sleep(SLEEP_DURATION)  # Wait for a bit
+    timer.switch_turn()
+    end = time.time()
+    # White should have decremented
+    assert timer.time_remaining['white'] ==  DELTA- round(end - start, 1)
+    # Black is unchanged
+    assert timer.time_remaining['black'] == DELTA
 
 def test_switch_turn(timer):
     """
     Test that switching turns works correctly.
     """
+    timer.start_timer()
     assert timer.current_turn == 'white'
     timer.switch_turn()
     assert timer.current_turn == 'black'
+    time.sleep(SLEEP_DURATION)
     timer.switch_turn()
     assert timer.current_turn == 'white'
 
@@ -46,17 +53,22 @@ def test_restart(timer):
     """
     Test that the timer restarts correctly.
     """
-    timer.start_timer_thread()
-    time.sleep(1)  
+    timer.start_timer()
+    assert timer.current_turn == 'white'
+    assert timer.time_remaining['white'] == DELTA
+    assert timer.time_remaining['black'] == DELTA
+    time.sleep(SLEEP_DURATION)  
     timer.switch_turn()
     assert timer.current_turn == 'black'
-    assert timer.timer_thread is not None
-    timer.restart()
-    assert timer.time_remaining['white'] == AMOUNT_OF_SECONDS
-    assert timer.time_remaining['black'] == AMOUNT_OF_SECONDS
+    assert timer.time_remaining['white'] != DELTA
+    time.sleep(0.1)
+    timer.switch_turn()
     assert timer.current_turn == 'white'
-    assert timer.timer_thread is None
-    assert not timer._game_over
+    assert timer.time_remaining['black'] != DELTA
+    timer.restart()
+    assert timer.current_turn == 'white'
+    assert timer.time_remaining['white'] == DELTA
+    assert timer.time_remaining['black'] == DELTA
 
 def test_get_winner(timer):
     """
@@ -64,29 +76,34 @@ def test_get_winner(timer):
     """
     timer.time_remaining['white'] = 0
     assert timer.get_winner() == ['BLACK', 'TIMEOUT']
-    timer.time_remaining['white'] = AMOUNT_OF_SECONDS
+    timer.time_remaining['white'] = DELTA
     timer.time_remaining['black'] = 0
     assert timer.get_winner() == [ 'WHITE', 'TIMEOUT']
-    timer.time_remaining['white'] = AMOUNT_OF_SECONDS
-    timer.time_remaining['black'] = AMOUNT_OF_SECONDS
+    timer.time_remaining['white'] = DELTA
+    timer.time_remaining['black'] = DELTA
     assert timer.get_winner() == ['NONE', 'GAME_STILL_IN_PROGRESS']
 
 def test_get_time(timer):
     """
     Test that the correct time is returned for each player.
     """
-    assert timer.get_time('white') == AMOUNT_OF_SECONDS
-    assert timer.get_time('black') == AMOUNT_OF_SECONDS
+    assert timer.get_time('white') == DELTA
+    assert timer.get_time('black') == DELTA
     with pytest.raises(ValueError):
         timer.get_time('invalid_player')
+    timer.start_timer()
+    time.sleep(SLEEP_DURATION)
+    timer.switch_turn()
+    assert timer.get_time('white') == DELTA - SLEEP_DURATION
 
-def test_single_thread(timer):
-    """
-    Test that only one thread is created when starting the timer multiple times.
-    """
-    timer.start_timer_thread()
-    first_thread = timer.timer_thread
-    timer.start_timer_thread()  # Attempt to start another thread
-    assert first_thread == timer.timer_thread
-    timer._game_over = True  # Stop the timer
 
+def test_is_game_over(timer):
+    """
+    Test that the game over condition is checked correctly.
+    """
+    assert not timer.is_game_over()
+    timer.time_remaining['white'] = 0
+    assert timer.is_game_over()
+    timer.time_remaining['white'] = DELTA
+    timer.time_remaining['black'] = 0
+    assert timer.is_game_over()

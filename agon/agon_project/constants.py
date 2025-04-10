@@ -1,5 +1,4 @@
-# Description: This file contains the masks for the game board.
-
+"""This module contains the constants of our Model"""
 MAX = 121
 MIN = 0
 COLS = 11
@@ -24,7 +23,19 @@ PLAYABLE_CELLS = [
 
 UNPLAYABLE_CELLS = [i for i in range(MAX) if i not in PLAYABLE_CELLS]
 
-DEFAULT_BOARD_STR = "#####_X__O_####O_____X###________##X_______O#__________Q_________q__________#X_______O##________###O_____X####_X__O_#####"
+WALL = "#"
+
+DEFAULT_BOARD_STR = "#####_X__O_" \
+                    "####O_____X" \
+                    "###________" \
+                    "##X_______O" \
+                    "#__________" \
+                    "Q_________q" \
+                    "__________#" \
+                    "X_______O##" \
+                    "________###" \
+                    "O_____X####" \
+                    "_X__O_#####"
 
 # indices of the guards and queens on the board
 WHITE_QUEEN = 55
@@ -32,5 +43,5 @@ WHITE_GUARDS = [4,11,41,87,103,119]
 BLACK_QUEEN = 65
 BLACK_GUARDS = [1,17,33,79,109,116]
 
-UNPLAYABLE_CELLS_STR_INDICES = [i for i, char in enumerate(DEFAULT_BOARD_STR) if char == "#"]
+UNPLAYABLE_CELLS_STR_INDICES = [i for i, char in enumerate(DEFAULT_BOARD_STR) if char == WALL]
 PLAYABLE_CELLS_STR_INDICES = [i for i in range(121) if i not in UNPLAYABLE_CELLS_STR_INDICES]

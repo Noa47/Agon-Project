@@ -79,3 +79,6 @@ class Position:
             return self.to_int() < value.to_int()
         raise TypeError("'<' not supported between instances of"
                         + f"'{self.__class__.__name__}' and '{value.__class__.__name__}'")
+
+    def __hash__(self) -> int:
+        return hash(self.row, self.col)
