@@ -125,8 +125,7 @@ def game_gui(auto_close=False):
     model: GameModel
     model = GameModel.make_default_model()
     win = GameApplicationWindow()
-    view = win.hex_grid
-    controller = GameController(model, view)
+    controller = GameController(model, win)
     win.controller = controller
     win.connect("destroy", Gtk.main_quit)
     win.show_all()

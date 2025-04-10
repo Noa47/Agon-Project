@@ -97,8 +97,7 @@ def test_clic_on_board():
 def test_display_message():
     """Test the message display functionality. Verifies that messages are correctly displayed in the message label."""
     win = GameApplicationWindow()
-    grid = win.hex_grid
-    grid.display_message("test !")
+    win.display_message("test !")
     buffer = win.message_label.get_buffer()
     start_iter = buffer.get_start_iter()
     end_iter = buffer.get_end_iter()

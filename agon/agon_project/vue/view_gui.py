@@ -314,80 +314,6 @@ class ViewGUI(Gtk.DrawingArea):
                     self.win.controller.handle_move(self.move_str)
                     self.first_click_position = None
 
-    def get_user_move(self):
-        """
-        Gets the move string and resets it.
-
-        :return: The last move string
-        :rtype: str or None
-        """
-        result = self.move_str
-        self.move_str = None
-        return result
-
-    def get_file_name(self, default : str = None) -> str:
-        """
-        Delegates the user input to the window.
-        """
-        return self.win.get_file_name(default)
-
-    def get_confirmation(self, message : str = None) -> bool:
-        """
-        Delegates the confirmation of file overwrite to the window.
-        """
-        return self.win.get_confirmation(message)
-
-    def display_message(self, message):
-        """
-        Displays a message in the main window.
-
-        :param message: The message to display
-        :type message: str
-        """
-        message_splitted = [p.strip() for p in message.split('\n')]
-        msg_turn_length = 2
-        if self.win:
-            if len(message_splitted) == msg_turn_length:
-                self.win.update_message(message_splitted[0])
-                self.win.update_turn_display(message_splitted[1])
-            else: self.win.update_message(message)
-        print(message)
-
-    def display_current_player(self, message):
-        """
-        Displays the current player in the main window."""
-        match message:
-            case "X":
-                player = "BLACK"
-            case "O":
-                player = "WHITE"
-            case _:
-                player = "INVALID_PLAYER"
-        self.display_message("\n" + player + " player turn")
-
-    def display_history(self, history):
-        """
-        Uses the history of moves to update the message in the main window.
-        :param history: List of moves played
-        :type history: list[str]
-        """
-        history_text = ("\n".join(f"Turn {i + 1}: {move}" for i, move in enumerate(history))
-                        if history
-                        else "No moves played yet.")
-
-        if self.win:
-            self.win.update_message(history_text)
-
-    def update_game_state(self, message):
-        """
-        Updates the game state message area with a new message.
-        
-        :param message: The game_state to display
-        :type message: str
-        """
-        if self.win and self.win.game_state_label:
-            self.win.update_game_state(message)
-
     def display_board(self, new_board_string):
         """
         Updates the board display with a new board string.
@@ -832,3 +758,51 @@ class GameApplicationWindow(Gtk.Window):
         response = dialog.run()
         dialog.destroy()
         return response == Gtk.ResponseType.YES
+
+    def display_message(self, message):
+        """
+        Displays a message in the game window.
+
+        :param message: The message to display
+        :type message: str
+        """
+        message_splitted = [p.strip() for p in message.split('\n')]
+        msg_turn_length = 2
+        if len(message_splitted) == msg_turn_length:
+                self.update_message(message_splitted[0])
+                self.update_turn_display(message_splitted[1])
+        else: self.update_message(message)
+        print(message)
+
+    def display_current_player(self, message):
+        """
+        Displays the current player in the game window."""
+        match message:
+            case "X":
+                player = "BLACK"
+            case "O":
+                player = "WHITE"
+            case _:
+                player = "INVALID_PLAYER"
+        self.display_message("\n" + player + " player turn")
+
+    def display_history(self, history):
+        """
+        Uses the history of moves to update the message in the game window.
+        :param history: List of moves played
+        :type history: list[str]
+        """
+        history_text = ("\n".join(f"Turn {i + 1}: {move}" for i, move in enumerate(history))
+                        if history
+                        else "No moves played yet.")
+
+        self.update_message(history_text)
+    
+    def display_board(self, new_board_string):
+        """
+        Updates the board display with a new board string.
+
+        :param new_board_string: The updated board state as a string
+        :type new_board_string: str
+        """
+        self.hex_grid.display_board(new_board_string)
