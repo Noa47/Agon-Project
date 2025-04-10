@@ -1,4 +1,5 @@
 """A test case to check the agon_project.vue.view_gui module"""
+#pylint: disable=wrong-import-position, compare-to-zero, no-member
 import pytest
 from agon_project.vue.view_gui import ViewGUI, Hexagon, GameBoard
 from agon_project.model.game_model import GameModel

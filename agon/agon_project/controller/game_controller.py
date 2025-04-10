@@ -1,5 +1,6 @@
 """The GameController module for our MVC architecture of the Agon game"""
-#pylint: disable=consider-alternative-union-syntax
+#pylint: disable=consider-alternative-union-syntax, compare-to-zero
+
 # '|' syntax for type hint union was added in python 3.10, project is targetted at python 3.7+
 import os
 import sys

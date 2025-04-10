@@ -1,3 +1,4 @@
+"""Unit tests for GameModel using Mock objects."""
 import pytest
 from unittest.mock import Mock, patch
 from agon_project.model.game_model import GameModel

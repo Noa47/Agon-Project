@@ -1,10 +1,11 @@
 """A test case to check the agon_project.vue.view_cli module"""
+#pylint: disable=compare-to-zero
 import pytest
 from io import StringIO
 from agon_project.vue.view_cli import ViewCLI
 from unittest.mock import patch
 
-class TestValidateMove():       
+class TestValidateMove():
     """Test cases for the validate_move method of ViewCLI."""
     def test_validate_move(self):
         """Test basic valid and invalid move formats."""
@@ -119,8 +120,8 @@ class TestBoardSize:
         view = ViewCLI(6)
         expected_size = 6
         expected_lenght = 11
-        assert (view.get_board_size() == expected_size)
-        assert (view.get_board_length() == expected_lenght)
+        assert view.get_board_size() == expected_size
+        assert view.get_board_length() == expected_lenght
 
     def test_board_size_invalid_type(self):
         """Test invalid type for board size initialization."""
@@ -160,10 +161,10 @@ class TestDisplayBoard:
         view = ViewCLI()
         default_board = "#####_X__O_####O_____X###________##X_______O#__________Q_________q__________#X_______O##________###O_____X####_X__O_#####"
         view.display_board(default_board)
-        
+
         captured = capsys.readouterr()
         output = captured.out
-        
+
         expected_output="""\
      K /_ X _ _ O _\\
     J /O _ _ _ _ _ X\\
@@ -185,22 +186,22 @@ F |Q _ _ _ _ + _ _ _ _ q|
         """Tests the display of a 5x5 board (incorrect size)"""
         view = ViewCLI()
         board_str = "X_O _OX XO_ OX_ _XO"
-        
+
         with pytest.raises(ValueError):
             view.display_board(board_str)
-        
+
     def test_display_board_wrong_format(self, capsys):
         """Tests the display of a board with an incorrect format"""
         view = ViewCLI()
         board_str = 8479024190065454401283953068495252019693111260438709729363386291395227481358247528106717056009411546564405852725179172031      
         with pytest.raises(TypeError):
             view.display_board(board_str)
-        
+
 
     def test_display_board_empty(self, capsys):
         """Tests the display of an empty board"""
         view = ViewCLI()
         board_str = "X"
- 
+
         with pytest.raises(ValueError):
             view.display_board(board_str)

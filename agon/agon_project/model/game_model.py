@@ -1,4 +1,5 @@
 """The GameModel module for our MVC architecture of the Agon game"""
+#pylint: disable=compare-to-zero
 import sys
 import re
 

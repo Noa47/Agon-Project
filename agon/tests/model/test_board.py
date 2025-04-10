@@ -1,4 +1,5 @@
 """Test module for the agon_project.model.board module"""
+#pylint: disable=no-self-use
 import pytest
 
 from agon_project.model.board import Board

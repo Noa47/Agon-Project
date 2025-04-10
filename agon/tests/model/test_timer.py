@@ -16,12 +16,12 @@ def test_initial_state(timer):
     """
     Test the initial state of the Timer.
     """
-    assert timer.time_limit == DELTA 
+    assert timer.time_limit == DELTA
     assert timer.time_remaining['white'] == DELTA
     assert timer.time_remaining['black'] == DELTA
     assert timer.current_turn == 'white'
     assert timer.last_action_time is None
-    
+
 
 def test_start_timer(timer):
     """
@@ -57,7 +57,7 @@ def test_restart(timer):
     assert timer.current_turn == 'white'
     assert timer.time_remaining['white'] == DELTA
     assert timer.time_remaining['black'] == DELTA
-    time.sleep(SLEEP_DURATION)  
+    time.sleep(SLEEP_DURATION)
     timer.switch_turn()
     assert timer.current_turn == 'black'
     assert timer.time_remaining['white'] != DELTA

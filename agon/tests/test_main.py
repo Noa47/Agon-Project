@@ -1,4 +1,5 @@
 """Test module for the main.py file"""
+#pylint: disable=compare-to-zero
 import subprocess
 import sys
 from unittest.mock import patch

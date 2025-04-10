@@ -1,4 +1,5 @@
 """A test case to check the agon_project.model.bitboard module"""
+#pylint: disable=compare-to-zero
 
 import pytest
 

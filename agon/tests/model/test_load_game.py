@@ -11,15 +11,15 @@ def test_load_game_valid_file():
     # create a valid file path
     if not os.path.exists("./agon_project/saves"):
         os.makedirs("./agon_project/saves")
-        
+
     # Create a dummy valid game file
     with open("./agon_project/saves/test_open_valid_file.txt", "w") as f:
         f.write("X\n" + DEFAULT_BOARD_STR + "\n")
     valid_file_path = "./agon_project/saves/test_open_valid_file.txt"
-    
+
     # Act
     game = GameModel.load_game_from_file(valid_file_path)
-    
+
     # Assert
     assert game is not None
     assert isinstance(game, GameModel)
@@ -60,7 +60,7 @@ def test_load_game_invalid_file():
     invalid_file_path = "./agon_project/saves/non_existent_file.txt"
     
     # Act
-    
+
     with pytest.raises(SystemExit) as excinfo:
         GameModel.load_game_from_file(invalid_file_path)
     assert excinfo.value.code == 0
@@ -72,8 +72,8 @@ def test_load_game_corrupted_file():
         f.write("A\nJOPIJAIOJSIUHFFFF\n")
     # Arrange
     corrupted_file_path = "./agon/agon_project/saves/corrupted_file.txt"
-    
-    
+
+
     # Assert
     with pytest.raises(SystemExit) as excinfo:
         GameModel.load_game_from_file(corrupted_file_path)
@@ -86,7 +86,7 @@ def test_load_game_invalid_number_of_pieces():
         # There are 7 Os instead of 6
         f.write("O\n#####_X__O_####O_____X###__O_____##X_______O#__________Q_________q__________#X_______O##________###O_____X####_X__O_#####")
     corrupted_file_path_1 = "./agon_project/saves/test_invalid_guard_nb.txt"
-        
+
     # Capture stderr
     captured_stderr = io.StringIO()
     sys.stderr = captured_stderr
