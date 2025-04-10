@@ -10,8 +10,7 @@ from unittest.mock import Mock
 BOARD_SIZE = 11
 
 def test_main_window_initialization():
-     """Test the initialization of the MainWindow class.
-    Verifies that all components are properly created."""
+    """Test the initialization of the MainWindow class. Verifies that all components are properly created."""
     win = MainWindow()
     assert isinstance(win.hex_grid, ViewGUI)
     assert isinstance(win.left_panel, Gtk.Box)
@@ -20,8 +19,7 @@ def test_main_window_initialization():
     assert isinstance(win.message_label, Gtk.TextView)
 
 def test_hexagon_initialization():
-    """Test the initialization of Hexagon objects.
-    Checks that hexagon properties are correctly set."""
+    """Test the initialization of Hexagon objects. Checks that hexagon properties are correctly set."""
     hexagon = Hexagon(0, 0, 'X')
     assert hexagon.row == 0
     assert hexagon.col == 0
@@ -29,8 +27,7 @@ def test_hexagon_initialization():
     assert hexagon.is_playable is True
 
 def test_coordinates_converter():
-    """Test the coordinate conversion functionality of Hexagon objects.
-    Verifies correct conversion of grid positions to game coordinates and handles invalid cases."""
+    """Test the coordinate conversion functionality of Hexagon objects. Verifies correct conversion of grid positions to game coordinates and handles invalid cases."""
     hexagon = Hexagon(10, 0, 'X')
     hexagon2 = Hexagon(10, 1, '_')
     hexagon3 = Hexagon(0, 0, '#')
@@ -40,8 +37,7 @@ def test_coordinates_converter():
         hexagon3.coordinate()
 
 def test_display_board():
-    """Test the board display functionality.
-    Verifies that the game board is correctly parsed and displayed in the grid."""
+    """Test the board display functionality. Verifies that the game board is correctly parsed and displayed in the grid."""
     win = MainWindow()
     grid = win.hex_grid
 
@@ -62,8 +58,7 @@ def test_display_board():
             assert grid.game_matrix[row][col].value == expected_values[row * BOARD_SIZE + col]
 
 def test_distance_from_center():
-    """Test the hex distance calculation from the center.
-    Verifies correct distance calculations from center to various positions on the hex grid."""
+    """Test the hex distance calculation from the center. Verifies correct distance calculations from center to various positions on the hex grid."""
     win = MainWindow()
     grid = win.hex_grid
     assert grid.hex_distance(1,1,1,1) == 0 #Center
@@ -79,8 +74,7 @@ def test_distance_from_center():
     assert grid.hex_distance(1,1,1,4) == 3
 
 def test_clic_on_board():
-    """Test mouse click handling on the game board.
-    Verifies that clicks on cells are properly processed."""
+    """Test mouse click handling on the game board. Verifies that clicks on cells are properly processed."""
     model = GameModel.make_default_model()
     win = MainWindow()
     controller = GameController(model, win)
@@ -101,8 +95,7 @@ def test_clic_on_board():
     assert grid.game_matrix[0][9].value == 'O'
 
 def test_display_message():
-    """Test the message display functionality.
-    Verifies that messages are correctly displayed in the message label."""
+    """Test the message display functionality. Verifies that messages are correctly displayed in the message label."""
     win = MainWindow()
     grid = win.hex_grid
     grid.display_message("test !")
